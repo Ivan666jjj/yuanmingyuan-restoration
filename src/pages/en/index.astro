@@ -2,10 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import SceneMap from '../../components/SceneMap.astro';
 import scenes from '../../data/scenes.json';
+import claimsData from '../../data/claims.json';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const done = scenes.scenes.filter((s) => s.status === 'done');
 const open = scenes.scenes.filter((s) => s.status === 'open');
+const claims = claimsData.claims || {};
+const claimedScenes = open.filter((s) => claims[s.id]);
+const openLeft = open.length - claimedScenes.length;
 const pct = Math.round((done.length / scenes.scenes.length) * 100);
 const featured = scenes.scenes.find((s) => s.id === 'fanghu');
 ---
@@ -18,7 +22,7 @@ const featured = scenes.scenes.find((s) => s.id === 'fanghu');
       <h1>Piecing the Yuanmingyuan back together, before 1860</h1>
       <p class="sub">Scene by scene, from the 1744 album paintings and the 1786 copperplate engravings of the Western Mansions. Every piece is checkable, discussable, replaceable.</p>
       <div class="foot">
-        <div><b>{done.length}</b> restored　·　<b>{open.length}</b> to claim　·　public-domain sources</div>
+        <div><b>{done.length}</b> restored　·　<b>{claimedScenes.length}</b> in progress　·　<b>{openLeft}</b> to claim　·　public-domain sources</div>
         <span class="scroll"><i></i>Scroll</span>
       </div>
     </div>
@@ -53,7 +57,7 @@ const featured = scenes.scenes.find((s) => s.id === 'fanghu');
       <div class="sec-head" data-reveal>
         <div class="k"><p class="kicker">THE PUZZLE</p></div>
         <div class="t"><h2 class="h2">A map you can keep completing</h2>
-        <p>Three gardens: Yuanming, Changchun, Qichun. Solid = restored, hollow = to claim. Select any scene for its sources.</p></div>
+        <p>Three gardens: Yuanming, Changchun, Qichun. Solid = restored, translucent = in progress, hollow = to claim. Select any scene for its sources.</p></div>
       </div>
       <SceneMap lang="en" />
     </div>

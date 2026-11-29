@@ -4,9 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 1 * * *'
 
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 
@@ -22,6 +25,9 @@ jobs:
       - uses: withastro/action@v3
         with:
           node-version: 22
+          preCommands: node scripts/fetch-claims.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: build

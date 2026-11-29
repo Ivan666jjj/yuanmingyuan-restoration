@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-11-29T10:50:20.581Z",
+  "repo": "Ivan666jjj/yuanmingyuan-restoration",
+  "claims": {
+    "huayuanmen": [
+      {
+        "issue": 68,
+        "title": "[认领] 花园门 · 三维复原",
+        "user": "superDCF",
+        "url": "https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/68",
+        "createdAt": "2026-11-27T03:23:53Z"
+      }
+    ],
+    "shangaoshuichang": [
+      {
+        "issue": 66,
+        "title": "[认领] 项目组好，我想认领圆明园四十景中的「山高水长」，计划从主楼引见楼开始，用 Blender 做三维复原。",
+        "user": "synapse-dev0",
+        "url": "https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/66",
+        "createdAt": "2026-11-20T09:25:12Z"
+      }
+    ]
+  }
+}

@@ -110,10 +110,11 @@ blockquote footer{margin-top:16px;font-family:var(--sans);font-size:12px;letter-
 
 /* map */
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,3vw,48px);align-items:start}
-.legend{display:flex;gap:26px;font-size:12px;color:var(--muted);margin-bottom:18px;letter-spacing:.04em}
-.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend{display:flex;flex-wrap:wrap;row-gap:10px;gap:26px;font-size:12px;color:var(--muted);margin-bottom:18px;letter-spacing:.04em}
+.legend span{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
 .legend i{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
 .legend i.open{background:transparent;border:1px dashed var(--red)}
+.legend i.claimed{background:var(--red);opacity:.45;border:1px solid var(--red)}
 .mapcard{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0 8px;position:relative}
 .mapcard svg{width:100%;height:auto;display:block}
 .zone{fill:rgba(169,131,74,.055);stroke:rgba(22,21,15,.28);stroke-width:1}
@@ -127,6 +128,7 @@ blockquote footer{margin-top:16px;font-family:var(--sans);font-size:12px;letter-
 .mk{cursor:pointer;outline:none}
 .mk .dot{fill:var(--red);stroke:var(--paper);stroke-width:2;transition:transform .18s,r .18s}
 .mk.open .dot{fill:var(--paper);stroke:var(--red);stroke-dasharray:3 3}
+.mk.claimed .dot{fill:var(--red);fill-opacity:.35;stroke:var(--red);stroke-dasharray:none}
 .mk:hover .dot,.mk:focus-visible .dot{transform:scale(1.5);transform-origin:center;transform-box:fill-box}
 .mk .lbl{font-size:10.5px;fill:var(--ink-soft);opacity:0;transition:opacity .18s}
 .mk:hover .lbl,.mk:focus-visible .lbl,.mk.active .lbl{opacity:1}
@@ -150,6 +152,7 @@ blockquote footer{margin-top:16px;font-family:var(--sans);font-size:12px;letter-
 .hs{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:6px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .hs .dot{width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);display:inline-block}
 .hs.open .dot{background:#fff;border:2px dashed var(--red)}
+.hs.claimed .dot{background:rgba(165,42,32,.35);border:2px solid var(--red)}
 .hs .lbl{font-size:11px;color:var(--ink);background:rgba(244,239,228,.9);padding:1px 6px;opacity:0;transition:.15s;white-space:nowrap}
 .hs:hover .lbl,.hs.active .lbl{opacity:1}
 .hs.active .dot{box-shadow:0 0 0 3px rgba(165,42,32,.35)}

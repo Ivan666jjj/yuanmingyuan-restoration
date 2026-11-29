@@ -2,7 +2,12 @@
 import Base from '../layouts/Base.astro';
 import scenes from '../data/scenes.json';
 import contributors from '../data/contributors.json';
+import claimsData from '../data/claims.json';
+const claims = claimsData.claims || {};
 const open = scenes.scenes.filter((s) => s.status === 'open');
+const claimed = open.filter((s) => claims[s.id]);
+const available = open.filter((s) => !claims[s.id]);
+const claimedRows = claimed.map((s) => ({ scene: s, claim: claims[s.id][0] }));
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 ---
 <Base title="参与共建 · 圆明园数字复原计划">
@@ -19,6 +24,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
       <a href="#spec">提交清单</a>
       <a href="#three-d">三维复原</a>
       <a href="#list">待认领</a>
+      <a href="#claimed">认领中</a>
       <a href="#wall">贡献者</a>
     </nav>
     <div class="prose">
@@ -51,9 +57,9 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
       <div class="note">三维是“可检验的几何”，不是测绘成果。柱网、开间、尺度能对回图档才算立住；材质与彩画仍属推断，须一并标注。</div>
       <p class="small"><a href={`${repo}/issues/new?template=submit-3d.yml`} target="_blank" rel="noopener">提交三维复原 →</a>　字段规范见 <a href={`${repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener">CONTRIBUTING</a></p>
 
-      <h2 id="list">待认领景点（{open.length}）</h2>
+      <h2 id="list">待认领景点（{available.length}）</h2>
       <div class="claim-list">
-        {open.map((s, i) => (
+        {available.map((s, i) => (
           <div class="row">
             <span class="idx">{String(i + 1).padStart(2, '0')}</span>
             <h3>{s.name}</h3>
@@ -62,6 +68,21 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
           </div>
         ))}
       </div>
+      {claimed.length > 0 && (
+        <>
+          <h3 id="claimed">认领中（{claimed.length}）</h3>
+          <div class="claim-list">
+            {claimedRows.map(({ scene: s, claim: c }, i) => (
+              <div class="row">
+                <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{s.name}</h3>
+                <span class="r">{s.garden} · @{c.user} · 认领中</span>
+                <a href={c.url} target="_blank" rel="noopener">查看进度</a>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
 
       <h2 id="wall">贡献者墙</h2>
       <p class="small">每一位提交并被收录的人都会留在这里。复原一块，署名一块。</p>
