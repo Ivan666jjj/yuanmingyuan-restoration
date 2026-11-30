@@ -176,6 +176,17 @@ ATTIC_STRIP_IN = [(0, 20.5), (45, 18), (90, 15.3), (120, 13.5), (135, 12.5), (16
                   (210, 9.5), (240, 8.5), (255, 7.5), (270, 6.5), (285, 5.5), (300, 4), (315, 3)]
 ATTIC_STRIP_W = 4.5             # strip width along the band's lower edge, px
 EST_VOLUTE_ROLL = 0.012         # the rolled strip stands this far proud of the band (estimate)
+# The strip's face is rounded over (user review 2026-11-30: the curl read as one solid with a
+# shallow groove; the album draws a light band between its outer edge and a parallel inner line,
+# whose radii the model's strip already matches within 1 px). A half-round crown this high sits
+# on the strip, inset ATTIC_CROWN_INSET of its width from each edge so the edges stay crisp; past
+# 315 degrees, where the strip's inner line has reached the eye, the crown is ATTIC_CROWN_TIP_W
+# px wide and narrows into the eye.
+EST_VOLUTE_CROWN = 0.012
+ATTIC_CROWN_INSET = 0.08
+ATTIC_CROWN_TIP_W = 7.0
+ATTIC_CROWN_U = (-1, -0.7, 0, 0.7, 1)   # crown cross-section samples, outer edge to inner
+ATTIC_CROWN_EASE_PX = 6.0                # the crown rises from nothing over this length at each end
 ATTIC_FIELD_SINK = 0.025      # field set back behind the band (estimate)
 # Corner finials, 157.5 px either side of the axis, standing on the eave. Square block, bevel and
 # plinth, then a round collar and neck, as (y px, half-width px) bottom up; ball radius 15 px
@@ -267,9 +278,23 @@ PED_NECK = {
 PED_SPIRAL = {"A": [(144.2, 33.3), (150, 32.5), (180, 29), (210, 27), (240, 26.5), (270, 26.5), (300, 26.5),
                     (330, 20)],
               "B": [(148.9, 28), (180, 24), (210, 22.5), (240, 22.5), (270, 20.5), (285, 19.5)]}
-PED_STEM_PX = (2173, 2185)
-# Faces set back from the cyma's front (estimates): corona, cove, fillet and stem, sunk triangle.
-PED_SET_BACK = {"corona": 0.02, "cove": 0.05, "fillet": 0.08, "stem": 0.08, "triangle": 0.14}
+# The stem is the album's narrow leg under the eye: a lit left arris at 2172 and its shaded face
+# to 2183 (column darkness profiles every 5 rows, 1291-1321; it was 2173-2185).
+PED_STEM_PX = (2172, 2183)
+# Faces set back from the cyma's front (estimates): corona, fillet and stem, sunk triangle, and the
+# narrow fillets under lines B and D. User review 2026-11-30 ("not enough detail"): the album's
+# triangle between the bands and the leg is a deep dark recess (it was 0.14 m, a flat mid-grey
+# face), and lines B and D are doubled by a narrow fillet below each (cross-band darkness
+# profiles at x 2100-2130: B is darker than A, D is a dark line with a shaded tail).
+PED_SET_BACK = {"corona": 0.02, "fillet": 0.08, "stem": 0.08, "triangle": 0.22,
+                "fillet_B": 0.01, "fillet_D": 0.065}
+PED_FILLET_PX = 2.5         # narrow fillet under lines B and D, px down from the line
+# The cove between C and D is a cavetto tucked under the corona: a soffit facing down under C,
+# curving to an upright face at D. The album shows a dark strip about 5 px deep under C fading
+# toward D (the same profiles); a flat face 0.03 m behind the corona read as one plain band.
+# The rings are packed under C, where the soffit turns fastest.
+PED_COVE_SET_BACK = (0.09, 0.05)   # set back under C and at D (estimates)
+PED_COVE_RINGS = (0, 0.05, 0.15, 0.3, 0.5, 0.75, 1)   # height fractions from C down to D
 
 # Estimates (not readable from the engraving).
 EST_BODY_HALF_DEPTH = 0.45   # gate body projects 0.15 m beyond the wall faces
@@ -446,9 +471,10 @@ class Builder:
         """Closed ring solid swept through (outline, y) rings. Outlines are closed XZ loops
         sampled at matching points; the last ring joins back to the first, or with capped the
         first and last rings are closed with a face each. With open_ends the outlines are open
-        paths and both ends are capped (archivolt legs)."""
+        paths and both ends are capped (archivolt legs). A ring's y is a number or one per point."""
         bm = bmesh.new()
-        vs = [[bm.verts.new((x, y, z)) for x, z in path] for path, y in rings]
+        vs = [[bm.verts.new((x, yk, z)) for (x, z), yk in zip(path, np.broadcast_to(y, len(path)))]
+              for path, y in rings]
         n = len(vs[0])
         for a, b in zip(vs, vs[1:] + ([] if capped else vs[:1])):
             for k in range(n - 1 if open_ends else n):
@@ -639,6 +665,20 @@ def offset_px(pts, d):
     return [tuple(q) for q in p + d * np.stack([t[:, 1], -t[:, 0]], 1)]
 
 
+def resample(pts, n=None, step=2.0):
+    """Polyline resampled to n points evenly along its length (or one every step px)."""
+    p = np.asarray(pts, float)
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
+    n = n or max(2, int(round(d[-1] / step)) + 1)
+    t = np.linspace(0, d[-1], n)
+    return np.stack([np.interp(t, d, p[:, 0]), np.interp(t, d, p[:, 1])], 1)
+
+
+def polar_angle(centre, p):
+    """Angle of album px point p about centre, as polar_path reads angles (0 down, 90 left)."""
+    return math.degrees(math.atan2(centre[0] - p[0], p[1] - centre[1])) % 360
+
+
 def polar_path(centre, radii, a0, a1, grow=0.0, step=10):
     """Album px points round centre from angle a0 to a1 degrees (0 straight down, 90 to the left,
     180 up), the radius interpolated in radii [(angle, r px)] (or a constant) and grown by grow px."""
@@ -656,6 +696,56 @@ def volute_edge(radii, a0, a1, grow=0.0):
     """Attic volute: the edge with radii (see ATTIC_VOLUTE_OUTER) from angle a0 to a1 degrees,
     radius grown by grow px, as unsmoothed album px points 2 degrees apart."""
     return polar_path(ATTIC_VOLUTE, radii, a0, a1, grow, step=2)
+
+
+def attic_crown_rings(lower):
+    """The attic volute strip's half-round crown (EST_VOLUTE_CROWN) as (album px path, height
+    fractions, one per point) rings across it, outer edge to inner; the height eases to nothing
+    over ATTIC_CROWN_EASE_PX at both ends, so the crown never ends in a square step. The strip's
+    outer and inner lines are paired point by point: along the band's lower edge (lower, every 4 px), across the gap into the
+    volute, then every 6 degrees round the eye to the strip's end at 540 (within 0.1 px of the
+    curves; finer sampling did not fit the model's size budget)."""
+    def at(radii, a):
+        return np.array(polar_path(ATTIC_VOLUTE, radii, a, a, step=1)[0])
+
+    def outer_r(a):
+        return float(np.interp(a, *zip(*(ATTIC_VOLUTE_OUTER if a <= 270 else ATTIC_STRIP_OUT))))
+
+    lo = np.asarray(lower)
+    li = np.asarray(offset_px(lower, -ATTIC_STRIP_W))
+    keep = list(range(0, len(lo) - 1, 4)) + [len(lo) - 1]
+    outer, inner = list(lo[keep]), list(li[keep])
+    o0, i0 = at(outer_r(0), 0), at(ATTIC_STRIP_IN, 0)
+    n = max(2, math.ceil(np.hypot(*(o0 - outer[-1])) / 4))
+    for k in range(1, n):
+        outer.append(outer[-1] + (o0 - outer[-1]) / (n - k + 1))
+        inner.append(inner[-1] + (i0 - inner[-1]) / (n - k + 1))
+    for a in range(0, 541, 6):
+        r = outer_r(a)
+        outer.append(at(r, a))
+        inner.append(at(ATTIC_STRIP_IN if a <= 315 else max(r - ATTIC_CROWN_TIP_W, 0.8), a))
+    # A light Gaussian pass (sigma 1 sample, ends held) takes out the kinks where the radius
+    # tables interpolate linearly, as smooth_line does for the strip's own edges.
+    g = np.exp(-0.5 * (np.arange(-4, 5) / 1.0) ** 2)
+    g /= g.sum()
+
+    def soft(q):
+        q = np.asarray(q)
+        pad = np.concatenate([q[:1].repeat(4, 0), q, q[-1:].repeat(4, 0)])
+        out = np.stack([np.convolve(pad[:, j], g, "valid") for j in range(2)], 1)
+        out[0], out[-1] = q[0], q[-1]
+        return out
+
+    outer, inner = soft(outer), soft(inner)
+    mid = (outer + inner) / 2
+    run = np.r_[0, np.cumsum(np.hypot(*np.diff(mid, axis=0).T))]
+    t = np.clip(np.minimum(run, run[-1] - run) / ATTIC_CROWN_EASE_PX, 0, 1)
+    ease = t * t * (3 - 2 * t)
+    rings = []
+    for u in ATTIC_CROWN_U:
+        f = ATTIC_CROWN_INSET + (1 - 2 * ATTIC_CROWN_INSET) * (u + 1) / 2
+        rings.append(([tuple(q) for q in outer + f * (inner - outer)], ease * math.sqrt(max(0.0, 1 - u * u))))
+    return rings
 
 
 def attic_xz(pts_px, sx=-1):
@@ -683,12 +773,47 @@ def pediment_outlines():
     a_end, b_end = PED_SPIRAL["A"][-1][0], PED_SPIRAL["B"][-1][0]
     cyma = line("A") + disc(a_end, b_end, PED_DISC_R)[1:-1] + line("B")[::-1]
     corona = line("B", 1) + disc(b_end, 360 + meet["C"], PED_DISC_R)[1:] + line("C")[::-1]
-    cove = line("C", 1) + disc(meet["C"], meet["D"]) + line("D")[::-1] + [(x_pt, base)]
     fillet = line("D", 1) + disc(meet["D"], meet["E"]) + line("E")[::-1]
     x_stem = PED_STEM_PX[1] - 1   # just inside the stem's right side
     a_stem = -math.degrees(math.asin((x_stem - PED_VOLUTE[0]) / (PED_DISC_R - 1)))
     triangle = line("E", 1) + disc(meet["E"], a_stem) + [(x_stem, base)]
-    return {"cyma": cyma, "corona": corona, "cove": cove, "fillet": fillet, "triangle": triangle}
+    # Narrow fillets under B and D. B's stops on the volute while its lower edge is still 1 px
+    # outside the disc's rim; run on to where it touched the rim, its end stood on the disc's face
+    # and cast a dark notch there (first build, grey 83 against 178 at album px 2190,1262).
+    # D's runs into the disc like D.
+    r_cut = PED_DISC_R + PED_FILLET_PX + 1
+    (a0, r0), (a1, r1) = next(seg for seg in zip(PED_SPIRAL["B"], PED_SPIRAL["B"][1:]) if seg[1][1] < r_cut)
+    a_cut = a0 + (a1 - a0) * (r0 - r_cut) / (r0 - r1)
+    keep = lambda pts: [p for p in pts if polar_angle(PED_VOLUTE, p) < a_cut]
+    # Their tops start 0.5 px up, inside the layer above but clear of its own 1 px raised edge,
+    # and they are sampled every 3 px (the model's size budget; still within 0.1 px of the curve).
+    thin = lambda pts: [tuple(q) for q in resample(pts, step=3)]
+    fillet_b = thin(keep(line("B", 0.5))) + thin(keep(line("B", -PED_FILLET_PX)))[::-1]
+    fillet_d = thin(line("D", 0.5)) + disc(meet["D"], meet["D"])[:1] + thin(line("D", -PED_FILLET_PX))[::-1]
+    return {"cyma": cyma, "corona": corona, "fillet": fillet, "triangle": triangle,
+            "fillet_B": fillet_b, "fillet_D": fillet_d}
+
+
+def pediment_cove_rings():
+    """The cove (PED_COVE_*) as (album px line, set back) rings from C down to D: each ring runs from
+    the pediment's point on the main cornice, between C and D at its height fraction, into the
+    disc; the set back follows a quarter circle: a soffit facing down under C (in the corona's
+    shadow), turning to an upright face at D (lit like the faces). The first build ran the quarter
+    circle the other way (upright under C, facing down at D) and the whole cove rendered dark,
+    where the album darkens only the top 5 px (grey 98-119 under C, 147-181 toward D at x 2115)."""
+    def line(k, up=0.0):
+        return np.asarray(smooth_line([(x, y - up) for x, y in PED_NECK[k]]))
+    c, d = resample(line("C", 1)), resample(line("D"))
+    n = max(len(c), len(d))
+    c, d = resample(c, n), resample(d, n)
+    a_c, a_d = (polar_angle(PED_VOLUTE, q[-1]) for q in (c, d))
+    top, bottom = PED_COVE_SET_BACK
+    rings = []
+    for f in PED_COVE_RINGS:
+        rim = polar_path(PED_VOLUTE, PED_DISC_R - 1, a_c + (a_d - a_c) * f, a_c + (a_d - a_c) * f, step=1)[:1]
+        pts = [(PED_POINT_X, PED_BASE_PX)] + [tuple(q) for q in (1 - f) * c + f * d] + rim
+        rings.append((pts, bottom + (top - bottom) * (1 - math.sqrt(1 - (1 - f) ** 2))))
+    return rings
 
 
 def col_x(px, sx):
@@ -1108,6 +1233,7 @@ def build_pediment(b, y_front):
         for layer, pts in outlines.items():
             y = y_front - PED_SET_BACK.get(layer, 0)
             b.prism_xz("marble", ped_xz(pts, sx), -y, y)
+        b.stack("marble", [(ped_xz(pts, sx), y_front - back) for pts, back in pediment_cove_rings()])
         x0, x1 = PED_STEM_PX
         y = y_front - PED_SET_BACK["stem"]
         b.prism_xz("marble", ped_xz([(x0, cy), (x1, cy), (x1, PED_BASE_PX), (x0, PED_BASE_PX)], sx), -y, y)
@@ -1172,6 +1298,9 @@ def build_attic(b):
         b.prism_xz("marble", pts if sx < 0 else pts[::-1], -d, d)
         pts = attic_xz(strip, sx)
         b.prism_xz("marble", pts if sx < 0 else pts[::-1], -(d + EST_VOLUTE_ROLL), d + EST_VOLUTE_ROLL)
+        for s in (-1, 1):   # the crown starts 1 mm inside the strip's face, so no faces coincide
+            b.loft_xz("marble", [(attic_xz(path, sx), s * (d + EST_VOLUTE_ROLL - 0.001 + EST_VOLUTE_CROWN * h))
+                                 for path, h in attic_crown_rings(lower)], open_ends=True)
     # Corner finials.
     z0, z1 = vz(FINIAL_SQUARE[0][0]), vz(FINIAL_ROUND[0][0])
     for sx in (-1, 1):
