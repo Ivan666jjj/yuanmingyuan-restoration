@@ -29,13 +29,16 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
-from mathutils.geometry import interpolate_bezier
 
 # ---------------------------------------------------------------------------
 # Measurements (album_2.jpg pixels; gate axis x=2475, threshold centre line y=2064)
 # ---------------------------------------------------------------------------
 K = 0.00471  # m per px at the gate plane; horizon-line estimate, see module docstring
 AXIS_X, BASE_Y = 2475, 2064
+FAIR_TOL_PX = 1.0     # smooth_line keeps a faired curve within this many album px of every measured point
+FAIR_PIN = 1e8        # weight pinning a faired curve's ends to the measured ends
+PRISM_CREASE = math.radians(20)   # prism walls turning more than this between samples stay a crisp edge
+FLAT_FACES = "flat_faces"   # object property: a smooth-shaded part whose faces are all still flat (a prism)
 
 
 def hx(px_x, axis=AXIS_X):
@@ -321,11 +324,11 @@ class Builder:
         self.section = "part"
         self.relief_meshes = {}
 
-    def _add(self, mat, bm, smooth=False):
+    def _add(self, mat, bm, smooth=False, crease=math.radians(40)):
         self.count += 1
-        if smooth:  # keep caps and creases crisp while curved surfaces shade smoothly
+        if smooth:  # keep caps and creases crisp (faces meeting at over crease) while curves shade smoothly
             for e in bm.edges:
-                if len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(40):
+                if len(e.link_faces) == 2 and e.calc_face_angle(0) > crease:
                     e.smooth = False
         me = bpy.data.meshes.new(f"{self.section}.{mat}.{self.count}")
         bm.to_mesh(me)
@@ -387,18 +390,24 @@ class Builder:
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         return self._add(mat, bm, smooth=True)
 
-    def _prism(self, mat, verts, offset):
+    def _prism(self, mat, verts, offset, smooth=True):
+        """Extrusion of a polygon. Its side walls shade smoothly across outline turns under
+        PRISM_CREASE, so a sampled arc or curve reads as one curved wall instead of a row of
+        flat strips (user review 2026-11-30: arcs must read as true arcs); sharper turns, such as
+        the cornice's 30 degree break from flat to rake, and the 90 degree caps stay crisp."""
         bm = bmesh.new()
         face = bm.faces.new([bm.verts.new(v) for v in verts])
         ext = bmesh.ops.extrude_face_region(bm, geom=[face])
         moved = [g for g in ext["geom"] if isinstance(g, bmesh.types.BMVert)]
         bmesh.ops.translate(bm, vec=offset, verts=moved)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        return self._add(mat, bm)
+        obj = self._add(mat, bm, smooth=smooth, crease=PRISM_CREASE)
+        obj[FLAT_FACES] = True   # every face is flat whatever its shading: find_shared_faces checks them all
+        return obj
 
-    def prism_xz(self, mat, pts, y0, y1):
+    def prism_xz(self, mat, pts, y0, y1, smooth=True):
         """Extrude a simple polygon drawn in the XZ (elevation) plane from y0 to y1."""
-        return self._prism(mat, [(x, y0, z) for x, z in pts], (0, y1 - y0, 0))
+        return self._prism(mat, [(x, y0, z) for x, z in pts], (0, y1 - y0, 0), smooth)
 
     def prism_xy(self, mat, pts, z0, z1):
         """Extrude a simple polygon drawn in plan (XY) from z0 to z1."""
@@ -410,7 +419,7 @@ class Builder:
 
     def cut_xz(self, obj, mat, pts, y0, y1):
         """Subtract a prism (simple polygon in XZ, extruded from y0 to y1) from obj's mesh."""
-        cutter = self.prism_xz(mat, pts, y0, y1)
+        cutter = self.prism_xz(mat, pts, y0, y1, smooth=False)
         mod = obj.modifiers.new("cut", "BOOLEAN")
         mod.operation, mod.object = "DIFFERENCE", cutter
         bpy.context.view_layer.update()
@@ -418,6 +427,9 @@ class Builder:
         obj.modifiers.remove(mod)
         old, obj.data = obj.data, me
         me.name = old.name
+        if any(p.use_smooth for p in old.polygons):   # re-derive the crisp edges the boolean added
+            me.shade_smooth()
+            me.set_sharp_from_angle(angle=PRISM_CREASE)
         bpy.data.meshes.remove(old)
         bpy.data.meshes.remove(cutter.data)   # also removes the cutter object
         return obj
@@ -580,35 +592,43 @@ def eave_line(f, a, half_w, n=24):
     return [(-half_w, z_flat)] + arch + [(half_w, z_flat)]
 
 
-def smooth_path(points, n=6):
-    """Smooth curve through 2D points (Blender's auto-handle Bezier), n samples per span."""
-    cu = bpy.data.curves.new("path", "CURVE")
-    bez = cu.splines.new("BEZIER").bezier_points
-    bez.add(len(points) - 1)
-    for bp, (x, y) in zip(bez, points):
-        bp.co = (x, y, 0)
-        bp.handle_left_type = bp.handle_right_type = "AUTO"
-    out = []
-    for p, q in zip(bez, bez[1:]):
-        out += [(v.x, v.y) for v in interpolate_bezier(p.co, p.handle_right, q.handle_left, q.co, n + 1)[:-1]]
-    bpy.data.curves.remove(cu)
-    return out + [tuple(points[-1])]
+def smooth_line(points, tol=FAIR_TOL_PX, step=1.0):
+    """Fair curve through measured album px points, sampled every step px of its length.
 
-
-def smooth_line(points, sigma=3.0, step=1.0):
-    """Album px polyline resampled every step px of its length and low-passed by a Gaussian of
-    sigma px, its ends pinned (odd reflection about them). Measured lines are read to the nearest
-    pixel and spirals interpolate their radius linearly between knots; drawn through as they are,
-    both show as folds and flats where the engraving's lines flow (user review 2026-11-28 of the
-    broken pediment)."""
+    Measured lines are read to the nearest pixel and spirals interpolate their radius linearly
+    between knots; drawn through as they are, both show as folds and flats where the engraving's
+    lines flow (user review 2026-11-28 of the broken pediment). A Gaussian low-pass (the first
+    fix) still left the pediment's neck lines turning back and forth (curvature changed sign 6-7
+    times on lines A and C) and kept the knots' dips (user review 2026-11-30: arcs must read as
+    true arcs). So the curve is fitted instead: least squares to the points plus a penalty on the
+    third difference (the change of curvature), as strong as keeps every point within tol px;
+    the ends are pinned so joins stay where they were measured."""
     p = np.asarray(points, float)
+    p = p[np.r_[True, np.hypot(*np.diff(p, axis=0).T) > 1e-9]]
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
-    t = np.linspace(0, d[-1], max(2, int(round(d[-1] / step)) + 1))
-    q = np.stack([np.interp(t, d, p[:, 0]), np.interp(t, d, p[:, 1])], 1)
-    k = min(int(3 * sigma / step), len(q) - 1)
-    w = np.exp(-0.5 * (np.arange(-k, k + 1) * step / sigma) ** 2)
-    pad = np.vstack([2 * q[0] - q[k:0:-1], q, 2 * q[-1] - q[-2:-k - 2:-1]])
-    return [tuple(v) for v in np.stack([np.convolve(pad[:, i], w / w.sum(), "valid") for i in (0, 1)], 1)]
+    n = max(4, int(round(d[-1] / step)) + 1)
+    t = np.linspace(0, d[-1], n)
+    j = np.clip(np.searchsorted(t, d, side="right") - 1, 0, n - 2)
+    w = (d - t[j]) / (t[j + 1] - t[j])
+    a = np.zeros((len(p), n))
+    a[np.arange(len(p)), j], a[np.arange(len(p)), j + 1] = 1 - w, w
+    jerk = np.diff(np.eye(n), 3, axis=0)
+    pin = np.zeros((2, n))
+    pin[0, 0] = pin[1, -1] = 1.0
+
+    def fit(lam):
+        m = a.T @ a + lam * jerk.T @ jerk + FAIR_PIN * pin.T @ pin
+        return np.linalg.solve(m, a.T @ p + FAIR_PIN * pin.T @ p[[0, -1]])
+
+    lo, hi, best = -4.0, 8.0, fit(1e-4)
+    for _ in range(30):   # bisect log10(lambda) for the stiffest fit within tol
+        mid = (lo + hi) / 2
+        q = fit(10 ** mid)
+        if np.hypot(*(a @ q - p).T).max() <= tol:
+            lo, best = mid, q
+        else:
+            hi = mid
+    return [tuple(v) for v in best]
 
 
 def offset_px(pts, d):
@@ -979,7 +999,7 @@ def build_column(b, x, y, s):
                                        (R_COL + 0.02, 0.07), (R_COL, 0.09), (0, 0.09)])
     z0, z1 = z_base + 0.09, Z_COL_CAP[0]
     prof = [(0, 0)] + [(R_COL * (1 - 0.12 * (t / 8) ** 1.5), (z1 - z0) * t / 8) for t in range(9)] + [(0, z1 - z0)]
-    b.lathe("marble", (x, y, z0), prof, segments=24)
+    b.lathe("marble", (x, y, z0), prof, segments=48)
     zc0 = Z_COL_CAP[0]
     prof = [(r * K, vz(py) - zc0) for py, r in CAPITAL]
     b.lathe("marble", (x, y, zc0), [(0, 0)] + prof + [(0, prof[-1][1])], segments=32)
@@ -1116,7 +1136,7 @@ def build_attic(b):
     b.stack("marble", [(eave_line(f, a, w * K), d + (w - face_w) * K) for f, a, w in EAVE_PROFILE])
     # Field: the attic's whole outline (inset 0.5 px behind the band's edges), its top buried in
     # the eave's bottom fillet and its foot in the main cornice.
-    left = attic_xz(offset_px(smooth_path(ATTIC_OUTLINE), 0.5)
+    left = attic_xz(offset_px(smooth_line(ATTIC_OUTLINE), 0.5)
                     + smooth_line(volute_edge(ATTIC_VOLUTE_OUTER, ATTIC_VOLUTE_TIP, 45, -1)))
     x_foot = -left[-1][0]
     top = eave_line(EAVE_PROFILE[-1][0] - 3.5, EAVE_PROFILE[-1][1] - 4, (face_w - 0.5) * K)
@@ -1140,8 +1160,8 @@ def build_attic(b):
     y_top = ATTIC_OUTLINE[0][1] - 3
     # Under the rolled strip the band's edge keeps 0.5 px inside it, so no faces coincide.
     # lower runs down the band's lower edge to the volute; offset_px's -d is into the band.
-    lower = smooth_path(ATTIC_BAND_INNER)
-    band = ([(ATTIC_BAND_END_PX, y_top), (ATTIC_OUTLINE[0][0], y_top)] + smooth_path(ATTIC_OUTLINE)
+    lower = smooth_line(ATTIC_BAND_INNER)
+    band = ([(ATTIC_BAND_END_PX, y_top), (ATTIC_OUTLINE[0][0], y_top)] + smooth_line(ATTIC_OUTLINE)
             + smooth_line(volute_edge(ATTIC_VOLUTE_OUTER, ATTIC_VOLUTE_TIP, 0, -0.5)[:-1] + offset_px(lower[::-1], 0.5))
             + [(ATTIC_BAND_END_PX, ATTIC_BAND_INNER[0][1])])
     strip = (smooth_line(lower + volute_edge(ATTIC_VOLUTE_OUTER, 0, 270)[1:]
@@ -1159,9 +1179,9 @@ def build_attic(b):
         b.lathe("marble", (x, 0, z0), [(0, 0)] + [(h * K * math.sqrt(2), vz(y) - z0) for y, h in FINIAL_SQUARE]
                 + [(0, vz(FINIAL_SQUARE[-1][0]) - z0)], segments=4, phase=math.pi / 4)
         b.lathe("marble", (x, 0, z1), [(0, 0)] + [(h * K, vz(y) - z1) for y, h in FINIAL_ROUND]
-                + [(0, vz(FINIAL_ROUND[-1][0]) - z1)], segments=24)
+                + [(0, vz(FINIAL_ROUND[-1][0]) - z1)], segments=32)
         yb, rb = FINIAL_BALL
-        b.ellipsoid("marble", (x, 0, vz(yb)), (rb * K,) * 3)
+        b.ellipsoid("marble", (x, 0, vz(yb)), (rb * K,) * 3, segments=32)
     build_crown(b)
 
 
@@ -1268,7 +1288,7 @@ def build_ground(b):
 
 
 def find_shared_faces(col, min_overlap=0.005):
-    """List visible flat faces of different parts that lie in the same plane and overlap.
+    """List visible flat faces (flat-shaded, or on a prism) of different parts that lie in the same plane and overlap.
 
     Coincident faces render as black patches in Cycles (each shadows the other), so the
     build must have none. Faces on the ground plane facing down are ignored.
@@ -1277,7 +1297,7 @@ def find_shared_faces(col, min_overlap=0.005):
     for ob in col.objects:
         me = ob.data
         for poly in me.polygons:
-            if poly.use_smooth or poly.area < 1e-5:
+            if poly.area < 1e-5 or (poly.use_smooth and not ob.get(FLAT_FACES)):
                 continue
             n = poly.normal
             co = [me.vertices[i].co for i in poly.vertices]
