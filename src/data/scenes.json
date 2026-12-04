@@ -183,8 +183,26 @@
       "category": "楼台",
       "x": 150,
       "y": 400,
+      "status": "done",
+      "image": "/images/restorations/shangaoshuichang.webp",
+      "thumb": "/images/thumbs/shangaoshuichang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘",
-      "status": "open"
+      "model": "Blender 5.3.0（参数化建模）",
+      "prompt": "朝西两层九间引见楼，青灰筒瓦卷棚歇山重楼，层间设腰檐，西正中垂带踏跺与三段青白石宽月台，朱红柱廊、青绿斗栱雀替与直棂格心隔扇，明间悬乾隆御书「山高水长」匾额，前铺青砖墁地与青石御道、后拥连岗。",
+      "model3d": {
+        "glb": "/models/shangaoshuichang.glb",
+        "hero": "/images/3d/shangaoshuichang-hero.webp",
+        "views": [
+          "/images/3d/shangaoshuichang-front.webp",
+          "/images/3d/shangaoshuichang-side.webp",
+          "/images/3d/shangaoshuichang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.0 · 参数化建模",
+        "basis": "文献可复核确证：圆明园西南隅、朝西、上下各九间重楼、御书「山高水长」匾额（《钦定日下旧闻考》卷八十一），楼前武帐与焰火场地见圆明园管理处尤李《圆明园山高水长武帐宴探析》转述样式雷 018-1（未见原图）；据《圆明园四十景图咏》判读为灰瓦卷棚歇山重楼与西前宽月台。未获国图 018-7 / 018-4-1 原档，米制尺度按清代官式次间约 3.60 米估算（通面阔 32.40 m、四排柱前后廊总进深 11.16 m、三段台基高 1.52 m、总高约 12.0 m），全部尺寸随开间尺度等比浮动；层间腰檐默认显示（出挑 1.30 m，上层大檐出挑 2.05 m，下:上 ≈ 0.63:1），待原档与高清图咏核对；歇山收山自端柱中线内收 1.00 m（约 0.28 开间，含博风与排山估算）；西中单踏跺、脊兽、斗栱、隔扇分格与炭灰瓦/朱红漆木/青绿彩画配色均为清代园林官式推断，采用程序化 PBR 与自绘贴图，非实测测绘。建模脚本 scripts/3d/shangaoshuichang.py 可复现。",
+        "license": "CC BY-SA 4.0",
+        "camera": "305deg 72deg 48m",
+        "target": "0m 5m 0m"
+      }
     },
     {
       "id": "yuediyunju",
