@@ -221,8 +221,8 @@ blockquote footer{margin-top:16px;font-family:var(--sans);font-size:12px;letter-
   display:flex;justify-content:space-between;gap:16px}
 .g h3{font-size:19px}
 .g .meta{font-size:11px;letter-spacing:.16em;color:var(--brass);text-transform:uppercase;margin-top:4px}
-.g .ref{font-size:12px;color:var(--muted);max-width:34ch;text-align:right;line-height:1.7}
-.g .side{max-width:34ch;text-align:right}
+.g .ref{font-size:12px;color:var(--muted);max-width:42ch;text-align:right;line-height:1.7}
+.g .side{max-width:42ch;text-align:right}
 .g .model{font-size:11px;letter-spacing:.06em;color:var(--brass);margin-top:5px}
 
 dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
