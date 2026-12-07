@@ -187,8 +187,8 @@
       "image": "/images/restorations/shangaoshuichang.webp",
       "thumb": "/images/thumbs/shangaoshuichang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘",
-      "model": "Blender 5.3.0（参数化建模）",
-      "prompt": "朝西两层九间引见楼，青灰筒瓦卷棚歇山重楼，层间设腰檐，西正中垂带踏跺与三段青白石宽月台，朱红柱廊、青绿斗栱雀替与直棂格心隔扇，明间悬乾隆御书「山高水长」匾额，前铺青砖墁地与青石御道、后拥连岗。",
+      "model": "Blender 5.3.0 三维底稿 + Gemini 写实精绘",
+      "prompt": "以 Blender 5.3.0 参数化引见楼三维渲染为严格形制底稿：朝西两层九间引见楼，自然旧化青灰筒瓦卷棚歇山顶、层间腰檐、风化朱红漆柱廊、青绿彩画斗栱与直棂格心糊纸隔扇，明间正中悬石青地鎏金右起「長水高山」匾额，三段汉白玉月台栏杆与正中垂带踏跺，前铺旧化青砖墁地与青石御道、后拥苍翠松柏连岗与西山远岫，北京秋日柔和纪实古建摄影质感（表现平时本貌；元宵武帐盛景另见三维底稿扩展视图）。",
       "model3d": {
         "glb": "/models/shangaoshuichang.glb",
         "hero": "/images/3d/shangaoshuichang-hero.webp",
