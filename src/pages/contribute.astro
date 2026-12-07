@@ -14,7 +14,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   <div class="page-head">
     <div class="wrap row">
       <div><p class="kicker">OPEN CALL</p><h1>参与共建</h1></div>
-      <p>不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。</p>
+      <p>不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。手上有老照片或遗址实拍也一样欢迎——照片本身就能成为复原的考据依据。</p>
     </div>
   </div>
 
@@ -23,6 +23,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
       <a href="#how">怎么参与</a>
       <a href="#spec">提交清单</a>
       <a href="#three-d">三维复原</a>
+      <a href="#photo">照片与影像</a>
       <a href="#list">待认领</a>
       <a href="#claimed">认领中</a>
       <a href="#wall">贡献者</a>
@@ -56,6 +57,17 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
       </ul>
       <div class="note">三维是“可检验的几何”，不是测绘成果。柱网、开间、尺度能对回图档才算立住；材质与彩画仍属推断，须一并标注。</div>
       <p class="small"><a href={`${repo}/issues/new?template=submit-3d.yml`} target="_blank" rel="noopener">提交三维复原 →</a>　字段规范见 <a href={`${repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener">CONTRIBUTING</a></p>
+
+      <h2 id="photo">照片与影像</h2>
+      <p>不会建模也完全没关系。<b>历史照片、遗址现状实拍、馆藏档案翻拍</b>都是同等重要的贡献：它们能校准形制、纹样和尺度，让复原从“推断”多走一步到“有据”。一张 1870 年代的老照片，可能胜过十段文字描述。</p>
+      <ul>
+        <li>历史照片：奥尔末、谢满禄等早期摄影，注明拍摄者、年代与机位。</li>
+        <li>遗址现状实拍：你亲手拍的遗迹遗构，写清位置与拍摄时间。</li>
+        <li>馆藏翻拍：已有高清数字件的，给出处链接即可；能再分发的，欢迎原件。</li>
+        <li>每张照片请附一句“能看清什么”，以及它能为哪些景点或细节提供依据。</li>
+      </ul>
+      <div class="note">照片不吞版权：本人拍摄的以 CC BY-SA 4.0 共享；借用的注明出处，不可再分发的只引用链接。提交即说明权利状态，不允许把 AI 图当作照片。</div>
+      <p class="small"><a href={`${repo}/issues/new?template=submit-photo.yml`} target="_blank" rel="noopener">提交照片与影像 →</a>　收录的照片会出现在对应景点的考据来源中</p>
 
       <h2 id="list">待认领景点（{available.length}）</h2>
       <div class="claim-list">

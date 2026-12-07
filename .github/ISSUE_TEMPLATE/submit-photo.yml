@@ -1,0 +1,71 @@
+name: 提交照片与影像
+description: 提交与圆明园相关的历史照片、遗址现状实拍或馆藏档案翻拍，作为复原考据依据
+title: "[照片] "
+labels: ["photo"]
+body:
+  - type: input
+    id: scene
+    attributes:
+      label: 景点或场景名称
+      description: 照片对应的景点（如海晏堂、大水法），或写“多处 / 全园”
+      placeholder: 例如：海晏堂西侧水法
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 照片类型
+      options:
+        - 历史照片（1860 年后早期摄影，如奥尔末、谢满禄等）
+        - 遗址现状实拍（自行拍摄的现状遗迹）
+        - 馆藏档案翻拍（图书馆或档案馆藏影像）
+        - 其他（请在下文说明）
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: 照片
+      description: 请用下方按钮直接上传本地图片（原图或高质量版本均可），不要粘贴小红书/微博等外链，会因防盗链失败。古铜版画、图咏等已有大量在库资料，本模板重点收集照片类影像
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: 拍摄时间与地点
+      description: 拍摄年代（或大致年代）、拍摄者、拍摄机位。现状实拍请写清所在位置
+      placeholder: 例如：约 1879 年，奥尔末，自海晏堂东南向西北拍摄
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 出处与权利状态
+      description: 照片来源（馆藏机构、出版物、个人拍摄）与权利状态：公有领域 / 本人拍摄 / 已获授权 / 仅可引用出处。无法再分发的第三方馆藏，可只给出处链接供考据引用
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 照片里能看清什么
+      description: 可辨的建筑构件、彩画、植被、地形等细节，以及它能为哪些复原参数提供依据。看不清的也请直说
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: 署名
+      description: 用于贡献者墙的名字或 ID，可附主页链接
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: 提交约定
+      options:
+        - label: 我确认照片的权利状态如实填写：本人拍摄 / 公有领域 / 已获授权 / 仅引用出处
+          required: true
+        - label: 可由我再分发的照片，同意以 CC BY-SA 4.0 共享
+          required: true
+        - label: 我确认未把 AI 生成图当作照片提交
+          required: true
