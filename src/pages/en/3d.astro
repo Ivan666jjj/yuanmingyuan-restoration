@@ -33,7 +33,7 @@ const viewLabel = ['front', 'side', 'oblique'];
               <p class="d3-views">
                 Views:
                 {s.model3d.views.map((v, i) => (
-                  <a href={u(v)} target="_blank" rel="noopener">{viewLabel[i] || `view ${i + 1}`}</a>
+                  <a href={u(v)} target="_blank" rel="noopener">{s.model3d.viewLabelsEn?.[i] || viewLabel[i] || `view ${i + 1}`}</a>
                 ))}
               </p>
             ) : null}

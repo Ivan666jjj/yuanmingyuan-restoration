@@ -33,7 +33,7 @@ const viewLabel = ['正立面', '侧面', '斜俯视'];
               <p class="d3-views">
                 三视图：
                 {s.model3d.views.map((v, i) => (
-                  <a href={u(v)} target="_blank" rel="noopener">{viewLabel[i] || `图 ${i + 1}`}</a>
+                  <a href={u(v)} target="_blank" rel="noopener">{s.model3d.viewLabels?.[i] || viewLabel[i] || `图 ${i + 1}`}</a>
                 ))}
               </p>
             ) : null}
