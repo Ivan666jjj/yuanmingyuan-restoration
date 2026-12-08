@@ -78,12 +78,19 @@ def solid_mat(name, color, rough=0.88):
     bsdf.inputs["Roughness"].default_value = rough
     return m
 
-MAT_PAVE_BRICK = solid_mat("院落青砖墁地",     (0.30, 0.31, 0.30), rough=0.90)
-MAT_STONE_PATH = solid_mat("院落青石甬路",     (0.50, 0.50, 0.48), rough=0.76)
-MAT_EARTH_BASE = solid_mat("院落假山土坡",     (0.24, 0.23, 0.18), rough=0.95)
-MAT_BARK       = solid_mat("古松柏深褐树干",   (0.14, 0.10, 0.07), rough=0.92)
-MAT_PINE       = solid_mat("园林墨绿松针冠",   (0.045, 0.090, 0.052), rough=0.88)
-MAT_CYPRESS    = solid_mat("园林苍翠古柏冠",   (0.062, 0.115, 0.060), rough=0.88)
+MAT_PAVE_BRICK = solid_mat("院落青砖墁地",     (0.115, 0.120, 0.122), rough=0.90)
+MAT_STONE_PATH = solid_mat("院落青石甬路",     (0.26, 0.25, 0.23),    rough=0.76)
+MAT_EARTH_BASE = solid_mat("院落假山土坡",     (0.14, 0.135, 0.095),  rough=0.95)
+MAT_BARK       = solid_mat("古松柏深褐树干",   (0.11, 0.075, 0.050),  rough=0.92)
+MAT_PINE       = solid_mat("园林墨绿松针冠",   (0.032, 0.068, 0.034), rough=0.88)
+MAT_CYPRESS    = solid_mat("园林苍翠古柏冠",   (0.040, 0.080, 0.038), rough=0.88)
+
+# Deepen imperial jade-emerald glaze & columns (天一生水·以水克火) so they look rich & museum-grade, never neon!
+for m_obj, rgb in [(MAT_GREEN_TILE, (0.025, 0.145, 0.078)), (MAT_COL_GREEN, (0.024, 0.115, 0.068))]:
+    if m_obj and m_obj.use_nodes:
+        bsdf = m_obj.node_tree.nodes.get("Principled BSDF")
+        if bsdf and not bsdf.inputs["Base Color"].links:
+            bsdf.inputs["Base Color"].default_value = (*rgb, 1.0)
 
 class Batch:
     def __init__(self, name, col, mat, smooth=False):
@@ -418,26 +425,41 @@ print(f"Exported FULL COMPOUND GLB: {glb_out} | Size: {os.path.getsize(glb_out)/
 # ==============================================================================
 # 7. RENDER HERO (2940x1912) + 3 CLEAN COMPOUND VIEWS (1920x1200) ON RTX OPTIX
 # ==============================================================================
-raw_dir = os.environ.get("WYG_V04_RAW", os.path.join(HERE, "raw_renders"))
+raw_dir = os.environ.get("WYG_V04_RAW", os.path.join(HERE, "renders_raw"))
 os.makedirs(raw_dir, exist_ok=True)
 scene.render.image_settings.file_format = 'PNG'
 
 col09 = bpy.data.collections["09 园林远景环境 · 渲染用"]
+MAT_WYG_HERO_GND  = solid_mat("文源阁远景大地", (0.11, 0.125, 0.078), rough=0.95)
+MAT_WYG_HERO_HILL = solid_mat("文源阁远景西山", (0.088, 0.108, 0.112), rough=0.94)
 def set_vis(col, v):
     col.hide_render = not v
     for o in col.objects: o.hide_render = not v
 
-# Hide old v0.3 infinite ground plane inside COL_09 during Hero? Keep hills, lower ground slightly to Z=-0.45 so bounded plinth sits cleanly!
 for o in col09.objects:
     if "青砖庭院" in o.name:
         o.location.z = -0.35
+        if o.type == 'MESH':
+            o.data.materials.clear()
+            o.data.materials.append(MAT_WYG_HERO_GND)
+    elif o.type == 'MESH':
+        o.data.materials.clear()
+        o.data.materials.append(MAT_WYG_HERO_HILL)
+
+if scene.world and scene.world.node_tree:
+    for nd in scene.world.node_tree.nodes:
+        if nd.type == 'TEX_SKY':
+            nd.sun_elevation = math.radians(16.0)
+            nd.air_density = 1.60
+            if hasattr(nd, "aerosol_density"): nd.aerosol_density = 2.50
+            nd.ozone_density = 1.5
 
 set_vis(col09, True)
 scene.render.film_transparent = False
 scene.render.image_settings.color_mode = 'RGB'
 scene.render.resolution_x = 2940
 scene.render.resolution_y = 1912
-scene.view_settings.exposure = -2.42
+scene.view_settings.exposure = -2.65
 scene.cycles.samples = 96
 scene.camera = cam_hero
 scene.render.filepath = os.path.join(raw_dir, "hero.png")
@@ -449,7 +471,7 @@ scene.render.film_transparent = True
 scene.render.image_settings.color_mode = 'RGBA'
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1200
-scene.view_settings.exposure = -2.32
+scene.view_settings.exposure = -2.45
 scene.cycles.samples = 64
 for name, cam in [("front", cam_front), ("side", cam_side), ("oblique", cam_oblique)]:
     scene.camera = cam

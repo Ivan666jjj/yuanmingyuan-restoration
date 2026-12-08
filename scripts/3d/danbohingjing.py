@@ -150,31 +150,31 @@ def img_mat(name, img_path, rough=0.72, uv_scale=1.0):
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     return m
 
-MAT_STONE    = solid_mat("台基与拱桥青白石",    (0.60, 0.59, 0.55), rough=0.72)
-MAT_TIGERS   = solid_mat("虎皮石台基陡板",      (0.30, 0.29, 0.27), rough=0.86)
-MAT_COBBLE   = solid_mat("台基外圈卵石散水",    (0.24, 0.24, 0.23), rough=0.92)
-MAT_SKYWELL  = solid_mat("天井青石板铺地",      (0.32, 0.33, 0.32), rough=0.80)
-MAT_CRIMSON  = solid_mat("田字殿朱红漆柱",      (0.28, 0.040, 0.030), rough=0.46)
-MAT_JUJUBE   = solid_mat("深枣红隔扇门窗棂",    (0.14, 0.032, 0.026), rough=0.58)
-MAT_PAPER    = solid_mat("糊窗高丽素纸",        (0.70, 0.66, 0.56), rough=0.88)
-MAT_BRICK    = solid_mat("干摆磨砖灰墙",        (0.22, 0.23, 0.23), rough=0.86)
-MAT_DG_G     = solid_mat("檐下青绿苏式彩画枋",  (0.06, 0.20, 0.14), rough=0.62)
-MAT_DG_B     = solid_mat("檐下石青斗栱平板枋",  (0.05, 0.10, 0.19), rough=0.64)
-MAT_EAVE_WD  = solid_mat("檐下青绿椽飞望板",    (0.08, 0.16, 0.11), rough=0.72)
-MAT_GOLD     = solid_mat("贴金匾框与饰线",      (0.74, 0.54, 0.14), rough=0.32, metallic=0.82)
-MAT_TILE     = solid_mat("官式素雅青灰筒瓦",    (0.085, 0.095, 0.110), rough=0.62)
-MAT_RIDGE    = solid_mat("屋脊博风与瓦垄灰瓦",  (0.052, 0.060, 0.072), rough=0.56)
+MAT_STONE    = solid_mat("台基与拱桥青白石",    (0.49, 0.48, 0.44), rough=0.72)
+MAT_TIGERS   = solid_mat("虎皮石台基陡板",      (0.22, 0.21, 0.19), rough=0.86)
+MAT_COBBLE   = solid_mat("台基外圈卵石散水",    (0.16, 0.16, 0.15), rough=0.92)
+MAT_SKYWELL  = solid_mat("天井青石板铺地",      (0.22, 0.23, 0.22), rough=0.80)
+MAT_CRIMSON  = solid_mat("田字殿朱红漆柱",      (0.20, 0.022, 0.015), rough=0.46)
+MAT_JUJUBE   = solid_mat("深枣红隔扇门窗棂",    (0.11, 0.022, 0.016), rough=0.58)
+MAT_PAPER    = solid_mat("糊窗高丽素纸",        (0.66, 0.61, 0.51), rough=0.88)
+MAT_BRICK    = solid_mat("干摆磨砖灰墙",        (0.15, 0.155, 0.158), rough=0.86)
+MAT_DG_G     = solid_mat("檐下青绿苏式彩画枋",  (0.042, 0.16, 0.105), rough=0.62)
+MAT_DG_B     = solid_mat("檐下石青斗栱平板枋",  (0.036, 0.080, 0.165), rough=0.64)
+MAT_EAVE_WD  = solid_mat("檐下青绿椽飞望板",    (0.058, 0.125, 0.085), rough=0.72)
+MAT_GOLD     = solid_mat("贴金匾框与饰线",      (0.74, 0.50, 0.11), rough=0.32, metallic=0.82)
+MAT_TILE     = solid_mat("官式素雅青灰筒瓦",    (0.052, 0.058, 0.066), rough=0.60)
+MAT_RIDGE    = solid_mat("屋脊博风与瓦垄灰瓦",  (0.034, 0.038, 0.045), rough=0.56)
 MAT_PLAQUE   = img_mat("御书_澹泊宁静匾面",     PLAQUE_TEX, rough=0.42)
-MAT_PAVE     = solid_mat("岛心青砖墁地",        (0.16, 0.17, 0.18), rough=0.90)
-MAT_ROAD     = solid_mat("中轴青石甬路",        (0.35, 0.35, 0.33), rough=0.76)
-MAT_WATER    = solid_mat("碧沼前流反光水面",    (0.020, 0.052, 0.068), rough=0.05)
-MAT_RIVERBED = solid_mat("水渠深色渠底",        (0.045, 0.060, 0.052), rough=0.95)
-MAT_BUND     = solid_mat("稻田夯土青草田埂",    (0.16, 0.19, 0.11), rough=0.94)
+MAT_PAVE     = solid_mat("岛心青砖墁地",        (0.095, 0.100, 0.108), rough=0.90)
+MAT_ROAD     = solid_mat("中轴青石甬路",        (0.24, 0.23, 0.21), rough=0.76)
+MAT_WATER    = solid_mat("碧沼前流反光水面",    (0.014, 0.042, 0.054), rough=0.05)
+MAT_RIVERBED = solid_mat("水渠深色渠底",        (0.030, 0.044, 0.038), rough=0.95)
+MAT_BUND     = solid_mat("稻田夯土青草田埂",    (0.11, 0.135, 0.065), rough=0.94)
 MAT_PADDY    = img_mat("京西皇家御稻田",        PADDY_TEX, rough=0.68, uv_scale=1.0)
-MAT_ROCK     = solid_mat("桥头太湖叠石",        (0.32, 0.32, 0.30), rough=0.86)
-MAT_BARK     = solid_mat("古松垂柳深褐树干",    (0.12, 0.085, 0.058), rough=0.92)
-MAT_PINE     = solid_mat("古松墨绿云片松冠",    (0.040, 0.082, 0.044), rough=0.88)
-MAT_WILLOW   = solid_mat("水岸青翠垂柳叶幕",    (0.078, 0.132, 0.056), rough=0.86)
+MAT_ROCK     = solid_mat("桥头太湖叠石",        (0.145, 0.145, 0.135), rough=0.86)
+MAT_BARK     = solid_mat("古松垂柳深褐树干",    (0.10, 0.068, 0.045), rough=0.92)
+MAT_PINE     = solid_mat("古松墨绿云片松冠",    (0.030, 0.064, 0.032), rough=0.88)
+MAT_WILLOW   = solid_mat("水岸青翠垂柳叶幕",    (0.068, 0.112, 0.038), rough=0.86)
 MAT_DARK     = solid_mat("殿内深影衬底",        (0.02, 0.018, 0.016), rough=0.95)
 
 # ==============================================================================
@@ -878,8 +878,8 @@ for b in (b_plat_s, b_plat_t, b_cobble, b_skyw, b_col, b_base, b_beam, b_blue, b
 # ==============================================================================
 # 8. HERO RENDER-ONLY DISTANT CONTEXT (EXCLUDED FROM GLB!) & SUNLIT SKY
 # ==============================================================================
-MAT_HERO_GND  = solid_mat("远景农田园林大地", (0.19, 0.22, 0.14), rough=0.95)
-MAT_HERO_HILL = solid_mat("远景西山淡黛山峦", (0.13, 0.17, 0.14), rough=0.94)
+MAT_HERO_GND  = solid_mat("远景农田园林大地", (0.105, 0.132, 0.068), rough=0.95)
+MAT_HERO_HILL = solid_mat("远景西山淡黛山峦", (0.082, 0.105, 0.112), rough=0.94)
 b_hg = Batch("远景大地", COL_HERO, MAT_HERO_GND)
 b_hg.box(-450.0, 450.0, -450.0, 450.0, -0.70, -0.53)
 b_hg.finalize()
@@ -911,10 +911,10 @@ w_bg  = wnt.nodes.new("ShaderNodeBackground")
 w_sky = wnt.nodes.new("ShaderNodeTexSky")
 w_sky.sky_type = 'MULTIPLE_SCATTERING'
 w_sky.sun_disc = True
-w_sky.sun_elevation = math.radians(28.0)
+w_sky.sun_elevation = math.radians(16.0)
 w_sky.sun_rotation  = math.radians(-132.0)  # Warm golden afternoon sun from Southwest!
-w_sky.air_density = 1.35
-if hasattr(w_sky, "aerosol_density"): w_sky.aerosol_density = 1.85
+w_sky.air_density = 1.65
+if hasattr(w_sky, "aerosol_density"): w_sky.aerosol_density = 2.55
 w_sky.ozone_density = 1.4
 w_bg.inputs["Strength"].default_value = 0.88
 wnt.links.new(w_sky.outputs["Color"], w_bg.inputs["Color"])
@@ -983,7 +983,7 @@ scene.render.film_transparent = False
 scene.render.image_settings.color_mode = 'RGB'
 scene.render.resolution_x = 2940
 scene.render.resolution_y = 1912
-scene.view_settings.exposure = -2.42
+scene.view_settings.exposure = -2.68
 scene.cycles.samples = 96
 scene.camera = cam_hero
 scene.render.filepath = os.path.join(raw_dir, "hero.png")
@@ -995,7 +995,7 @@ scene.render.film_transparent = True
 scene.render.image_settings.color_mode = 'RGBA'
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1200
-scene.view_settings.exposure = -2.35
+scene.view_settings.exposure = -2.48
 scene.cycles.samples = 64
 for name, cam in [("front", cam_front), ("side", cam_side), ("oblique", cam_oblique)]:
     scene.camera = cam

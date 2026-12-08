@@ -123,31 +123,31 @@ def img_mat(name, img_path, rough=0.45):
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     return m
 
-MAT_MARBLE   = solid_mat("汉白玉_台基曲桥与栏杆",  (0.66, 0.65, 0.60), rough=0.68)
-MAT_STCOL    = solid_mat("兰亭八柱_青白刻字石柱",  (0.56, 0.56, 0.52), rough=0.72)
-MAT_STELE    = solid_mat("兰亭碑屏_青石刻画碑心",  (0.28, 0.30, 0.30), rough=0.68)
-MAT_CRIMSON  = solid_mat("抱朴草堂_朱红木构柱",    (0.28, 0.045, 0.034), rough=0.50)
-MAT_JUJUBE   = solid_mat("枣红隔扇门窗与美人靠",   (0.16, 0.036, 0.028), rough=0.58)
-MAT_PAPER    = solid_mat("糊窗高丽素纸",           (0.72, 0.68, 0.58), rough=0.88)
-MAT_BRICK    = solid_mat("干摆磨砖灰墙",           (0.24, 0.25, 0.25), rough=0.86)
-MAT_SU_G     = solid_mat("苏式彩画_石绿额枋",      (0.055, 0.20, 0.14), rough=0.60)
-MAT_SU_B     = solid_mat("苏式彩画_石青斗栱带",    (0.048, 0.10, 0.20), rough=0.60)
-MAT_GOLD     = solid_mat("鎏金宝顶与匾框",         (0.76, 0.54, 0.12), rough=0.28, metallic=0.85)
-MAT_TILE     = solid_mat("官式青灰筒瓦屋面",       (0.088, 0.098, 0.112), rough=0.60)
-MAT_RIDGE    = solid_mat("灰瓦垂脊与筒瓦垄",       (0.054, 0.062, 0.074), rough=0.56)
-MAT_GRN_TRIM = solid_mat("兰亭绿琉璃剪边饰线",     (0.042, 0.23, 0.115), rough=0.26, coat=0.65)
+MAT_MARBLE   = solid_mat("汉白玉_台基曲桥与栏杆",  (0.52, 0.50, 0.46), rough=0.70)
+MAT_STCOL    = solid_mat("兰亭八柱_青白刻字石柱",  (0.42, 0.42, 0.39), rough=0.74)
+MAT_STELE    = solid_mat("兰亭碑屏_青石刻画碑心",  (0.20, 0.22, 0.22), rough=0.68)
+MAT_CRIMSON  = solid_mat("抱朴草堂_朱红木构柱",    (0.19, 0.024, 0.016), rough=0.50)
+MAT_JUJUBE   = solid_mat("枣红隔扇门窗与美人靠",   (0.12, 0.022, 0.016), rough=0.58)
+MAT_PAPER    = solid_mat("糊窗高丽素纸",           (0.66, 0.61, 0.51), rough=0.88)
+MAT_BRICK    = solid_mat("干摆磨砖灰墙",           (0.15, 0.155, 0.158), rough=0.86)
+MAT_SU_G     = solid_mat("苏式彩画_石绿额枋",      (0.040, 0.155, 0.105), rough=0.60)
+MAT_SU_B     = solid_mat("苏式彩画_石青斗栱带",    (0.036, 0.080, 0.165), rough=0.60)
+MAT_GOLD     = solid_mat("鎏金宝顶与匾框",         (0.76, 0.50, 0.10), rough=0.28, metallic=0.85)
+MAT_TILE     = solid_mat("官式青灰筒瓦屋面",       (0.052, 0.058, 0.066), rough=0.60)
+MAT_RIDGE    = solid_mat("灰瓦垂脊与筒瓦垄",       (0.034, 0.038, 0.045), rough=0.56)
+MAT_GRN_TRIM = solid_mat("兰亭绿琉璃剪边饰线",     (0.030, 0.170, 0.086), rough=0.28, coat=0.65)
 MAT_PLAQUE   = img_mat("御书_坐石临流匾面",        PLAQUE_TEX, rough=0.42)
-MAT_GROUND   = solid_mat("园林苔藓青草坡地",       (0.13, 0.19, 0.10), rough=0.94)
-MAT_PATH     = solid_mat("青石板园路与流杯石坪",   (0.32, 0.33, 0.31), rough=0.82)
-MAT_WATER    = solid_mat("曲水清溪反光水面",       (0.020, 0.058, 0.074), rough=0.05)
-MAT_FOAM     = solid_mat("叠石飞瀑清泉水花",       (0.55, 0.64, 0.66), rough=0.35)
-MAT_RIVERBED = solid_mat("溪涧卵石深色河床",       (0.05, 0.065, 0.058), rough=0.95)
-MAT_ROCK_D   = solid_mat("青灰太湖叠石峰峦",       (0.24, 0.25, 0.24), rough=0.88)
-MAT_ROCK_L   = solid_mat("房山叠石峭岩",           (0.34, 0.34, 0.31), rough=0.86)
-MAT_BARK     = solid_mat("古松垂柳深褐树干",       (0.13, 0.09, 0.06), rough=0.92)
-MAT_PINE     = solid_mat("古松墨绿云片松冠",       (0.040, 0.084, 0.044), rough=0.88)
-MAT_WILLOW   = solid_mat("水岸青翠垂柳叶幕",       (0.082, 0.145, 0.058), rough=0.86)
-MAT_BAMBOO   = solid_mat("亭畔翠竹苍叶",           (0.065, 0.145, 0.048), rough=0.80)
+MAT_GROUND   = solid_mat("园林苔藓青草坡地",       (0.082, 0.125, 0.055), rough=0.94)
+MAT_PATH     = solid_mat("青石板园路与流杯石坪",   (0.18, 0.185, 0.175), rough=0.82)
+MAT_WATER    = solid_mat("曲水清溪反光水面",       (0.014, 0.044, 0.056), rough=0.05)
+MAT_FOAM     = solid_mat("叠石飞瀑清泉水花",       (0.48, 0.56, 0.58), rough=0.35)
+MAT_RIVERBED = solid_mat("溪涧卵石深色河床",       (0.032, 0.044, 0.040), rough=0.95)
+MAT_ROCK_D   = solid_mat("青灰太湖叠石峰峦",       (0.085, 0.088, 0.082), rough=0.88)
+MAT_ROCK_L   = solid_mat("房山叠石峭岩",           (0.155, 0.152, 0.140), rough=0.86)
+MAT_BARK     = solid_mat("古松垂柳深褐树干",       (0.10, 0.068, 0.045), rough=0.92)
+MAT_PINE     = solid_mat("古松墨绿云片松冠",       (0.028, 0.062, 0.030), rough=0.88)
+MAT_WILLOW   = solid_mat("水岸青翠垂柳叶幕",       (0.068, 0.112, 0.038), rough=0.86)
+MAT_BAMBOO   = solid_mat("亭畔翠竹苍叶",           (0.046, 0.115, 0.034), rough=0.80)
 
 class Batch:
     def __init__(self, name, col, mat, smooth=False):
@@ -678,8 +678,8 @@ for b in (b_p_mar, b_p_col, b_p_stl, b_p_sug, b_p_sub, b_p_tile, b_p_rdg, b_p_gr
 # ==============================================================================
 # 5. HERO DISTANT CONTEXT (EXCLUDED FROM GLB!) & GOLDEN AUTUMN SKY
 # ==============================================================================
-MAT_HERO_GND  = solid_mat("远景园林草坡",     (0.16, 0.20, 0.13), rough=0.95)
-MAT_HERO_HILL = solid_mat("远景西山黛青远岫", (0.12, 0.16, 0.14), rough=0.94)
+MAT_HERO_GND  = solid_mat("远景园林草坡",     (0.095, 0.118, 0.068), rough=0.95)
+MAT_HERO_HILL = solid_mat("远景西山黛青远岫", (0.080, 0.102, 0.112), rough=0.94)
 b_hg = Batch("远景大地", COL_HERO, MAT_HERO_GND)
 b_hg.box(-420.0, 420.0, -420.0, 420.0, -0.70, -0.53)
 b_hg.finalize()
@@ -710,10 +710,10 @@ w_bg  = wnt.nodes.new("ShaderNodeBackground")
 w_sky = wnt.nodes.new("ShaderNodeTexSky")
 w_sky.sky_type = 'MULTIPLE_SCATTERING'
 w_sky.sun_disc = True
-w_sky.sun_elevation = math.radians(27.0)
+w_sky.sun_elevation = math.radians(15.5)
 w_sky.sun_rotation  = math.radians(-130.0)
-w_sky.air_density = 1.35
-if hasattr(w_sky, "aerosol_density"): w_sky.aerosol_density = 1.85
+w_sky.air_density = 1.65
+if hasattr(w_sky, "aerosol_density"): w_sky.aerosol_density = 2.60
 w_sky.ozone_density = 1.4
 w_bg.inputs["Strength"].default_value = 0.88
 wnt.links.new(w_sky.outputs["Color"], w_bg.inputs["Color"])
@@ -780,7 +780,7 @@ scene.render.film_transparent = False
 scene.render.image_settings.color_mode = 'RGB'
 scene.render.resolution_x = 2940
 scene.render.resolution_y = 1912
-scene.view_settings.exposure = -2.35
+scene.view_settings.exposure = -2.65
 scene.cycles.samples = 96
 scene.camera = cam_hero
 scene.render.filepath = os.path.join(raw_dir, "hero.png")
@@ -792,7 +792,7 @@ scene.render.film_transparent = True
 scene.render.image_settings.color_mode = 'RGBA'
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1200
-scene.view_settings.exposure = -2.30
+scene.view_settings.exposure = -2.45
 scene.cycles.samples = 64
 for name, cam in [("front", cam_front), ("side", cam_side), ("oblique", cam_oblique)]:
     scene.camera = cam
