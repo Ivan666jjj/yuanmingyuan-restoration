@@ -27,6 +27,14 @@
 - 方法：`/method`
 - 参与：`/contribute`
 
+## 社区
+
+- [参与共建指南](https://ivan666jjj.github.io/yuanmingyuan-restoration/contribute/) · [贡献说明](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
+- 正在被认领的景：[`label:claim`](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim)
+- 适合第一次参与的任务：[`good first issue`](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+- 有参与方式、评审机制或合作方面的想法：[开一个提案](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=proposal.yml)
+- 评审节奏：一般在 48 小时内首次回应；复杂三维约 7 天给出结论。
+
 ## 数据与结构
 
 ```

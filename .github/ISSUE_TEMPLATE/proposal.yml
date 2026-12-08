@@ -1,0 +1,39 @@
+name: 社区提案 / 合作建议
+description: 提出新的参与方式、评审机制、活动、合作或资料线索
+title: "[提案] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你想把项目往前推。提案不必完整，把想法说清楚即可；维护者会在 48 小时内首次回应。
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想法是什么
+      description: 一句话说清要做什么、解决什么问题
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得做
+      description: 对复原准确性、参与门槛或社区氛围有什么帮助
+    validations:
+      required: true
+  - type: textarea
+    id: support
+    attributes:
+      label: 需要什么支持
+      description: 人、资料、时间或权限；没有也可以写「暂不需要」
+  - type: textarea
+    id: mvp
+    attributes:
+      label: 可先做的最小版本
+      description: 如果只能做一小步，先做哪一步
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读参与指南与社区行为准则
