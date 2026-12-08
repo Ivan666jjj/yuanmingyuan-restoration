@@ -72,13 +72,37 @@ def solid_mat(name, color, rough=0.88, metallic=0.0):
     bsdf.inputs["Metallic"].default_value = metallic
     return m
 
-MAT_PAVE     = solid_mat("演武场青砖墁地",     (0.19, 0.20, 0.21),  rough=0.90)
-MAT_ROAD     = solid_mat("演武场青石御道",     (0.39, 0.39, 0.37),  rough=0.76)
-MAT_RIVER    = solid_mat("前带河流_反光水面",  (0.025, 0.055, 0.075), rough=0.06)
-MAT_RIVERBED = solid_mat("前带河流_深色河床",  (0.06, 0.07, 0.065), rough=0.95)
-MAT_HILL     = solid_mat("后拥连岗_青草土坡",  (0.13, 0.19, 0.11),  rough=0.94)
-MAT_BARK     = solid_mat("连岗古松_苍劲树干",  (0.14, 0.10, 0.07),  rough=0.92)
-MAT_PINE     = solid_mat("连岗古松_墨绿松冠",  (0.045, 0.090, 0.052), rough=0.88)
+MAT_PAVE     = solid_mat("演武场青砖墁地",     (0.095, 0.100, 0.106), rough=0.90)
+MAT_ROAD     = solid_mat("演武场青石御道",     (0.24, 0.23, 0.21),    rough=0.76)
+MAT_RIVER    = solid_mat("前带河流_反光水面",  (0.015, 0.044, 0.056), rough=0.06)
+MAT_RIVERBED = solid_mat("前带河流_深色河床",  (0.036, 0.046, 0.042), rough=0.95)
+MAT_HILL     = solid_mat("后拥连岗_青草土坡",  (0.095, 0.125, 0.060), rough=0.94)
+MAT_BARK     = solid_mat("连岗古松_苍劲树干",  (0.11, 0.075, 0.050),  rough=0.92)
+MAT_PINE     = solid_mat("连岗古松_墨绿松冠",  (0.032, 0.068, 0.034), rough=0.88)
+
+# Align base v0.3 distant/ground/stone materials & golden-hour Beijing afternoon sky (15.5 deg) with 2D documentary photo!
+for mname, col_rgb in [
+    ("远景演武场地面", (0.105, 0.115, 0.075)),
+    ("东侧连岗草坡",   (0.100, 0.130, 0.065)),
+    ("清青砖墁地",     (0.105, 0.110, 0.116)),
+]:
+    m_old = bpy.data.materials.get(mname)
+    if m_old and m_old.use_nodes:
+        bsdf = m_old.node_tree.nodes.get("Principled BSDF")
+        if bsdf:
+            # Disconnect pale image texture on distant ground so warm grounded tone shows cleanly
+            for lk in list(bsdf.inputs["Base Color"].links):
+                if mname == "远景演武场地面":
+                    m_old.node_tree.links.remove(lk)
+            bsdf.inputs["Base Color"].default_value = (*col_rgb, 1.0)
+
+if scene.world and scene.world.node_tree:
+    for nd in scene.world.node_tree.nodes:
+        if nd.type == 'TEX_SKY':
+            nd.sun_elevation = math.radians(15.5)
+            nd.air_density = 1.65
+            if hasattr(nd, "aerosol_density"): nd.aerosol_density = 2.60
+            nd.ozone_density = 1.5
 
 class Batch:
     def __init__(self, name, col, mat, smooth=False):
@@ -377,7 +401,7 @@ scene.render.film_transparent = False
 scene.render.image_settings.color_mode = 'RGB'
 scene.render.resolution_x = 2940
 scene.render.resolution_y = 1912
-scene.view_settings.exposure = -2.25
+scene.view_settings.exposure = -2.65
 scene.cycles.samples = 96
 scene.camera = cam_hero
 scene.render.filepath = os.path.join(raw_dir, "hero.png")
@@ -389,7 +413,7 @@ scene.render.film_transparent = True
 scene.render.image_settings.color_mode = 'RGBA'
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1200
-scene.view_settings.exposure = -2.20
+scene.view_settings.exposure = -2.45
 scene.cycles.samples = 64
 for name, cam in [("front", cam_front), ("side", cam_side), ("oblique", cam_oblique)]:
     scene.camera = cam

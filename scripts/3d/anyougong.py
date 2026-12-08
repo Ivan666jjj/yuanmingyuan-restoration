@@ -132,27 +132,27 @@ def img_mat(name, img_path, rough=0.45):
     return m
 
 # Authentic Forbidden City / Shouhuangdian imperial palette (rich under AgX, zero toy neon!)
-MAT_MARBLE   = solid_mat("房山汉白玉_台基华表石桥", (0.70, 0.68, 0.63), rough=0.66)
-MAT_DANBI    = solid_mat("汉白玉_云龙丹陛御路浮雕", (0.62, 0.60, 0.55), rough=0.62)
-MAT_CRIMSON  = solid_mat("安佑宫朱红漆柱木构",     (0.28, 0.034, 0.024), rough=0.44)
-MAT_RED_WALL = solid_mat("皇家祖庙朱红宫墙",       (0.24, 0.038, 0.028), rough=0.82)
-MAT_JUJUBE   = solid_mat("朱红隔扇三交六椀棂",     (0.18, 0.030, 0.022), rough=0.52)
-MAT_PAPER    = solid_mat("糊窗高丽素纸",           (0.72, 0.68, 0.58), rough=0.88)
+MAT_MARBLE   = solid_mat("房山汉白玉_台基华表石桥", (0.54, 0.52, 0.47), rough=0.68)
+MAT_DANBI    = solid_mat("汉白玉_云龙丹陛御路浮雕", (0.48, 0.46, 0.42), rough=0.64)
+MAT_CRIMSON  = solid_mat("安佑宫朱红漆柱木构",     (0.20, 0.020, 0.013), rough=0.44)
+MAT_RED_WALL = solid_mat("皇家祖庙朱红宫墙",       (0.18, 0.020, 0.014), rough=0.82)
+MAT_JUJUBE   = solid_mat("朱红隔扇三交六椀棂",     (0.13, 0.020, 0.014), rough=0.52)
+MAT_PAPER    = solid_mat("糊窗高丽素纸",           (0.66, 0.61, 0.51), rough=0.88)
 MAT_DARK     = solid_mat("殿内深影衬底",           (0.02, 0.018, 0.016), rough=0.95)
-MAT_HEX_G    = solid_mat("金龙和玺_石绿彩画额枋",  (0.048, 0.19, 0.13), rough=0.56)
-MAT_HEX_B    = solid_mat("金龙和玺_石青斗栱平板枋",(0.038, 0.088, 0.20), rough=0.56)
-MAT_GOLD     = solid_mat("赤金贴金饰线与铜鼎",     (0.76, 0.52, 0.10), rough=0.28, metallic=0.85)
-MAT_YEL_TILE = solid_mat("明黄琉璃筒瓦屋面",       (0.56, 0.28, 0.014), rough=0.26, coat=0.70)
-MAT_YEL_RDG  = solid_mat("明黄琉璃正吻垂脊瓦垄",   (0.42, 0.19, 0.008), rough=0.24, coat=0.75)
-MAT_GRN_GLZ  = solid_mat("琉璃门翠绿琉璃券饰",     (0.045, 0.24, 0.12), rough=0.26, coat=0.65)
+MAT_HEX_G    = solid_mat("金龙和玺_石绿彩画额枋",  (0.038, 0.155, 0.100), rough=0.56)
+MAT_HEX_B    = solid_mat("金龙和玺_石青斗栱平板枋",(0.032, 0.075, 0.175), rough=0.56)
+MAT_GOLD     = solid_mat("赤金贴金饰线与铜鼎",     (0.76, 0.50, 0.09), rough=0.28, metallic=0.85)
+MAT_YEL_TILE = solid_mat("明黄琉璃筒瓦屋面",       (0.48, 0.195, 0.007), rough=0.26, coat=0.72)
+MAT_YEL_RDG  = solid_mat("明黄琉璃正吻垂脊瓦垄",   (0.35, 0.135, 0.004), rough=0.24, coat=0.76)
+MAT_GRN_GLZ  = solid_mat("琉璃门翠绿琉璃券饰",     (0.032, 0.175, 0.088), rough=0.28, coat=0.65)
 MAT_PLAQUE   = img_mat("御书_安佑宫匾面",          PLAQUE_TEX, rough=0.42)
-MAT_PAVE     = solid_mat("祖庙青砖墁地基底",       (0.17, 0.18, 0.19), rough=0.90)
-MAT_ROAD     = solid_mat("中轴青石御道",           (0.36, 0.36, 0.34), rough=0.76)
-MAT_WATER    = solid_mat("前临月河反光水面",       (0.020, 0.052, 0.068), rough=0.05)
-MAT_RIVERBED = solid_mat("月河深色河床",           (0.045, 0.058, 0.052), rough=0.95)
-MAT_BARK     = solid_mat("古松苍柏深褐树干",       (0.13, 0.09, 0.06), rough=0.92)
-MAT_PINE     = solid_mat("古松墨绿云片松冠",       (0.040, 0.084, 0.044), rough=0.88)
-MAT_CYPRESS  = solid_mat("苍柏深翠锥冠",           (0.048, 0.096, 0.046), rough=0.88)
+MAT_PAVE     = solid_mat("祖庙青砖墁地基底",       (0.095, 0.100, 0.108), rough=0.90)
+MAT_ROAD     = solid_mat("中轴青石御道",           (0.24, 0.23, 0.21), rough=0.76)
+MAT_WATER    = solid_mat("前临月河反光水面",       (0.014, 0.042, 0.054), rough=0.05)
+MAT_RIVERBED = solid_mat("月河深色河床",           (0.030, 0.044, 0.038), rough=0.95)
+MAT_BARK     = solid_mat("古松苍柏深褐树干",       (0.10, 0.068, 0.045), rough=0.92)
+MAT_PINE     = solid_mat("古松墨绿云片松冠",       (0.030, 0.064, 0.032), rough=0.88)
+MAT_CYPRESS  = solid_mat("苍柏深翠锥冠",           (0.036, 0.074, 0.034), rough=0.88)
 
 # ==============================================================================
 # 2. COMPACT BMESH BATCH BUILDER
@@ -857,8 +857,8 @@ for b in (b_plat, b_danbi, b_gold, b_col, b_hex_g, b_hex_b, b_door, b_paper, b_r
 # ==============================================================================
 # 7. HERO RENDER-ONLY DISTANT CONTEXT (EXCLUDED FROM GLB!) & SUNLIT SKY
 # ==============================================================================
-MAT_HERO_GND  = solid_mat("远景园林大地",     (0.19, 0.20, 0.16), rough=0.95)
-MAT_HERO_HILL = solid_mat("远景西山黛青远岫", (0.13, 0.17, 0.14), rough=0.94)
+MAT_HERO_GND  = solid_mat("远景园林大地",     (0.105, 0.118, 0.072), rough=0.95)
+MAT_HERO_HILL = solid_mat("远景西山黛青远岫", (0.082, 0.102, 0.112), rough=0.94)
 b_hg = Batch("远景大地", COL_HERO, MAT_HERO_GND)
 b_hg.box(-520.0, 520.0, -520.0, 520.0, -0.72, -0.53)
 b_hg.finalize()
@@ -889,10 +889,10 @@ w_bg  = wnt.nodes.new("ShaderNodeBackground")
 w_sky = wnt.nodes.new("ShaderNodeTexSky")
 w_sky.sky_type = 'MULTIPLE_SCATTERING'
 w_sky.sun_disc = True
-w_sky.sun_elevation = math.radians(26.0)
+w_sky.sun_elevation = math.radians(15.5)
 w_sky.sun_rotation  = math.radians(-135.0)  # Golden afternoon sunlight from Southwest illuminating yellow roofs & Huabiao!
-w_sky.air_density = 1.35
-if hasattr(w_sky, "aerosol_density"): w_sky.aerosol_density = 1.90
+w_sky.air_density = 1.65
+if hasattr(w_sky, "aerosol_density"): w_sky.aerosol_density = 2.60
 w_sky.ozone_density = 1.4
 w_bg.inputs["Strength"].default_value = 0.88
 wnt.links.new(w_sky.outputs["Color"], w_bg.inputs["Color"])
@@ -961,7 +961,7 @@ scene.render.film_transparent = False
 scene.render.image_settings.color_mode = 'RGB'
 scene.render.resolution_x = 2940
 scene.render.resolution_y = 1912
-scene.view_settings.exposure = -2.40
+scene.view_settings.exposure = -2.68
 scene.cycles.samples = 96
 scene.camera = cam_hero
 scene.render.filepath = os.path.join(raw_dir, "hero.png")
@@ -973,7 +973,7 @@ scene.render.film_transparent = True
 scene.render.image_settings.color_mode = 'RGBA'
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1200
-scene.view_settings.exposure = -2.32
+scene.view_settings.exposure = -2.48
 scene.cycles.samples = 64
 for name, cam in [("front", cam_front), ("side", cam_side), ("oblique", cam_oblique)]:
     scene.camera = cam

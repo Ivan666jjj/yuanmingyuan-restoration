@@ -79,11 +79,11 @@ def solid_mat(name, color, rough=0.88):
     bsdf.inputs["Roughness"].default_value = rough
     return m
 
-MAT_RED_WALL = solid_mat("宫廷朱红粉墙",   (0.32, 0.062, 0.048), rough=0.82)
-MAT_PAVE     = solid_mat("前朝青砖墁地",   (0.18, 0.19, 0.20),   rough=0.90)
-MAT_ROAD     = solid_mat("前朝青石御道",   (0.36, 0.36, 0.34),   rough=0.78)
-MAT_BARK     = solid_mat("庭院古松树干",   (0.14, 0.10, 0.07),   rough=0.92)
-MAT_PINE     = solid_mat("庭院墨绿松冠",   (0.046, 0.092, 0.052),rough=0.88)
+MAT_RED_WALL = solid_mat("宫廷朱红粉墙",   (0.185, 0.022, 0.015), rough=0.82)
+MAT_PAVE     = solid_mat("前朝青砖墁地",   (0.095, 0.100, 0.106), rough=0.90)
+MAT_ROAD     = solid_mat("前朝青石御道",   (0.24, 0.23, 0.21),    rough=0.78)
+MAT_BARK     = solid_mat("庭院古松树干",   (0.11, 0.075, 0.050),  rough=0.92)
+MAT_PINE     = solid_mat("庭院墨绿松冠",   (0.032, 0.068, 0.034), rough=0.88)
 
 class Batch:
     def __init__(self, name, col, mat, smooth=False):
@@ -419,8 +419,8 @@ os.makedirs(raw_dir, exist_ok=True)
 scene.render.image_settings.file_format = 'PNG'
 
 col09 = bpy.data.collections["09 庭院与远景环境 · 渲染用"]
-MAT_HERO_GROUND = solid_mat("远景园林大地", (0.21, 0.21, 0.19), rough=0.95)
-MAT_HERO_HILL   = solid_mat("远景西山绿岗", (0.14, 0.19, 0.14), rough=0.94)
+MAT_HERO_GROUND = solid_mat("远景园林大地", (0.105, 0.118, 0.072), rough=0.95)
+MAT_HERO_HILL   = solid_mat("远景西山绿岗", (0.082, 0.105, 0.082), rough=0.94)
 for o in col09.objects:
     if "广场墁地" in o.name or "中轴御道" in o.name:
         o.location.z = -0.38
@@ -431,12 +431,14 @@ for o in col09.objects:
         o.data.materials.clear()
         o.data.materials.append(MAT_HERO_HILL)
 
-# Warm sunlit sky without harsh dark-blue horizon seam
+# Warm golden-hour Beijing afternoon sky (15.5 deg) matching 2D documentary restoration
 if scene.world and scene.world.node_tree:
     for nd in scene.world.node_tree.nodes:
         if nd.type == 'TEX_SKY':
-            if hasattr(nd, "aerosol_density"): nd.aerosol_density = 2.0
-            if hasattr(nd, "air_density"): nd.air_density = 1.4
+            nd.sun_elevation = math.radians(15.5)
+            if hasattr(nd, "aerosol_density"): nd.aerosol_density = 2.60
+            if hasattr(nd, "air_density"): nd.air_density = 1.65
+            nd.ozone_density = 1.5
 
 def set_vis(col, v):
     col.hide_render = not v
@@ -447,7 +449,7 @@ scene.render.film_transparent = False
 scene.render.image_settings.color_mode = 'RGB'
 scene.render.resolution_x = 2940
 scene.render.resolution_y = 1912
-scene.view_settings.exposure = -2.35
+scene.view_settings.exposure = -2.65
 scene.cycles.samples = 96
 scene.camera = cam_hero
 scene.render.filepath = os.path.join(raw_dir, "hero.png")
@@ -459,7 +461,7 @@ scene.render.film_transparent = True
 scene.render.image_settings.color_mode = 'RGBA'
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1200
-scene.view_settings.exposure = -2.32
+scene.view_settings.exposure = -2.45
 scene.cycles.samples = 64
 for name, cam in [("front", cam_front), ("side", cam_side), ("oblique", cam_oblique)]:
     scene.camera = cam
