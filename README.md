@@ -33,6 +33,7 @@
 - 正在被认领的景：[`label:claim`](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim)
 - 适合第一次参与的任务：[`good first issue`](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 - 有参与方式、评审机制或合作方面的想法：[开一个提案](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=proposal.yml)
+- 社区讨论：[社区指南与路线图](https://github.com/Ivan666jjj/yuanmingyuan-restoration/discussions/101) · Q&A / Ideas / Show and tell
 - 评审节奏：一般在 48 小时内首次回应；复杂三维约 7 天给出结论。
 
 ## 数据与结构
