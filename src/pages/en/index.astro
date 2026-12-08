@@ -22,7 +22,12 @@ const featured = scenes.scenes.find((s) => s.id === 'fanghu');
       <h1>Piecing the Yuanmingyuan back together, before 1860</h1>
       <p class="sub">Scene by scene, from the 1744 album paintings and the 1786 copperplate engravings of the Western Mansions. Every piece is checkable, discussable, replaceable.</p>
       <div class="foot">
-        <div><b>{done.length}</b> restored　·　<b>{claimedScenes.length}</b> in progress　·　<b>{openLeft}</b> to claim　·　public-domain sources</div>
+        <div class="stats">
+          <span><b>{done.length}</b> restored</span>
+          <span><b>{claimedScenes.length}</b> in progress</span>
+          <span><b>{openLeft}</b> to claim</span>
+          <span class="src">public-domain sources</span>
+        </div>
         <span class="scroll"><i></i>Scroll</span>
       </div>
     </div>

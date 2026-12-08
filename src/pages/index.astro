@@ -23,10 +23,15 @@ const side = ['dashuifa', 'haiyantang', 'pengdao', 'wanfang'].map((id) => scenes
     </div>
     <span class="vertical">萬園之園</span>
     <div class="inner">
-      <h1>把 1860 年前的圆明园，<br />一块一块拼回来</h1>
+      <h1>把 1860 年前的<span class="nw">圆明园</span>，<br />一块一块拼回来</h1>
       <p class="sub">以《圆明园四十景图咏》与《西洋楼二十景》铜版画为据，逐景复原已毁的园林与建筑。每一块都可核验、可讨论、可替换。</p>
       <div class="foot">
-        <div><b>{done.length}</b> 景已复原　·　<b>{claimedScenes.length}</b> 景认领中　·　<b>{openLeft}</b> 景待认领　·　依据公有领域图像</div>
+        <div class="stats">
+          <span><b>{done.length}</b> 景已复原</span>
+          <span><b>{claimedScenes.length}</b> 景认领中</span>
+          <span><b>{openLeft}</b> 景待认领</span>
+          <span class="src">依据公有领域图像</span>
+        </div>
         <span class="scroll"><i></i>向下浏览</span>
       </div>
     </div>
@@ -137,7 +142,7 @@ const side = ['dashuifa', 'haiyantang', 'pengdao', 'wanfang'].map((id) => scenes
       <div class="cta" data-reveal>
         <div class="t">
           <p class="kicker">OPEN CALL</p>
-          <h2 class="h2" style="max-width:18ch">下一块拼图，可能是你补的</h2>
+          <h2 class="h2" style="max-width:18em">下一块拼图，可能是你补的</h2>
         </div>
         <div class="a">
           <a class="btn red" href={u('contribute')}>参与共建 →</a>

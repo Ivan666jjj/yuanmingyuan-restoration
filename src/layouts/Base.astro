@@ -93,6 +93,11 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
         es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      const header = document.querySelector('header.site');
+      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+      onScroll();
+      addEventListener('scroll', onScroll, { passive: true });
     </script>
   </body>
 </html>
