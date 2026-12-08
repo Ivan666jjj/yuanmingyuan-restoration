@@ -22,7 +22,7 @@ const L = en ? {
   restored: 'Restored', open: 'To claim', claimed: 'In progress', hint: 'Click a point for sources',
   overview: 'Three gardens', plan: 'Xiyang Lou plan',
   pick: 'Pick a scene', pickBody: 'Solid dots are restored, translucent dots are claimed, hollow dots await a contributor. Select one to see its sources and notes.',
-  progress: 'PROGRESS', basis: 'Basis', model: 'Model', view: 'View full image', revise: 'Suggest revision',
+  progress: 'PROGRESS', basis: 'Basis', model: 'Model', view: 'View full image', download: 'Download image', revise: 'Suggest revision',
   claimBody: 'Not yet restored. Use the sources above with any AI image tool, then submit it here.',
   claim: 'Claim this scene', claimIssue: 'Claim issue', claimedNote: 'Already claimed — follow the issue for progress.',
   attrib: 'Plan © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5',
@@ -31,7 +31,7 @@ const L = en ? {
   restored: '已复原', open: '待认领', claimed: '认领中', hint: '点击查看依据',
   overview: '三园示意', plan: '西洋楼精确图',
   pick: '从地图上选一景', pickBody: '实心圆为已复原，半透明为认领中，空心为待认领。选中后可看到参照文献、复原说明。',
-  progress: 'PROGRESS', basis: '依据', model: '模型', view: '查看大图', revise: '提出修订',
+  progress: 'PROGRESS', basis: '依据', model: '模型', view: '查看大图', download: '下载原图', revise: '提出修订',
   claimBody: '这项复原尚未完成。可依据上述文献，用任意 AI 图像工具完成，再提交到本站。',
   claim: '认领这个景点', claimIssue: '认领 Issue', claimedNote: '这一景已有认领，进度见 issue。',
   attrib: '平面图 © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5 · 编号与景点对应',
@@ -133,6 +133,7 @@ const L = en ? {
         <div class="kv" style="margin-top:14px">${esc(s.prompt)}</div>
         <div class="actions">
           <a class="btn ghost" href="${asset(s.image)}" target="_blank" rel="noopener">${L.view}</a>
+          <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp">${L.download}</a>
           <a class="link-arrow" href="${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent((EN ? 'Revise: ' : '修订：') + name(s))}" target="_blank" rel="noopener">${L.revise}</a>
         </div>` : claim ? `
         <div class="kv" style="margin-top:14px"><b>${L.claimed}</b>　@${esc(claim.user)}</div>

@@ -62,7 +62,11 @@ const has3d = done.filter((s) => s.model3d).length;
   <dialog class="lightbox" id="lb">
     <img id="lb-img" alt="" />
     <model-viewer id="lb-3d" min-camera-orbit="auto auto 20m" max-camera-orbit="auto auto 260m" autoplay data-sky={u('images/3d/sky.jpg')} hidden camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" exposure="1"></model-viewer>
-    <div class="lb-bar"><button type="button" id="lb-toggle" hidden>旋转查看</button></div>
+    <div class="lb-bar">
+      <button type="button" id="lb-toggle" hidden>旋转查看</button>
+      <a class="lb-dl" id="lb-dl" download>下载此图</a>
+    </div>
+    <p class="lb-license">图片以 CC BY-SA 4.0 共享 · 转载请署名作者与「圆明园数字复原计划」</p>
     <div class="cap" id="lb-cap"></div>
     <div class="meta" id="lb-meta"></div>
   </dialog>
@@ -83,6 +87,7 @@ const has3d = done.filter((s) => s.model3d).length;
     const cap = document.getElementById('lb-cap');
     const meta = document.getElementById('lb-meta');
     const toggle = document.getElementById('lb-toggle');
+    const dl = document.getElementById('lb-dl');
     const MV_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
     let mvReady = null;
     let mode = 'img';
@@ -139,6 +144,8 @@ const has3d = done.filter((s) => s.model3d).length;
       img.alt = d.title;
       cap.textContent = d.title;
       meta.textContent = [d.model && `生成模型 ${d.model}`, d.basis].filter(Boolean).join(' · ');
+      dl.href = d.full;
+      dl.download = `圆明园-${d.title.split(' · ')[0]}.webp`;
       toggle.hidden = !d.glb;
       if (!d.glb) mv.removeAttribute('src');
       showImg();

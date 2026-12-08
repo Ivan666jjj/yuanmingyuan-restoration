@@ -68,6 +68,8 @@ const viewLabel = ['正立面', '侧面', '斜俯视'];
             ) : null}
             <p class="d3-foot">
               许可 {s.model3d.license || 'CC BY-SA 4.0'}　·　
+              {s.model3d.glb ? <a href={u(s.model3d.glb)} download={`圆明园-${s.name}.glb`}>下载 GLB</a> : null}　·　
+              <a href={u(s.model3d.hero || s.image)} download={`圆明园-${s.name}.webp`}>下载主图</a>　·　
               <a href={`${repo}/issues/new?template=submit-3d.yml&title=${encodeURIComponent('[三维] ' + s.name)}`} target="_blank" rel="noopener">提交你的版本 →</a>
             </p>
           </div>
