@@ -98,6 +98,52 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
       const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
       onScroll();
       addEventListener('scroll', onScroll, { passive: true });
+
+      // 站点图均为 WebP；下载时在本地转成 JPG，避免仓库存双份
+      const downloadJpg = async (url, name) => {
+        try {
+          const res = await fetch(url, { cache: 'force-cache' });
+          if (!res.ok) throw new Error('fetch');
+          const blob = await res.blob();
+          const src = window.createImageBitmap
+            ? await createImageBitmap(blob)
+            : await new Promise((resolve, reject) => {
+                const im = new Image();
+                im.onload = () => resolve(im);
+                im.onerror = reject;
+                im.src = URL.createObjectURL(blob);
+              });
+          const canvas = document.createElement('canvas');
+          canvas.width = src.width;
+          canvas.height = src.height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(src, 0, 0);
+          const jpg = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.92));
+          if (!jpg) throw new Error('encode');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(jpg);
+          a.download = name || 'image.jpg';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        } catch {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = name || 'image.webp';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-jpg]');
+        if (!a) return;
+        e.preventDefault();
+        downloadJpg(a.href, a.dataset.jpg);
+      });
     </script>
   </body>
 </html>

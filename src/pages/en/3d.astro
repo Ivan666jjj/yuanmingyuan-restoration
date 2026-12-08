@@ -69,7 +69,7 @@ const viewLabel = ['front', 'side', 'oblique'];
             <p class="d3-foot">
               Licence {s.model3d.license || 'CC BY-SA 4.0'}　·　
               {s.model3d.glb ? <a href={u(s.model3d.glb)} download={`Yuanmingyuan-${s.en}.glb`}>Download GLB</a> : null}　·　
-              <a href={u(s.model3d.hero || s.image)} download={`Yuanmingyuan-${s.en}.webp`}>Download hero</a>　·　
+              <a href={u(s.model3d.hero || s.image)} download={`Yuanmingyuan-${s.en}.webp`} data-jpg={`Yuanmingyuan-${s.en}.jpg`}>Download hero</a>　·　
               <a href={`${repo}/issues/new?template=submit-3d.yml&title=${encodeURIComponent('[三维] ' + s.name)}`} target="_blank" rel="noopener">Submit your version →</a>
             </p>
           </div>

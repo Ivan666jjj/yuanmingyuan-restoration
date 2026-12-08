@@ -133,7 +133,7 @@ const L = en ? {
         <div class="kv" style="margin-top:14px">${esc(s.prompt)}</div>
         <div class="actions">
           <a class="btn ghost" href="${asset(s.image)}" target="_blank" rel="noopener">${L.view}</a>
-          <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp">${L.download}</a>
+          <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp" data-jpg="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.jpg">${L.download}</a>
           <a class="link-arrow" href="${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent((EN ? 'Revise: ' : '修订：') + name(s))}" target="_blank" rel="noopener">${L.revise}</a>
         </div>` : claim ? `
         <div class="kv" style="margin-top:14px"><b>${L.claimed}</b>　@${esc(claim.user)}</div>

@@ -146,6 +146,7 @@ const has3d = done.filter((s) => s.model3d).length;
       meta.textContent = [d.model && `生成模型 ${d.model}`, d.basis].filter(Boolean).join(' · ');
       dl.href = d.full;
       dl.download = `圆明园-${d.title.split(' · ')[0]}.webp`;
+      dl.dataset.jpg = `圆明园-${d.title.split(' · ')[0]}.jpg`;
       toggle.hidden = !d.glb;
       if (!d.glb) mv.removeAttribute('src');
       showImg();

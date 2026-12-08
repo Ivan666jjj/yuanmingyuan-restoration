@@ -123,6 +123,7 @@ const has3d = done.filter((s) => s.model3d).length;
       img.alt = d.title;
       dl.href = d.full;
       dl.download = `${d.title}.webp`;
+      dl.dataset.jpg = `${d.title}.jpg`;
       cap.textContent = d.title;
       meta.textContent = [d.model && `Model ${d.model}`, d.basis].filter(Boolean).join(' · ');
       toggle.hidden = !d.glb;
