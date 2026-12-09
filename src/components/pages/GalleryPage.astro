@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import scenes from '../../data/scenes.json';
+import modelHotspots from '../../data/modelHotspots.json';
 import { tGarden, tCategory, TIER_META, tTier } from '../../data/i18n.js';
 
 const { lang = 'zh' } = Astro.props;
@@ -52,6 +53,7 @@ const T = en
       promptSummary: 'Prompt & source',
       scriptLink: '3D script source ↗',
       client: {
+        en: true,
         countUnit: '',
         compare: 'Compare 3D',
         exitCompare: 'Exit compare',
@@ -59,6 +61,9 @@ const T = en
         loading: 'Loading model…',
         showImg: 'Show still image',
         failed: 'Model failed to load — retry',
+        hideHs: 'Hide annotations',
+        showHs: 'Annotations',
+        closeNote: 'Close annotation',
         metaModelPrefix: 'Model ',
         tierLink: 'Criteria ↗',
         tierHref: u('en/method/#evidence'),
@@ -97,6 +102,7 @@ const T = en
       promptSummary: '查看提示词与脚本源码',
       scriptLink: '三维建模脚本源码 ↗',
       client: {
+        en: false,
         countUnit: ' 景',
         compare: '底稿对照',
         exitCompare: '退出对照',
@@ -104,6 +110,9 @@ const T = en
         loading: '模型加载中…',
         showImg: '查看平面图',
         failed: '模型加载失败，点此重试',
+        hideHs: '隐藏标注',
+        showHs: '构件标注',
+        closeNote: '关闭说明',
         metaModelPrefix: '生成模型 ',
         tierLink: '分级标准 ↗',
         tierHref: u('method/#evidence'),
@@ -235,11 +244,15 @@ const T = en
         </svg>
       </div>
     </div>
-    <model-viewer id="lb-3d" min-camera-orbit="auto auto 20m" max-camera-orbit="auto auto 260m" autoplay data-sky={u('images/3d/sky.jpg')} hidden camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" exposure="1"></model-viewer>
+    <div class="lb-3d-wrap" id="lb-3d-wrap" hidden>
+      <model-viewer id="lb-3d" loading="eager" min-camera-orbit="auto auto 20m" max-camera-orbit="auto auto 260m" autoplay data-sky={u('images/3d/sky.jpg')} camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" exposure="1"></model-viewer>
+      <div class="mhs-card" id="lb-mhs-card" hidden></div>
+    </div>
     <div class="lb-bar">
       <button type="button" class="lb-nav" id="lb-prev" aria-label={T.prevAria}>‹</button>
       <button type="button" id="lb-compare-btn" hidden aria-pressed="false">{T.client.compare}</button>
       <button type="button" id="lb-toggle" hidden>{T.client.rotate}</button>
+      <button type="button" id="lb-hs-toggle" hidden aria-pressed="true">{T.client.hideHs}</button>
       <a class="lb-dl" id="lb-dl" download>{T.dlLabel}</a>
       <button type="button" class="lb-nav" id="lb-next" aria-label={T.nextAria}>›</button>
     </div>
@@ -258,8 +271,11 @@ const T = en
   </dialog>
 
   <script type="application/json" id="gallery-i18n" set:html={JSON.stringify(T.client)}></script>
+  <script type="application/json" id="gallery-hotspots" set:html={JSON.stringify(modelHotspots)}></script>
   <script>
+    import { mountModelHotspots } from '../../utils/modelHotspots.js';
     const GL = JSON.parse(document.getElementById('gallery-i18n').textContent);
+    const HOTSPOTS = JSON.parse(document.getElementById('gallery-hotspots').textContent);
     const gardenBtns = [...document.querySelectorAll('[data-garden]')];
     const catBtns = [...document.querySelectorAll('[data-cat].schip')];
     const btn3d = document.getElementById('f-3d');
@@ -336,7 +352,10 @@ const T = en
     const cmpTop = document.getElementById('lb-cmp-top');
     const cmpHandle = document.getElementById('lb-cmp-handle');
     const cmpBtn = document.getElementById('lb-compare-btn');
+    const mvWrap = document.getElementById('lb-3d-wrap');
     const mv = document.getElementById('lb-3d');
+    const mhsCard = document.getElementById('lb-mhs-card');
+    const hsToggle = document.getElementById('lb-hs-toggle');
     const cap = document.getElementById('lb-cap');
     const lbTier = document.getElementById('lb-tier');
     const meta = document.getElementById('lb-meta');
@@ -356,6 +375,7 @@ const T = en
     let suppressClose = false;
     let currentCard = null;
     let copyTimer = null;
+    let hsCtrl = null;
     const visibleCards = () => cards.filter((c) => c.style.display !== 'none');
 
     const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
@@ -376,11 +396,18 @@ const T = en
       cmp.classList.toggle('hide-right', pos > 86);
     };
 
+    const hideHotspotUi = () => {
+      hsToggle.hidden = true;
+      mhsCard.hidden = true;
+      hsCtrl?.clearActive();
+    };
+
     const showImg = () => {
       mode = 'img';
       img.hidden = false;
       cmp.hidden = true;
-      mv.hidden = true;
+      mvWrap.hidden = true;
+      hideHotspotUi();
       toggle.textContent = GL.rotate;
       cmpBtn.textContent = GL.compare;
       cmpBtn.setAttribute('aria-pressed', 'false');
@@ -397,7 +424,8 @@ const T = en
       mode = 'compare';
       img.hidden = true;
       cmp.hidden = false;
-      mv.hidden = true;
+      mvWrap.hidden = true;
+      hideHotspotUi();
       setPos(50);
       cmpBtn.textContent = GL.exitCompare;
       cmpBtn.setAttribute('aria-pressed', 'true');
@@ -425,9 +453,15 @@ const T = en
         mv.setAttribute('camera-orbit', lb.dataset.camera || '195deg 62deg auto');
         const tgt = lb.dataset.target;
         if (tgt) mv.setAttribute('camera-target', tgt); else mv.removeAttribute('camera-target');
+        const hsList = HOTSPOTS[lb.dataset.id];
+        hsCtrl = mountModelHotspots(mv, mhsCard, hsList, { en: GL.en, closeLabel: GL.closeNote });
+        mv.classList.remove('hide-hotspots');
+        hsToggle.hidden = hsCtrl.count === 0;
+        hsToggle.setAttribute('aria-pressed', 'true');
+        hsToggle.textContent = GL.hideHs;
         img.hidden = true;
         cmp.hidden = true;
-        mv.hidden = false;
+        mvWrap.hidden = false;
         mode = '3d';
         cmpBtn.textContent = GL.compare;
         cmpBtn.setAttribute('aria-pressed', 'false');
@@ -442,6 +476,7 @@ const T = en
     const open = (card, { syncHash = true } = {}) => {
       const d = card.dataset;
       currentCard = card;
+      lb.dataset.id = d.id || '';
       lb.dataset.full = d.full || '';
       lb.dataset.fullLocal = d.fullLocal || '';
       lb.dataset.hero = d.hero || '';
@@ -595,6 +630,13 @@ const T = en
     });
     cmpBtn.addEventListener('click', () => { mode === 'compare' ? showImg() : showCompare(); });
     toggle.addEventListener('click', () => { mode === '3d' ? showImg() : show3d(); });
+    hsToggle.addEventListener('click', () => {
+      const hide = !mv.classList.contains('hide-hotspots');
+      mv.classList.toggle('hide-hotspots', hide);
+      hsToggle.setAttribute('aria-pressed', String(!hide));
+      hsToggle.textContent = hide ? GL.showHs : GL.hideHs;
+      if (hide) hsCtrl?.clearActive();
+    });
     lb.addEventListener('click', (e) => { if (e.target === lb && !suppressClose) lb.close(); });
     lb.addEventListener('close', () => {
       if (mode !== 'img') showImg();

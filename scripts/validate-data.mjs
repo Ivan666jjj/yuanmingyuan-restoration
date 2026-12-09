@@ -344,6 +344,42 @@ async function validateSandboxHotspots(sceneIds) {
   }
 }
 
+async function validateModelHotspots(scenes) {
+  const hotspots = await readJson('src/data/modelHotspots.json');
+  if (!hotspots || typeof hotspots !== 'object' || Array.isArray(hotspots)) {
+    err('modelHotspots.json', '须为以景点 id 为键的对象');
+    return;
+  }
+  const byId = new Map(scenes.map((s) => [s.id, s]));
+  for (const [id, list] of Object.entries(hotspots)) {
+    const s = byId.get(id);
+    if (!s) {
+      err('modelHotspots.json', `存在未知景点 id：${id}`);
+      continue;
+    }
+    if (!s.model3d) {
+      err('modelHotspots.json', `${id} 未配置 model3d，不应设置三维构件热点`);
+    }
+    if (!Array.isArray(list) || list.length === 0) {
+      err('modelHotspots.json', `${id} 须为非空热点数组`);
+      continue;
+    }
+    for (let i = 0; i < list.length; i++) {
+      const h = list[i];
+      const itemScope = `modelHotspots:${id}[${i}]`;
+      if (!Array.isArray(h?.pos) || h.pos.length !== 3 || !h.pos.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+        err(itemScope, 'pos 须为 3 元数字数组');
+      }
+      if (!Array.isArray(h?.norm) || h.norm.length !== 3 || !h.norm.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+        err(itemScope, 'norm 须为 3 元数字数组');
+      }
+      for (const f of ['label', 'labelEn', 'note', 'noteEn']) {
+        if (!isNonEmptyStr(h?.[f])) err(itemScope, `缺少必填字符串字段 ${f}`);
+      }
+    }
+  }
+}
+
 async function validate3dScripts() {
   const dir = path.join(ROOT, 'scripts/3d');
   let entries;
@@ -368,6 +404,7 @@ async function main() {
   const { scenes, doneCount, ids } = await validateScenes();
   await validateContributors(doneCount);
   await validateSandboxHotspots(ids);
+  await validateModelHotspots(scenes);
   await validate3dScripts();
 
   const model3dCount = scenes.filter((s) => s.model3d).length;

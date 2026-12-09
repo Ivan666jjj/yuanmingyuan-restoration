@@ -1,0 +1,164 @@
+{
+  "zhengdaguangming": [
+    {
+      "pos": [0.0, 6.46, 8.78],
+      "norm": [0, 0.2, 1],
+      "label": "御书「明光大正」匾",
+      "labelEn": "Imperial plaque “Zhengda Guangming”",
+      "note": "悬于前朝正殿明间檐下，依康熙、雍正御书规制右起横读；正殿面阔七间、进深五间、周围廊。",
+      "noteEn": "Hung below the central bay eaves, reading right-to-left; the front court main hall measures 7 bays wide by 5 bays deep with a wraparound veranda."
+    },
+    {
+      "pos": [0.0, 12.35, 0.0],
+      "norm": [0, 1, 0],
+      "label": "青灰筒瓦卷棚歇山顶",
+      "labelEn": "Grey-tile roll-ridge hip-and-gable roof",
+      "note": "遵圆明园前朝崇尚素雅的礼制传统，正殿覆青灰筒瓦卷棚歇山大顶（区别于紫禁城太和殿之明黄琉璃）。",
+      "noteEn": "Capped in plain grey cylindrical tiles with a roll-ridge hip-and-gable roof, reflecting Yuanmingyuan's understated palatial aesthetic rather than Forbidden City yellow glaze."
+    },
+    {
+      "pos": [0.0, 1.55, 19.79],
+      "norm": [0, 0.6, 0.8],
+      "label": "汉白玉须弥座与丹陛御路",
+      "labelEn": "White-marble Sumeru terrace & Danbi ramp",
+      "note": "宽阔汉白玉台基配寻杖望柱栏杆与中轴丹陛石雕御路，前接出入贤良门广场与寿山口视野。",
+      "noteEn": "Carved white-marble terrace with balustrades and a central imperial Danbi ramp linking to the forecourt."
+    },
+    {
+      "pos": [0.0, 6.5, 46.8],
+      "norm": [0, 0.4, 0.9],
+      "label": "出入贤良门（二宫门）",
+      "labelEn": "Churu Xianliang Gate (Inner Palace Gate)",
+      "note": "五间三启皇家宫门（Z ≈ +46.8m），门扉配贴金门钉与朱红宫墙合围前朝礼制院落。",
+      "noteEn": "Five-bay imperial palace gate with three portals, gilt bosses, and crimson enclosing walls framing the outer court."
+    }
+  ],
+  "wenyuange": [
+    {
+      "pos": [0.0, 15.1, 0.0],
+      "norm": [0, 1, 0],
+      "label": "黑琉璃瓦绿剪边大顶",
+      "labelEn": "Black glazed roof with green trim",
+      "note": "藏书楼仿宁波天一阁「天一生水、地六成之」以水克火规制，屋面特用黑色琉璃瓦配翡翠绿剪边（五行水色）。",
+      "noteEn": "Paved in black glazed tiles edged with emerald green, invoking the Five-Elements rule of water suppressing fire for an imperial Siku Quanshu library."
+    },
+    {
+      "pos": [0.78, 10.33, 6.5],
+      "norm": [0, 0.2, 1],
+      "label": "「閣源文」匾与深翠绿柱",
+      "labelEn": "“Wenyuange” plaque & jade-green columns",
+      "note": "坐北朝南面阔六间，西尽间作楼梯间；外观两层重檐实为明二暗三层，配深翠绿漆柱与冷色苏式彩画（史实配色）。",
+      "noteEn": "Six bays wide (west narrow bay houses the stairs), appearing two-storeyed outside with a concealed mezzanine; painted in authentic jade green and cool Suzhou polychrome."
+    },
+    {
+      "pos": [0.0, 0.2, 14.5],
+      "norm": [0, 1, 0],
+      "label": "方形防火水池",
+      "labelEn": "Square fire-prevention pond",
+      "note": "殿前凿方形防火水池（跨汉白玉单孔拱桥），兼具消防储水与「聚水压火」礼制寓意；遗址至今尚存。",
+      "noteEn": "Extant square fire-suppression basin crossed by a white-marble arch bridge on the south axis of the library."
+    },
+    {
+      "pos": [9.42, 5.2, 14.47],
+      "norm": [0.3, 0.5, 0.8],
+      "label": "玲峰（房山太湖石）",
+      "labelEn": "Lingfeng (Taihu garden rock)",
+      "note": "乾隆四十年叠置房山名石「玲峰」立于池东岸，御制诗题咏「一峰特秀」，现已按文献复原其尺度与朝向。",
+      "noteEn": "Scholar rock Lingfeng erected east of the basin in 1775 and celebrated in Qianlong's imperial poetry."
+    }
+  ],
+  "anyougong": [
+    {
+      "pos": [0.0, 17.95, 0.0],
+      "norm": [0, 1, 0],
+      "label": "明黄琉璃重檐庑殿顶",
+      "labelEn": "Imperial yellow double-eave hip roof",
+      "note": "圆明园西北隅最高礼制皇家祖祠，据国图藏样式雷图档注记明确为「庑殿重檐黄琉璃」，正脊高约 17.85m。",
+      "noteEn": "Highest-ranking double-eave hipped roof in imperial yellow glazed tile (~17.85 m ridge height), directly attested in Lei-family archival drawings."
+    },
+    {
+      "pos": [0.0, 11.19, 8.65],
+      "norm": [0, 0.2, 1],
+      "label": "御书「宮佑安」匾与九间正殿",
+      "labelEn": "“Anyougong” plaque & 9-bay main hall",
+      "note": "仿景山寿皇殿奉祀清帝御容，面阔九间、通面阔十三丈八尺五寸（≈44.32m），前出大月台与汉白玉双层须弥座。",
+      "noteEn": "Ancestral hall enshrining imperial portraits: nine bays wide (~44.32 m total width) on a two-tier marble Sumeru terrace."
+    },
+    {
+      "pos": [16.5, 7.6, 61.0],
+      "norm": [0.4, 0.3, 0.85],
+      "label": "汉白玉云龙华表（高 8.2m）",
+      "labelEn": "Carved marble Huabiao pillar (8.2 m)",
+      "note": "门外月河两岸立两对四座八角须弥座盘龙华表（现存北大西门与国图院内实物实测通高约 8m、径约 1m）。",
+      "noteEn": "Two pairs of octagonal cloud-dragon Huabiao pillars flanking the river; surviving originals at Peking University and National Library measure ~8 m tall."
+    },
+    {
+      "pos": [0.0, 5.1, 57.2],
+      "norm": [0, 0.3, 0.95],
+      "label": "安佑门（三座琉璃券门）",
+      "labelEn": "Anyou Gate (triple glazed archways)",
+      "note": "南向红墙配三座并列翠绿剪边琉璃券门，南接月河三座汉白玉石拱桥与中轴青石御道。",
+      "noteEn": "Three parallel glazed brick archways in crimson walls opening onto three white-marble bridges across the crescent river."
+    }
+  ],
+  "fahuisi": [
+    {
+      "pos": [-14.0, 16.5, -2.5],
+      "norm": [0.3, 0.3, 0.9],
+      "label": "五彩琉璃多宝塔（高约 24m）",
+      "labelEn": "Five-colour glazed Duobao Pagoda (~24 m)",
+      "note": "据样式雷《法慧寺琉璃塔立样图》，塔身砌筑五彩琉璃佛龛，腰檐分采明黄、石青蓝、翡翠绿与茄皮紫四色釉瓦。",
+      "noteEn": "Built after Lei-family elevation drawings: polychrome glazed niches with tiered eaves in imperial yellow, cobalt blue, emerald green, and aubergine purple."
+    },
+    {
+      "pos": [-14.0, 23.6, -2.5],
+      "norm": [0, 1, 0],
+      "label": "铜包金宝顶塔刹",
+      "labelEn": "Gilt-bronze pagoda finial",
+      "note": "五彩八角琉璃塔顶立高耸铜包金仰莲、相轮与宝瓶塔刹，为长春园北部长冈核心天际线制高点。",
+      "noteEn": "Octagonal spire crowned with gilt-bronze lotus base, rings, and jewel finial anchoring the northern Changchun Yuan skyline."
+    },
+    {
+      "pos": [-34.04, 4.1, 5.0],
+      "norm": [-1, 0.2, 0],
+      "label": "普香界（面西小城关山门）",
+      "labelEn": "Puxiangjie West Citadel Gate",
+      "note": "依样式雷《法慧寺、宝相寺平面图》，寺院西面建青灰磨砖城关式山门，门额石匾右起「普香界」。",
+      "noteEn": "Grey-brick fortress-style western entrance gate inscribed right-to-left with “Puxiangjie”."
+    },
+    {
+      "pos": [13.5, 4.05, 22.4],
+      "norm": [0, 0.2, 1],
+      "label": "「福佑大千」正殿匾额",
+      "labelEn": "“Fuyou Daqian” Main Hall plaque",
+      "note": "寺东坐北朝南五间明黄琉璃瓦正殿，南檐悬乾隆御笔「福佑大千」匾额，南对三间灰瓦倒座山门。",
+      "noteEn": "Five-bay Main Hall in yellow glazed tiles bearing Qianlong's plaque, facing the three-bay southern entrance hall."
+    }
+  ],
+  "jiuzhou": [
+    {
+      "pos": [0.0, 5.05, 24.55],
+      "norm": [0, 0.2, 1],
+      "label": "前殿「圓明園」康熙御匾",
+      "labelEn": "Front Hall “Yuanmingyuan” plaque (Kangxi)",
+      "note": "九洲清晏主轴第一进「圆明园殿」，面阔五间，明间高悬康熙御书「圓明園」蓝底鎏金匾额，全园因之得名。",
+      "noteEn": "First hall along the island axis, bearing Emperor Kangxi's blue-and-gold “Yuanmingyuan” plaque that gave the garden its name."
+    },
+    {
+      "pos": [0.0, 5.49, -15.65],
+      "norm": [0, 0.2, 1],
+      "label": "后寝「九洲清晏殿」御匾",
+      "labelEn": "Rear Quarters “Jiuzhou Qingyan” plaque",
+      "note": "主轴第三进清代帝王核心寝宫区，面阔七间带北向抱厦，前承七间「奉三无私殿」，北枕浩渺后湖水码头。",
+      "noteEn": "Seven-bay rear imperial quarters fronting the Back Lake pier, linked to the middle seven-bay Fengsanwusi Hall."
+    },
+    {
+      "pos": [16.5, 2.7, 36.6],
+      "norm": [0.4, 0.7, 0.6],
+      "label": "考古出土汉白玉「如意桥」",
+      "labelEn": "Excavated marble Ruyi Bridge",
+      "note": "前湖东侧跨水石桥近年经考古发掘出土桥基并验证位置，北接圆明园殿前临水御广场。",
+      "noteEn": "White-marble arch bridge spanning the eastern Front Lake; its foundation was uncovered during modern excavations."
+    }
+  ]
+}
