@@ -289,6 +289,7 @@ const L = en ? {
     try {
       await loadMV();
       const mv = document.createElement('model-viewer');
+      mv.setAttribute('loading', 'eager');
       mv.setAttribute('src', sandboxview.dataset.glb);
       mv.setAttribute('environment-image', 'neutral');
       mv.setAttribute('shadow-intensity', '0.85');
