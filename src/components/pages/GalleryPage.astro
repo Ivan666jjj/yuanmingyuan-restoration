@@ -26,7 +26,12 @@ const T = en
       modelPrefix: 'Model: ',
       dlLabel: 'Download image',
       license: 'Images are shared under CC BY-SA 4.0 — please credit the author and “Yuanmingyuan Digital Restoration”.',
+      cmpLeft: '3D massing',
+      cmpRight: 'Photorealistic',
+      cmpAria: 'Compare 3D massing and photorealistic restoration',
       client: {
+        compare: 'Compare 3D',
+        exitCompare: 'Exit compare',
         rotate: 'Rotate 3D',
         loading: 'Loading model…',
         showImg: 'Show still image',
@@ -43,7 +48,12 @@ const T = en
       modelPrefix: '生成模型：',
       dlLabel: '下载此图',
       license: '图片以 CC BY-SA 4.0 共享 · 转载请署名作者与「圆明园数字复原计划」',
+      cmpLeft: '三维几何底稿',
+      cmpRight: '同视角写实精绘',
+      cmpAria: '拖动对比三维几何底稿与写实精绘',
       client: {
+        compare: '底稿对照',
+        exitCompare: '退出对照',
         rotate: '旋转查看',
         loading: '模型加载中…',
         showImg: '查看平面图',
@@ -84,6 +94,8 @@ const T = en
               data-cat={s.category}
               data-full={cdn(s.image)}
               data-full-local={u(s.image)}
+              data-hero={s.model3d?.hero ? cdn(s.model3d.hero) : undefined}
+              data-hero-local={s.model3d?.hero ? u(s.model3d.hero) : undefined}
               data-title={`${sName} · ${gardenLabel}`}
               data-dlbase={dlPrefix}
               data-glb={s.model3d?.glb ? cdn(s.model3d.glb) : undefined}
@@ -116,8 +128,31 @@ const T = en
 
   <dialog class="lightbox" id="lb">
     <img id="lb-img" alt="" />
+    <div class="lb-compare" id="lb-compare" hidden>
+      <img class="lb-cmp-base" id="lb-cmp-base" alt="" draggable="false" />
+      <img class="lb-cmp-top" id="lb-cmp-top" alt="" draggable="false" />
+      <span class="lb-cmp-tag left">{T.cmpLeft}</span>
+      <span class="lb-cmp-tag right">{T.cmpRight}</span>
+      <div class="lb-cmp-line" aria-hidden="true"></div>
+      <div
+        class="lb-cmp-handle"
+        id="lb-cmp-handle"
+        role="slider"
+        tabindex="0"
+        aria-label={T.cmpAria}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 6 3 12 9 18" />
+          <polyline points="15 6 21 12 15 18" />
+        </svg>
+      </div>
+    </div>
     <model-viewer id="lb-3d" min-camera-orbit="auto auto 20m" max-camera-orbit="auto auto 260m" autoplay data-sky={u('images/3d/sky.jpg')} hidden camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" exposure="1"></model-viewer>
     <div class="lb-bar">
+      <button type="button" id="lb-compare-btn" hidden aria-pressed="false">{T.client.compare}</button>
       <button type="button" id="lb-toggle" hidden>{T.client.rotate}</button>
       <a class="lb-dl" id="lb-dl" download>{T.dlLabel}</a>
     </div>
@@ -140,6 +175,11 @@ const T = en
 
     const lb = document.getElementById('lb');
     const img = document.getElementById('lb-img');
+    const cmp = document.getElementById('lb-compare');
+    const cmpBase = document.getElementById('lb-cmp-base');
+    const cmpTop = document.getElementById('lb-cmp-top');
+    const cmpHandle = document.getElementById('lb-cmp-handle');
+    const cmpBtn = document.getElementById('lb-compare-btn');
     const mv = document.getElementById('lb-3d');
     const cap = document.getElementById('lb-cap');
     const meta = document.getElementById('lb-meta');
@@ -148,6 +188,9 @@ const T = en
     const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
     let mvReady = null;
     let mode = 'img';
+    let pos = 50;
+    let dragging = false;
+    let suppressClose = false;
 
     const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
       if (customElements.get('model-viewer')) return resolve();
@@ -159,10 +202,39 @@ const T = en
       document.head.appendChild(el);
     }));
 
+    const setPos = (v) => {
+      pos = Math.max(0, Math.min(100, v));
+      cmp.style.setProperty('--pos', `${pos.toFixed(2)}%`);
+      cmpHandle.setAttribute('aria-valuenow', String(Math.round(pos)));
+      cmp.classList.toggle('hide-left', pos < 14);
+      cmp.classList.toggle('hide-right', pos > 86);
+    };
+
     const showImg = () => {
       mode = 'img';
       img.hidden = false;
+      cmp.hidden = true;
       mv.hidden = true;
+      toggle.textContent = GL.rotate;
+      cmpBtn.textContent = GL.compare;
+      cmpBtn.setAttribute('aria-pressed', 'false');
+    };
+
+    const showCompare = () => {
+      if (!lb.dataset.hero) return;
+      cmpBase.onerror = () => { cmpBase.onerror = null; cmpBase.src = lb.dataset.fullLocal || lb.dataset.full; };
+      cmpBase.src = lb.dataset.full;
+      cmpBase.alt = lb.dataset.title || '';
+      cmpTop.onerror = () => { cmpTop.onerror = null; cmpTop.src = lb.dataset.heroLocal || lb.dataset.hero; };
+      cmpTop.src = lb.dataset.hero;
+      cmpTop.alt = `${lb.dataset.title || ''} (${GL.compare})`;
+      mode = 'compare';
+      img.hidden = true;
+      cmp.hidden = false;
+      mv.hidden = true;
+      setPos(50);
+      cmpBtn.textContent = GL.exitCompare;
+      cmpBtn.setAttribute('aria-pressed', 'true');
       toggle.textContent = GL.rotate;
     };
 
@@ -173,7 +245,7 @@ const T = en
       toggle.textContent = GL.loading;
       try {
         await loadMV();
-        if (!mv.getAttribute('src')) {
+        if (mv.getAttribute('src') !== src && mv.getAttribute('src') !== lb.dataset.glbLocal) {
           mv.setAttribute('src', src);
           mv.addEventListener('error', () => {
             const local = lb.dataset.glbLocal;
@@ -188,8 +260,11 @@ const T = en
         const tgt = lb.dataset.target;
         if (tgt) mv.setAttribute('camera-target', tgt); else mv.removeAttribute('camera-target');
         img.hidden = true;
+        cmp.hidden = true;
         mv.hidden = false;
         mode = '3d';
+        cmpBtn.textContent = GL.compare;
+        cmpBtn.setAttribute('aria-pressed', 'false');
         toggle.textContent = GL.showImg;
       } catch {
         toggle.textContent = GL.failed;
@@ -200,6 +275,11 @@ const T = en
 
     const open = (card) => {
       const d = card.dataset;
+      lb.dataset.full = d.full || '';
+      lb.dataset.fullLocal = d.fullLocal || '';
+      lb.dataset.hero = d.hero || '';
+      lb.dataset.heroLocal = d.heroLocal || '';
+      lb.dataset.title = d.title || '';
       lb.dataset.glb = d.glb || '';
       lb.dataset.glbLocal = d.glbLocal || '';
       lb.dataset.camera = d.camera || '';
@@ -207,23 +287,58 @@ const T = en
       img.onerror = () => { img.onerror = null; img.src = d.fullLocal || d.full; };
       img.src = d.full;
       img.alt = d.title;
+      cmpBase.onerror = null;
+      cmpTop.onerror = null;
+      cmpBase.removeAttribute('src');
+      cmpTop.removeAttribute('src');
       cap.textContent = d.title;
       meta.textContent = [d.model && `${GL.metaModelPrefix}${d.model}`, d.basis].filter(Boolean).join(' · ');
       dl.href = d.full;
       dl.download = `${d.dlbase}.webp`;
       dl.dataset.jpg = `${d.dlbase}.jpg`;
+      cmpBtn.hidden = !d.hero;
       toggle.hidden = !d.glb;
       if (!d.glb) mv.removeAttribute('src');
       showImg();
       lb.showModal();
     };
 
+    const updateFromX = (x) => {
+      const rect = cmp.getBoundingClientRect();
+      if (!rect.width) return;
+      setPos(((x - rect.left) / rect.width) * 100);
+    };
+
+    cmp.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      suppressClose = true;
+      cmp.setPointerCapture(e.pointerId);
+      updateFromX(e.clientX);
+    });
+    cmp.addEventListener('pointermove', (e) => { if (dragging) updateFromX(e.clientX); });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      setTimeout(() => { suppressClose = false; }, 0);
+    };
+    cmp.addEventListener('pointerup', endDrag);
+    cmp.addEventListener('pointercancel', endDrag);
+    cmpHandle.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 10 : 3;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(pos - step); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); setPos(pos + step); }
+      else if (e.key === 'Home') { e.preventDefault(); setPos(0); }
+      else if (e.key === 'End') { e.preventDefault(); setPos(100); }
+    });
+
     cards.forEach((card) => {
       card.addEventListener('click', () => open(card));
       card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); } });
     });
+    cmpBtn.addEventListener('click', () => { mode === 'compare' ? showImg() : showCompare(); });
     toggle.addEventListener('click', () => { mode === '3d' ? showImg() : show3d(); });
-    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
-    lb.addEventListener('close', () => { if (mode === '3d') { img.hidden = false; mv.hidden = true; mode = 'img'; } });
+    lb.addEventListener('click', (e) => { if (e.target === lb && !suppressClose) lb.close(); });
+    lb.addEventListener('close', () => { if (mode !== 'img') showImg(); });
   </script>
 </Base>
