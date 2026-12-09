@@ -307,14 +307,38 @@ dialog.lightbox .cap{color:#e9e1d2;font-family:var(--serif);text-align:center;ma
 dialog.lightbox .meta{color:#9d9485;text-align:center;margin-top:6px;font-size:12px;line-height:1.7;max-width:70ch}
 dialog.lightbox model-viewer{width:min(94vw,1100px);height:min(78vh,720px);background:#e9e3d6;--poster-color:transparent}
 dialog.lightbox model-viewer[hidden]{display:none}
-dialog.lightbox .lb-bar{display:flex;justify-content:center;gap:10px;margin-top:12px}
+dialog.lightbox .lb-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
 dialog.lightbox .lb-bar button,dialog.lightbox .lb-dl{background:rgba(255,255,255,.08);color:#e9e1d2;border:1px solid rgba(233,225,210,.38);
   padding:9px 20px;font-size:12px;letter-spacing:.14em;cursor:pointer;font-family:var(--sans);border-radius:999px;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:inline-flex;align-items:center;text-decoration:none}
 dialog.lightbox .lb-dl:hover{border-color:var(--brass);color:var(--brass)}
 dialog.lightbox .lb-license{color:#9d9485;text-align:center;font-size:11.5px;letter-spacing:.04em;margin:10px 0 0}
 dialog.lightbox .lb-bar button:hover{border-color:var(--brass);color:var(--brass)}
+dialog.lightbox .lb-bar button[aria-pressed="true"]{background:rgba(165,42,32,.72);border-color:rgba(247,242,232,.68);color:#f7f2e8}
+dialog.lightbox .lb-bar button[aria-pressed="true"]:hover{border-color:#f7f2e8;color:#fff}
 dialog.lightbox .lb-bar button[disabled]{opacity:.55;cursor:default}
+
+dialog.lightbox .lb-compare{position:relative;display:block;width:fit-content;margin:0 auto;overflow:hidden;
+  user-select:none;-webkit-user-select:none;touch-action:none;cursor:ew-resize;background:#14120f;--pos:50%}
+dialog.lightbox .lb-compare[hidden]{display:none}
+dialog.lightbox .lb-cmp-base{display:block;max-width:94vw;max-height:82vh;width:auto;height:auto;pointer-events:none}
+dialog.lightbox .lb-cmp-top{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  object-fit:cover;object-position:center;pointer-events:none;clip-path:inset(0 calc(100% - var(--pos, 50%)) 0 0)}
+dialog.lightbox .lb-cmp-line{position:absolute;top:0;bottom:0;left:var(--pos, 50%);width:2px;transform:translateX(-50%);
+  background:rgba(247,242,232,.9);box-shadow:0 0 12px rgba(12,11,9,.55);pointer-events:none;z-index:3}
+dialog.lightbox .lb-cmp-handle{position:absolute;top:50%;left:var(--pos, 50%);transform:translate(-50%,-50%);
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(18,16,13,.62);color:#f2ecdf;border:1.5px solid rgba(247,242,232,.85);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  box-shadow:0 6px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.25);z-index:4;cursor:ew-resize}
+dialog.lightbox .lb-cmp-handle:focus-visible{outline:2px solid var(--paper);outline-offset:3px;box-shadow:0 0 0 5px rgba(165,42,32,.55)}
+dialog.lightbox .lb-cmp-tag{position:absolute;top:12px;z-index:2;font-family:var(--serif);font-size:11px;letter-spacing:.12em;
+  color:#f2ecdf;background:rgba(12,11,9,.54);border:1px solid rgba(255,255,255,.24);padding:4px 11px 3px;
+  border-radius:999px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none;transition:opacity .18s ease}
+dialog.lightbox .lb-cmp-tag.left{left:12px}
+dialog.lightbox .lb-cmp-tag.right{right:12px}
+dialog.lightbox .lb-compare.hide-left .lb-cmp-tag.left,
+dialog.lightbox .lb-compare.hide-right .lb-cmp-tag.right{opacity:0}
 
 /* 3d massing page */
 .d3-item{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);
@@ -410,8 +434,9 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;padding-top:2
 @media (prefers-reduced-transparency:reduce){
   header.site,.filters .wrap{background:rgba(247,242,232,.98)}
   .gh{background:rgba(247,242,232,.9)}
-  .hero .top span,.g .badge-3d{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,11,9,.82)}
-  dialog.lightbox .lb-bar button,.d3-load{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hero .top span,.g .badge-3d{ -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,11,9,.82)}
+  dialog.lightbox .lb-bar button,dialog.lightbox .lb-cmp-handle,dialog.lightbox .lb-cmp-tag,.d3-load{-webkit-backdrop-filter:none;backdrop-filter:none}
+  dialog.lightbox .lb-cmp-handle,dialog.lightbox .lb-cmp-tag{background:rgba(18,16,13,.88)}
   dialog.lightbox::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,11,9,.9)}
 }
 
@@ -444,6 +469,8 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;padding-top:2
   .gallery{grid-template-columns:1fr}
   .filters{position:static;padding:0}
   .filters .wrap{width:auto;margin:0;border-radius:16px;padding:9px 14px;gap:18px 22px}
+  dialog.lightbox .lb-cmp-handle{width:36px;height:36px}
+  dialog.lightbox .lb-cmp-tag{font-size:10px;padding:3px 9px;top:8px}
   .d3-view,.d3-text{grid-column:1/13}
   .d3-text{margin-top:18px}
   .std-grid{grid-template-columns:1fr;gap:28px}
