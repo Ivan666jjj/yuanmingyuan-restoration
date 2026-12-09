@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import scenes from '../../data/scenes.json';
+import modelHotspots from '../../data/modelHotspots.json';
 import { tGarden, tCategory, STANDARD_AUTHORS } from '../../data/i18n.js';
 
 const { lang = 'zh' } = Astro.props;
@@ -50,10 +51,15 @@ const T = en
       dlHero: 'Download hero',
       submitVer: 'Submit your version →',
       empty: 'No 3D entries yet. Use the “submit 3D” template to contribute one.',
+      hsMetaUnit: ' annotations',
       client: {
+        en: true,
         loading: 'Loading model…',
         failed: 'Model failed to load — retry',
         fallbackAlt: '3D model',
+        showHs: 'Annotations',
+        hideHs: 'Hide annotations',
+        closeNote: 'Close annotation',
       },
     }
   : {
@@ -78,10 +84,15 @@ const T = en
       dlHero: '下载主图',
       submitVer: '提交你的版本 →',
       empty: '还没有三维条目。欢迎用「提交三维复原」模板投稿。',
+      hsMetaUnit: ' 处构件标注',
       client: {
+        en: false,
         loading: '模型加载中…',
         failed: '模型加载失败，点此重试',
         fallbackAlt: '三维模型',
+        showHs: '构件标注',
+        hideHs: '隐藏标注',
+        closeNote: '关闭说明',
       },
     };
 ---
@@ -139,15 +150,16 @@ const T = en
         const title = en ? s.en : s.name;
         const subTitle = en ? s.name : s.en;
         const dlPrefix = en ? `Yuanmingyuan-${s.en}` : `圆明园-${s.name}`;
+        const hsList = modelHotspots[s.id];
         return (
           <article class="d3-item">
-            <div class="d3-view" data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? u(s.model3d.glb) : undefined} data-sky={u('images/3d/sky.jpg')} data-camera={s.model3d.camera} data-target={s.model3d.target} data-title={`${title} · ${en ? '3D massing' : '三维底稿'}`}>
+            <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? u(s.model3d.glb) : undefined} data-sky={u('images/3d/sky.jpg')} data-camera={s.model3d.camera} data-target={s.model3d.target} data-title={`${title} · ${en ? '3D massing' : '三维底稿'}`}>
               <img src={s.thumb ? cdn(s.thumb) : u(s.model3d.hero || s.image)} onerror={fb(s.thumb || s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D massing' : '三维底稿'}`} loading="lazy" decoding="async" />
               <button type="button" class="d3-load">{T.loadBtn}</button>
             </div>
             <div class="d3-text">
               <h2>{title}<span>{subTitle}</span></h2>
-              <p class="d3-meta">{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {s.model3d.tool}</p>
+              <p class="d3-meta">{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {s.model3d.tool}{hsList?.length ? ` · ${hsList.length}${T.hsMetaUnit}` : ''}</p>
               <p class="d3-basis">{s.model3d.basis}</p>
               {s.model3d.views?.length ? (
                 <p class="d3-views">
@@ -174,8 +186,11 @@ const T = en
   </section>
 
   <script type="application/json" id="d3-i18n" set:html={JSON.stringify(T.client)}></script>
+  <script type="application/json" id="d3-hotspots" set:html={JSON.stringify(modelHotspots)}></script>
   <script>
+    import { mountModelHotspots } from '../../utils/modelHotspots.js';
     const D3 = JSON.parse(document.getElementById('d3-i18n').textContent);
+    const HOTSPOTS = JSON.parse(document.getElementById('d3-hotspots').textContent);
     const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
     let mvReady = null;
     const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
@@ -196,6 +211,7 @@ const T = en
         try {
           await loadMV();
           const mv = document.createElement('model-viewer');
+          mv.setAttribute('loading', 'eager');
           mv.setAttribute('src', view.dataset.glb);
           mv.addEventListener('error', () => {
             const local = view.dataset.glbLocal;
@@ -218,6 +234,28 @@ const T = en
           mv.setAttribute('exposure', '1');
           mv.setAttribute('ar', '');
           mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
+
+          const list = HOTSPOTS[view.dataset.id];
+          if (list?.length) {
+            const card = document.createElement('div');
+            card.className = 'mhs-card';
+            card.hidden = true;
+            const ctrl = mountModelHotspots(mv, card, list, { en: D3.en, closeLabel: D3.closeNote });
+            const hsBtn = document.createElement('button');
+            hsBtn.type = 'button';
+            hsBtn.className = 'd3-hs-toggle';
+            hsBtn.setAttribute('aria-pressed', 'true');
+            hsBtn.textContent = D3.hideHs;
+            hsBtn.addEventListener('click', () => {
+              const hide = !mv.classList.contains('hide-hotspots');
+              mv.classList.toggle('hide-hotspots', hide);
+              hsBtn.setAttribute('aria-pressed', String(!hide));
+              hsBtn.textContent = hide ? D3.showHs : D3.hideHs;
+              if (hide) ctrl.clearActive();
+            });
+            view.append(card, hsBtn);
+          }
+
           view.prepend(mv);
           view.classList.add('loaded');
           mv.addEventListener('load', () => {
