@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import scenes from '../../data/scenes.json';
+import { tGarden, tCategory } from '../../data/i18n.js';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const asset = (p) => (/^https?:\/\//.test(p) ? p : u(p));
+
+const done = scenes.scenes.filter((s) => s.status === 'done');
+const catKeys = [...new Set(done.map((s) => s.category))];
+const has3d = done.filter((s) => s.model3d).length;
+
+const T = en
+  ? {
+      title: 'Gallery · Yuanmingyuan Restoration',
+      heading: 'Restoration Gallery',
+      lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. Each image cites its reference and model; click for the full image and sources.`,
+      filterAria: 'Filter by category',
+      all: 'All',
+      modelPrefix: 'Model: ',
+      dlLabel: 'Download image',
+      license: 'Images are shared under CC BY-SA 4.0 — please credit the author and “Yuanmingyuan Digital Restoration”.',
+      client: {
+        rotate: 'Rotate 3D',
+        loading: 'Loading model…',
+        showImg: 'Show still image',
+        failed: 'Model failed to load — retry',
+        metaModelPrefix: 'Model ',
+      },
+    }
+  : {
+      title: '复原图册 · 圆明园数字复原计划',
+      heading: '复原图册',
+      lead: `${done.length} 景已完成${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}。每图均标注参照文献与生成模型；点击查看大图与依据。`,
+      filterAria: '按类别筛选',
+      all: '全部',
+      modelPrefix: '生成模型：',
+      dlLabel: '下载此图',
+      license: '图片以 CC BY-SA 4.0 共享 · 转载请署名作者与「圆明园数字复原计划」',
+      client: {
+        rotate: '旋转查看',
+        loading: '模型加载中…',
+        showImg: '查看平面图',
+        failed: '模型加载失败，点此重试',
+        metaModelPrefix: '生成模型 ',
+      },
+    };
+---
+<Base lang={lang} title={T.title}>
+  <div class="page-head">
+    <div class="wrap row">
+      <div>
+        <p class="kicker">GALLERY</p>
+        <h1>{T.heading}</h1>
+      </div>
+      <p>{T.lead}</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="wrap" role="group" aria-label={T.filterAria}>
+      <button class="chip" data-cat="__all__" aria-pressed="true">{T.all}</button>
+      {catKeys.map((c) => <button class="chip" data-cat={c} aria-pressed="false">{tCategory(c, lang)}</button>)}
+    </div>
+  </div>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="gallery" id="grid">
+        {done.map((s) => {
+          const sName = en ? s.en : s.name;
+          const gardenLabel = tGarden(s.garden, lang);
+          const catLabel = tCategory(s.category, lang);
+          const dlPrefix = en ? `${s.en} · ${gardenLabel}` : `圆明园-${s.name}`;
+          return (
+            <figure
+              class="g"
+              data-cat={s.category}
+              data-full={u(s.image)}
+              data-title={`${sName} · ${gardenLabel}`}
+              data-dlbase={dlPrefix}
+              data-glb={s.model3d?.glb ? asset(s.model3d.glb) : undefined}
+              data-camera={s.model3d?.camera}
+              data-target={s.model3d?.target}
+              data-basis={s.model3d?.basis}
+              data-model={s.model}
+              tabindex="0"
+              role="button"
+              aria-label={en ? `View ${s.en}` : `查看${s.name}大图`}
+            >
+              <div class="ph">
+                <img src={u(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" />
+                {s.model3d && <span class="badge-3d">3D</span>}
+              </div>
+              <figcaption>
+                <div><h3>{sName}</h3><div class="meta">{gardenLabel} · {catLabel}</div></div>
+                <div class="side">
+                  <div class="ref">{s.ref}</div>
+                  <div class="model">{T.modelPrefix}{s.model}</div>
+                </div>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lb">
+    <img id="lb-img" alt="" />
+    <model-viewer id="lb-3d" min-camera-orbit="auto auto 20m" max-camera-orbit="auto auto 260m" autoplay data-sky={u('images/3d/sky.jpg')} hidden camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" exposure="1"></model-viewer>
+    <div class="lb-bar">
+      <button type="button" id="lb-toggle" hidden>{T.client.rotate}</button>
+      <a class="lb-dl" id="lb-dl" download>{T.dlLabel}</a>
+    </div>
+    <p class="lb-license">{T.license}</p>
+    <div class="cap" id="lb-cap"></div>
+    <div class="meta" id="lb-meta"></div>
+  </dialog>
+
+  <script type="application/json" id="gallery-i18n" set:html={JSON.stringify(T.client)}></script>
+  <script>
+    const GL = JSON.parse(document.getElementById('gallery-i18n').textContent);
+    const chips = document.querySelectorAll('.chip');
+    const cards = [...document.querySelectorAll('.g')];
+    chips.forEach((ch) => ch.addEventListener('click', () => {
+      chips.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      ch.setAttribute('aria-pressed', 'true');
+      const c = ch.dataset.cat;
+      cards.forEach((card) => { card.style.display = c === '__all__' || card.dataset.cat === c ? '' : 'none'; });
+    }));
+
+    const lb = document.getElementById('lb');
+    const img = document.getElementById('lb-img');
+    const mv = document.getElementById('lb-3d');
+    const cap = document.getElementById('lb-cap');
+    const meta = document.getElementById('lb-meta');
+    const toggle = document.getElementById('lb-toggle');
+    const dl = document.getElementById('lb-dl');
+    const MV_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    let mvReady = null;
+    let mode = 'img';
+
+    const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
+      if (customElements.get('model-viewer')) return resolve();
+      const el = document.createElement('script');
+      el.type = 'module';
+      el.src = MV_CDN;
+      el.onload = resolve;
+      el.onerror = () => { mvReady = null; reject(new Error('cdn')); };
+      document.head.appendChild(el);
+    }));
+
+    const showImg = () => {
+      mode = 'img';
+      img.hidden = false;
+      mv.hidden = true;
+      toggle.textContent = GL.rotate;
+    };
+
+    const show3d = async () => {
+      const src = lb.dataset.glb;
+      if (!src) return;
+      toggle.disabled = true;
+      toggle.textContent = GL.loading;
+      try {
+        await loadMV();
+        if (!mv.getAttribute('src')) mv.setAttribute('src', src);
+        if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
+        mv.setAttribute('environment-image', 'neutral');
+        mv.setAttribute('shadow-softness', '0.9');
+        mv.setAttribute('field-of-view', '30deg');
+        mv.setAttribute('camera-orbit', lb.dataset.camera || '195deg 62deg auto');
+        const tgt = lb.dataset.target;
+        if (tgt) mv.setAttribute('camera-target', tgt); else mv.removeAttribute('camera-target');
+        img.hidden = true;
+        mv.hidden = false;
+        mode = '3d';
+        toggle.textContent = GL.showImg;
+      } catch {
+        toggle.textContent = GL.failed;
+      } finally {
+        toggle.disabled = false;
+      }
+    };
+
+    const open = (card) => {
+      const d = card.dataset;
+      lb.dataset.glb = d.glb || '';
+      lb.dataset.camera = d.camera || '';
+      lb.dataset.target = d.target || '';
+      img.src = d.full;
+      img.alt = d.title;
+      cap.textContent = d.title;
+      meta.textContent = [d.model && `${GL.metaModelPrefix}${d.model}`, d.basis].filter(Boolean).join(' · ');
+      dl.href = d.full;
+      dl.download = `${d.dlbase}.webp`;
+      dl.dataset.jpg = `${d.dlbase}.jpg`;
+      toggle.hidden = !d.glb;
+      if (!d.glb) mv.removeAttribute('src');
+      showImg();
+      lb.showModal();
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => open(card));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); } });
+    });
+    toggle.addEventListener('click', () => { mode === '3d' ? showImg() : show3d(); });
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', () => { if (mode === '3d') { img.hidden = false; mv.hidden = true; mode = 'img'; } });
+  </script>
+</Base>

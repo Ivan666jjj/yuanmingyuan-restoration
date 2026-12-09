@@ -1,0 +1,257 @@
+---
+import Base from '../../layouts/Base.astro';
+import scenes from '../../data/scenes.json';
+import contributors from '../../data/contributors.json';
+import claimsData from '../../data/claims.json';
+import { tGarden } from '../../data/i18n.js';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const claims = claimsData.claims || {};
+const open = scenes.scenes.filter((s) => s.status === 'open');
+const claimed = open.filter((s) => claims[s.id]);
+const available = open.filter((s) => !claims[s.id]);
+const claimedRows = claimed.map((s) => ({ scene: s, claim: claims[s.id][0] }));
+const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+
+const T = en
+  ? {
+      title: 'Contribute · Yuanmingyuan Restoration',
+      heading: 'Contribute',
+      lead: 'No coding required. Any AI image tool will do: submit one image, one prompt, one source, and a scene returns to the map. Old photographs or on-site shots of the ruins are just as welcome — a photo is evidence in its own right.',
+      tocAria: 'Contents',
+      toc: [
+        ['how', 'How'],
+        ['spec', 'Checklist'],
+        ['three-d', '3D'],
+        ['photo', 'Photos'],
+        ['list', 'To claim'],
+        ['claimed', 'In progress'],
+        ['wall', 'Contributors'],
+      ],
+      how: 'How',
+      spec: 'Checklist',
+      threeD: 'Three-dimensional restorations',
+      threeDLead: 'Blender, SketchUp or scripted modelling — all welcome. 3D ranks equal to images: ',
+      threeDBold: 'renders alone count',
+      threeDTail: '; add a glb and the scene becomes rotatable in the gallery and viewable in AR on a phone.',
+      threeDLink: 'Submit 3D →',
+      threeDSpecPre: 'Spec in ',
+      photoHeading: 'Photos & imagery',
+      photoLeadPre: 'Modelling is optional. ',
+      photoBold: 'Historical photographs, current shots of the ruins, and digitized archival images',
+      photoLeadPost: ' matter just as much: they calibrate form, ornament and scale, moving a restoration one step from “inferred” toward “documented”. A single 1870s photograph can outdo ten paragraphs of description.',
+      photoLink: 'Submit photos →',
+      photoLinkNote: "Accepted photos are cited in the scene's evidence",
+      listHeading: `Scenes to claim (${available.length})`,
+      claimBtn: 'Claim',
+      claimedHeading: `In progress (${claimed.length})`,
+      claimedStatus: 'in progress',
+      claimedLink: 'View issue',
+      wallHeading: 'Contributors',
+      wallLead: 'Everyone whose submission is accepted stays here. Restore a piece, sign a piece.',
+      scenesUnit: 'scenes',
+      profileLink: 'Profile',
+      placeholderName: 'Your name here',
+      placeholderSub: 'The next piece might be yours',
+      joinLink: 'Join',
+    }
+  : {
+      title: '参与共建 · 圆明园数字复原计划',
+      heading: '参与共建',
+      lead: '不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。手上有老照片或遗址实拍也一样欢迎——照片本身就能成为复原的考据依据。',
+      tocAria: '本页目录',
+      toc: [
+        ['how', '怎么参与'],
+        ['spec', '提交清单'],
+        ['three-d', '三维复原'],
+        ['photo', '照片与影像'],
+        ['list', '待认领'],
+        ['claimed', '认领中'],
+        ['wall', '贡献者'],
+      ],
+      how: '怎么参与',
+      spec: '提交清单',
+      threeD: '三维复原',
+      threeDLead: '会 Blender、SketchUp 或写程序化建模脚本，都欢迎。三维与二维同等收录：',
+      threeDBold: '只交渲染图也算完成',
+      threeDTail: '；多交一份 glb，就能在图册里直接旋转、在手机上 AR 摆到桌面。',
+      threeDLink: '提交三维复原 →',
+      threeDSpecPre: '字段规范见 ',
+      photoHeading: '照片与影像',
+      photoLeadPre: '不会建模也完全没关系。',
+      photoBold: '历史照片、遗址现状实拍、馆藏档案翻拍',
+      photoLeadPost: '都是同等重要的贡献：它们能校准形制、纹样和尺度，让复原从“推断”多走一步到“有据”。一张 1870 年代的老照片，可能胜过十段文字描述。',
+      photoLink: '提交照片与影像 →',
+      photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
+      listHeading: `待认领景点（${available.length}）`,
+      claimBtn: '认领',
+      claimedHeading: `认领中（${claimed.length}）`,
+      claimedStatus: '认领中',
+      claimedLink: '查看进度',
+      wallHeading: '贡献者墙',
+      wallLead: '每一位提交并被收录的人都会留在这里。复原一块，署名一块。',
+      scenesUnit: '景',
+      profileLink: '主页',
+      placeholderName: '虚位以待',
+      placeholderSub: '下一块拼图，可能是你补的',
+      joinLink: '加入',
+    };
+---
+<Base lang={lang} title={T.title}>
+  <div class="page-head">
+    <div class="wrap row">
+      <div><p class="kicker">OPEN CALL</p><h1>{T.heading}</h1></div>
+      <p>{T.lead}</p>
+    </div>
+  </div>
+
+  <div class="wrap article">
+    <nav class="toc" aria-label={T.tocAria}>
+      {T.toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+    <div class="prose">
+      <h2 id="how">{T.how}</h2>
+      {en ? (
+        <ol>
+          <li><b>Claim</b>: open a <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">claim issue</a>, or click a hollow dot on the map.</li>
+          <li><b>Research</b>: find references (copperplates, album, old photos, Lei drawings) per the scene's listed basis.</li>
+          <li><b>Make</b>: write parameter-rich prompts, generate with references, self-check the physics list.</li>
+          <li><b>Submit</b>: attach image + metadata to the issue; Git users open a PR, others we merge for you.</li>
+        </ol>
+      ) : (
+        <ol>
+          <li><b>认领</b>：开一个 <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">认领 Issue</a>，或从地图上点一个空心圆点。</li>
+          <li><b>考据</b>：按该景点的“可用依据”找参考图（铜版画、彩绘本、老照片、样式雷图档）。</li>
+          <li><b>制作</b>：写清形制参数的提示词，用参考图生成，按物理清单自查。</li>
+          <li><b>提交</b>：在 Issue 附成图与元数据；会 Git 的直接提 PR，不会的我们帮你合入。</li>
+        </ol>
+      )}
+
+      <h2 id="spec">{T.spec}</h2>
+      {en ? (
+        <>
+          <ul>
+            <li>Image: 2940×1912 PNG or WebP ≥1600px.</li>
+            <li>Reference source: link or holding info, public domain or licensed.</li>
+            <li>Full prompt + model name/version.</li>
+            <li>One line: what is sourced, what is inferred.</li>
+            <li>Credit: your name/ID for the contributor wall.</li>
+          </ul>
+          <div class="note">Rules: no fabricated “sources”; never present AI images as photographs or surveys; references must be traceable; images shared under CC BY-SA 4.0.</div>
+        </>
+      ) : (
+        <>
+          <ul>
+            <li>成图：2940×1912 PNG，或长边 ≥1600 的 WebP。</li>
+            <li>参考图出处：链接或馆藏信息，须为公有领域或获授权。</li>
+            <li>完整提示词与模型名/版本。</li>
+            <li>一句话说明：哪些细节有据，哪些是推断。</li>
+            <li>署名：你的名字或 ID，用于贡献者墙。</li>
+          </ul>
+          <div class="note">规则：不得虚构“史料”；不得把 AI 图宣称为照片或测绘；参考图必须可溯源；复原图统一以 CC BY-SA 4.0 共享。</div>
+        </>
+      )}
+
+      <h2 id="three-d">{T.threeD}</h2>
+      <p>{T.threeDLead}<b>{T.threeDBold}</b>{T.threeDTail}</p>
+      {en ? (
+        <>
+          <ul>
+            <li>One hero render plus front, side and oblique views, WebP ≥1600px.</li>
+            <li>Optional glb, ≤7MB recommended (10MB hard limit); metres, origin at terrace centre, Y-up. Trim geometry first — Draco shifts decoding to an overseas CDN.</li>
+            <li><b>Model the setting</b>: courtyard paving, walls, gates, water, rocks, trees and neighbouring structures belong in both the model and the final image — avoid a lone “floating” building.</li>
+            <li><b>Keep image and model consistent</b>: paint the gallery image over a render of the same angle, so form, proportions and colours match the model.</li>
+            <li><b>Layer the evidence</b>: state item by item which dimensions and setting elements come from drawings or the ruins, and which are estimated or inferred.</li>
+            <li>Procedural or public-domain textures only; no unverified scans or images from the web.</li>
+          </ul>
+          <div class="note">3D is checkable geometry, not a survey. It stands only if the column grid, bays and dimensions trace back to the drawings; materials and painted decoration remain inference and must be labelled.</div>
+        </>
+      ) : (
+        <>
+          <ul>
+            <li>主图 1 张，加正立面、侧面、斜俯视三视图，长边 ≥1600 的 WebP。</li>
+            <li>glb 可选，建议 ≤7MB（硬上限 10MB）；单位米，原点在台基中心，导出 Y-up。先靠精简几何控体积，Draco 压缩会让境外解码器成为加载瓶颈。</li>
+            <li><b>完整环境入模</b>：把庭院铺地、院墙、门、水体、树石与邻近建筑一并做进模型和成图，不要只交一栋“悬空”的单体。</li>
+            <li><b>图模一致</b>：图册主图尽量以同视角的三维渲染为底稿精绘，形制、比例、配色与模型对得上。</li>
+            <li><b>依据分层</b>：逐项写明哪些尺寸与环境要素来自图档或遗址，哪些是估算或推断。</li>
+            <li>贴图须自制或公有领域，不使用来源不明的扫描图与网络贴图。</li>
+          </ul>
+          <div class="note">三维是“可检验的几何”，不是测绘成果。柱网、开间、尺度能对回图档才算立住；材质与彩画仍属推断，须一并标注。</div>
+        </>
+      )}
+      <p class="small"><a href={`${repo}/issues/new?template=submit-3d.yml`} target="_blank" rel="noopener">{T.threeDLink}</a>　{T.threeDSpecPre}<a href={`${repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener">CONTRIBUTING</a></p>
+
+      <h2 id="photo">{T.photoHeading}</h2>
+      <p>{T.photoLeadPre}<b>{T.photoBold}</b>{T.photoLeadPost}</p>
+      {en ? (
+        <>
+          <ul>
+            <li>Historical photos: early photographers such as Ohlmer and Lemaire — note photographer, date and vantage point.</li>
+            <li>Current ruins: your own photos of surviving structures — where and when.</li>
+            <li>Archival scans: link the digital copy if it exists; send the original when redistribution is allowed.</li>
+            <li>For each photo, add one line on what it shows, and which scenes or details it informs.</li>
+          </ul>
+          <div class="note">Photos keep their rights: your own shots under CC BY-SA 4.0; borrowed ones credited; non-redistributable material linked only. State the rights status on submission — never pass off AI images as photographs.</div>
+        </>
+      ) : (
+        <>
+          <ul>
+            <li>历史照片：奥尔末、谢满禄等早期摄影，注明拍摄者、年代与机位。</li>
+            <li>遗址现状实拍：你亲手拍的遗迹遗构，写清位置与拍摄时间。</li>
+            <li>馆藏翻拍：已有高清数字件的，给出处链接即可；能再分发的，欢迎原件。</li>
+            <li>每张照片请附一句“能看清什么”，以及它能为哪些景点或细节提供依据。</li>
+          </ul>
+          <div class="note">照片不吞版权：本人拍摄的以 CC BY-SA 4.0 共享；借用的注明出处，不可再分发的只引用链接。提交即说明权利状态，不允许把 AI 图当作照片。</div>
+        </>
+      )}
+      <p class="small"><a href={`${repo}/issues/new?template=submit-photo.yml`} target="_blank" rel="noopener">{T.photoLink}</a>　{T.photoLinkNote}</p>
+
+      <h2 id="list">{T.listHeading}</h2>
+      <div class="claim-list">
+        {available.map((s, i) => (
+          <div class="row">
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{en ? s.en : s.name}</h3>
+            <span class="r">{tGarden(s.garden, lang)} · {s.ref}</span>
+            <a href={`${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent(en ? 'Claim: ' + s.en : '认领：' + s.name)}`} target="_blank" rel="noopener">{T.claimBtn}</a>
+          </div>
+        ))}
+      </div>
+      {claimed.length > 0 && (
+        <>
+          <h3 id="claimed">{T.claimedHeading}</h3>
+          <div class="claim-list">
+            {claimedRows.map(({ scene: s, claim: c }, i) => (
+              <div class="row">
+                <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{en ? s.en : s.name}</h3>
+                <span class="r">{tGarden(s.garden, lang)} · @{c.user} · {T.claimedStatus}</span>
+                <a href={c.url} target="_blank" rel="noopener">{T.claimedLink}</a>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      <h2 id="wall">{T.wallHeading}</h2>
+      <p class="small">{T.wallLead}</p>
+      <div class="claim-list" style="border-top:1px solid var(--ink)">
+        {contributors.map((c, i) => (
+          <div class="row">
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.name}</h3>
+            <span class="r">{c.scenes} {T.scenesUnit} · {c.role}</span>
+            <a href={c.url} target="_blank" rel="noopener">{T.profileLink}</a>
+          </div>
+        ))}
+        <div class="row">
+          <span class="idx">＋</span>
+          <h3 style="color:var(--muted)">{T.placeholderName}</h3>
+          <span class="r">{T.placeholderSub}</span>
+          <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">{T.joinLink}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -2,6 +2,7 @@
 import scenes from '../data/scenes.json';
 import claimsData from '../data/claims.json';
 import sandboxHotspots from '../data/sandboxHotspots.json';
+import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const { lang = 'zh' } = Astro.props;
@@ -131,7 +132,7 @@ const L = en ? {
 <script type="application/json" id="scene-data" set:html={JSON.stringify(scenes.scenes)}></script>
 <script type="application/json" id="claim-data" set:html={JSON.stringify(claims)}></script>
 <script type="application/json" id="hotspot-data" set:html={JSON.stringify(sandboxHotspots)}></script>
-<script type="application/json" id="map-i18n" set:html={JSON.stringify(L)}></script>
+<script type="application/json" id="map-i18n" set:html={JSON.stringify({ ...L, gardens: GARDEN_EN, categories: CATEGORY_EN })}></script>
 <script>
   const root = document.querySelector('.mapwrap');
   const BASE = root.getAttribute('data-base') || '/';
@@ -146,16 +147,18 @@ const L = en ? {
   const doneCount = scenes.filter((s) => s.status === 'done').length;
   const pct = Math.round((doneCount / scenes.length) * 100);
   const name = (s) => EN ? s.en : s.name;
+  const gardenName = (g) => EN ? (L.gardens?.[g] || g) : g;
+  const catName = (c) => EN ? (L.categories?.[c] || c) : c;
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function render(s) {
     const claim = (claimMap[s.id] || [])[0];
     panel.innerHTML = `
-      <div class="progress"><span>${esc(s.garden)}</span><span>${doneCount}/${scenes.length} · ${pct}%</span></div>
+      <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${scenes.length} · ${pct}%</span></div>
       <div class="bar" style="margin:12px 0 18px"><i style="width:${pct}%"></i></div>
       ${s.status === 'done' ? `<img src="${asset(s.thumb)}" alt="${esc(name(s))}" loading="lazy" />` : ''}
       <h3>${esc(name(s))}</h3>
-      <div class="sub">${esc(s.category)}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}</div>
+      <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}</div>
       <div class="kv"><b>${L.basis}</b>　${esc(s.ref)}</div>
       ${s.status === 'done' ? `
         <div class="kv"><b>${L.model}</b>　${esc(s.model)} · 2940×1912</div>
@@ -318,7 +321,7 @@ const L = en ? {
         btn.dataset.position = `${hs.pos[0]}m ${hs.pos[1]}m ${hs.pos[2]}m`;
         btn.dataset.normal = `${hs.norm[0]}m ${hs.norm[1]}m ${hs.norm[2]}m`;
         btn.setAttribute('aria-pressed', 'false');
-        btn.setAttribute('aria-label', `${name(s)} · ${s.garden} · ${statusText(s, isClaimed)}`);
+        btn.setAttribute('aria-label', `${name(s)} · ${gardenName(s.garden)} · ${statusText(s, isClaimed)}`);
         btn.innerHTML = `<span class="dot"></span><span class="lbl">${esc(name(s))}</span>`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
