@@ -192,13 +192,16 @@ const L = en ? {
     `;
   }
 
-  const activate = (el, s) => {
+  const activate = (el, s, opts = {}) => {
     document.querySelectorAll('.hs.active,.mk.active,.hs3d.active').forEach((x) => {
       x.classList.remove('active');
       if (x.classList.contains('hs3d')) x.setAttribute('aria-pressed', 'false');
     });
     el.classList.add('active');
     if (el.classList.contains('hs3d')) el.setAttribute('aria-pressed', 'true');
+    if (!opts.skipHash && s?.id) {
+      history.replaceState(null, '', '#' + encodeURIComponent(s.id));
+    }
     render(s);
   };
   document.querySelectorAll('.mk').forEach((el) => {
@@ -221,6 +224,19 @@ const L = en ? {
   vts.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
   if (location.hash === '#plan') setView('plan');
   if (location.hash === '#sandbox' || location.hash === '#3dmap') setView('sandbox');
+
+  const activateFromHash = (scroll = false) => {
+    let hid = '';
+    try { hid = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if (!hid || !byId[hid]) return;
+    const mk = document.querySelector(`.mk[data-id="${CSS.escape(hid)}"]`);
+    if (mk) {
+      activate(mk, byId[hid], { skipHash: true });
+      if (scroll) document.getElementById('map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+  activateFromHash(true);
+  addEventListener('hashchange', () => activateFromHash(true));
 
   document.querySelectorAll('.hs').forEach((el) => {
     el.addEventListener('click', () => activate(el, byId[el.dataset.id]));
