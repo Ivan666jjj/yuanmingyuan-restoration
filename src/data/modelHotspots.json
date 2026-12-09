@@ -330,5 +330,175 @@
       "note": "九孔桥东堤高台矗立绿琉璃瓦黄剪边四方重檐攒尖亭，登临可西望长桥卧波与北岸风荷殿宇全景。",
       "noteEn": "Green-glazed double-eave square pyramidal pavilion on the east embankment commanding panoramic views across the nine-arch bridge and lotus bay."
     }
+  ],
+  "sheweicheng": [
+    {
+      "pos": [0.0, 9.06, 28.05],
+      "norm": [0, 0.2, 1],
+      "label": "南城楼与雍正御书「城衛舍」匾",
+      "labelEn": "South Gatehouse & Yongzheng “Sheweicheng” plaque",
+      "note": "据 1882 年谢满禄绝版老照片与 2019 年考古实测，南门墩台宽 15.4m、进深 12.6m，城楼门额悬雍正御笔右起「城衛舍」匾。",
+      "noteEn": "Reconstructed from the 1882 Théophile Piry photograph and 2019 excavation (15.4 m × 12.6 m bastion), crowned by Yongzheng's right-to-left gatehouse plaque."
+    },
+    {
+      "pos": [0.0, 9.8, 36.8],
+      "norm": [0, 0.25, 0.95],
+      "label": "南门外四柱三楼大牌楼与夹杆石",
+      "labelEn": "South ceremonial Pailou archway & clamp stones",
+      "note": "依 1882 年实景照片复原南门外御路四柱三楼木牌楼与高大汉白玉夹杆石，南接跨护城河白石拱桥。",
+      "noteEn": "Four-pillar, three-roof timber ceremonial archway anchored by white-marble clamp stones north of the moat bridge, matching the 1882 photograph."
+    },
+    {
+      "pos": [0.0, 16.5, -9.5],
+      "norm": [0, 0.85, 0.5],
+      "label": "城内核心主殿「仁慈殿」明黄重檐顶",
+      "labelEn": "Renci Hall (imperial yellow double-eave roof)",
+      "note": "城内中轴第二进核心佛殿，前承五间「寿国寿民殿」，坐于汉白玉台基之上，覆明黄琉璃瓦重檐大顶，彰显皇家佛城礼制。",
+      "noteEn": "Second axial sanctuary behind Shouguo Shoumin Hall, capped with an imperial yellow double-eave glazed roof on a white-marble terrace."
+    },
+    {
+      "pos": [-26.0, 5.8, 28.0],
+      "norm": [-0.25, 0.75, 0.6],
+      "label": "青灰城砖城垣与女墙垛口",
+      "labelEn": "Grey-brick fortified city walls & battlements",
+      "note": "圆明园内唯一独立城池式佛城，四面砌青灰大城砖城垣与女墙垛口，城外环以护城河，城内东西留登城马道。",
+      "noteEn": "Yuanmingyuan's only walled Buddhist citadel, enclosed by crenelated grey-brick ramparts, an outer moat, and interior horse ramps."
+    }
+  ],
+  "xieqiqu": [
+    {
+      "pos": [0.0, 16.5, 0.0],
+      "norm": [0, 1, 0],
+      "label": "中西合璧红瓦蓝脊重檐大顶与鸱吻",
+      "labelEn": "Sino-European glazed roof with chiwen finials",
+      "note": "谐奇趣为长春园西洋楼最早建成的水法宫殿，顶层收进五开间，覆传统中式举折琉璃瓦顶配蓝脊与两端兽吻，呈典型中西合璧风貌。",
+      "noteEn": "First European-style water-works palace in Changchun Yuan, crowned with a curved Chinese glazed roof, blue ridge, and terminal chiwen finials."
+    },
+    {
+      "pos": [0.0, 7.8, 8.3],
+      "norm": [0, 0.2, 1],
+      "label": "巴洛克三层券柱南立面",
+      "labelEn": "Three-storey Baroque arcaded south facade",
+      "note": "依《西洋楼二十景》铜版画，南立面设七开间三层石雕立面，配巴洛克柱式、拱券门窗与汉白玉台基踏步。",
+      "noteEn": "Seven-bay Baroque masonry elevation with classical pilasters, arched openings, and white-marble front steps after the 1786 copperplate."
+    },
+    {
+      "pos": [0.0, 3.3, 24.0],
+      "norm": [0, 0.5, 0.85],
+      "label": "海棠形喷水池与铜鱼铜禽喷泉",
+      "labelEn": "Begonia-shaped fountain with bronze fish & birds",
+      "note": "楼南直径约 20m 大喷水池中央立铜翻尾大鱼向上喷水，池沿环列十二铜禽朝向池心喷泉（模型含循环喷水示意）。",
+      "noteEn": "Twenty-meter south fountain basin centered on a spouting bronze fish encircled by twelve water-jetting bronze waterfowl."
+    },
+    {
+      "pos": [20.1, 5.5, 23.3],
+      "norm": [0.4, 0.65, 0.65],
+      "label": "弧形游廊与东翼八角音乐亭",
+      "labelEn": "Curved arcade & east octagonal music pavilion",
+      "note": "主楼两翼伸出对称弧形柱廊怀抱南喷水池，端头各接八角音乐亭，为乾隆朝宫廷演奏中西乐器之所。",
+      "noteEn": "Symmetrical curved colonnades embracing the fountain basin and terminating in octagonal pavilions where court musicians performed."
+    }
+  ],
+  "haiyantang": [
+    {
+      "pos": [-7.2, 7.6, 0.0],
+      "norm": [-1, 0.2, 0],
+      "label": "西立面巴洛克雕花券门与叠落台阶",
+      "labelEn": "West Baroque carved portal & twin staircases",
+      "note": "海晏堂西面主入口设双柱巴洛克雕花门套、弧形山花与石狮，前接汉白玉卷草浮雕栏板及八字形大台阶。",
+      "noteEn": "Monumental west Baroque portal framed by paired columns, scrolled pediment, lions, and carved marble balustrades descending to the forecourt."
+    },
+    {
+      "pos": [0.0, 15.2, 0.0],
+      "norm": [0, 1, 0],
+      "label": "孔雀绿琉璃重檐顶与大型蓄水楼",
+      "labelEn": "Peacock-green double-eave roof & reservoir hall",
+      "note": "海晏堂是西洋楼体量最大的建筑，中式孔雀绿琉璃重檐大顶之下实为大型高架蓄水池，借重力水压驱动全区水法喷泉。",
+      "noteEn": "Largest palace in the Western Mansions; beneath its peacock-green Chinese glazed roof sat a vast elevated cistern powering the fountains."
+    },
+    {
+      "pos": [-14.4, 2.6, -10.2],
+      "norm": [-0.45, 0.5, -0.75],
+      "label": "十二生肖兽首人身报时铜像",
+      "labelEn": "Twelve Zodiac bronze water-clock statues",
+      "note": "水池南北两侧八字排布十二尊兽首人身坐姿铜像，按十二时辰轮流口喷水柱报时，正午时分十二生肖齐喷，蔚为奇观。",
+      "noteEn": "Twelve seated bronze zodiac figures arranged in a chevron flanking the basin, jetting water in turn each two-hour period and all together at noon."
+    },
+    {
+      "pos": [-19.3, 2.5, 0.0],
+      "norm": [-0.3, 0.9, 0.2],
+      "label": "三弯弧形水池与池心喷水石蟾",
+      "labelEn": "Curved fountain basin & central stone toad",
+      "note": "前缘三弯弧形石池中央置石蟾驮蛤蜊主喷泉，池角立喷水石狮，承接两侧十二生肖水线交汇。",
+      "noteEn": "Three-lobed stone pool centered on a toad-and-clam fountain with spouting corner lions receiving the zodiac water jets."
+    }
+  ],
+  "huayuanmen": [
+    {
+      "pos": [0.0, 4.75, 0.15],
+      "norm": [0, 0.4, 0.9],
+      "label": "巴洛克卷涡山花与顶饰浮雕",
+      "labelEn": "Baroque scrolled pediment & attic reliefs",
+      "note": "据 1786 年《西洋楼二十景》第四图「花园门北面」按同比例尺量测重建，门顶总高约 5.25m，饰对称巴洛克卷涡与花环牌饰。",
+      "noteEn": "Scaled from Plate 4 of the 1786 Western Mansions engravings (~5.25 m tall), topped with symmetrical Baroque volutes and garlanded cartouches."
+    },
+    {
+      "pos": [0.0, 2.61, 0.08],
+      "norm": [0, 0.15, 1],
+      "label": "圆券门额放射状扇形格栅",
+      "labelEn": "Semicircular fanlight relief over arched portal",
+      "note": "券门上部呈半圆放射状扇形格栅纹样，两侧配爱奥尼式倚柱与石雕券脸，为黄花阵（万花阵）迷宫北侧正入口。",
+      "noteEn": "Radial fanlight motif crowning the arched north entrance to the Huanghuazhen (Ten-Thousand-Flower) hedge maze."
+    },
+    {
+      "pos": [0.42, 1.35, 0.08],
+      "norm": [0, 0.1, 1],
+      "label": "双扇浮雕铜色门扉",
+      "labelEn": "Paired bronze-relief gate leaves",
+      "note": "双扇门扉分格镶嵌巴洛克几何与缠枝浮雕面板，门框两侧以汉白玉厚实门柱及石狮基座收束。",
+      "noteEn": "Double gate leaves paneled with classical geometric and foliate reliefs framed by white-marble jambs."
+    },
+    {
+      "pos": [-5.05, 1.45, 0.35],
+      "norm": [0, 0.25, 0.95],
+      "label": "迷宫粉红灰墙与汉白玉牌饰",
+      "labelEn": "Pink-plaster maze walls & marble plaques",
+      "note": "门体两侧延伸粉红灰抹面矮墙并等距镶嵌汉白玉雕花牌饰，北侧铺扇形石板与卵石园路衔接西洋楼景区通道。",
+      "noteEn": "Flanking pink-plaster enclosure walls inset with rhythmic marble plaques, fronted by fan-patterned stone and pebble paving."
+    }
+  ],
+  "xianfashan": [
+    {
+      "pos": [0.0, 17.8, 0.0],
+      "norm": [0, 0.9, 0.4],
+      "label": "山顶西式汉白玉八方亭",
+      "labelEn": "Summit octagonal white-marble Baroque pavilion",
+      "note": "人工土丘之巅（标高约 8.4m）建四面开圆券门的西式汉白玉八方亭，顶高约 20.4m，为登高俯瞰西洋楼与东向线法画之观景点。",
+      "noteEn": "Western-style octagonal marble pavilion with four arched portals crowning the ~8.4 m hill (peak ~20.4 m), overlooking the perspective murals to the east."
+    },
+    {
+      "pos": [0.0, 5.2, 16.5],
+      "norm": [0, 0.7, 0.7],
+      "label": "三折盘旋「转马台」盘山马道",
+      "labelEn": "Three-turn spiral horse ramp (“Zhuanmatai”)",
+      "note": "圆丘外围修筑 540° 连续盘旋而上的驰马坡道，两侧护以黄绿琉璃砖矮墙，清代俗称「转马台」，遗址土丘至今犹存。",
+      "noteEn": "Continuous 540-degree spiral equestrian ramp bordered by yellow-and-green glazed dwarf walls; the earthen mound survives on site today."
+    },
+    {
+      "pos": [-33.5, 9.6, 0.0],
+      "norm": [-0.85, 0.45, 0.25],
+      "label": "线法山西门（西洋四柱三间牌楼门）",
+      "labelEn": "West Baroque Gate (4-pillar, 3-bay archway)",
+      "note": "据 1786 年铜版画第十七图「线法山门正面」，西门为中圆券、侧方券四柱三间西洋石牌楼，顶饰西式石瓶与卷涡。",
+      "noteEn": "Based on Plate 17 of the 1786 engravings: four-pillar European stone archway with central round arch, flanking square portals, and finial urns."
+    },
+    {
+      "pos": [33.5, 10.2, 0.0],
+      "norm": [0.85, 0.45, 0.25],
+      "label": "线法山东门（三券巴洛克「螺蛳牌楼」）",
+      "labelEn": "East Baroque Triumphal Gate (“Conch Archway”)",
+      "note": "据铜版画第十九图「线法山东门」，东门呈凯旋门式三券结构，券额密饰西洋贝壳、卷涡、军鼓旗帜与花瓶浮雕，俗称「螺蛳牌楼」。",
+      "noteEn": "After Plate 19: triple-arched triumphal Baroque gate richly carved with conch shells, volutes, martial trophies, and urns."
+    }
   ]
 }
