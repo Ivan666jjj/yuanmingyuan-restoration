@@ -3,6 +3,7 @@
 // 调试：DRY_RUN=1 SCENES_PATH=/tmp/scenes.json CLAIMS_PATH=/tmp/claims.json node ...
 
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,14 +11,27 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = process.env.GITHUB_REPOSITORY || 'Ivan666jjj/yuanmingyuan-restoration';
 const ISSUE = Number(process.env.ISSUE_NUMBER || 67);
 
-const scenesPath = process.env.SCENES_PATH || path.join(ROOT, 'src/data/scenes.json');
-const claimsPath = process.env.CLAIMS_PATH || path.join(ROOT, 'src/data/claims.json');
+if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(REPO)) {
+  throw new Error('invalid GITHUB_REPOSITORY');
+}
+if (!Number.isInteger(ISSUE) || ISSUE <= 0) {
+  throw new Error('invalid ISSUE_NUMBER');
+}
 
-const data = JSON.parse(await fs.readFile(scenesPath, 'utf8'));
+const READ_ROOTS = [ROOT, os.tmpdir()].map((p) => path.resolve(p));
+
+async function readJson(value, fallback) {
+  const real = await fs.realpath(path.resolve(value || fallback));
+  const allowed = READ_ROOTS.some((root) => real === root || real.startsWith(root + path.sep));
+  if (!allowed) throw new Error(`refusing to read outside repo/tmp: ${real}`);
+  return JSON.parse(await fs.readFile(real, 'utf8'));
+}
+
+const data = await readJson(process.env.SCENES_PATH, path.join(ROOT, 'src/data/scenes.json'));
 const scenes = data.scenes || [];
 let claims = {};
 try {
-  claims = (JSON.parse(await fs.readFile(claimsPath, 'utf8')).claims) || {};
+  claims = (await readJson(process.env.CLAIMS_PATH, path.join(ROOT, 'src/data/claims.json'))).claims || {};
 } catch {
   claims = {};
 }
@@ -89,7 +103,11 @@ const headers = {
   'Content-Type': 'application/json',
 };
 
-const res = await fetch(`https://api.github.com/repos/${REPO}/issues/${ISSUE}`, {
+const apiUrl = new URL(`https://api.github.com/repos/${REPO}/issues/${ISSUE}`);
+if (apiUrl.origin !== 'https://api.github.com') {
+  throw new Error('unexpected API origin');
+}
+const res = await fetch(apiUrl, {
   method: 'PATCH',
   headers,
   body: JSON.stringify({ body }),
