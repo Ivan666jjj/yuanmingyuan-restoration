@@ -1,24 +1,15 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import scenes from '../../data/scenes.json';
-import modelHotspots from '../../data/modelHotspots.json';
-import { tGarden, tCategory, TIER_META, tTier } from '../../data/i18n.js';
+import { tGarden, tCategory, tTier } from '../../data/i18n.js';
 
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-const asset = (p) => (/^https?:\/\//.test(p) ? p : u(p));
 const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
 const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
 const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
-const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
-const scriptUrl = (id) =>
-  fs.existsSync(path.join(process.cwd(), 'scripts/3d', `${id}.py`))
-    ? `${repo}/blob/main/scripts/3d/${id}.py`
-    : undefined;
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
 const gardenOrder = ['圆明园', '长春园', '绮春园'];
@@ -30,7 +21,7 @@ const T = en
   ? {
       title: 'Gallery · Yuanmingyuan Restoration',
       heading: 'Restoration Gallery',
-      lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. Each image cites its reference and model; click for the full image and sources.`,
+      lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. Each image cites its reference and model; open any scene for its full detail page.`,
       gardenAria: 'Filter by garden',
       allGardens: 'All gardens',
       quickAria: 'Quick filters',
@@ -43,43 +34,14 @@ const T = en
       emptyMsg: 'No restored scenes match the current filters.',
       emptyReset: 'Reset all filters',
       modelPrefix: 'Model: ',
-      dlLabel: 'Download image',
-      license: 'Images are shared under CC BY-SA 4.0 — please credit the author and “Yuanmingyuan Digital Restoration”.',
-      cmpLeft: '3D massing',
-      cmpRight: 'Photorealistic',
-      cmpAria: 'Compare 3D massing and photorealistic restoration',
-      prevAria: 'Previous scene',
-      nextAria: 'Next scene',
-      promptSummary: 'Prompt & source',
-      scriptLink: '3D script source ↗',
       client: {
-        en: true,
         countUnit: '',
-        compare: 'Compare 3D',
-        exitCompare: 'Exit compare',
-        rotate: 'Rotate 3D',
-        loading: 'Loading model…',
-        showImg: 'Show still image',
-        failed: 'Model failed to load — retry',
-        hideHs: 'Hide annotations',
-        showHs: 'Annotations',
-        closeNote: 'Close annotation',
-        metaModelPrefix: 'Model ',
-        tierLink: 'Criteria ↗',
-        tierHref: u('en/method/#evidence'),
-        tiers: { A: TIER_META.A.en, B: TIER_META.B.en },
-        reviseLink: 'Suggest revision ↗',
-        revisePrefix: '[Revise] ',
-        repo,
-        copyLink: 'Copy scene link',
-        copied: 'Link copied ✓',
-        copyFailed: 'Copy failed',
       },
     }
   : {
       title: '复原图册 · 圆明园数字复原计划',
       heading: '复原图册',
-      lead: `${done.length} 景已完成${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}。每图均标注参照文献与生成模型；点击查看大图与依据。`,
+      lead: `${done.length} 景已完成${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}。每图均标注参照文献与生成模型；点击进入单景详情页。`,
       gardenAria: '按三园筛选',
       allGardens: '三园全部',
       quickAria: '快捷筛选',
@@ -92,37 +54,8 @@ const T = en
       emptyMsg: '当前筛选条件下暂无已复原景点。',
       emptyReset: '重置全部筛选',
       modelPrefix: '生成模型：',
-      dlLabel: '下载此图',
-      license: '图片以 CC BY-SA 4.0 共享 · 转载请署名作者与「圆明园数字复原计划」',
-      cmpLeft: '三维几何底稿',
-      cmpRight: '同视角写实精绘',
-      cmpAria: '拖动对比三维几何底稿与写实精绘',
-      prevAria: '上一景',
-      nextAria: '下一景',
-      promptSummary: '查看提示词与脚本源码',
-      scriptLink: '三维建模脚本源码 ↗',
       client: {
-        en: false,
         countUnit: ' 景',
-        compare: '底稿对照',
-        exitCompare: '退出对照',
-        rotate: '旋转查看',
-        loading: '模型加载中…',
-        showImg: '查看平面图',
-        failed: '模型加载失败，点此重试',
-        hideHs: '隐藏标注',
-        showHs: '构件标注',
-        closeNote: '关闭说明',
-        metaModelPrefix: '生成模型 ',
-        tierLink: '分级标准 ↗',
-        tierHref: u('method/#evidence'),
-        tiers: { A: TIER_META.A.zh, B: TIER_META.B.zh },
-        reviseLink: '提出修订 ↗',
-        revisePrefix: '[修订] ',
-        repo,
-        copyLink: '复制单景链接',
-        copied: '已复制链接 ✓',
-        copyFailed: '复制失败',
       },
     };
 ---
@@ -169,47 +102,33 @@ const T = en
           const sName = en ? s.en : s.name;
           const gardenLabel = tGarden(s.garden, lang);
           const catLabel = tCategory(s.category, lang);
-          const dlPrefix = en ? `${s.en} · ${gardenLabel}` : `圆明园-${s.name}`;
           const tierInfo = tTier(s.tier, lang);
+          const detailHref = u((en ? 'en/gallery/' : 'gallery/') + s.id + '/');
           return (
-            <figure
-              class="g"
+            <a
+              class="g-card"
+              href={detailHref}
               data-id={s.id}
               data-garden={s.garden}
               data-cat={s.category}
               data-has3d={s.model3d ? '1' : '0'}
               data-tier={s.tier}
-              data-prompt={s.prompt}
-              data-script={scriptUrl(s.id)}
-              data-full={cdn(s.image)}
-              data-full-local={u(s.image)}
-              data-hero={s.model3d?.hero ? cdn(s.model3d.hero) : undefined}
-              data-hero-local={s.model3d?.hero ? u(s.model3d.hero) : undefined}
-              data-name={sName}
-              data-title={`${sName} · ${gardenLabel}`}
-              data-dlbase={dlPrefix}
-              data-glb={s.model3d?.glb ? cdn(s.model3d.glb) : undefined}
-              data-glb-local={s.model3d?.glb ? u(s.model3d.glb) : undefined}
-              data-camera={s.model3d?.camera}
-              data-target={s.model3d?.target}
-              data-basis={s.model3d?.basis}
-              data-model={s.model}
-              tabindex="0"
-              role="button"
-              aria-label={en ? `View ${s.en}` : `查看${s.name}大图`}
+              aria-label={en ? `View ${s.en} detail page` : `查看${s.name}详情页`}
             >
-              <div class="ph">
-                <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" decoding="async" />
-                {s.model3d && <span class="badge-3d">3D</span>}
-              </div>
-              <figcaption>
-                <div><h3>{sName}</h3><div class="meta">{gardenLabel} · {catLabel}{tierInfo && <span class:list={['tier-pill', `tier-${s.tier.toLowerCase()}`]} title={tierInfo.desc}>{tierInfo.short}</span>}</div></div>
-                <div class="side">
-                  <div class="ref">{s.ref}</div>
-                  <div class="model">{T.modelPrefix}{s.model}</div>
+              <figure class="g">
+                <div class="ph">
+                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" decoding="async" />
+                  {s.model3d && <span class="badge-3d">3D</span>}
                 </div>
-              </figcaption>
-            </figure>
+                <figcaption>
+                  <div><h3>{sName}</h3><div class="meta">{gardenLabel} · {catLabel}{tierInfo && <span class:list={['tier-pill', `tier-${s.tier.toLowerCase()}`]} title={tierInfo.desc}>{tierInfo.short}</span>}</div></div>
+                  <div class="side">
+                    <div class="ref">{s.ref}</div>
+                    <div class="model">{T.modelPrefix}{s.model}</div>
+                  </div>
+                </figcaption>
+              </figure>
+            </a>
           );
         })}
       </div>
@@ -220,62 +139,9 @@ const T = en
     </div>
   </section>
 
-  <dialog class="lightbox" id="lb">
-    <img id="lb-img" alt="" />
-    <div class="lb-compare" id="lb-compare" hidden>
-      <img class="lb-cmp-base" id="lb-cmp-base" alt="" draggable="false" />
-      <img class="lb-cmp-top" id="lb-cmp-top" alt="" draggable="false" />
-      <span class="lb-cmp-tag left">{T.cmpLeft}</span>
-      <span class="lb-cmp-tag right">{T.cmpRight}</span>
-      <div class="lb-cmp-line" aria-hidden="true"></div>
-      <div
-        class="lb-cmp-handle"
-        id="lb-cmp-handle"
-        role="slider"
-        tabindex="0"
-        aria-label={T.cmpAria}
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="50"
-      >
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="9 6 3 12 9 18" />
-          <polyline points="15 6 21 12 15 18" />
-        </svg>
-      </div>
-    </div>
-    <div class="lb-3d-wrap" id="lb-3d-wrap" hidden>
-      <model-viewer id="lb-3d" loading="eager" min-camera-orbit="auto auto 20m" max-camera-orbit="auto auto 260m" autoplay data-sky={u('images/3d/sky.jpg')} camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" exposure="1"></model-viewer>
-      <div class="mhs-card" id="lb-mhs-card" hidden></div>
-    </div>
-    <div class="lb-bar">
-      <button type="button" class="lb-nav" id="lb-prev" aria-label={T.prevAria}>‹</button>
-      <button type="button" id="lb-compare-btn" hidden aria-pressed="false">{T.client.compare}</button>
-      <button type="button" id="lb-toggle" hidden>{T.client.rotate}</button>
-      <button type="button" id="lb-hs-toggle" hidden aria-pressed="true">{T.client.hideHs}</button>
-      <a class="lb-dl" id="lb-dl" download>{T.dlLabel}</a>
-      <button type="button" class="lb-nav" id="lb-next" aria-label={T.nextAria}>›</button>
-    </div>
-    <p class="lb-license">{T.license}</p>
-    <div class="cap" id="lb-cap"></div>
-    <div class="lb-tier" id="lb-tier" hidden></div>
-    <div class="meta" id="lb-meta"></div>
-    <details class="lb-details" id="lb-details" hidden>
-      <summary>{T.promptSummary}</summary>
-      <p class="lb-prompt" id="lb-prompt"></p>
-      <div class="lb-details-foot">
-        <a id="lb-script" target="_blank" rel="noopener" hidden>{T.scriptLink}</a>
-        <button type="button" id="lb-copy-link">{T.client.copyLink}</button>
-      </div>
-    </details>
-  </dialog>
-
   <script type="application/json" id="gallery-i18n" set:html={JSON.stringify(T.client)}></script>
-  <script type="application/json" id="gallery-hotspots" set:html={JSON.stringify(modelHotspots)}></script>
   <script>
-    import { mountModelHotspots } from '../../utils/modelHotspots.js';
     const GL = JSON.parse(document.getElementById('gallery-i18n').textContent);
-    const HOTSPOTS = JSON.parse(document.getElementById('gallery-hotspots').textContent);
     const gardenBtns = [...document.querySelectorAll('[data-garden]')];
     const catBtns = [...document.querySelectorAll('[data-cat].schip')];
     const btn3d = document.getElementById('f-3d');
@@ -284,14 +150,43 @@ const T = en
     const resetBtn = document.getElementById('f-reset');
     const emptyEl = document.getElementById('gallery-empty');
     const emptyResetBtn = document.getElementById('gallery-empty-reset');
-    const cards = [...document.querySelectorAll('.g')];
+    const cards = [...document.querySelectorAll('.g-card')];
+
+    const redirectFromHash = () => {
+      let hid = '';
+      try { hid = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (!hid) return;
+      const target = cards.find((c) => c.dataset.id === hid);
+      if (target) location.replace(target.getAttribute('href'));
+    };
+    redirectFromHash();
+    addEventListener('hashchange', redirectFromHash);
 
     let activeGarden = '__all__';
     let activeCat = '__all__';
     let only3d = false;
     let activeTier = '__all__';
 
-    const applyFilters = () => {
+    const syncButtons = () => {
+      gardenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.garden === activeGarden)));
+      catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === activeCat)));
+      btn3d.setAttribute('aria-pressed', String(only3d));
+      tierBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ftier === activeTier)));
+    };
+
+    const syncQuery = () => {
+      const sp = new URLSearchParams();
+      if (activeGarden !== '__all__') sp.set('garden', activeGarden);
+      if (activeCat !== '__all__') sp.set('cat', activeCat);
+      if (only3d) sp.set('3d', '1');
+      if (activeTier !== '__all__') sp.set('tier', activeTier);
+      const q = sp.toString();
+      const search = q ? `?${q}` : '';
+      history.replaceState(null, '', `${location.pathname}${search}${location.hash}`);
+      try { sessionStorage.setItem('ymy_gallery_query', search); } catch {}
+    };
+
+    const applyFilters = ({ syncUrl = true } = {}) => {
       let shown = 0;
       cards.forEach((card) => {
         const d = card.dataset;
@@ -307,6 +202,22 @@ const T = en
       const dirty = activeGarden !== '__all__' || activeCat !== '__all__' || only3d || activeTier !== '__all__';
       resetBtn.hidden = !dirty;
       emptyEl.hidden = shown > 0;
+      if (syncUrl) syncQuery();
+    };
+
+    const initFromQuery = () => {
+      const sp = new URLSearchParams(location.search);
+      const g = sp.get('garden');
+      const c = sp.get('cat');
+      const m3 = sp.get('3d');
+      const t = sp.get('tier');
+      if (g && gardenBtns.some((b) => b.dataset.garden === g)) activeGarden = g;
+      if (c && catBtns.some((b) => b.dataset.cat === c)) activeCat = c;
+      if (m3 === '1') only3d = true;
+      if (t && tierBtns.some((b) => b.dataset.ftier === t)) activeTier = t;
+      syncButtons();
+      applyFilters({ syncUrl: false });
+      try { sessionStorage.setItem('ymy_gallery_query', location.search); } catch {}
     };
 
     const resetAllFilters = () => {
@@ -314,348 +225,34 @@ const T = en
       activeCat = '__all__';
       only3d = false;
       activeTier = '__all__';
-      gardenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.garden === '__all__')));
-      catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === '__all__')));
-      btn3d.setAttribute('aria-pressed', 'false');
-      tierBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      syncButtons();
       applyFilters();
     };
 
     gardenBtns.forEach((b) => b.addEventListener('click', () => {
       activeGarden = b.dataset.garden;
-      gardenBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      syncButtons();
       applyFilters();
     }));
     catBtns.forEach((b) => b.addEventListener('click', () => {
       activeCat = b.dataset.cat;
-      catBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      syncButtons();
       applyFilters();
     }));
     btn3d.addEventListener('click', () => {
       only3d = !only3d;
-      btn3d.setAttribute('aria-pressed', String(only3d));
+      syncButtons();
       applyFilters();
     });
     tierBtns.forEach((b) => b.addEventListener('click', () => {
       const t = b.dataset.ftier;
       activeTier = activeTier === t ? '__all__' : t;
-      tierBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ftier === activeTier)));
+      syncButtons();
       applyFilters();
     }));
     resetBtn.addEventListener('click', resetAllFilters);
     emptyResetBtn.addEventListener('click', resetAllFilters);
 
-    const lb = document.getElementById('lb');
-    const img = document.getElementById('lb-img');
-    const cmp = document.getElementById('lb-compare');
-    const cmpBase = document.getElementById('lb-cmp-base');
-    const cmpTop = document.getElementById('lb-cmp-top');
-    const cmpHandle = document.getElementById('lb-cmp-handle');
-    const cmpBtn = document.getElementById('lb-compare-btn');
-    const mvWrap = document.getElementById('lb-3d-wrap');
-    const mv = document.getElementById('lb-3d');
-    const mhsCard = document.getElementById('lb-mhs-card');
-    const hsToggle = document.getElementById('lb-hs-toggle');
-    const cap = document.getElementById('lb-cap');
-    const lbTier = document.getElementById('lb-tier');
-    const meta = document.getElementById('lb-meta');
-    const prevBtn = document.getElementById('lb-prev');
-    const nextBtn = document.getElementById('lb-next');
-    const details = document.getElementById('lb-details');
-    const promptEl = document.getElementById('lb-prompt');
-    const scriptEl = document.getElementById('lb-script');
-    const copyBtn = document.getElementById('lb-copy-link');
-    const toggle = document.getElementById('lb-toggle');
-    const dl = document.getElementById('lb-dl');
-    const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
-    let mvReady = null;
-    let mode = 'img';
-    let pos = 50;
-    let dragging = false;
-    let suppressClose = false;
-    let currentCard = null;
-    let copyTimer = null;
-    let hsCtrl = null;
-    const visibleCards = () => cards.filter((c) => c.style.display !== 'none');
-
-    const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
-      if (customElements.get('model-viewer')) return resolve();
-      const el = document.createElement('script');
-      el.type = 'module';
-      el.src = MV_CDN;
-      el.onload = resolve;
-      el.onerror = () => { mvReady = null; reject(new Error('cdn')); };
-      document.head.appendChild(el);
-    }));
-
-    const setPos = (v) => {
-      pos = Math.max(0, Math.min(100, v));
-      cmp.style.setProperty('--pos', `${pos.toFixed(2)}%`);
-      cmpHandle.setAttribute('aria-valuenow', String(Math.round(pos)));
-      cmp.classList.toggle('hide-left', pos < 14);
-      cmp.classList.toggle('hide-right', pos > 86);
-    };
-
-    const hideHotspotUi = () => {
-      hsToggle.hidden = true;
-      mhsCard.hidden = true;
-      hsCtrl?.clearActive();
-    };
-
-    const showImg = () => {
-      mode = 'img';
-      img.hidden = false;
-      cmp.hidden = true;
-      mvWrap.hidden = true;
-      hideHotspotUi();
-      toggle.textContent = GL.rotate;
-      cmpBtn.textContent = GL.compare;
-      cmpBtn.setAttribute('aria-pressed', 'false');
-    };
-
-    const showCompare = () => {
-      if (!lb.dataset.hero) return;
-      cmpBase.onerror = () => { cmpBase.onerror = null; cmpBase.src = lb.dataset.fullLocal || lb.dataset.full; };
-      cmpBase.src = lb.dataset.full;
-      cmpBase.alt = lb.dataset.title || '';
-      cmpTop.onerror = () => { cmpTop.onerror = null; cmpTop.src = lb.dataset.heroLocal || lb.dataset.hero; };
-      cmpTop.src = lb.dataset.hero;
-      cmpTop.alt = `${lb.dataset.title || ''} (${GL.compare})`;
-      mode = 'compare';
-      img.hidden = true;
-      cmp.hidden = false;
-      mvWrap.hidden = true;
-      hideHotspotUi();
-      setPos(50);
-      cmpBtn.textContent = GL.exitCompare;
-      cmpBtn.setAttribute('aria-pressed', 'true');
-      toggle.textContent = GL.rotate;
-    };
-
-    const show3d = async () => {
-      const src = lb.dataset.glb;
-      if (!src) return;
-      toggle.disabled = true;
-      toggle.textContent = GL.loading;
-      try {
-        await loadMV();
-        if (mv.getAttribute('src') !== src && mv.getAttribute('src') !== lb.dataset.glbLocal) {
-          mv.setAttribute('src', src);
-          mv.addEventListener('error', () => {
-            const local = lb.dataset.glbLocal;
-            if (local && mv.getAttribute('src') !== local) mv.setAttribute('src', local);
-          }, { once: true });
-        }
-        if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
-        mv.setAttribute('environment-image', 'neutral');
-        mv.setAttribute('shadow-softness', '0.9');
-        mv.setAttribute('field-of-view', '30deg');
-        mv.setAttribute('camera-orbit', lb.dataset.camera || '195deg 62deg auto');
-        const tgt = lb.dataset.target;
-        if (tgt) mv.setAttribute('camera-target', tgt); else mv.removeAttribute('camera-target');
-        const hsList = HOTSPOTS[lb.dataset.id];
-        hsCtrl = mountModelHotspots(mv, mhsCard, hsList, { en: GL.en, closeLabel: GL.closeNote });
-        mv.classList.remove('hide-hotspots');
-        hsToggle.hidden = hsCtrl.count === 0;
-        hsToggle.setAttribute('aria-pressed', 'true');
-        hsToggle.textContent = GL.hideHs;
-        img.hidden = true;
-        cmp.hidden = true;
-        mvWrap.hidden = false;
-        mode = '3d';
-        cmpBtn.textContent = GL.compare;
-        cmpBtn.setAttribute('aria-pressed', 'false');
-        toggle.textContent = GL.showImg;
-      } catch {
-        toggle.textContent = GL.failed;
-      } finally {
-        toggle.disabled = false;
-      }
-    };
-
-    const open = (card, { syncHash = true } = {}) => {
-      const d = card.dataset;
-      currentCard = card;
-      lb.dataset.id = d.id || '';
-      lb.dataset.full = d.full || '';
-      lb.dataset.fullLocal = d.fullLocal || '';
-      lb.dataset.hero = d.hero || '';
-      lb.dataset.heroLocal = d.heroLocal || '';
-      lb.dataset.title = d.title || '';
-      lb.dataset.glb = d.glb || '';
-      lb.dataset.glbLocal = d.glbLocal || '';
-      lb.dataset.camera = d.camera || '';
-      lb.dataset.target = d.target || '';
-      img.onerror = () => { img.onerror = null; img.src = d.fullLocal || d.full; };
-      img.src = d.full;
-      img.alt = d.title;
-      cmpBase.onerror = null;
-      cmpTop.onerror = null;
-      cmpBase.removeAttribute('src');
-      cmpTop.removeAttribute('src');
-      const list = visibleCards();
-      const idx = list.indexOf(card);
-      const multi = list.length > 1;
-      prevBtn.hidden = !multi;
-      nextBtn.hidden = !multi;
-      cap.textContent = idx >= 0 ? `${d.title} · ${idx + 1}/${list.length}` : d.title;
-      const ti = d.tier && GL.tiers?.[d.tier];
-      lbTier.textContent = '';
-      if (ti) {
-        const pill = document.createElement('span');
-        pill.className = `tier-pill tier-${d.tier.toLowerCase()}`;
-        pill.textContent = ti.short;
-        const desc = document.createElement('span');
-        desc.textContent = ti.desc;
-        const link = document.createElement('a');
-        link.href = GL.tierHref;
-        link.textContent = GL.tierLink;
-        const revName = d.name || d.title || '';
-        const rev = document.createElement('a');
-        rev.href = `${GL.repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent(GL.revisePrefix + revName)}&scene=${encodeURIComponent(revName)}`;
-        rev.target = '_blank';
-        rev.rel = 'noopener';
-        rev.textContent = GL.reviseLink;
-        lbTier.append(pill, desc, link, rev);
-        lbTier.hidden = false;
-      } else {
-        lbTier.hidden = true;
-      }
-      meta.textContent = [d.model && `${GL.metaModelPrefix}${d.model}`, d.basis].filter(Boolean).join(' · ');
-      details.open = false;
-      if (d.prompt || d.script) {
-        promptEl.textContent = d.prompt || '';
-        promptEl.hidden = !d.prompt;
-        if (d.script) {
-          scriptEl.href = d.script;
-          scriptEl.hidden = false;
-        } else {
-          scriptEl.hidden = true;
-          scriptEl.removeAttribute('href');
-        }
-        details.hidden = false;
-      } else {
-        details.hidden = true;
-        promptEl.textContent = '';
-        scriptEl.hidden = true;
-        scriptEl.removeAttribute('href');
-      }
-      if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
-      copyBtn.textContent = GL.copyLink;
-      dl.href = d.full;
-      dl.download = `${d.dlbase}.webp`;
-      dl.dataset.jpg = `${d.dlbase}.jpg`;
-      cmpBtn.hidden = !d.hero;
-      toggle.hidden = !d.glb;
-      if (!d.glb) mv.removeAttribute('src');
-      showImg();
-      if (syncHash && d.id) {
-        history.replaceState(null, '', '#' + encodeURIComponent(d.id));
-      }
-      if (!lb.open) lb.showModal();
-    };
-
-    const stepScene = (delta) => {
-      const list = visibleCards();
-      if (list.length <= 1) return;
-      const idx = list.indexOf(currentCard);
-      const next = list[(idx + delta + list.length) % list.length];
-      if (next) open(next);
-    };
-
-    const updateFromX = (x) => {
-      const rect = cmp.getBoundingClientRect();
-      if (!rect.width) return;
-      setPos(((x - rect.left) / rect.width) * 100);
-    };
-
-    cmp.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      dragging = true;
-      suppressClose = true;
-      cmp.setPointerCapture(e.pointerId);
-      updateFromX(e.clientX);
-    });
-    cmp.addEventListener('pointermove', (e) => { if (dragging) updateFromX(e.clientX); });
-    const endDrag = () => {
-      if (!dragging) return;
-      dragging = false;
-      setTimeout(() => { suppressClose = false; }, 0);
-    };
-    cmp.addEventListener('pointerup', endDrag);
-    cmp.addEventListener('pointercancel', endDrag);
-    cmpHandle.addEventListener('keydown', (e) => {
-      const step = e.shiftKey ? 10 : 3;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(pos - step); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); setPos(pos + step); }
-      else if (e.key === 'Home') { e.preventDefault(); setPos(0); }
-      else if (e.key === 'End') { e.preventDefault(); setPos(100); }
-    });
-
-    cards.forEach((card) => {
-      card.addEventListener('click', () => open(card));
-      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); } });
-    });
-    prevBtn.addEventListener('click', () => stepScene(-1));
-    nextBtn.addEventListener('click', () => stepScene(1));
-    copyBtn.addEventListener('click', async () => {
-      const id = currentCard?.dataset.id;
-      const url = `${location.origin}${location.pathname}${location.search}${id ? '#' + encodeURIComponent(id) : ''}`;
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(url);
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = url;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-        }
-        copyBtn.textContent = GL.copied;
-      } catch {
-        copyBtn.textContent = GL.copyFailed;
-      }
-      if (copyTimer) clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => { copyBtn.textContent = GL.copyLink; copyTimer = null; }, 1800);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (!lb.open || mode !== 'img') return;
-      const ae = document.activeElement;
-      if (ae === cmpHandle || ae?.tagName === 'MODEL-VIEWER') return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); stepScene(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); stepScene(1); }
-    });
-    cmpBtn.addEventListener('click', () => { mode === 'compare' ? showImg() : showCompare(); });
-    toggle.addEventListener('click', () => { mode === '3d' ? showImg() : show3d(); });
-    hsToggle.addEventListener('click', () => {
-      const hide = !mv.classList.contains('hide-hotspots');
-      mv.classList.toggle('hide-hotspots', hide);
-      hsToggle.setAttribute('aria-pressed', String(!hide));
-      hsToggle.textContent = hide ? GL.showHs : GL.hideHs;
-      if (hide) hsCtrl?.clearActive();
-    });
-    lb.addEventListener('click', (e) => { if (e.target === lb && !suppressClose) lb.close(); });
-    lb.addEventListener('close', () => {
-      if (mode !== 'img') showImg();
-      details.open = false;
-      currentCard = null;
-      let hid = '';
-      try { hid = decodeURIComponent(location.hash.slice(1)); } catch {}
-      if (hid && cards.some((c) => c.dataset.id === hid)) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-    });
-    const openFromHash = () => {
-      let hid = '';
-      try { hid = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-      if (!hid) return;
-      const card = cards.find((c) => c.dataset.id === hid);
-      if (card && currentCard !== card) open(card, { syncHash: false });
-    };
-    openFromHash();
-    addEventListener('hashchange', openFromHash);
+    initFromQuery();
   </script>
 </Base>

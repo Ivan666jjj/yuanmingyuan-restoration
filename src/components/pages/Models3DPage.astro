@@ -49,6 +49,7 @@ const T = en
       licencePrefix: 'Licence ',
       dlGlb: 'Download GLB',
       dlHero: 'Download hero',
+      detailPage: 'Detail page →',
       submitVer: 'Submit your version →',
       empty: 'No 3D entries yet. Use the “submit 3D” template to contribute one.',
       hsMetaUnit: ' annotations',
@@ -82,6 +83,7 @@ const T = en
       licencePrefix: '许可 ',
       dlGlb: '下载 GLB',
       dlHero: '下载主图',
+      detailPage: '详情页 →',
       submitVer: '提交你的版本 →',
       empty: '还没有三维条目。欢迎用「提交三维复原」模板投稿。',
       hsMetaUnit: ' 处构件标注',
@@ -172,6 +174,7 @@ const T = en
               ) : null}
               <p class="d3-foot">
                 {T.licencePrefix}{s.model3d.license || 'CC BY-SA 4.0'}　·　
+                <a href={u((en ? 'en/gallery/' : 'gallery/') + s.id + '/')}>{T.detailPage}</a>　·　
                 {s.model3d.glb ? <a href={u(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a> : null}　·　
                 <a href={u(s.model3d.hero || s.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlHero}</a>　·　
                 <a href={`${repo}/issues/new?template=submit-3d.yml&title=${encodeURIComponent('[三维] ' + s.name)}`} target="_blank" rel="noopener">{T.submitVer}</a>

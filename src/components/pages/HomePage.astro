@@ -237,14 +237,14 @@ const T = en
       </div>
       <div class="feat" data-reveal>
         <figure class="main">
-          <a href={lp('gallery')}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} loading="lazy" decoding="async" /></a>
+          <a href={lp(`gallery/${featured.id}/`)}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} loading="lazy" decoding="async" /></a>
           <figcaption><span>{sName(featured)} · {tGarden(featured.garden, lang)}</span><span>{featured.ref}</span></figcaption>
         </figure>
         <div class="side">
           {side.map((s) => (
-            <a href={lp('gallery')}><span>{sName(s)}</span><span>{tGarden(s.garden, lang)}</span></a>
+            <a href={lp(`gallery/${s.id}/`)}><span>{sName(s)}</span><span>{tGarden(s.garden, lang)}</span></a>
           ))}
-          <a href={lp('gallery')} style="border-bottom:0;margin-top:8px"><span class="link-arrow">{T.allScenes}</span></a>
+          <a href={lp('gallery/')} style="border-bottom:0;margin-top:8px"><span class="link-arrow">{T.allScenes}</span></a>
         </div>
       </div>
     </div>
