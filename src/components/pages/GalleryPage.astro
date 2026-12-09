@@ -315,7 +315,6 @@ const T = en
       suppressClose = true;
       cmp.setPointerCapture(e.pointerId);
       updateFromX(e.clientX);
-      cmpHandle.focus({ preventScroll: true });
     });
     cmp.addEventListener('pointermove', (e) => { if (dragging) updateFromX(e.clientX); });
     const endDrag = () => {

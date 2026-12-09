@@ -298,7 +298,7 @@ body.sb-noscroll{overflow:hidden}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .g .model{font-size:11px;letter-spacing:.06em;color:var(--brass);margin-top:5px}
 
-dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;outline:none}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;outline:none;overflow-x:hidden;scrollbar-color:rgba(233,225,210,.28) transparent}
 dialog.lightbox::backdrop{background:rgba(12,11,9,.68);
   -webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
 dialog.lightbox img{max-width:94vw;max-height:86vh}
@@ -321,7 +321,7 @@ dialog.lightbox .lb-bar button[disabled]{opacity:.55;cursor:default}
 dialog.lightbox .lb-compare{position:relative;display:block;width:fit-content;margin:0 auto;overflow:hidden;
   user-select:none;-webkit-user-select:none;touch-action:none;cursor:ew-resize;background:#14120f;--pos:50%}
 dialog.lightbox .lb-compare[hidden]{display:none}
-dialog.lightbox .lb-cmp-base{display:block;max-width:94vw;max-height:82vh;width:auto;height:auto;pointer-events:none}
+dialog.lightbox .lb-cmp-base{display:block;max-width:94vw;max-height:min(70vh,700px);width:auto;height:auto;pointer-events:none}
 dialog.lightbox .lb-cmp-top{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
   object-fit:cover;object-position:center;pointer-events:none;clip-path:inset(0 calc(100% - var(--pos, 50%)) 0 0)}
 dialog.lightbox .lb-cmp-line{position:absolute;top:0;bottom:0;left:var(--pos, 50%);width:2px;transform:translateX(-50%);
@@ -434,7 +434,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;padding-top:2
 @media (prefers-reduced-transparency:reduce){
   header.site,.filters .wrap{background:rgba(247,242,232,.98)}
   .gh{background:rgba(247,242,232,.9)}
-  .hero .top span,.g .badge-3d{ -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,11,9,.82)}
+  .hero .top span,.g .badge-3d{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,11,9,.82)}
   dialog.lightbox .lb-bar button,dialog.lightbox .lb-cmp-handle,dialog.lightbox .lb-cmp-tag,.d3-load{-webkit-backdrop-filter:none;backdrop-filter:none}
   dialog.lightbox .lb-cmp-handle,dialog.lightbox .lb-cmp-tag{background:rgba(18,16,13,.88)}
   dialog.lightbox::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,11,9,.9)}
