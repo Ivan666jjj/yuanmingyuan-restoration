@@ -40,6 +40,9 @@ const T = en
         tierLink: 'Criteria ↗',
         tierHref: u('en/method/#evidence'),
         tiers: { A: TIER_META.A.en, B: TIER_META.B.en },
+        reviseLink: 'Suggest revision ↗',
+        revisePrefix: '[Revise] ',
+        repo: 'https://github.com/Ivan666jjj/yuanmingyuan-restoration',
       },
     }
   : {
@@ -65,6 +68,9 @@ const T = en
         tierLink: '分级标准 ↗',
         tierHref: u('method/#evidence'),
         tiers: { A: TIER_META.A.zh, B: TIER_META.B.zh },
+        reviseLink: '提出修订 ↗',
+        revisePrefix: '[修订] ',
+        repo: 'https://github.com/Ivan666jjj/yuanmingyuan-restoration',
       },
     };
 ---
@@ -104,6 +110,7 @@ const T = en
               data-full-local={u(s.image)}
               data-hero={s.model3d?.hero ? cdn(s.model3d.hero) : undefined}
               data-hero-local={s.model3d?.hero ? u(s.model3d.hero) : undefined}
+              data-name={sName}
               data-title={`${sName} · ${gardenLabel}`}
               data-dlbase={dlPrefix}
               data-glb={s.model3d?.glb ? cdn(s.model3d.glb) : undefined}
@@ -313,7 +320,13 @@ const T = en
         const link = document.createElement('a');
         link.href = GL.tierHref;
         link.textContent = GL.tierLink;
-        lbTier.append(pill, desc, link);
+        const revName = d.name || d.title || '';
+        const rev = document.createElement('a');
+        rev.href = `${GL.repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent(GL.revisePrefix + revName)}&scene=${encodeURIComponent(revName)}`;
+        rev.target = '_blank';
+        rev.rel = 'noopener';
+        rev.textContent = GL.reviseLink;
+        lbTier.append(pill, desc, link, rev);
         lbTier.hidden = false;
       } else {
         lbTier.hidden = true;

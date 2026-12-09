@@ -182,7 +182,7 @@ const L = en ? {
           <a class="btn ghost" href="${asset(s.image)}" target="_blank" rel="noopener">${L.view}</a>
           <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp" data-jpg="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.jpg">${L.download}</a>
           ${s.model3d ? `<a class="btn ghost" href="${asset(EN ? '/en/3d/' : '/3d/')}">${L.view3d}</a>` : ''}
-          <a class="link-arrow" href="${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent((EN ? 'Revise: ' : '修订：') + name(s))}" target="_blank" rel="noopener">${L.revise}</a>
+          <a class="link-arrow" href="${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((EN ? '[Revise] ' : '[修订] ') + name(s))}&scene=${encodeURIComponent(name(s))}" target="_blank" rel="noopener">${L.revise}</a>
         </div>` : claim ? `
         <div class="kv" style="margin-top:14px"><b>${L.claimed}</b>　@${esc(claim.user)}</div>
         <p class="kv">${L.claimedNote}</p>

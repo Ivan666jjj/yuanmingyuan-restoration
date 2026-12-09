@@ -1,0 +1,65 @@
+name: 考据纠错与修订建议
+description: 对已复原景点提出形制、配色、比例或文字依据纠偏，或补充文献/图档考据线索（不占用认领状态）
+title: "[修订] "
+labels: ["research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮我们校准细节！本模板用于**纠错、文献线索补充与局部精修建议**，不会锁死景点认领状态。
+        - 想认领未完成景点制作，请改用「认领景点」；
+        - 若要上传老照片或遗址实拍原图，请用「提交照片与影像」。
+  - type: input
+    id: scene
+    attributes:
+      label: 涉及景点
+      description: 填写你想纠错或补充考据的景点名称
+      placeholder: 例如：文源阁
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 形制/尺度纠错（开间、屋顶形式、朝向、台基等）
+        - 色彩/材质纠偏（琉璃瓦色、柱饰彩画、墙体等）
+        - 文献/图档线索补充（铜版画、样式雷、古籍出处等）
+        - 局部精修/物理细节（光影、构件穿模、水法等）
+        - 其他考据意见
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 现有版本中的问题或待补之处
+      description: 说明站点当前图文或三维底稿中哪一处有误、存疑或可以进一步校准
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 史料依据与出处
+      description: 文献卷次、馆藏图档号、画作出处或遗址实测来源。附图请用下方按钮上传本地图片，不要贴小红书/微博外链（会因防盗链失败）
+      placeholder: 例如：《钦定日下旧闻考》卷八十一……；或国家图书馆藏样式雷图档……
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议修改方案（可选）
+      description: 如果有明确的修改口径、提示词调整建议或参照图，可在此补充
+  - type: input
+    id: credit
+    attributes:
+      label: 署名（可选）
+      description: 采纳后可在修订说明或条目出处中致谢的名字或 GitHub ID
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: 提交约定
+      options:
+        - label: 我确认所引史料与出处真实可溯源，不虚构文献或图档
+          required: true
+        - label: 若附有自制修订图或可再分发资料，同意以 CC BY-SA 4.0 共享
+          required: false
