@@ -16,4 +16,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Validate data and assets
+        run: npm run check
       - run: npm run build

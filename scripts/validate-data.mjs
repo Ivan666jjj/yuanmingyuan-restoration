@@ -1,0 +1,387 @@
+#!/usr/bin/env node
+// 零依赖数据与资源完整性校验脚本：校验 scenes.json / contributors.json / sandboxHotspots.json、
+// public/ 下图片与 GLB 资源真实存在性及规格，以及 scripts/3d/*.py 路径洁净度。
+// 用法：npm run check  或  node scripts/validate-data.mjs
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PUBLIC_DIR = await fs.realpath(path.join(ROOT, 'public'));
+
+const VALID_GARDENS = new Set(['圆明园', '长春园', '绮春园']);
+const VALID_STATUSES = new Set(['done', 'open']);
+const MAX_REF_LEN = 60;
+const SVG_MAX_X = 1000;
+const SVG_MAX_Y = 700;
+const GLB_WARN_BYTES = 7 * 1024 * 1024;
+const GLB_MAX_BYTES = 10 * 1024 * 1024;
+const LOCAL_PATH_PATTERNS = ['/home/', '/Users/', 'C:\\'];
+
+const errors = [];
+const warnings = [];
+
+const err = (scope, msg) => errors.push(`[${scope}] ${msg}`);
+const warn = (scope, msg) => warnings.push(`[${scope}] ${msg}`);
+
+const isNonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
+
+async function readJson(relPath) {
+  const full = path.join(ROOT, relPath);
+  const raw = await fs.readFile(full, 'utf8');
+  return JSON.parse(raw);
+}
+
+// 严格限定路径必须以 '/' 开头且 realpath 落在 public/ 内，防路径穿越
+async function resolvePublicAsset(relUrl, scope, fieldLabel) {
+  if (!isNonEmptyStr(relUrl)) {
+    err(scope, `缺少字段 ${fieldLabel}`);
+    return null;
+  }
+  if (!relUrl.startsWith('/') || relUrl.startsWith('//') || relUrl.includes('..') || relUrl.includes('\\')) {
+    err(scope, `${fieldLabel} 路径不合法（须为站内绝对路径且不含 ..）：${relUrl}`);
+    return null;
+  }
+  const candidate = path.resolve(PUBLIC_DIR, relUrl.slice(1));
+  if (candidate !== PUBLIC_DIR && !candidate.startsWith(PUBLIC_DIR + path.sep)) {
+    err(scope, `${fieldLabel} 路径越界出 public/：${relUrl}`);
+    return null;
+  }
+  try {
+    const real = await fs.realpath(candidate);
+    if (real !== PUBLIC_DIR && !real.startsWith(PUBLIC_DIR + path.sep)) {
+      err(scope, `${fieldLabel} 符号链接越界出 public/：${relUrl}`);
+      return null;
+    }
+    return real;
+  } catch {
+    const hint = fieldLabel === 'thumb' ? '（可运行 npm run thumb 自动从主图生成）' : '';
+    err(scope, `${fieldLabel} 指向的文件不存在：public${relUrl}${hint}`);
+    return null;
+  }
+}
+
+// 纯 Buffer 解析 WebP (VP8 / VP8L / VP8X) 与 PNG 宽高，零外部依赖
+async function readImageDimensions(filePath) {
+  const fh = await fs.open(filePath, 'r');
+  try {
+    const buf = Buffer.alloc(64);
+    const { bytesRead } = await fh.read(buf, 0, 64, 0);
+    if (bytesRead < 24) return null;
+
+    // PNG: 89 50 4E 47 0D 0A 1A 0A
+    if (
+      buf[0] === 0x89 &&
+      buf[1] === 0x50 &&
+      buf[2] === 0x4e &&
+      buf[3] === 0x47 &&
+      buf[4] === 0x0d &&
+      buf[5] === 0x0a &&
+      buf[6] === 0x1a &&
+      buf[7] === 0x0a
+    ) {
+      return {
+        format: 'png',
+        width: buf.readUInt32BE(16),
+        height: buf.readUInt32BE(20),
+      };
+    }
+
+    // WebP: RIFF....WEBP
+    if (buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') {
+      const chunk = buf.subarray(12, 16).toString('ascii');
+      if (chunk === 'VP8 ' && bytesRead >= 30 && buf[23] === 0x9d && buf[24] === 0x01 && buf[25] === 0x2a) {
+        return {
+          format: 'webp',
+          width: buf.readUInt16LE(26) & 0x3fff,
+          height: buf.readUInt16LE(28) & 0x3fff,
+        };
+      }
+      if (chunk === 'VP8L' && bytesRead >= 25 && buf[20] === 0x2f) {
+        const bits = buf.readUInt32LE(21);
+        return {
+          format: 'webp',
+          width: (bits & 0x3fff) + 1,
+          height: ((bits >> 14) & 0x3fff) + 1,
+        };
+      }
+      if (chunk === 'VP8X' && bytesRead >= 30) {
+        const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+        const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+        return { format: 'webp', width, height };
+      }
+    }
+    return null;
+  } finally {
+    await fh.close();
+  }
+}
+
+// 校验 glTF 2.0 GLB 二进制头、体积及 Draco 扩展检测
+async function inspectGlb(filePath, scope, relUrl) {
+  const stat = await fs.stat(filePath);
+  const mb = stat.size / (1024 * 1024);
+  if (stat.size > GLB_MAX_BYTES) {
+    err(scope, `GLB 超出 10 MB 硬上限（${mb.toFixed(2)} MB）：${relUrl}`);
+  } else if (stat.size > GLB_WARN_BYTES) {
+    warn(scope, `GLB 超过 7 MB 建议值（${mb.toFixed(2)} MB，未超 10 MB 硬上限）：${relUrl}`);
+  }
+
+  const fh = await fs.open(filePath, 'r');
+  try {
+    const hdr = Buffer.alloc(20);
+    const { bytesRead } = await fh.read(hdr, 0, 20, 0);
+    if (bytesRead < 20 || hdr.subarray(0, 4).toString('ascii') !== 'glTF') {
+      err(scope, `GLB 文件头无效（非 glTF 二进制格式）：${relUrl}`);
+      return;
+    }
+    const version = hdr.readUInt32LE(4);
+    if (version !== 2) {
+      err(scope, `GLB 版本非 glTF 2.0（检测到 v${version}）：${relUrl}`);
+      return;
+    }
+    const jsonChunkLen = hdr.readUInt32LE(12);
+    const jsonChunkType = hdr.subarray(16, 20).toString('ascii');
+    if (jsonChunkType === 'JSON' && jsonChunkLen > 0 && jsonChunkLen <= 4 * 1024 * 1024) {
+      const jsonBuf = Buffer.alloc(jsonChunkLen);
+      await fh.read(jsonBuf, 0, jsonChunkLen, 20);
+      if (jsonBuf.includes('KHR_draco_mesh_compression')) {
+        warn(scope, `GLB 含 Draco 压缩（建议新模型改用精简几何无压缩导出，避免境外解码器瓶颈）：${relUrl}`);
+      }
+    }
+  } finally {
+    await fh.close();
+  }
+}
+
+async function validateScenes() {
+  const data = await readJson('src/data/scenes.json');
+  if (!data || !Array.isArray(data.scenes) || data.scenes.length === 0) {
+    err('scenes.json', '缺少非空 scenes 数组');
+    return { scenes: [], doneCount: 0, ids: new Set() };
+  }
+
+  const ids = new Set();
+  let doneCount = 0;
+
+  for (let i = 0; i < data.scenes.length; i++) {
+    const s = data.scenes[i];
+    const scope = isNonEmptyStr(s?.id) ? s.id : `scenes[${i}]`;
+
+    if (!isNonEmptyStr(s?.id) || !/^[a-z0-9-]+$/.test(s.id)) {
+      err(scope, `id 非法（须为小写字母/数字/连字符）：${JSON.stringify(s?.id)}`);
+    } else if (ids.has(s.id)) {
+      err(scope, `存在重复 id：${s.id}`);
+    } else {
+      ids.add(s.id);
+    }
+
+    for (const field of ['name', 'en', 'category', 'ref']) {
+      if (!isNonEmptyStr(s?.[field])) {
+        err(scope, `缺少必填字符串字段 ${field}`);
+      }
+    }
+    if (!VALID_GARDENS.has(s?.garden)) {
+      err(scope, `garden 值非法（须为 圆明园/长春园/绮春园）：${JSON.stringify(s?.garden)}`);
+    }
+    if (!VALID_STATUSES.has(s?.status)) {
+      err(scope, `status 值非法（须为 done/open）：${JSON.stringify(s?.status)}`);
+    }
+    if (typeof s?.x !== 'number' || !Number.isFinite(s.x) || s.x < 0 || s.x > SVG_MAX_X) {
+      err(scope, `x 坐标越界（须在 0..${SVG_MAX_X}）：${s?.x}`);
+    }
+    if (typeof s?.y !== 'number' || !Number.isFinite(s.y) || s.y < 0 || s.y > SVG_MAX_Y) {
+      err(scope, `y 坐标越界（须在 0..${SVG_MAX_Y}）：${s?.y}`);
+    }
+    if (isNonEmptyStr(s?.ref) && s.ref.length > MAX_REF_LEN) {
+      err(scope, `ref 长度 ${s.ref.length} 超出 ${MAX_REF_LEN} 字上限（易撑坏图册卡片，详细考据请写入 model3d.basis）`);
+    }
+
+    if (s?.status === 'done') {
+      doneCount++;
+      for (const field of ['image', 'thumb', 'model', 'prompt']) {
+        if (!isNonEmptyStr(s[field])) {
+          err(scope, `已复原景点缺少必填字段 ${field}`);
+        }
+      }
+
+      const imgPath = await resolvePublicAsset(s.image, scope, 'image');
+      const thumbPath = await resolvePublicAsset(s.thumb, scope, 'thumb');
+
+      let imgDim = null;
+      let thumbDim = null;
+
+      if (imgPath) {
+        imgDim = await readImageDimensions(imgPath);
+        if (!imgDim) {
+          err(scope, `image 无法解析为有效 WebP/PNG：${s.image}`);
+        } else if (Math.max(imgDim.width, imgDim.height) < 1600) {
+          err(scope, `image 长边不足 1600px（实际 ${imgDim.width}×${imgDim.height}）：${s.image}`);
+        }
+      }
+
+      if (thumbPath) {
+        thumbDim = await readImageDimensions(thumbPath);
+        if (!thumbDim || thumbDim.format !== 'webp') {
+          err(scope, `thumb 须为有效 WebP 文件：${s.thumb}`);
+        } else if (Math.max(thumbDim.width, thumbDim.height) !== 720) {
+          err(scope, `thumb 长边须为 720px（实际 ${thumbDim.width}×${thumbDim.height}）：${s.thumb}`);
+        }
+      }
+
+      if (imgDim && thumbDim) {
+        const rImg = imgDim.width / imgDim.height;
+        const rThumb = thumbDim.width / thumbDim.height;
+        const drift = Math.abs(rImg - rThumb) / rImg;
+        if (drift > 0.03) {
+          err(
+            scope,
+            `image（${imgDim.width}×${imgDim.height}）与 thumb（${thumbDim.width}×${thumbDim.height}）宽高比偏差 ${(drift * 100).toFixed(1)}% 超过 3%，疑似贴错缩略图`,
+          );
+        }
+      }
+    }
+
+    if (s?.model3d) {
+      const m = s.model3d;
+      for (const field of ['glb', 'hero', 'tool', 'basis', 'license']) {
+        if (!isNonEmptyStr(m[field])) {
+          err(scope, `model3d 缺少必填字段 ${field}`);
+        }
+      }
+      const glbPath = await resolvePublicAsset(m.glb, scope, 'model3d.glb');
+      if (glbPath) {
+        await inspectGlb(glbPath, scope, m.glb);
+      }
+
+      const heroPath = await resolvePublicAsset(m.hero, scope, 'model3d.hero');
+      if (heroPath) {
+        const d = await readImageDimensions(heroPath);
+        if (!d) {
+          err(scope, `model3d.hero 无法解析为有效 WebP/PNG：${m.hero}`);
+        } else if (Math.max(d.width, d.height) < 1600) {
+          err(scope, `model3d.hero 长边不足 1600px（实际 ${d.width}×${d.height}）：${m.hero}`);
+        }
+      }
+
+      if (!Array.isArray(m.views) || m.views.length < 3) {
+        err(scope, `model3d.views 须包含至少 3 张三视图（正立面/侧面/斜俯视）`);
+      } else {
+        for (let vi = 0; vi < m.views.length; vi++) {
+          const vp = await resolvePublicAsset(m.views[vi], scope, `model3d.views[${vi}]`);
+          if (vp) {
+            const d = await readImageDimensions(vp);
+            if (!d) {
+              err(scope, `model3d.views[${vi}] 无法解析为有效 WebP/PNG：${m.views[vi]}`);
+            } else if (Math.max(d.width, d.height) < 1200) {
+              err(scope, `model3d.views[${vi}] 长边过小（实际 ${d.width}×${d.height}）：${m.views[vi]}`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return { scenes: data.scenes, doneCount, ids };
+}
+
+async function validateContributors(doneCount) {
+  const list = await readJson('src/data/contributors.json');
+  if (!Array.isArray(list) || list.length === 0) {
+    err('contributors.json', '须为非空数组');
+    return;
+  }
+  let sum = 0;
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    const scope = isNonEmptyStr(c?.name) ? `contributors:${c.name}` : `contributors[${i}]`;
+    if (!isNonEmptyStr(c?.name)) err(scope, '缺少 name');
+    if (!isNonEmptyStr(c?.role)) err(scope, '缺少 role');
+    if (!Number.isInteger(c?.scenes) || c.scenes < 0) {
+      err(scope, `scenes 须为非负整数：${JSON.stringify(c?.scenes)}`);
+    } else {
+      sum += c.scenes;
+    }
+    if (!isNonEmptyStr(c?.url) || !c.url.startsWith('https://')) {
+      err(scope, `url 须为 https:// 链接：${JSON.stringify(c?.url)}`);
+    }
+  }
+  if (sum !== doneCount) {
+    err('contributors.json', `贡献者景数合计（${sum}）与 scenes.json 已复原数（${doneCount}）不一致`);
+  }
+}
+
+async function validateSandboxHotspots(sceneIds) {
+  const hotspots = await readJson('src/data/sandboxHotspots.json');
+  if (!hotspots || typeof hotspots !== 'object' || Array.isArray(hotspots)) {
+    err('sandboxHotspots.json', '须为以景点 id 为键的对象');
+    return;
+  }
+  const hsIds = new Set(Object.keys(hotspots));
+  for (const id of sceneIds) {
+    if (!hsIds.has(id)) err('sandboxHotspots.json', `缺少景点热点坐标：${id}`);
+  }
+  for (const id of hsIds) {
+    if (!sceneIds.has(id)) {
+      err('sandboxHotspots.json', `存在未知景点 id：${id}`);
+      continue;
+    }
+    const h = hotspots[id];
+    if (!Array.isArray(h?.pos) || h.pos.length !== 3 || !h.pos.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+      err('sandboxHotspots.json', `${id}.pos 须为 3 元数字数组`);
+    }
+    if (!Array.isArray(h?.norm) || h.norm.length !== 3 || !h.norm.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+      err('sandboxHotspots.json', `${id}.norm 须为 3 元数字数组`);
+    }
+  }
+}
+
+async function validate3dScripts() {
+  const dir = path.join(ROOT, 'scripts/3d');
+  let entries;
+  try {
+    entries = await fs.readdir(dir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const ent of entries) {
+    if (!ent.isFile() || !ent.name.endsWith('.py')) continue;
+    const fp = path.join(dir, ent.name);
+    const content = await fs.readFile(fp, 'utf8');
+    for (const token of LOCAL_PATH_PATTERNS) {
+      if (content.includes(token)) {
+        err(`scripts/3d/${ent.name}`, `包含本机绝对路径片段 "${token}"，请改用相对脚本目录路径`);
+      }
+    }
+  }
+}
+
+async function main() {
+  const { scenes, doneCount, ids } = await validateScenes();
+  await validateContributors(doneCount);
+  await validateSandboxHotspots(ids);
+  await validate3dScripts();
+
+  const model3dCount = scenes.filter((s) => s.model3d).length;
+
+  if (warnings.length > 0) {
+    console.warn(`\n[validate] 提示 (${warnings.length}):`);
+    for (const w of warnings) console.warn(`  ⚠ ${w}`);
+  }
+
+  if (errors.length > 0) {
+    console.error(`\n[validate] 校验失败，共发现 ${errors.length} 处错误：`);
+    for (const e of errors) console.error(`  ✗ ${e}`);
+    process.exit(1);
+  }
+
+  console.log(
+    `[validate] 全部通过：${scenes.length} 景（已复原 ${doneCount} 景 / 三维模型 ${model3dCount} 景），0 错误，${warnings.length} 条提示。`,
+  );
+}
+
+main().catch((e) => {
+  console.error('[validate] 执行异常：', e);
+  process.exit(1);
+});
