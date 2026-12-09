@@ -76,6 +76,7 @@
 - **标签**：`claim` 表示已认领；`good first issue` 适合第一次参与；`help wanted` 是急缺人手的任务；`documentation` / `research` / `3d` / `photo` 按类型区分。
 - **署名**：被收录的贡献会进入站点贡献者墙与三维页致谢；提交时请给出希望使用的名字或 GitHub ID。
 - **讨论方式**：围绕形制、尺度、材料与证据就事论事；不同意评审意见可以据理说明。
+- **纠错与考据补充**：对已复原景有形制、配色、比例纠偏或文献线索，可使用 [考据纠错与修订建议](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=revise-scene.yml)（不会占用景点认领状态；历史照片/遗址实拍原图请走 [提交照片与影像](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=submit-photo.yml)）。
 - **行为准则**：参与即视为同意 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 ## 许可
