@@ -301,7 +301,7 @@ body.sb-noscroll{overflow:hidden}
 dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;outline:none;overflow-x:hidden;scrollbar-color:rgba(233,225,210,.28) transparent}
 dialog.lightbox::backdrop{background:rgba(12,11,9,.68);
   -webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
-dialog.lightbox img{max-width:94vw;max-height:86vh}
+dialog.lightbox img{max-width:94vw;max-height:min(70vh,700px);display:block;margin:0 auto}
 dialog.lightbox img[hidden]{display:none}
 dialog.lightbox .cap{color:#e9e1d2;font-family:var(--serif);text-align:center;margin-top:14px;font-size:14px}
 dialog.lightbox .meta{color:#9d9485;text-align:center;margin-top:6px;font-size:12px;line-height:1.7;max-width:70ch}
@@ -339,6 +339,20 @@ dialog.lightbox .lb-cmp-tag.left{left:12px}
 dialog.lightbox .lb-cmp-tag.right{right:12px}
 dialog.lightbox .lb-compare.hide-left .lb-cmp-tag.left,
 dialog.lightbox .lb-compare.hide-right .lb-cmp-tag.right{opacity:0}
+
+.tier-pill{display:inline-block;margin-left:8px;padding:1px 8px;font-family:var(--serif);font-size:10px;
+  letter-spacing:.08em;border-radius:999px;vertical-align:1px;line-height:1.55;text-transform:none;white-space:nowrap}
+.tier-a{color:var(--red);border:1px solid rgba(165,42,32,.36);background:rgba(165,42,32,.06)}
+.tier-b{color:var(--brass);border:1px solid rgba(138,109,59,.44);background:rgba(138,109,59,.08)}
+a.tier-pill:hover{border-color:currentColor}
+dialog.lightbox .lb-tier{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;
+  margin-top:8px;font-size:11.5px;color:#b8afa0;text-align:center}
+dialog.lightbox .lb-tier[hidden]{display:none}
+dialog.lightbox .lb-tier .tier-pill{margin-left:0}
+dialog.lightbox .lb-tier .tier-a{color:#f0b2a8;border-color:rgba(240,178,168,.42);background:rgba(165,42,32,.28)}
+dialog.lightbox .lb-tier .tier-b{color:#e2cca2;border-color:rgba(226,204,162,.42);background:rgba(138,109,59,.26)}
+dialog.lightbox .lb-tier a{color:#e9e1d2;border-bottom:1px solid rgba(233,225,210,.36);white-space:nowrap}
+dialog.lightbox .lb-tier a:hover{color:var(--brass);border-color:var(--brass)}
 
 /* 3d massing page */
 .d3-item{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);

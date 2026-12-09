@@ -2,7 +2,7 @@
 import scenes from '../data/scenes.json';
 import claimsData from '../data/claims.json';
 import sandboxHotspots from '../data/sandboxHotspots.json';
-import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
+import { GARDEN_EN, CATEGORY_EN, TIER_META } from '../data/i18n.js';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
@@ -135,7 +135,13 @@ const L = en ? {
 <script type="application/json" id="scene-data" set:html={JSON.stringify(scenes.scenes)}></script>
 <script type="application/json" id="claim-data" set:html={JSON.stringify(claims)}></script>
 <script type="application/json" id="hotspot-data" set:html={JSON.stringify(sandboxHotspots)}></script>
-<script type="application/json" id="map-i18n" set:html={JSON.stringify({ ...L, gardens: GARDEN_EN, categories: CATEGORY_EN })}></script>
+<script type="application/json" id="map-i18n" set:html={JSON.stringify({
+  ...L,
+  gardens: GARDEN_EN,
+  categories: CATEGORY_EN,
+  tierHref: u(en ? 'en/method/#evidence' : 'method/#evidence'),
+  tiers: { A: TIER_META.A[en ? 'en' : 'zh'], B: TIER_META.B[en ? 'en' : 'zh'] },
+})}></script>
 <script>
   const root = document.querySelector('.mapwrap');
   const BASE = root.getAttribute('data-base') || '/';
@@ -158,12 +164,16 @@ const L = en ? {
 
   function render(s) {
     const claim = (claimMap[s.id] || [])[0];
+    const ti = s.status === 'done' && s.tier ? L.tiers?.[s.tier] : null;
+    const tierBadge = ti
+      ? ` <a class="tier-pill tier-${esc(s.tier.toLowerCase())}" href="${esc(L.tierHref)}" title="${esc(ti.desc)}">${esc(ti.short)}</a>`
+      : '';
     panel.innerHTML = `
       <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${scenes.length} · ${pct}%</span></div>
       <div class="bar" style="margin:12px 0 18px"><i style="width:${pct}%"></i></div>
       ${s.status === 'done' ? `<img src="${cdn(s.thumb)}" onerror="this.onerror=null;this.src='${asset(s.thumb)}'" alt="${esc(name(s))}" loading="lazy" />` : ''}
       <h3>${esc(name(s))}</h3>
-      <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}</div>
+      <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}${tierBadge}</div>
       <div class="kv"><b>${L.basis}</b>　${esc(s.ref)}</div>
       ${s.status === 'done' ? `
         <div class="kv"><b>${L.model}</b>　${esc(s.model)} · 2940×1912</div>
