@@ -1,0 +1,230 @@
+---
+import Base from '../../layouts/Base.astro';
+import scenes from '../../data/scenes.json';
+import { tGarden, tCategory, STANDARD_AUTHORS } from '../../data/i18n.js';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+
+const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
+const items = scenes.scenes.filter((s) => s.model3d);
+const viewLabel = en ? ['front', 'side', 'oblique'] : ['正立面', '侧面', '斜俯视'];
+
+const authorRows = STANDARD_AUTHORS.map((a) => {
+  const names = a.sceneIds.map((id) => {
+    const s = byId[id];
+    return s ? (en ? s.en : s.name) : id;
+  });
+  return {
+    ...a,
+    listText: names.join(en ? ', ' : '、'),
+  };
+});
+
+const T = en
+  ? {
+      title: '3D massing · Yuanmingyuan Restoration',
+      heading: '3D Models',
+      lead: `${items.length} scene${items.length === 1 ? '' : 's'} with a rotatable model. Form and dimensions can be checked; surfaces carry glazed-tile, marble and plaster textures, and the fountain animates.`,
+      stdHeading: 'How a 3D restoration is made',
+      stdDesc: "Every 3D entry follows three rules: the compound is modelled together with its setting; the gallery image is rendered from the same model at the same angle; and the setting itself is annotated item by item as evidence or inference.",
+      stdCard1Alt: 'Zhengdaguangming 3D reference example',
+      stdCard1Name: 'Zhengdaguangming',
+      stdCard1Tag: 'Reference',
+      stdCard1Desc: "Main hall, marble terrace, balustrades, stairways and forecourt are all modelled, with bays and dimensions traced to the drawings; the gallery image is painted over a render of the same model at the same angle.",
+      stdCard2Alt: 'Wenyuange compound 3D example',
+      stdCard2Name: 'Wenyuange',
+      stdCard2Tag: 'Setting',
+      stdCard2Desc: 'Courtyard walls, the south gate, fire pond and bridge, the Lingfeng rock and pines are all included (3.18MB GLB); the main image matches the model\'s angle, and the setting\'s evidence is listed in layers. Note: the dark jade-green columns and black glazed tiles with green trim are historically authentic imperial library colors modeled on Tianyi Pavilion ("water overcoming fire"), not a color cast.',
+      readNote: 'How to read: check whether the column grid, bays, depth and eave height trace back to the drawings, then judge the proportions. Each model states its tool, which dimensions are estimated, and what is missing. AR works on a phone.',
+      loadBtn: 'Load 3D model',
+      viewsPrefix: 'Views:',
+      licencePrefix: 'Licence ',
+      dlGlb: 'Download GLB',
+      dlHero: 'Download hero',
+      submitVer: 'Submit your version →',
+      empty: 'No 3D entries yet. Use the “submit 3D” template to contribute one.',
+      client: {
+        loading: 'Loading model…',
+        failed: 'Model failed to load — retry',
+        fallbackAlt: '3D model',
+      },
+    }
+  : {
+      title: '三维底稿 · 圆明园数字复原计划',
+      heading: '三维底稿',
+      lead: `${items.length} 景已建成可旋转模型。形体与尺度可核，表面有琉璃瓦、汉白玉与粉墙贴图；喷泉与铜禽在动。`,
+      stdHeading: '三维复原怎么做',
+      stdDesc: '每个三维条目都按三条标准做：把院落环境一起做进模型与成图；图册主图与模型同视角、同形制；环境部分同样逐项写明依据与推断。',
+      stdCard1Alt: '正大光明三维标准图',
+      stdCard1Name: '正大光明',
+      stdCard1Tag: '标准图',
+      stdCard1Desc: '主殿、须弥座台基、月台踏跺与前庭御道一并入模，开间与尺度对回图档；图册主图以同一模型同视角渲染为底稿精绘。',
+      stdCard2Alt: '文源阁全院落三维示范',
+      stdCard2Name: '文源阁',
+      stdCard2Tag: '环境示范',
+      stdCard2Desc: '院墙、南宫门、防火水池与拱桥、玲峰、松柏全部入模（GLB 3.18MB）；主图与三维同视角对照，环境依据在条目里分层写清。注：深翠绿漆柱与黑琉璃瓦绿剪边系仿天一阁「以水克火」藏书楼史实配色，非渲染偏绿。',
+      readNote: '读法：先看柱网、开间、进深、檐高能不能对回图档，再看比例是否合理。每个模型都写明用了什么工具、哪几项是估算、哪些细节没做。可在手机上用 AR 摆到桌面。',
+      loadBtn: '载入三维模型',
+      viewsPrefix: '三视图：',
+      licencePrefix: '许可 ',
+      dlGlb: '下载 GLB',
+      dlHero: '下载主图',
+      submitVer: '提交你的版本 →',
+      empty: '还没有三维条目。欢迎用「提交三维复原」模板投稿。',
+      client: {
+        loading: '模型加载中…',
+        failed: '模型加载失败，点此重试',
+        fallbackAlt: '三维模型',
+      },
+    };
+---
+<Base lang={lang} title={T.title}>
+  <div class="page-head">
+    <div class="wrap row">
+      <div><p class="kicker">3D MASSING</p><h1>{T.heading}</h1></div>
+      <p>{T.lead}</p>
+    </div>
+  </div>
+
+  <section class="std-sec">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="k"><p class="kicker">STANDARD</p></div>
+        <div class="t">
+          <h2 class="h2">{T.stdHeading}</h2>
+          <p>{T.stdDesc}</p>
+        </div>
+      </div>
+      <div class="std-grid" data-reveal>
+        <figure class="std-card">
+          <img src={u('images/3d/zhengdaguangming-hero.webp')} alt={T.stdCard1Alt} loading="lazy" />
+          <figcaption>
+            <span class="std-name">{T.stdCard1Name}</span><span class="std-tag">{T.stdCard1Tag}</span>
+            <p>{T.stdCard1Desc}</p>
+          </figcaption>
+        </figure>
+        <figure class="std-card">
+          <img src={u('images/3d/wenyuange-hero.webp')} alt={T.stdCard2Alt} loading="lazy" />
+          <figcaption>
+            <span class="std-name">{T.stdCard2Name}</span><span class="std-tag">{T.stdCard2Tag}</span>
+            <p>{T.stdCard2Desc}</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="std-thanks" data-reveal>
+        {en ? 'Thanks to the authors who put the new standard into practice first: ' : '感谢率先落实新标准的作者：'}
+        {authorRows.map((a, idx) => (
+          <>
+            {idx > 0 && (en && idx === authorRows.length - 1 ? ' and ' : en ? ', ' : '、')}
+            <a href={a.url} target="_blank" rel="noopener"><b>{a.name}</b></a>{en ? ` (${a.listText})` : `（${a.listText}）`}
+          </>
+        ))}
+        {en ? ' — and to everyone adding the next piece.' : '。也谢谢每一位正在补上下一块的人。'}
+      </p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="note">{T.readNote}</div>
+
+      {items.map((s) => {
+        const title = en ? s.en : s.name;
+        const subTitle = en ? s.name : s.en;
+        const dlPrefix = en ? `Yuanmingyuan-${s.en}` : `圆明园-${s.name}`;
+        return (
+          <article class="d3-item">
+            <div class="d3-view" data-glb={u(s.model3d.glb)} data-sky={u('images/3d/sky.jpg')} data-camera={s.model3d.camera} data-target={s.model3d.target} data-title={`${title} · ${en ? '3D massing' : '三维底稿'}`}>
+              <img src={u(s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D massing' : '三维底稿'}`} loading="lazy" />
+              <button type="button" class="d3-load">{T.loadBtn}</button>
+            </div>
+            <div class="d3-text">
+              <h2>{title}<span>{subTitle}</span></h2>
+              <p class="d3-meta">{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {s.model3d.tool}</p>
+              <p class="d3-basis">{s.model3d.basis}</p>
+              {s.model3d.views?.length ? (
+                <p class="d3-views">
+                  {T.viewsPrefix}
+                  {s.model3d.views.map((v, i) => {
+                    const lbl = (en ? s.model3d.viewLabelsEn?.[i] : s.model3d.viewLabels?.[i]) || viewLabel[i] || `${en ? 'view' : '图'} ${i + 1}`;
+                    return <a href={u(v)} target="_blank" rel="noopener">{lbl}</a>;
+                  })}
+                </p>
+              ) : null}
+              <p class="d3-foot">
+                {T.licencePrefix}{s.model3d.license || 'CC BY-SA 4.0'}　·　
+                {s.model3d.glb ? <a href={u(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a> : null}　·　
+                <a href={u(s.model3d.hero || s.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlHero}</a>　·　
+                <a href={`${repo}/issues/new?template=submit-3d.yml&title=${encodeURIComponent('[三维] ' + s.name)}`} target="_blank" rel="noopener">{T.submitVer}</a>
+              </p>
+            </div>
+          </article>
+        );
+      })}
+
+      {items.length === 0 && <p class="small">{T.empty}</p>}
+    </div>
+  </section>
+
+  <script type="application/json" id="d3-i18n" set:html={JSON.stringify(T.client)}></script>
+  <script>
+    const D3 = JSON.parse(document.getElementById('d3-i18n').textContent);
+    const MV_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    let mvReady = null;
+    const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
+      if (customElements.get('model-viewer')) return resolve();
+      const el = document.createElement('script');
+      el.type = 'module';
+      el.src = MV_CDN;
+      el.onload = resolve;
+      el.onerror = () => { mvReady = null; reject(new Error('cdn')); };
+      document.head.appendChild(el);
+    }));
+
+    document.querySelectorAll('.d3-view').forEach((view) => {
+      const btn = view.querySelector('.d3-load');
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        btn.textContent = D3.loading;
+        try {
+          await loadMV();
+          const mv = document.createElement('model-viewer');
+          mv.setAttribute('src', view.dataset.glb);
+          if (view.dataset.sky) mv.setAttribute('skybox-image', view.dataset.sky);
+          mv.setAttribute('environment-image', 'neutral');
+          mv.setAttribute('shadow-softness', '0.9');
+          mv.setAttribute('field-of-view', '30deg');
+          mv.setAttribute('camera-orbit', view.dataset.camera || '195deg 62deg auto');
+          mv.setAttribute('min-camera-orbit', 'auto auto 20m');
+          mv.setAttribute('max-camera-orbit', 'auto auto 260m');
+          if (view.dataset.target) mv.setAttribute('camera-target', view.dataset.target);
+          mv.setAttribute('alt', view.dataset.title || D3.fallbackAlt);
+          mv.setAttribute('camera-controls', '');
+          mv.setAttribute('autoplay', '');
+          mv.setAttribute('auto-rotate', '');
+          mv.setAttribute('touch-action', 'pan-y');
+          mv.setAttribute('shadow-intensity', '1');
+          mv.setAttribute('exposure', '1');
+          mv.setAttribute('ar', '');
+          mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
+          view.prepend(mv);
+          view.classList.add('loaded');
+          mv.addEventListener('load', () => {
+            const kick = (n) => {
+              try { if (!mv.availableAnimations.length) return; mv.play(); } catch (e) { return; }
+              if (mv.paused && n < 10) setTimeout(() => kick(n + 1), 150);
+            };
+            kick(0);
+          }, { once: true });
+        } catch {
+          btn.disabled = false;
+          btn.textContent = D3.failed;
+        }
+      });
+    });
+  </script>
+</Base>
