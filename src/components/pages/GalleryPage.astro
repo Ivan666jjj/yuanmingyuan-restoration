@@ -20,6 +20,8 @@ const scriptUrl = (id) =>
     : undefined;
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
+const gardenOrder = ['圆明园', '长春园', '绮春园'];
+const gardens = gardenOrder.filter((g) => done.some((s) => s.garden === g));
 const catKeys = [...new Set(done.map((s) => s.category))];
 const has3d = done.filter((s) => s.model3d).length;
 
@@ -28,8 +30,17 @@ const T = en
       title: 'Gallery · Yuanmingyuan Restoration',
       heading: 'Restoration Gallery',
       lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. Each image cites its reference and model; click for the full image and sources.`,
-      filterAria: 'Filter by category',
-      all: 'All',
+      gardenAria: 'Filter by garden',
+      allGardens: 'All gardens',
+      quickAria: 'Quick filters',
+      only3d: '3D only',
+      tierA: 'Tier A',
+      tierB: 'Tier B',
+      catAria: 'Filter by architecture type',
+      allCats: 'All types',
+      reset: 'Reset',
+      emptyMsg: 'No restored scenes match the current filters.',
+      emptyReset: 'Reset all filters',
       modelPrefix: 'Model: ',
       dlLabel: 'Download image',
       license: 'Images are shared under CC BY-SA 4.0 — please credit the author and “Yuanmingyuan Digital Restoration”.',
@@ -41,6 +52,7 @@ const T = en
       promptSummary: 'Prompt & source',
       scriptLink: '3D script source ↗',
       client: {
+        countUnit: '',
         compare: 'Compare 3D',
         exitCompare: 'Exit compare',
         rotate: 'Rotate 3D',
@@ -63,8 +75,17 @@ const T = en
       title: '复原图册 · 圆明园数字复原计划',
       heading: '复原图册',
       lead: `${done.length} 景已完成${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}。每图均标注参照文献与生成模型；点击查看大图与依据。`,
-      filterAria: '按类别筛选',
-      all: '全部',
+      gardenAria: '按三园筛选',
+      allGardens: '三园全部',
+      quickAria: '快捷筛选',
+      only3d: '仅看 3D',
+      tierA: 'A 级',
+      tierB: 'B 级',
+      catAria: '按建筑类型筛选',
+      allCats: '全部类型',
+      reset: '重置',
+      emptyMsg: '当前筛选条件下暂无已复原景点。',
+      emptyReset: '重置全部筛选',
       modelPrefix: '生成模型：',
       dlLabel: '下载此图',
       license: '图片以 CC BY-SA 4.0 共享 · 转载请署名作者与「圆明园数字复原计划」',
@@ -76,6 +97,7 @@ const T = en
       promptSummary: '查看提示词与脚本源码',
       scriptLink: '三维建模脚本源码 ↗',
       client: {
+        countUnit: ' 景',
         compare: '底稿对照',
         exitCompare: '退出对照',
         rotate: '旋转查看',
@@ -107,9 +129,27 @@ const T = en
   </div>
 
   <div class="filters">
-    <div class="wrap" role="group" aria-label={T.filterAria}>
-      <button class="chip" data-cat="__all__" aria-pressed="true">{T.all}</button>
-      {catKeys.map((c) => <button class="chip" data-cat={c} aria-pressed="false">{tCategory(c, lang)}</button>)}
+    <div class="wrap">
+      <div class="fgroup" role="group" aria-label={T.gardenAria}>
+        <button type="button" class="chip" data-garden="__all__" aria-pressed="true">{T.allGardens}</button>
+        {gardens.map((g) => <button type="button" class="chip" data-garden={g} aria-pressed="false">{tGarden(g, lang)}</button>)}
+      </div>
+      <span class="fsep" aria-hidden="true"></span>
+      <div class="fgroup" role="group" aria-label={T.quickAria}>
+        <button type="button" class="chip ftoggle" id="f-3d" aria-pressed="false">{T.only3d}</button>
+        <button type="button" class="chip ftoggle" data-ftier="A" aria-pressed="false">{T.tierA}</button>
+        <button type="button" class="chip ftoggle" data-ftier="B" aria-pressed="false">{T.tierB}</button>
+      </div>
+      <span class="fsep" aria-hidden="true"></span>
+      <span class="fcount" id="f-count" aria-live="polite">{`${done.length}/${done.length}${T.client.countUnit}`}</span>
+      <button type="button" class="freset" id="f-reset" hidden>{T.reset}</button>
+    </div>
+  </div>
+
+  <div class="subfilters">
+    <div class="wrap" role="group" aria-label={T.catAria}>
+      <button type="button" class="schip" data-cat="__all__" aria-pressed="true">{T.allCats}</button>
+      {catKeys.map((c) => <button type="button" class="schip" data-cat={c} aria-pressed="false">{tCategory(c, lang)}</button>)}
     </div>
   </div>
 
@@ -126,7 +166,9 @@ const T = en
             <figure
               class="g"
               data-id={s.id}
+              data-garden={s.garden}
               data-cat={s.category}
+              data-has3d={s.model3d ? '1' : '0'}
               data-tier={s.tier}
               data-prompt={s.prompt}
               data-script={scriptUrl(s.id)}
@@ -161,6 +203,10 @@ const T = en
             </figure>
           );
         })}
+      </div>
+      <div class="gallery-empty" id="gallery-empty" hidden>
+        <p>{T.emptyMsg}</p>
+        <button type="button" class="btn ghost" id="gallery-empty-reset">{T.emptyReset}</button>
       </div>
     </div>
   </section>
@@ -214,14 +260,74 @@ const T = en
   <script type="application/json" id="gallery-i18n" set:html={JSON.stringify(T.client)}></script>
   <script>
     const GL = JSON.parse(document.getElementById('gallery-i18n').textContent);
-    const chips = document.querySelectorAll('.chip');
+    const gardenBtns = [...document.querySelectorAll('[data-garden]')];
+    const catBtns = [...document.querySelectorAll('[data-cat].schip')];
+    const btn3d = document.getElementById('f-3d');
+    const tierBtns = [...document.querySelectorAll('[data-ftier]')];
+    const countEl = document.getElementById('f-count');
+    const resetBtn = document.getElementById('f-reset');
+    const emptyEl = document.getElementById('gallery-empty');
+    const emptyResetBtn = document.getElementById('gallery-empty-reset');
     const cards = [...document.querySelectorAll('.g')];
-    chips.forEach((ch) => ch.addEventListener('click', () => {
-      chips.forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      ch.setAttribute('aria-pressed', 'true');
-      const c = ch.dataset.cat;
-      cards.forEach((card) => { card.style.display = c === '__all__' || card.dataset.cat === c ? '' : 'none'; });
+
+    let activeGarden = '__all__';
+    let activeCat = '__all__';
+    let only3d = false;
+    let activeTier = '__all__';
+
+    const applyFilters = () => {
+      let shown = 0;
+      cards.forEach((card) => {
+        const d = card.dataset;
+        const match =
+          (activeGarden === '__all__' || d.garden === activeGarden) &&
+          (activeCat === '__all__' || d.cat === activeCat) &&
+          (!only3d || d.has3d === '1') &&
+          (activeTier === '__all__' || d.tier === activeTier);
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      countEl.textContent = `${shown}/${cards.length}${GL.countUnit}`;
+      const dirty = activeGarden !== '__all__' || activeCat !== '__all__' || only3d || activeTier !== '__all__';
+      resetBtn.hidden = !dirty;
+      emptyEl.hidden = shown > 0;
+    };
+
+    const resetAllFilters = () => {
+      activeGarden = '__all__';
+      activeCat = '__all__';
+      only3d = false;
+      activeTier = '__all__';
+      gardenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.garden === '__all__')));
+      catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === '__all__')));
+      btn3d.setAttribute('aria-pressed', 'false');
+      tierBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      applyFilters();
+    };
+
+    gardenBtns.forEach((b) => b.addEventListener('click', () => {
+      activeGarden = b.dataset.garden;
+      gardenBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      applyFilters();
     }));
+    catBtns.forEach((b) => b.addEventListener('click', () => {
+      activeCat = b.dataset.cat;
+      catBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      applyFilters();
+    }));
+    btn3d.addEventListener('click', () => {
+      only3d = !only3d;
+      btn3d.setAttribute('aria-pressed', String(only3d));
+      applyFilters();
+    });
+    tierBtns.forEach((b) => b.addEventListener('click', () => {
+      const t = b.dataset.ftier;
+      activeTier = activeTier === t ? '__all__' : t;
+      tierBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ftier === activeTier)));
+      applyFilters();
+    }));
+    resetBtn.addEventListener('click', resetAllFilters);
+    emptyResetBtn.addEventListener('click', resetAllFilters);
 
     const lb = document.getElementById('lb');
     const img = document.getElementById('lb-img');

@@ -265,18 +265,40 @@ body.sb-noscroll{overflow:hidden}
 .page-head .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .page-head h1{font-size:clamp(36px,5.4vw,72px)}
 .page-head p{max-width:48ch;color:var(--muted);margin:0}
-.filters{position:sticky;top:76px;z-index:40;padding:12px 0;margin-bottom:clamp(32px,4vw,56px)}
-.filters .wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap;width:fit-content;margin:0 auto;
-  padding:9px 24px;border-radius:999px;background:rgba(250,246,238,.48);
+.filters{position:sticky;top:76px;z-index:40;padding:12px 0;margin-bottom:20px}
+.filters .wrap{display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;width:fit-content;margin:0 auto;
+  padding:9px 22px;border-radius:999px;background:rgba(250,246,238,.52);
   -webkit-backdrop-filter:saturate(1.9) blur(26px);backdrop-filter:saturate(1.9) blur(26px);
   border:1px solid rgba(255,255,255,.55);
   box-shadow:0 14px 44px rgba(20,18,14,.1),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(22,21,15,.04)}
+.fgroup{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fsep{width:1px;height:14px;background:var(--line);flex:0 0 auto}
 .chip{background:none;border:0;padding:4px 0;font-family:var(--serif);font-size:13.5px;color:var(--muted);
-  cursor:pointer;letter-spacing:.08em;position:relative}
+  cursor:pointer;letter-spacing:.08em;position:relative;white-space:nowrap}
 .chip::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--red);transition:width .2s}
 .chip[aria-pressed="true"]{color:var(--ink)}
 .chip[aria-pressed="true"]::after{width:100%}
 .chip:hover{color:var(--ink)}
+.chip.ftoggle{padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;letter-spacing:.06em;transition:all .16s}
+.chip.ftoggle::after{display:none}
+.chip.ftoggle[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fcount{font-family:var(--serif);font-size:12px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.freset{background:none;border:0;padding:2px 0;font-family:var(--serif);font-size:12px;color:var(--red);
+  border-bottom:1px solid rgba(165,42,32,.4);cursor:pointer;letter-spacing:.06em;white-space:nowrap}
+.freset[hidden]{display:none}
+
+.subfilters{margin:0 0 clamp(28px,3.6vw,44px)}
+.subfilters .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.schip{background:none;border:0;padding:3px 0;font-family:var(--serif);font-size:12.5px;color:var(--muted);
+  cursor:pointer;letter-spacing:.06em;position:relative;white-space:nowrap}
+.schip::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--red);transition:width .2s}
+.schip[aria-pressed="true"]{color:var(--ink)}
+.schip[aria-pressed="true"]::after{width:100%}
+.schip:hover{color:var(--ink)}
+
+.gallery-empty{text-align:center;padding:56px 20px;color:var(--muted);border-top:1px solid var(--line)}
+.gallery-empty[hidden]{display:none}
+.gallery-empty p{margin:0 0 18px;font-family:var(--serif);font-size:15px}
 
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,68px) var(--gut);padding-bottom:20px}
 .g{margin:0}
@@ -500,8 +522,12 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;padding-top:2
   .cta .t,.cta .a{grid-column:1/13}
   .cta .a{justify-content:flex-start;margin-top:20px}
   .gallery{grid-template-columns:1fr}
-  .filters{position:static;padding:0}
-  .filters .wrap{width:auto;margin:0;border-radius:16px;padding:9px 14px;gap:18px 22px}
+  .filters{position:static;padding:14px var(--gut) 0;margin-bottom:14px}
+  .filters .wrap{width:auto;margin:0;border-radius:16px;padding:10px 14px;gap:10px 14px}
+  .fgroup{gap:10px 14px}
+  .fsep{display:none}
+  .subfilters{margin:0 0 24px}
+  .subfilters .wrap{justify-content:flex-start;gap:6px 14px}
   dialog.lightbox .lb-cmp-handle{width:36px;height:36px}
   dialog.lightbox .lb-cmp-tag{font-size:10px;padding:3px 9px;top:8px}
   .d3-view,.d3-text{grid-column:1/13}
