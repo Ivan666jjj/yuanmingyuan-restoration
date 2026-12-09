@@ -353,6 +353,25 @@ dialog.lightbox .lb-tier .tier-a{color:#f0b2a8;border-color:rgba(240,178,168,.42
 dialog.lightbox .lb-tier .tier-b{color:#e2cca2;border-color:rgba(226,204,162,.42);background:rgba(138,109,59,.26)}
 dialog.lightbox .lb-tier a{color:#e9e1d2;border-bottom:1px solid rgba(233,225,210,.36);white-space:nowrap}
 dialog.lightbox .lb-tier a:hover{color:var(--brass);border-color:var(--brass)}
+dialog.lightbox .lb-bar .lb-nav{width:36px;height:36px;padding:0;justify-content:center;font-size:18px;line-height:1;letter-spacing:0}
+dialog.lightbox .lb-bar .lb-nav[hidden]{display:none}
+dialog.lightbox .lb-details{max-width:min(70ch,90vw);margin:10px auto 0;text-align:left;color:#b8afa0;font-size:12px;line-height:1.75}
+dialog.lightbox .lb-details[hidden]{display:none}
+dialog.lightbox .lb-details summary{list-style:none;cursor:pointer;text-align:center;color:#cfc6b6;
+  font-family:var(--serif);font-size:12px;letter-spacing:.08em}
+dialog.lightbox .lb-details summary::-webkit-details-marker{display:none}
+dialog.lightbox .lb-details summary::after{content:" ▾";opacity:.75}
+dialog.lightbox .lb-details[open] summary::after{content:" ▴"}
+dialog.lightbox .lb-details summary:hover{color:var(--brass)}
+dialog.lightbox .lb-prompt{margin:10px 0 0;padding:12px 14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(233,225,210,.16);border-radius:8px;color:#e2dacb;font-size:12px;line-height:1.75;
+  white-space:pre-wrap;word-break:break-word}
+dialog.lightbox .lb-details-foot{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap}
+dialog.lightbox .lb-details-foot a,dialog.lightbox .lb-details-foot button{background:none;border:0;padding:0;
+  color:#e9e1d2;border-bottom:1px solid rgba(233,225,210,.36);font-size:11.5px;cursor:pointer;
+  font-family:var(--sans);text-decoration:none}
+dialog.lightbox .lb-details-foot a[hidden]{display:none}
+dialog.lightbox .lb-details-foot a:hover,dialog.lightbox .lb-details-foot button:hover{color:var(--brass);border-color:var(--brass)}
 
 /* 3d massing page */
 .d3-item{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);
