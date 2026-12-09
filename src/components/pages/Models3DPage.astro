@@ -7,6 +7,9 @@ const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 
 const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
@@ -101,14 +104,14 @@ const T = en
       </div>
       <div class="std-grid" data-reveal>
         <figure class="std-card">
-          <img src={u('images/3d/zhengdaguangming-hero.webp')} alt={T.stdCard1Alt} loading="lazy" />
+          <img src={cdn('images/thumbs/zhengdaguangming.webp')} onerror={fb('images/thumbs/zhengdaguangming.webp')} alt={T.stdCard1Alt} loading="lazy" decoding="async" />
           <figcaption>
             <span class="std-name">{T.stdCard1Name}</span><span class="std-tag">{T.stdCard1Tag}</span>
             <p>{T.stdCard1Desc}</p>
           </figcaption>
         </figure>
         <figure class="std-card">
-          <img src={u('images/3d/wenyuange-hero.webp')} alt={T.stdCard2Alt} loading="lazy" />
+          <img src={cdn('images/thumbs/wenyuange.webp')} onerror={fb('images/thumbs/wenyuange.webp')} alt={T.stdCard2Alt} loading="lazy" decoding="async" />
           <figcaption>
             <span class="std-name">{T.stdCard2Name}</span><span class="std-tag">{T.stdCard2Tag}</span>
             <p>{T.stdCard2Desc}</p>
@@ -138,8 +141,8 @@ const T = en
         const dlPrefix = en ? `Yuanmingyuan-${s.en}` : `圆明园-${s.name}`;
         return (
           <article class="d3-item">
-            <div class="d3-view" data-glb={u(s.model3d.glb)} data-sky={u('images/3d/sky.jpg')} data-camera={s.model3d.camera} data-target={s.model3d.target} data-title={`${title} · ${en ? '3D massing' : '三维底稿'}`}>
-              <img src={u(s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D massing' : '三维底稿'}`} loading="lazy" />
+            <div class="d3-view" data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? u(s.model3d.glb) : undefined} data-sky={u('images/3d/sky.jpg')} data-camera={s.model3d.camera} data-target={s.model3d.target} data-title={`${title} · ${en ? '3D massing' : '三维底稿'}`}>
+              <img src={s.thumb ? cdn(s.thumb) : u(s.model3d.hero || s.image)} onerror={fb(s.thumb || s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D massing' : '三维底稿'}`} loading="lazy" decoding="async" />
               <button type="button" class="d3-load">{T.loadBtn}</button>
             </div>
             <div class="d3-text">
@@ -173,7 +176,7 @@ const T = en
   <script type="application/json" id="d3-i18n" set:html={JSON.stringify(T.client)}></script>
   <script>
     const D3 = JSON.parse(document.getElementById('d3-i18n').textContent);
-    const MV_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
     let mvReady = null;
     const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
       if (customElements.get('model-viewer')) return resolve();
@@ -194,6 +197,10 @@ const T = en
           await loadMV();
           const mv = document.createElement('model-viewer');
           mv.setAttribute('src', view.dataset.glb);
+          mv.addEventListener('error', () => {
+            const local = view.dataset.glbLocal;
+            if (local && mv.getAttribute('src') !== local) mv.setAttribute('src', local);
+          }, { once: true });
           if (view.dataset.sky) mv.setAttribute('skybox-image', view.dataset.sky);
           mv.setAttribute('environment-image', 'neutral');
           mv.setAttribute('shadow-softness', '0.9');

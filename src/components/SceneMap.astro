@@ -5,6 +5,9 @@ import sandboxHotspots from '../data/sandboxHotspots.json';
 import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const done = scenes.scenes.filter((s) => s.status === 'done');
@@ -65,9 +68,9 @@ const L = en ? {
         <button class="vt" data-view="sandbox" aria-pressed="false">{L.sandbox}</button>
       </span>
     </div>
-    <div class="sandboxview" id="sandboxview" hidden role="region" aria-label={L.sandbox} data-glb={u('models/yuanmingyuan-sandbox.glb')}>
+    <div class="sandboxview" id="sandboxview" hidden role="region" aria-label={L.sandbox} data-glb={cdn('models/yuanmingyuan-sandbox.glb')} data-glb-local={u('models/yuanmingyuan-sandbox.glb')}>
       <div class="sandbox-stage" id="sandbox-stage">
-        <img class="sandbox-poster" src={u('images/maps/three-gardens-poster.webp')} alt={en ? 'Yuanmingyuan Three Gardens 3D sandbox aerial poster' : '圆明三园三维沙盘同视角鸟瞰海报'} loading="lazy" />
+        <img class="sandbox-poster" src={cdn('images/maps/three-gardens-poster.webp')} onerror={fb('images/maps/three-gardens-poster.webp')} alt={en ? 'Yuanmingyuan Three Gardens 3D sandbox aerial poster' : '圆明三园三维沙盘同视角鸟瞰海报'} loading="lazy" />
         <p class="sandbox-err" id="sandbox-err" role="status" aria-live="polite" hidden></p>
         <button type="button" class="sandbox-load" id="sandbox-load">{L.load3d}</button>
         <div class="sandbox-bar" id="sandbox-bar" hidden>
@@ -80,7 +83,7 @@ const L = en ? {
       <p class="small attrib">{L.sandboxAttrib}</p>
     </div>
     <div class="planview" id="planview" hidden>
-      <img src={u('images/maps/xiyanglou-plan.webp')} alt="Xiyang Lou plan (CC BY-SA 2.5)" />
+      <img src={cdn('images/maps/xiyanglou-plan.webp')} onerror={fb('images/maps/xiyanglou-plan.webp')} alt="Xiyang Lou plan (CC BY-SA 2.5)" loading="lazy" />
       {scenes.scenes.filter((s) => PLAN_POS[s.id]).map((s) => (
         <button class:list={['hs', s.status, claimedIds.has(s.id) ? 'claimed' : null]} data-id={s.id} style={`left:${PLAN_POS[s.id][0]}%;top:${PLAN_POS[s.id][1]}%`} aria-label={s.name}>
           <span class="dot"></span><span class="lbl">{en ? s.en : s.name}</span>
@@ -136,6 +139,8 @@ const L = en ? {
 <script>
   const root = document.querySelector('.mapwrap');
   const BASE = root.getAttribute('data-base') || '/';
+  const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
+  const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
   const EN = root.getAttribute('data-lang') === 'en';
   const L = JSON.parse(document.getElementById('map-i18n').textContent);
   const scenes = JSON.parse(document.getElementById('scene-data').textContent);
@@ -156,7 +161,7 @@ const L = en ? {
     panel.innerHTML = `
       <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${scenes.length} · ${pct}%</span></div>
       <div class="bar" style="margin:12px 0 18px"><i style="width:${pct}%"></i></div>
-      ${s.status === 'done' ? `<img src="${asset(s.thumb)}" alt="${esc(name(s))}" loading="lazy" />` : ''}
+      ${s.status === 'done' ? `<img src="${cdn(s.thumb)}" onerror="this.onerror=null;this.src='${asset(s.thumb)}'" alt="${esc(name(s))}" loading="lazy" />` : ''}
       <h3>${esc(name(s))}</h3>
       <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}</div>
       <div class="kv"><b>${L.basis}</b>　${esc(s.ref)}</div>
@@ -212,7 +217,7 @@ const L = en ? {
   });
 
   // 双轨三维沙盘：按需懒加载 model-viewer + 77 景精确 3D 热点（等模型 load 完成再淡出海报，20s 超时降级）
-  const MV_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+  const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
   const hotspotMap = JSON.parse(document.getElementById('hotspot-data').textContent);
   const sbStage = document.getElementById('sandbox-stage');
   const sbLoad = document.getElementById('sandbox-load');
@@ -294,6 +299,10 @@ const L = en ? {
       const mv = document.createElement('model-viewer');
       mv.setAttribute('loading', 'eager');
       mv.setAttribute('src', sandboxview.dataset.glb);
+      mv.addEventListener('error', () => {
+        const local = sandboxview.dataset.glbLocal;
+        if (local && mv.getAttribute('src') !== local) mv.setAttribute('src', local);
+      }, { once: true });
       mv.setAttribute('environment-image', 'neutral');
       mv.setAttribute('shadow-intensity', '0.85');
       mv.setAttribute('shadow-softness', '0.9');
