@@ -17,14 +17,14 @@ jobs:
     steps:
       - uses: actions/first-interaction@v3.1.0
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: |
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: |
             谢谢你的第一条 Issue！参与前建议先看：
             - [参与共建指南](https://ivan666jjj.github.io/yuanmingyuan-restoration/contribute/)
             - [复原方法与三条标准](https://ivan666jjj.github.io/yuanmingyuan-restoration/3d/)
             - [社区行为准则](https://github.com/Ivan666jjj/yuanmingyuan-restoration/blob/main/CODE_OF_CONDUCT.md)
 
             不清楚的地方直接在本帖追问即可。
-          pr-message: |
+          pr_message: |
             谢谢你的第一个 PR！合并前请对照 PR 模板里的清单自查一遍，尤其是三条标准：环境入模、图模同视角一致、依据分层标注。
             维护者一般会在 48 小时内首次回应；复杂三维可能需要多一轮讨论。
