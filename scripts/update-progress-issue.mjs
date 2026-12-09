@@ -1,9 +1,8 @@
 // 依据 scenes.json + claims.json 生成并更新 Issue #67「77 景进度墙」正文。
 // 用法：GITHUB_TOKEN=... node scripts/update-progress-issue.mjs
-// 调试：DRY_RUN=1 SCENES_PATH=/tmp/scenes.json CLAIMS_PATH=/tmp/claims.json node ...
+// 调试：DRY_RUN=1 node scripts/update-progress-issue.mjs
 
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,20 +17,11 @@ if (!Number.isInteger(ISSUE) || ISSUE <= 0) {
   throw new Error('invalid ISSUE_NUMBER');
 }
 
-const READ_ROOTS = [ROOT, os.tmpdir()].map((p) => path.resolve(p));
-
-async function readJson(value, fallback) {
-  const real = await fs.realpath(path.resolve(value || fallback));
-  const allowed = READ_ROOTS.some((root) => real === root || real.startsWith(root + path.sep));
-  if (!allowed) throw new Error(`refusing to read outside repo/tmp: ${real}`);
-  return JSON.parse(await fs.readFile(real, 'utf8'));
-}
-
-const data = await readJson(process.env.SCENES_PATH, path.join(ROOT, 'src/data/scenes.json'));
+const data = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/scenes.json'), 'utf8'));
 const scenes = data.scenes || [];
 let claims = {};
 try {
-  claims = (await readJson(process.env.CLAIMS_PATH, path.join(ROOT, 'src/data/claims.json'))).claims || {};
+  claims = (JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/claims.json'), 'utf8')).claims) || {};
 } catch {
   claims = {};
 }
