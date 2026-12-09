@@ -1,6 +1,6 @@
 // 依据 scenes.json + claims.json 生成并更新 Issue #67「77 景进度墙」正文。
 // 用法：GITHUB_TOKEN=... node scripts/update-progress-issue.mjs
-// 调试：DRY_RUN=1 SCENES_PATH=/tmp/scenes.json CLAIMS_PATH=/tmp/claims.json node ...
+// 调试：DRY_RUN=1 node scripts/update-progress-issue.mjs
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -10,14 +10,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = process.env.GITHUB_REPOSITORY || 'Ivan666jjj/yuanmingyuan-restoration';
 const ISSUE = Number(process.env.ISSUE_NUMBER || 67);
 
-const scenesPath = process.env.SCENES_PATH || path.join(ROOT, 'src/data/scenes.json');
-const claimsPath = process.env.CLAIMS_PATH || path.join(ROOT, 'src/data/claims.json');
+if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(REPO)) {
+  throw new Error('invalid GITHUB_REPOSITORY');
+}
+if (!Number.isInteger(ISSUE) || ISSUE <= 0) {
+  throw new Error('invalid ISSUE_NUMBER');
+}
 
-const data = JSON.parse(await fs.readFile(scenesPath, 'utf8'));
+const data = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/scenes.json'), 'utf8'));
 const scenes = data.scenes || [];
 let claims = {};
 try {
-  claims = (JSON.parse(await fs.readFile(claimsPath, 'utf8')).claims) || {};
+  claims = (JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/claims.json'), 'utf8')).claims) || {};
 } catch {
   claims = {};
 }
@@ -89,7 +93,11 @@ const headers = {
   'Content-Type': 'application/json',
 };
 
-const res = await fetch(`https://api.github.com/repos/${REPO}/issues/${ISSUE}`, {
+const apiUrl = new URL(`https://api.github.com/repos/${REPO}/issues/${ISSUE}`);
+if (apiUrl.origin !== 'https://api.github.com') {
+  throw new Error('unexpected API origin');
+}
+const res = await fetch(apiUrl, {
   method: 'PATCH',
   headers,
   body: JSON.stringify({ body }),
