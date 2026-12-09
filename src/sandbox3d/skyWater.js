@@ -1,0 +1,649 @@
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import {
+  BRIDGES,
+  CANALS,
+  GARDEN_POLYS,
+  HILL_SPECS,
+  ISLANDS,
+  LAKES,
+  WALL_SEGS,
+  mulberry32,
+  pointInPoly,
+} from './constants.js';
+
+function clamp01(v) {
+  return Math.max(0, Math.min(1, v));
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+function lerpColorHex(hexA, hexB, t, out = new THREE.Color()) {
+  const a = new THREE.Color(hexA);
+  const b = new THREE.Color(hexB);
+  return out.copy(a).lerp(b, clamp01(t));
+}
+
+/**
+ * Computes physically cohesive sun vector, colors, fog, and nightFactor for a given hour (4.5..22.0) and season.
+ */
+export function computeAtmosphere(hour, season) {
+  const h = Math.max(4.5, Math.min(22.0, hour));
+
+  // Sun path: 6:00 East (+X), 12:30 South high (+Z), 17:15 WNW behind West Hills (-X, -Z)
+  const daySpan = clamp01((h - 5.6) / 11.9); // 0 at ~5:36, 1 at ~17:30
+  const elev = Math.sin(daySpan * Math.PI) * 1.08 + 0.04;
+  // Azimuth sweeps from +0.25 rad (ENE/E) through +PI/2 (South) to PI + 0.38 (WNW)
+  const az = 0.2 + daySpan * (Math.PI + 0.18);
+  const cosE = Math.cos(Math.max(-0.25, elev - 0.06));
+  const sunDir = new THREE.Vector3(
+    Math.cos(az) * cosE,
+    Math.sin(elev - 0.06),
+    Math.sin(az) * cosE,
+  );
+  // Clamp sunset drop smoothly below horizon after 17:35
+  if (h > 17.2) {
+    const post = clamp01((h - 17.2) / 1.4);
+    sunDir.y = THREE.MathUtils.lerp(0.06, -0.35, post);
+    sunDir.x = -0.92;
+    sunDir.z = -0.38;
+  } else if (h < 5.9) {
+    const pre = clamp01((5.9 - h) / 1.4);
+    sunDir.y = THREE.MathUtils.lerp(0.05, -0.32, pre);
+    sunDir.x = 0.94;
+    sunDir.z = 0.24;
+  }
+  sunDir.normalize();
+
+  // Keyframe palette stops by hour
+  const stops = [
+    { h: 4.5, skyZ: 0x0b101d, skyM: 0x162038, skyH: 0x2a334e, sunC: 0x8ea8d6, sunI: 0.25, hemiS: 0x3b4d74, hemiG: 0x1a1e28, hemiI: 0.48, fogC: 0x1a2236, fogD: 0.0022, night: 0.92, exp: 1.05, wDeep: 0x0d1726, wShal: 0x17283c },
+    { h: 6.3, skyZ: 0x456b96, skyM: 0x8fa9be, skyH: 0xe7b68a, sunC: 0xffb778, sunI: 2.35, hemiS: 0xaac4de, hemiG: 0x5c4f3d, hemiI: 0.78, fogC: 0xd8b290, fogD: 0.0020, night: 0.08, exp: 1.08, wDeep: 0x1a4452, wShal: 0x2d6673 },
+    { h: 12.2, skyZ: 0x3f71a6, skyM: 0x87b1d6, skyH: 0xd9e6ef, sunC: 0xfff8eb, sunI: 3.1, hemiS: 0xcfe4f7, hemiG: 0x6f6853, hemiI: 0.95, fogC: 0xd5e2ec, fogD: 0.0011, night: 0.0, exp: 1.02, wDeep: 0x174d5c, wShal: 0x2e7b88 },
+    { h: 16.55, skyZ: 0x3d5c84, skyM: 0x8fa1b2, skyH: 0xe6be8a, sunC: 0xffc67c, sunI: 3.05, hemiS: 0xb7c6d8, hemiG: 0x61503c, hemiI: 0.82, fogC: 0xcda97d, fogD: 0.00175, night: 0.0, exp: 1.12, wDeep: 0x194754, wShal: 0x2f6874 },
+    { h: 17.15, skyZ: 0x344468, skyM: 0x8c7a7c, skyH: 0xf1a262, sunC: 0xff9f52, sunI: 2.65, hemiS: 0xa28b8c, hemiG: 0x4a3b2e, hemiI: 0.72, fogC: 0xd99b6a, fogD: 0.00215, night: 0.10, exp: 1.14, wDeep: 0x1a3b48, wShal: 0x365963 },
+    { h: 18.35, skyZ: 0x121d36, skyM: 0x27395c, skyH: 0x5c5c7a, sunC: 0x7b98cf, sunI: 0.72, hemiS: 0x5671a3, hemiG: 0x222633, hemiI: 0.72, fogC: 0x293652, fogD: 0.0020, night: 0.72, exp: 1.08, wDeep: 0x10273d, wShal: 0x1e3d57 },
+    { h: 19.85, skyZ: 0x0a101e, skyM: 0x141d30, skyH: 0x232e46, sunC: 0x86a3d6, sunI: 0.58, hemiS: 0x455a82, hemiG: 0x191d28, hemiI: 0.68, fogC: 0x182133, fogD: 0.0019, night: 1.0, exp: 1.08, wDeep: 0x0d1b2c, wShal: 0x182f48 },
+    { h: 22.0, skyZ: 0x090e1b, skyM: 0x121a2b, skyH: 0x202a40, sunC: 0x849fd1, sunI: 0.55, hemiS: 0x42567d, hemiG: 0x171b24, hemiI: 0.65, fogC: 0x161f30, fogD: 0.0019, night: 1.0, exp: 1.08, wDeep: 0x0d1b2c, wShal: 0x182f48 },
+  ];
+
+  let s0 = stops[0];
+  let s1 = stops[stops.length - 1];
+  for (let i = 0; i < stops.length - 1; i++) {
+    if (h >= stops[i].h && h <= stops[i + 1].h) {
+      s0 = stops[i];
+      s1 = stops[i + 1];
+      break;
+    }
+  }
+  const t = s1.h === s0.h ? 0 : smoothstep(s0.h, s1.h, h);
+
+  const skyZenith = lerpColorHex(s0.skyZ, s1.skyZ, t);
+  const skyMid = lerpColorHex(s0.skyM, s1.skyM, t);
+  const skyHorizon = lerpColorHex(s0.skyH, s1.skyH, t);
+  const sunColor = lerpColorHex(s0.sunC, s1.sunC, t);
+  const hemiSky = lerpColorHex(s0.hemiS, s1.hemiS, t);
+  const hemiGround = lerpColorHex(s0.hemiG, s1.hemiG, t);
+  const fogColor = lerpColorHex(s0.fogC, s1.fogC, t);
+  const waterDeep = lerpColorHex(s0.wDeep, s1.wDeep, t);
+  const waterShallow = lerpColorHex(s0.wShal, s1.wShal, t);
+
+  if (season?.waterTint) {
+    const wt = new THREE.Color(season.waterTint);
+    waterDeep.lerp(wt, 0.25);
+    waterShallow.lerp(wt, 0.2);
+  }
+  if (season?.id === 'winter') {
+    fogColor.lerp(new THREE.Color(0xc8d2dc), 0.16 * (1 - THREE.MathUtils.lerp(s0.night, s1.night, t)));
+  }
+
+  return {
+    hour: h,
+    sunDir,
+    sunColor,
+    sunIntensity: THREE.MathUtils.lerp(s0.sunI, s1.sunI, t),
+    hemiSky,
+    hemiGround,
+    hemiIntensity: THREE.MathUtils.lerp(s0.hemiI, s1.hemiI, t),
+    fogColor,
+    fogDensity: THREE.MathUtils.lerp(s0.fogD, s1.fogD, t),
+    skyZenith,
+    skyMid,
+    skyHorizon,
+    waterDeep,
+    waterShallow,
+    nightFactor: THREE.MathUtils.lerp(s0.night, s1.night, t),
+    exposure: THREE.MathUtils.lerp(s0.exp, s1.exp, t),
+  };
+}
+
+/**
+ * Physical atmospheric dome with horizon scattering, sun disc, moon halo, and stars.
+ */
+export function createSkyDome() {
+  const geo = new THREE.SphereGeometry(620, 40, 24);
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      uSunDir: { value: new THREE.Vector3(-0.85, 0.25, -0.45).normalize() },
+      uZenithColor: { value: new THREE.Color(0x3d5c84) },
+      uMidColor: { value: new THREE.Color(0x8fa1b2) },
+      uHorizonColor: { value: new THREE.Color(0xe6be8a) },
+      uSunColor: { value: new THREE.Color(0xffc67c) },
+      uNightFactor: { value: 0.0 },
+      uTime: { value: 0.0 },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vWorldDir;
+      void main() {
+        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+        vWorldDir = normalize(worldPos.xyz);
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uSunDir;
+      uniform vec3 uZenithColor;
+      uniform vec3 uMidColor;
+      uniform vec3 uHorizonColor;
+      uniform vec3 uSunColor;
+      uniform float uNightFactor;
+      uniform float uTime;
+      varying vec3 vWorldDir;
+
+      float hash(vec3 p) {
+        p = fract(p * 0.3183099 + 0.1);
+        p *= 17.0;
+        return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+      }
+
+      void main() {
+        vec3 dir = normalize(vWorldDir);
+        float y = clamp(dir.y, -0.15, 1.0);
+        float hGrad = smoothstep(-0.04, 0.26, y);
+        float zGrad = smoothstep(0.18, 0.85, y);
+
+        vec3 sky = mix(uHorizonColor, uMidColor, hGrad);
+        sky = mix(sky, uZenithColor, zGrad);
+
+        // Solar Mie glow + crisp sun disc
+        float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
+        float dayVis = 1.0 - smoothstep(0.25, 0.75, uNightFactor);
+        float halo = pow(sunDot, 10.0) * 0.42 + pow(sunDot, 68.0) * 0.48;
+        float disc = smoothstep(0.99955, 0.99988, sunDot) * 2.4;
+        sky += uSunColor * (halo + disc) * dayVis * smoothstep(-0.08, 0.08, uSunDir.y + 0.06);
+
+        // Night moon & subtle stars
+        if (uNightFactor > 0.15) {
+          vec3 moonDir = normalize(vec3(0.55, 0.42, -0.72));
+          float mDot = max(dot(dir, moonDir), 0.0);
+          float mDisc = smoothstep(0.9990, 0.9997, mDot) * 0.85;
+          float mGlow = pow(mDot, 22.0) * 0.18;
+          sky += vec3(0.76, 0.84, 0.98) * (mDisc + mGlow) * uNightFactor;
+
+          if (y > 0.06) {
+            vec3 cell = floor(dir * 210.0);
+            float n = hash(cell);
+            if (n > 0.9962) {
+              float twinkle = 0.65 + 0.35 * sin(uTime * 1.8 + n * 120.0);
+              sky += vec3(0.85, 0.90, 1.0) * smoothstep(0.06, 0.32, y) * uNightFactor * twinkle * 0.85;
+            }
+          }
+        }
+
+        gl_FragColor = vec4(sky, 1.0);
+      }
+    `,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
+/** Smooth heightfield evaluation for continuous terrain + Haidian plain + distant West Hills (西山) */
+export function terrainHeightAt(x, z) {
+  let h = 0.0;
+
+  // Inside the Three Gardens base elevation
+  const inGarden = GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly));
+  if (inGarden) {
+    h = 0.46;
+  } else {
+    // Gentle Haidian plain rolling earth outside walls
+    h = 0.26 + Math.sin(x * 0.035) * Math.cos(z * 0.04) * 0.12;
+  }
+
+  // Organic hills inside & near garden edges
+  for (let i = 0; i < HILL_SPECS.length; i++) {
+    const hs = HILL_SPECS[i];
+    const dx = (x - hs.x) / hs.rx;
+    const dz = (z - hs.z) / hs.rz;
+    const d2 = dx * dx + dz * dz;
+    if (d2 < 1.35) {
+      const falloff = Math.exp(-d2 * 2.1);
+      const ridge = 1.0 + 0.14 * Math.sin(x * 0.8 + i) * Math.cos(z * 0.7 - i);
+      h += hs.h * falloff * ridge;
+    }
+  }
+
+  // Distant layered West Hills (西山) along West & Northwest horizon
+  const distW = Math.max(0, -76 - x);
+  const distNW = Math.max(0, (-92 - x * 0.78 - z * 0.62));
+  const mDrive = Math.max(distW, distNW);
+  if (mDrive > 0) {
+    const t = smoothstep(0, 170, mDrive);
+    const r1 = Math.abs(Math.sin(z * 0.022 + x * 0.014)) * 18.0;
+    const r2 = Math.abs(Math.cos(z * 0.048 - x * 0.031)) * 9.5;
+    const r3 = Math.sin(x * 0.09 + z * 0.07) * 3.0;
+    const mainPeak = 14.0 + r1 + r2 + r3;
+    h += t * mainPeak * (0.65 + 0.35 * Math.sin((z + 60) * 0.012));
+  }
+
+  // Subtle distant northern Yan foothills (燕山余脉) far to the north
+  const distN = Math.max(0, -145 - z);
+  if (distN > 0) {
+    const tn = smoothstep(0, 160, distN);
+    h += tn * (10.0 + Math.abs(Math.sin(x * 0.024 + 1.2)) * 11.0 + Math.cos(z * 0.04) * 4.0);
+  }
+
+  return h;
+}
+
+function makeShapeMesh(ptsXZ, y0, y1, material, castShadow = false, receiveShadow = true, bevel = true) {
+  const shape = new THREE.Shape();
+  // Shape lies in XY, rotateX(-PI/2) maps (x, y) -> (x, 0, -y), so pass (x, -z)
+  shape.moveTo(ptsXZ[0][0], -ptsXZ[0][1]);
+  for (let i = 1; i < ptsXZ.length; i++) {
+    shape.lineTo(ptsXZ[i][0], -ptsXZ[i][1]);
+  }
+  shape.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: y1 - y0,
+    bevelEnabled: bevel,
+    bevelThickness: bevel ? 0.05 : 0,
+    bevelSize: bevel ? 0.08 : 0,
+    bevelSegments: bevel ? 2 : 0,
+    curveSegments: 1,
+  });
+  geo.rotateX(-Math.PI / 2);
+  geo.translate(0, y0, 0);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = receiveShadow;
+  return mesh;
+}
+
+function makeFlatShapeGeo(ptsXZ) {
+  const shape = new THREE.Shape();
+  shape.moveTo(ptsXZ[0][0], -ptsXZ[0][1]);
+  for (let i = 1; i < ptsXZ.length; i++) {
+    shape.lineTo(ptsXZ[i][0], -ptsXZ[i][1]);
+  }
+  shape.closePath();
+  const geo = new THREE.ShapeGeometry(shape, 1);
+  geo.rotateX(-Math.PI / 2);
+  const nonIdx = geo.toNonIndexed();
+  nonIdx.deleteAttribute('uv');
+  nonIdx.computeVertexNormals();
+  return nonIdx;
+}
+
+/**
+ * Creates continuous terrain + West Hills + islands + stone embankments + palace walls + bridges.
+ */
+export function createLandscape(scene, season) {
+  const group = new THREE.Group();
+  group.name = 'ThreeGardens_Landscape';
+
+  // 1. Continuous subdivided terrain (760x760)
+  const size = 760;
+  const segs = 148;
+  const terrainGeo = new THREE.PlaneGeometry(size, size, segs, segs);
+  terrainGeo.rotateX(-Math.PI / 2);
+
+  const posAttr = terrainGeo.attributes.position;
+  const vCount = posAttr.count;
+  const colors = new Float32Array(vCount * 3);
+  const inGardenFlag = new Uint8Array(vCount);
+  const fieldPatch = new Float32Array(vCount);
+  const rand = mulberry32(1744);
+
+  for (let i = 0; i < vCount; i++) {
+    const x = posAttr.getX(i);
+    const z = posAttr.getZ(i);
+    const y = terrainHeightAt(x, z);
+    posAttr.setY(i, y);
+
+    inGardenFlag[i] = GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly)) ? 1 : 0;
+    // Deterministic patchwork value for surrounding Haidian fields
+    const px = Math.floor((x + 400) / 22);
+    const pz = Math.floor((z + 400) / 18);
+    fieldPatch[i] = ((Math.sin(px * 12.9898 + pz * 78.233) * 43758.5453) % 1 + 1) % 1;
+  }
+  terrainGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  terrainGeo.computeVertexNormals();
+
+  const terrainMat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.92,
+    metalness: 0.02,
+  });
+  const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+  terrainMesh.receiveShadow = true;
+  group.add(terrainMesh);
+
+  // 2. Islands & lake stone embankments
+  const islandMat = new THREE.MeshStandardMaterial({ color: season.landGarden, roughness: 0.88 });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0xb9b09f, roughness: 0.72 });
+
+  for (const isl of ISLANDS) {
+    // Stone bank ring slightly wider than island (sits just above 0.505 water)
+    const rimPts = isl.pts.map(([px, pz]) => [
+      isl.cx + (px - isl.cx) * 1.07,
+      isl.cz + (pz - isl.cz) * 1.07,
+    ]);
+    group.add(makeShapeMesh(rimPts, 0.44, 0.55, rimMat, false, true, false));
+    group.add(makeShapeMesh(isl.pts, 0.46, isl.y, islandMat, true, true, true));
+  }
+
+  for (const lake of LAKES) {
+    const cx = lake.pts.reduce((a, p) => a + p[0], 0) / lake.pts.length;
+    const cz = lake.pts.reduce((a, p) => a + p[1], 0) / lake.pts.length;
+    const rimPts = lake.pts.map(([px, pz]) => [
+      cx + (px - cx) * 1.032,
+      cz + (pz - cz) * 1.032,
+    ]);
+    group.add(makeShapeMesh(rimPts, 0.40, 0.488, rimMat, false, true, false));
+  }
+
+  // 3. Perimeter imperial walls (merged for draw call efficiency) + white marble bridges
+  const wallGeos = [];
+  const wallCapGeos = [];
+  const bridgeGeos = [];
+
+  for (const [[x0, z0], [x1, z1]] of WALL_SEGS) {
+    const dx = x1 - x0;
+    const dz = z1 - z0;
+    const len = Math.hypot(dx, dz);
+    const ang = Math.atan2(-dz, dx);
+
+    const wg = new THREE.BoxGeometry(len + 0.32, 0.42, 0.32).toNonIndexed();
+    wg.deleteAttribute('uv');
+    wg.rotateY(ang);
+    wg.translate((x0 + x1) * 0.5, 0.64, (z0 + z1) * 0.5);
+    wallGeos.push(wg);
+
+    const cg = new THREE.BoxGeometry(len + 0.38, 0.12, 0.42).toNonIndexed();
+    cg.deleteAttribute('uv');
+    cg.rotateY(ang);
+    cg.translate((x0 + x1) * 0.5, 0.89, (z0 + z1) * 0.5);
+    wallCapGeos.push(cg);
+  }
+
+  for (const b of BRIDGES) {
+    const bg = new THREE.BoxGeometry(b.len, 0.24, b.w).toNonIndexed();
+    bg.deleteAttribute('uv');
+    bg.rotateY(b.rotY);
+    bg.translate(b.x, 0.64, b.z);
+    bridgeGeos.push(bg);
+  }
+
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x7c2a21, roughness: 0.72 });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0x34383d, roughness: 0.65 });
+  const marbleMat = new THREE.MeshStandardMaterial({ color: 0xe3ddd1, roughness: 0.52 });
+
+  const wallMesh = new THREE.Mesh(mergeGeometries(wallGeos), wallMat);
+  wallMesh.castShadow = true;
+  wallMesh.receiveShadow = true;
+  group.add(wallMesh);
+
+  const capMesh = new THREE.Mesh(mergeGeometries(wallCapGeos), capMat);
+  capMesh.castShadow = true;
+  group.add(capMesh);
+
+  const bridgeMesh = new THREE.Mesh(mergeGeometries(bridgeGeos), marbleMat);
+  bridgeMesh.castShadow = true;
+  bridgeMesh.receiveShadow = true;
+  group.add(bridgeMesh);
+
+  // Subtle decorative field lines / Haidian paths outside walls
+  void rand;
+
+  function updateSeason(nextSeason) {
+    const colAttr = terrainGeo.attributes.color;
+    const cGarden = new THREE.Color(nextSeason.landGarden);
+    const cHill = new THREE.Color(nextSeason.hillColor);
+    const cMtnLow = new THREE.Color(nextSeason.id === 'winter' ? 0x7e8792 : 0x454e3c);
+    const cMtnHigh = new THREE.Color(nextSeason.id === 'winter' ? 0xd9e1e8 : 0x5c6252);
+    const fieldCols = nextSeason.fieldColors.map((hx) => new THREE.Color(hx));
+    const tmp = new THREE.Color();
+
+    for (let i = 0; i < vCount; i++) {
+      const x = posAttr.getX(i);
+      const y = posAttr.getY(i);
+      const z = posAttr.getZ(i);
+
+      if (inGardenFlag[i]) {
+        const hillT = smoothstep(0.55, 2.1, y);
+        tmp.copy(cGarden).lerp(cHill, hillT);
+      } else if (x < -72 || z < -135) {
+        const mtnT = smoothstep(1.2, 22.0, y);
+        const fIdx = Math.min(fieldCols.length - 1, Math.floor(fieldPatch[i] * fieldCols.length));
+        tmp.copy(fieldCols[fIdx]).lerp(cMtnLow, smoothstep(0.5, 4.5, y)).lerp(cMtnHigh, mtnT);
+      } else {
+        const fIdx = Math.min(fieldCols.length - 1, Math.floor(fieldPatch[i] * fieldCols.length));
+        tmp.copy(fieldCols[fIdx]);
+        // Subtle road grid tone
+        const road = Math.abs(Math.sin(x * 0.052)) < 0.035 || Math.abs(Math.sin(z * 0.052)) < 0.035;
+        if (road && Math.hypot(x, z) < 110) {
+          tmp.lerp(new THREE.Color(nextSeason.id === 'winter' ? 0x9aa2aa : 0x857b65), 0.42);
+        }
+      }
+      colAttr.setXYZ(i, tmp.r, tmp.g, tmp.b);
+    }
+    colAttr.needsUpdate = true;
+
+    islandMat.color.setHex(nextSeason.landGarden);
+    rimMat.color.setHex(nextSeason.id === 'winter' ? 0xd0d6dc : 0xb9b09f);
+  }
+
+  updateSeason(season);
+  scene.add(group);
+
+  return { group, updateSeason };
+}
+
+/**
+ * Animated custom GLSL water across all 8 lakes, connecting canals, and outer Haidian river moat.
+ */
+export function createWaterSystem(scene) {
+  const parts = [];
+  for (const lake of LAKES) {
+    parts.push(makeFlatShapeGeo(lake.pts));
+  }
+  for (const canal of CANALS) {
+    parts.push(makeFlatShapeGeo(canal));
+  }
+  const mergedWaterGeo = mergeGeometries(parts);
+
+  const waterMat = new THREE.ShaderMaterial({
+    transparent: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uSunDir: { value: new THREE.Vector3(-0.85, 0.25, -0.45).normalize() },
+      uSunColor: { value: new THREE.Color(0xffc67c) },
+      uDeepColor: { value: new THREE.Color(0x144656) },
+      uShallowColor: { value: new THREE.Color(0x236678) },
+      uSkyMid: { value: new THREE.Color(0x5d7e9e) },
+      uSkyHorizon: { value: new THREE.Color(0xe6be8a) },
+      uFogColor: { value: new THREE.Color(0xcda97d) },
+      uFogDensity: { value: 0.00175 },
+      uNightFactor: { value: 0.0 },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vWorldPos;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform vec3 uDeepColor;
+      uniform vec3 uShallowColor;
+      uniform vec3 uSkyMid;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uFogColor;
+      uniform float uFogDensity;
+      uniform float uNightFactor;
+      varying vec3 vWorldPos;
+
+      void main() {
+        vec2 p = vWorldPos.xz;
+        float t = uTime * 0.55;
+
+        // Dual scrolling ripple normal
+        float w1 = sin(p.x * 2.1 + t * 1.4) * cos(p.y * 1.9 - t * 1.1);
+        float w2 = sin((p.x + p.y) * 3.4 - t * 1.8) * 0.5;
+        float w3 = cos((p.x * 1.7 - p.y * 2.3) + t * 1.5) * 0.4;
+        vec3 N = normalize(vec3(
+          (w1 + w2) * 0.055,
+          1.0,
+          (w2 - w3) * 0.055
+        ));
+
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.0);
+        fresnel = clamp(fresnel * 0.42 + 0.05, 0.0, 0.48);
+
+        // Subtle spatial variation across lake bed
+        float depthNoise = 0.5 + 0.5 * sin(p.x * 0.18 + cos(p.y * 0.21));
+        vec3 baseCol = mix(uDeepColor, uShallowColor, depthNoise * 0.55);
+
+        // Reflected upper sky (rich blue-slate) + subtle warm horizon kiss
+        vec3 reflCol = mix(uSkyMid, uSkyHorizon, 0.24);
+        vec3 col = mix(baseCol, reflCol, fresnel);
+
+        // Golden sun / moon specular glitter
+        vec3 L = normalize(uSunDir);
+        if (L.y > -0.12) {
+          vec3 H = normalize(L + V);
+          float specBroad = pow(max(dot(N, H), 0.0), 42.0) * 0.45;
+          float specSharp = pow(max(dot(N, H), 0.0), 220.0) * 1.45;
+          float vis = smoothstep(-0.10, 0.14, L.y);
+          float specMask = mix(1.0, 0.35, uNightFactor);
+          col += uSunColor * (specBroad + specSharp) * vis * specMask;
+        }
+
+        // Subtle warm night shore glow near central palaces
+        if (uNightFactor > 0.1) {
+          float centerGlow = exp(-dot(p - vec2(-4.0, -8.0), p - vec2(-4.0, -8.0)) * 0.0014);
+          col += vec3(0.24, 0.14, 0.05) * centerGlow * uNightFactor * (0.4 + 0.6 * fresnel);
+        }
+
+        // Exponential squared fog matching scene.fog
+        float dist = length(cameraPosition - vWorldPos);
+        float fogFactor = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
+        col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+
+  const waterMesh = new THREE.Mesh(mergedWaterGeo, waterMat);
+  waterMesh.position.y = 0.505;
+  waterMesh.name = 'ThreeGardens_Water';
+  scene.add(waterMesh);
+
+  function update(time, atmo) {
+    waterMat.uniforms.uTime.value = time;
+    waterMat.uniforms.uSunDir.value.copy(atmo.sunDir);
+    waterMat.uniforms.uSunColor.value.copy(atmo.sunColor);
+    waterMat.uniforms.uDeepColor.value.copy(atmo.waterDeep);
+    waterMat.uniforms.uShallowColor.value.copy(atmo.waterShallow);
+    waterMat.uniforms.uSkyMid.value.copy(atmo.skyMid);
+    waterMat.uniforms.uSkyHorizon.value.copy(atmo.skyHorizon);
+    waterMat.uniforms.uFogColor.value.copy(atmo.fogColor);
+    waterMat.uniforms.uFogDensity.value = atmo.fogDensity;
+    waterMat.uniforms.uNightFactor.value = atmo.nightFactor;
+  }
+
+  return { mesh: waterMesh, update };
+}
+
+/**
+ * Intro cloud-parting mist planes that gently drift outward and fade in ~2.2 seconds.
+ */
+export function createIntroClouds(scene) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 124);
+  grad.addColorStop(0, 'rgba(252, 249, 243, 0.92)');
+  grad.addColorStop(0.45, 'rgba(248, 243, 234, 0.65)');
+  grad.addColorStop(1, 'rgba(248, 243, 234, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  const group = new THREE.Group();
+  const puffs = [
+    { x: -18, y: 26, z: 34, s: 56, vx: -14, vz: 6 },
+    { x: 16, y: 24, z: 36, s: 60, vx: 15, vz: 5 },
+    { x: -4, y: 31, z: 24, s: 52, vx: -5, vz: -10 },
+    { x: 22, y: 29, z: 18, s: 50, vx: 16, vz: -8 },
+    { x: -24, y: 28, z: 16, s: 48, vx: -16, vz: -7 },
+  ];
+
+  const sprites = puffs.map((p) => {
+    const mat = new THREE.SpriteMaterial({
+      map: tex,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+      fog: false,
+    });
+    const sp = new THREE.Sprite(mat);
+    sp.position.set(p.x, p.y, p.z);
+    sp.scale.set(p.s, p.s * 0.55, 1);
+    group.add(sp);
+    return { sp, mat, ...p };
+  });
+
+  scene.add(group);
+  let done = false;
+
+  function update(elapsed) {
+    if (done) return;
+    const t = clamp01(elapsed / 2.2);
+    const fade = 1.0 - smoothstep(0.12, 1.0, t);
+    for (const p of sprites) {
+      p.sp.position.x = p.x + p.vx * t;
+      p.sp.position.z = p.z + p.vz * t;
+      p.sp.position.y = p.y + t * 5.0;
+      p.mat.opacity = 0.88 * fade;
+    }
+    if (t >= 1.0) {
+      done = true;
+      group.visible = false;
+    }
+  }
+
+  function reset() {
+    done = false;
+    group.visible = true;
+  }
+
+  return { group, update, reset };
+}
