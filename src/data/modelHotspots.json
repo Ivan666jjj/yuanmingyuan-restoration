@@ -160,5 +160,175 @@
       "note": "前湖东侧跨水石桥近年经考古发掘出土桥基并验证位置，北接圆明园殿前临水御广场。",
       "noteEn": "White-marble arch bridge spanning the eastern Front Lake; its foundation was uncovered during modern excavations."
     }
+  ],
+  "shangaoshuichang": [
+    {
+      "pos": [-4.7, 8.16, 0.0],
+      "norm": [-1, 0.15, 0],
+      "label": "御书「長水高山」匾与九间重楼",
+      "labelEn": "Imperial “Shangao Shuichang” plaque & 9-bay tower",
+      "note": "引见楼坐东朝西、上下各九间重楼（通面阔约 32.4m），二层明间檐下悬乾隆御书右起「長水高山」匾额。",
+      "noteEn": "East-backed, west-facing two-storey pavilion of nine bays (~32.4 m wide), hung with Qianlong's right-to-left plaque under the upper central eaves."
+    },
+    {
+      "pos": [1.3, 12.15, 0.0],
+      "norm": [0, 1, 0],
+      "label": "青灰筒瓦卷棚歇山顶",
+      "labelEn": "Grey-tile roll-ridge hip-and-gable roof",
+      "note": "依《圆明园四十景图咏》采用素雅青灰筒瓦双檐卷棚歇山顶，上檐出挑约 2.05m、腰檐 1.30m，总高约 12m。",
+      "noteEn": "Plain grey cylindrical tiles over a double-eave roll-ridge hip-and-gable roof (~12 m total height), following the 1744 Forty Views painting."
+    },
+    {
+      "pos": [-23.7, 4.25, -9.3],
+      "norm": [-0.6, 0.6, 0.5],
+      "label": "《教谕骑射碑》与演武场御道",
+      "labelEn": "Imperial Archery Edict Stele & parade approach",
+      "note": "楼前平衍演武场北侧立乾隆《教谕骑射碑》（文献与样式雷 018-1 号图著录），为清帝检阅八旗骑射与外藩宴赏之所。",
+      "noteEn": "Monumental stele along the broad west parade ground where emperors reviewed Banner archery and hosted tributary banquets."
+    },
+    {
+      "pos": [-45.5, 2.5, 0.0],
+      "norm": [0, 0.9, 0.4],
+      "label": "西侧三孔青白石拱桥",
+      "labelEn": "Three-arch stone bridge over west stream",
+      "note": "呼应《钦定日下旧闻考》「前带河流」记载，中轴青石御道西跨十二米河道，接三孔驼峰石拱桥。",
+      "noteEn": "Humped three-arch stone bridge carrying the central imperial approach across the western river channel."
+    }
+  ],
+  "danbohingjing": [
+    {
+      "pos": [0.0, 4.2, 17.3],
+      "norm": [0, 0.2, 1],
+      "label": "御书「靜寧泊澹」匾与南明间",
+      "labelEn": "Imperial “Danbo Ningjing” plaque",
+      "note": "主殿坐北朝南，南明间檐下悬右起「靜寧泊澹」匾额，取意诸葛亮名句与重农「井田」之义。",
+      "noteEn": "Hung under the south central eaves, reading right-to-left and invoking both frugal governance and the classical well-field agrarian ideal."
+    },
+    {
+      "pos": [0.0, 7.25, 0.0],
+      "norm": [0, 1, 0],
+      "label": "「田」字形三十三间十字卷棚顶",
+      "labelEn": "“Tian”-shaped 33-bay cross roll-ridge roof",
+      "note": "据 2020–2023 年考古发掘实测，主殿呈独特「田」字平面（7×7 减四天井 = 33 间，每间 4.48m 见方），覆素雅青灰瓦卷棚顶。",
+      "noteEn": "Archaeologically verified “田”-plan hall (33 bays, 4.48 m module) topped with intersecting grey-tile roll-ridge roofs."
+    },
+    {
+      "pos": [6.72, 0.2, 6.72],
+      "norm": [0, 1, 0],
+      "label": "四方青石天井与暗沟遗址",
+      "labelEn": "Four open bluestone skywells",
+      "note": "「田」字内切四座约 3.8m 见方露天天井，考古揭露青石板铺地与排水暗沟，兼顾大型组群采光通风与排水。",
+      "noteEn": "Four ~3.8 m square interior skywells with bluestone paving and stone drains uncovered in excavations for daylighting and ventilation."
+    },
+    {
+      "pos": [0.0, 0.25, -31.5],
+      "norm": [0, 1, 0],
+      "label": "北侧京西皇家御稻田",
+      "labelEn": "Northern Imperial Rice Paddies",
+      "note": "植物考古（水稻植硅石与田埂遗迹）确证殿北确为皇帝观稼试种之御稻田，印证乾隆《田字房记》「其北则稻田数亩」。",
+      "noteEn": "Phytolith and earthen-bund excavations confirmed imperial rice plots directly north of the hall, matching Qianlong's written account."
+    }
+  ],
+  "shuimumingse": [
+    {
+      "pos": [2.0, 5.22, 1.35],
+      "norm": [0, 0.2, 1],
+      "label": "御书「瑟明木水」匾与跨溪主殿",
+      "labelEn": "Imperial “Shuimu Mingse” plaque & main hall",
+      "note": "三间四面出廊灰瓦歇山顶主殿骑溪跨水而建，南檐悬乾隆御笔右起「瑟明木水」匾额，仿扬州名园「水竹居」。",
+      "noteEn": "Three-bay wraparound-veranda hall straddling the brook after Yangzhou's Shuizhu Ju, bearing Qianlong's south-facing plaque."
+    },
+    {
+      "pos": [12.4, 2.2, -2.2],
+      "norm": [0.85, 0.35, 0.4],
+      "label": "泰西水法木水车与传动铜轴",
+      "labelEn": "Western hydraulic waterwheel & bronze shaft",
+      "note": "依《四十景图咏》诗注「用泰西水法引入室中，以转风扇」，东稍间外设直径约 3.2m 木水车，承东北叠石飞瀑水力驱动室内风扇纳凉。",
+      "noteEn": "Documentary European-style wooden waterwheel (~3.2 m diameter) powered by the rockery cascade to drive an indoor cooling fan via a horizontal bronze shaft."
+    },
+    {
+      "pos": [-16.3, 4.7, 2.0],
+      "norm": [0.9, 0.35, 0.25],
+      "label": "西侧水竹书屋与修竹轩廊",
+      "labelEn": "West Lakeside Study & bamboo gallery",
+      "note": "西岸三间临水书屋面东瞰荷塘，借曲廊与主殿相通，墙后环植翠竹，呼应「林樾森秀，清风徐来」诗境。",
+      "noteEn": "Three-bay east-facing waterside study linked by a winding gallery and backed by dense bamboo groves."
+    },
+    {
+      "pos": [2.0, 1.5, 15.5],
+      "norm": [0, 0.85, 0.5],
+      "label": "荷塘单孔石拱桥",
+      "labelEn": "Single-arch stone bridge over lotus pond",
+      "note": "南向石拱桥跨碧潭荷塘直抵主殿水坪，与西侧九曲石桥共同构成盛夏赏荷听泉游线。",
+      "noteEn": "Curved single-arch stone bridge spanning the midsummer lotus pond straight to the main hall terrace."
+    }
+  ],
+  "zuoshilinliu": [
+    {
+      "pos": [4.5, 5.05, 1.2],
+      "norm": [0, 0.2, 1],
+      "label": "「兰亭八柱」重檐八角亭与御匾",
+      "labelEn": "Octagonal Lanting Pavilion & “Zuoshi Linliu” plaque",
+      "note": "核心八角重檐亭以八根青白石柱精刻历代《兰亭序》名帖（史称「兰亭八柱」，现存中山公园），南檐悬御书「流臨石坐」匾。",
+      "noteEn": "Double-eave octagonal pavilion supported by eight stone pillars carved with famed Lanting Preface calligraphies (originals now in Zhongshan Park)."
+    },
+    {
+      "pos": [4.5, 3.5, -3.2],
+      "norm": [0, 0.2, 1],
+      "label": "亭心「曲水流觞」巨型石屏",
+      "labelEn": "Central “Winding-Stream” carved stone screen",
+      "note": "亭心汉白玉须弥座上立浮雕巨石屏，北刻明代文徵明《兰亭修禊图》，南刻乾隆御题诗，为全亭文化核心。",
+      "noteEn": "Central marble screen carved with Wen Zhengming's Lanting Gathering relief and Qianlong's imperial poem."
+    },
+    {
+      "pos": [4.5, 13.2, -3.5],
+      "norm": [0, 1, 0],
+      "label": "绿琉璃剪边重檐攒尖顶与鎏金宝顶",
+      "labelEn": "Green-trimmed pyramidal roof & gilt finial",
+      "note": "八角重檐攒尖青灰筒瓦屋面配翡翠绿琉璃剪边与八条垂脊走兽，顶立铜鎏金宝顶（高约 13.7m）。",
+      "noteEn": "Double-eave octagonal pyramidal roof in grey tiles with emerald-glazed trim, eight ridge lines, and a gilt finial (~13.7 m tall)."
+    },
+    {
+      "pos": [-14.1, 4.3, 7.5],
+      "norm": [0.9, 0.35, 0.2],
+      "label": "西岸抱朴草堂",
+      "labelEn": "Baopu Caotang (West Bank Thatched Hall)",
+      "note": "清溪西岸坐西朝东卷棚灰瓦草堂，隔溪与兰亭对望，构成坐石临流曲水赏景之读书游憩组群。",
+      "noteEn": "East-facing roll-ridge grey-tile scholar hall across the winding brook opposite the Lanting Pavilion."
+    }
+  ],
+  "quyuanfenghe": [
+    {
+      "pos": [-11.0, 5.15, -15.85],
+      "norm": [0, 0.2, 1],
+      "label": "「荷風院曲」五间临水主殿",
+      "labelEn": "“Quyuan Fenghe” 5-bay lotus hall",
+      "note": "北岸半岛坐北朝南五间卷棚歇山主殿，南檐悬右起「荷風院曲」匾额，仿杭州西湖十景之曲院风荷。",
+      "noteEn": "South-facing five-bay roll-ridge hall on the northern lotus peninsula, inspired by West Lake's Quyuan Fenghe."
+    },
+    {
+      "pos": [0.0, 4.5, 7.0],
+      "norm": [0, 0.85, 0.5],
+      "label": "九孔白石拱桥（跨荷湖长虹）",
+      "labelEn": "Nine-Arch White-Marble Bridge",
+      "note": "全长约 56m 的九孔驼峰白石拱桥横跨盛夏荷湖，中央主券跨度最大、向两翼逐级递减，为全境标志性横轴。",
+      "noteEn": "Signature ~56 m nine-arch humped white-marble bridge spanning the lotus lake, grading down symmetrically from its wide central arch."
+    },
+    {
+      "pos": [-30.2, 6.4, 7.0],
+      "norm": [-0.7, 0.3, 0.65],
+      "label": "桥头「鼇金」「蝀玉」四柱牌楼",
+      "labelEn": "Paired “Jinao” & “Yudong” bridgehead archways",
+      "note": "九孔桥西端立「鼇金」牌楼、东端立「蝀玉」牌楼，仿北京北海金鳌玉蝀桥制，框景长桥卧波盛景。",
+      "noteEn": "Four-pillar ceremonial archways inscribed “Jinao” (west) and “Yudong” (east), echoing Beijing's Beihai imperial bridge."
+    },
+    {
+      "pos": [40.5, 11.7, -4.5],
+      "norm": [-0.3, 0.9, 0.3],
+      "label": "东堤「饮练长虹」重檐方亭",
+      "labelEn": "“Yinlian Changhong” double-eave square pavilion",
+      "note": "九孔桥东堤高台矗立绿琉璃瓦黄剪边四方重檐攒尖亭，登临可西望长桥卧波与北岸风荷殿宇全景。",
+      "noteEn": "Green-glazed double-eave square pyramidal pavilion on the east embankment commanding panoramic views across the nine-arch bridge and lotus bay."
+    }
   ]
 }
