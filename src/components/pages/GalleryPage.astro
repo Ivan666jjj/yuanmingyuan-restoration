@@ -8,6 +8,9 @@ const en = lang === 'en';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const asset = (p) => (/^https?:\/\//.test(p) ? p : u(p));
+const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
 const catKeys = [...new Set(done.map((s) => s.category))];
@@ -79,10 +82,12 @@ const T = en
             <figure
               class="g"
               data-cat={s.category}
-              data-full={u(s.image)}
+              data-full={cdn(s.image)}
+              data-full-local={u(s.image)}
               data-title={`${sName} · ${gardenLabel}`}
               data-dlbase={dlPrefix}
-              data-glb={s.model3d?.glb ? asset(s.model3d.glb) : undefined}
+              data-glb={s.model3d?.glb ? cdn(s.model3d.glb) : undefined}
+              data-glb-local={s.model3d?.glb ? u(s.model3d.glb) : undefined}
               data-camera={s.model3d?.camera}
               data-target={s.model3d?.target}
               data-basis={s.model3d?.basis}
@@ -92,7 +97,7 @@ const T = en
               aria-label={en ? `View ${s.en}` : `查看${s.name}大图`}
             >
               <div class="ph">
-                <img src={u(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" />
+                <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" decoding="async" />
                 {s.model3d && <span class="badge-3d">3D</span>}
               </div>
               <figcaption>
@@ -140,7 +145,7 @@ const T = en
     const meta = document.getElementById('lb-meta');
     const toggle = document.getElementById('lb-toggle');
     const dl = document.getElementById('lb-dl');
-    const MV_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
     let mvReady = null;
     let mode = 'img';
 
@@ -168,7 +173,13 @@ const T = en
       toggle.textContent = GL.loading;
       try {
         await loadMV();
-        if (!mv.getAttribute('src')) mv.setAttribute('src', src);
+        if (!mv.getAttribute('src')) {
+          mv.setAttribute('src', src);
+          mv.addEventListener('error', () => {
+            const local = lb.dataset.glbLocal;
+            if (local && mv.getAttribute('src') !== local) mv.setAttribute('src', local);
+          }, { once: true });
+        }
         if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
         mv.setAttribute('environment-image', 'neutral');
         mv.setAttribute('shadow-softness', '0.9');
@@ -190,8 +201,10 @@ const T = en
     const open = (card) => {
       const d = card.dataset;
       lb.dataset.glb = d.glb || '';
+      lb.dataset.glbLocal = d.glbLocal || '';
       lb.dataset.camera = d.camera || '';
       lb.dataset.target = d.target || '';
+      img.onerror = () => { img.onerror = null; img.src = d.fullLocal || d.full; };
       img.src = d.full;
       img.alt = d.title;
       cap.textContent = d.title;

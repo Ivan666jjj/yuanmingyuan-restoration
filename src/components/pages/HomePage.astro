@@ -9,6 +9,9 @@ const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 const lp = (p) => u((en ? 'en/' : '') + p);
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
@@ -138,7 +141,7 @@ const T = en
 ---
 <Base lang={lang} title={T.title}>
   <section class="hero">
-    <img class="bg" src={u('images/restorations/dashuifa.webp')} alt={T.heroAlt} />
+    <img class="bg" src={cdn('images/restorations/dashuifa.webp')} onerror={fb('images/restorations/dashuifa.webp')} alt={T.heroAlt} fetchpriority="high" decoding="async" />
     <div class="top">
       <span>YUANMINGYUAN · DIGITAL RESTORATION</span>
       <span>1744 — 1786 — 1860</span>
@@ -234,7 +237,7 @@ const T = en
       </div>
       <div class="feat" data-reveal>
         <figure class="main">
-          <a href={lp('gallery')}><img src={u(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} /></a>
+          <a href={lp('gallery')}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} loading="lazy" decoding="async" /></a>
           <figcaption><span>{sName(featured)} · {tGarden(featured.garden, lang)}</span><span>{featured.ref}</span></figcaption>
         </figure>
         <div class="side">
