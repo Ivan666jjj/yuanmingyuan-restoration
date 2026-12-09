@@ -377,6 +377,8 @@ async function main() {
     for (const w of warnings) console.warn(`  ⚠ ${w}`);
   }
 
+  await writeStepSummary({ scenes, doneCount, model3dCount });
+
   if (errors.length > 0) {
     console.error(`\n[validate] 校验失败，共发现 ${errors.length} 处错误：`);
     for (const e of errors) console.error(`  ✗ ${e}`);
@@ -388,7 +390,113 @@ async function main() {
   );
 }
 
-main().catch((e) => {
+function escapeMdInline(text) {
+  return String(text)
+    .replace(/\r?\n/g, ' ')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+async function readModelHotspotsStats() {
+  try {
+    const hotspots = await readJson('src/data/modelHotspots.json');
+    if (!hotspots || typeof hotspots !== 'object' || Array.isArray(hotspots)) {
+      return null;
+    }
+    let sceneCount = 0;
+    let pointCount = 0;
+    for (const val of Object.values(hotspots)) {
+      if (Array.isArray(val)) {
+        sceneCount++;
+        pointCount += val.length;
+      }
+    }
+    return sceneCount > 0 ? { sceneCount, pointCount } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeStepSummary({ scenes, doneCount, model3dCount }) {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY?.trim();
+  if (!summaryPath) return;
+
+  const total = scenes.length;
+  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+  const gardenSummary = ['圆明园', '长春园', '绮春园']
+    .map((g) => {
+      const inGarden = scenes.filter((s) => s.garden === g);
+      const gDone = inGarden.filter((s) => s.status === 'done').length;
+      return `${g} ${gDone}/${inGarden.length}`;
+    })
+    .join(' · ');
+
+  const doneScenes = scenes.filter((s) => s.status === 'done');
+  const tierA = doneScenes.filter((s) => s.tier === 'A').length;
+  const tierB = doneScenes.filter((s) => s.tier === 'B').length;
+  const tierUnset = doneScenes.filter((s) => !s.tier).length;
+  const tierSummary =
+    `A 级 ${tierA} 景 · B 级 ${tierB} 景` + (tierUnset > 0 ? ` · 未分级 ${tierUnset} 景` : '');
+
+  const hotspotStats = await readModelHotspotsStats();
+
+  const lines = [
+    errors.length === 0
+      ? '### ✅ 圆明园数字复原计划 · 数据与资源校验通过'
+      : `### ❌ 圆明园数字复原计划 · 数据与资源校验未通过（${errors.length} 处错误）`,
+    '',
+    '| 指标 | 统计 |',
+    '| --- | --- |',
+    `| 复原进度 | **${doneCount} / ${total}** 景（${pct}%） |`,
+    `| 三园分布 | ${gardenSummary} |`,
+    `| 三维模型 | ${model3dCount} 景 |`,
+    `| 考据分级 | ${tierSummary} |`,
+  ];
+
+  if (hotspotStats) {
+    lines.push(`| 三维构件热点 | ${hotspotStats.sceneCount} 景 · ${hotspotStats.pointCount} 处 |`);
+  }
+  lines.push(`| 校验结果 | 错误 **${errors.length}** · 提示 **${warnings.length}** |`);
+
+  if (errors.length > 0) {
+    lines.push('', `#### ❌ 需修复的错误（${errors.length}）`, '');
+    for (const e of errors) lines.push(`- ${escapeMdInline(e)}`);
+  }
+
+  if (warnings.length > 0) {
+    lines.push(
+      '',
+      '<details>',
+      `<summary>⚠️ 校验提示（${warnings.length} 条，不影响通过）</summary>`,
+      '',
+    );
+    for (const w of warnings) lines.push(`- ${escapeMdInline(w)}`);
+    lines.push('', '</details>');
+  }
+
+  try {
+    await fs.appendFile(summaryPath, lines.join('\n') + '\n\n', 'utf8');
+  } catch (e) {
+    console.warn(`[validate] 写入 GITHUB_STEP_SUMMARY 失败：${e.message}`);
+  }
+}
+
+main().catch(async (e) => {
   console.error('[validate] 执行异常：', e);
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY?.trim();
+  if (summaryPath) {
+    const lines = [
+      '### ❌ 圆明园数字复原计划 · 数据与资源校验执行异常',
+      '',
+      `- ${escapeMdInline(e?.message || e)}`,
+    ];
+    try {
+      await fs.appendFile(summaryPath, lines.join('\n') + '\n\n', 'utf8');
+    } catch {
+      // 忽略摘要写入失败，保留原始异常退出码
+    }
+  }
   process.exit(1);
 });
