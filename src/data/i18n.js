@@ -82,3 +82,33 @@ export const STANDARD_AUTHORS = [
     sceneIds: ['jiajingmingqin'],
   },
 ];
+
+export const TIER_META = {
+  A: {
+    zh: {
+      code: 'A 级',
+      short: 'A 级 · 形制确证',
+      desc: '有精确历史图像（铜版画/彩绘本）或立样、烫样与原址实测支撑形制复原',
+    },
+    en: {
+      code: 'Tier A',
+      short: 'Tier A · Form verified',
+      desc: 'Backed by precise historical imagery (copperplates/album), elevation drawings, scale models, or archaeological survey',
+    },
+  },
+  B: {
+    zh: {
+      code: 'B 级',
+      short: 'B 级 · 轮廓推演',
+      desc: '有历史照片、遗址或局部平面图档，轮廓格局可靠，局部立面与装饰细节属合理推演',
+    },
+    en: {
+      code: 'Tier B',
+      short: 'Tier B · Outline & inference',
+      desc: 'Backed by historic photos, ruins, or partial plans; outline reliable, elevation and ornament inferred',
+    },
+  },
+};
+
+export const tTier = (tier, lang = 'zh') =>
+  TIER_META[tier]?.[lang === 'en' ? 'en' : 'zh'] || null;

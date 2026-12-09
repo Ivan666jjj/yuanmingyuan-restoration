@@ -52,10 +52,11 @@ const T = en
       <div class="prose">
         <h2 id="evidence">1 · Evidence tiers</h2>
         <ul>
-          <li><b>A</b>: precise imagery (copperplates, album) plus dimensioned drawings or models — supports form-level reconstruction. e.g. the Western Mansions, Fanghu Shengjing, Wanfang Anhe.</li>
-          <li><b>B</b>: historical photographs or partial drawings — outline reliable, ornament inferred. e.g. Haiyue Kaijin.</li>
+          <li><b>A</b>: precise imagery (copperplates, album) plus dimensioned drawings, scale models, or archaeological survey — supports form-level reconstruction. e.g. the Western Mansions, Fanghu Shengjing, Wanfang Anhe.</li>
+          <li><b>B</b>: historical photographs, excavated ruins, or partial plan drawings without original elevation sheets — outline reliable, upper form &amp; ornament inferred. e.g. Haiyue Kaijin, Hanjingtang.</li>
           <li><b>C</b>: textual archives only — schematic at best; excluded from the formal gallery.</li>
         </ul>
+        <p class="note">Every published entry in the gallery and on the homepage map displays an A or B evidence badge with brief provenance criteria.</p>
 
         <h2 id="flow">2 · Four steps</h2>
         <div class="steps4">
@@ -76,7 +77,7 @@ const T = en
         <p>3D work is collected on equal footing with images: renders alone are enough, and an optional glb adds a “rotate” entry in the gallery. The test differs — not whether it looks photographic, but whether the <b>geometry traces back to the drawings</b>.</p>
         <ul>
           <li>Column grid, bays, depth and eave height must each cite a source; estimates must be marked as such.</li>
-          <li>Keep glb under 10MB (Draco/meshopt), metres as units, origin at the terrace centre, export Y-up.</li>
+          <li>Keep glb under 10MB (prefer uncompressed clean geometry — ideally ≤7MB — to avoid overseas Draco decoder bottlenecks), metres as units, origin at the terrace centre, export Y-up.</li>
           <li>Procedural or public-domain textures only; no unverified scans.</li>
           <li>A model is still a scholarly reconstruction, not a survey; never a basis for restoration works or citation.</li>
         </ul>
@@ -97,10 +98,11 @@ const T = en
       <div class="prose">
         <h2 id="evidence">一、证据分级</h2>
         <ul>
-          <li><b>A 级</b>：有精确图像（铜版画、彩绘本）加尺寸图纸或烫样，可支撑形制级复原。如西洋楼诸景、方壶胜境、万方安和。</li>
-          <li><b>B 级</b>：有历史照片或局部图纸，轮廓可靠、装饰细节需推断。如海岳开襟。</li>
+          <li><b>A 级</b>：有精确图像（铜版画、彩绘本）加尺寸图纸、烫样或原址实测，可支撑形制级复原。如西洋楼诸景、方壶胜境、万方安和。</li>
+          <li><b>B 级</b>：有历史照片、遗址基址或局部平面图档（尚缺原始立样），轮廓格局可靠、局部立面与装饰细节属合理推演。如海岳开襟、含经堂。</li>
           <li><b>C 级</b>：只有文字档案，只能做示意性复原；不进入正式图册。</li>
         </ul>
+        <p class="note">站内复原图册与首页地图详情卡片已同步标注 A / B 考据分级徽章，方便对照各景依据层级。</p>
 
         <h2 id="flow">二、四步流程</h2>
         <div class="steps4">
@@ -121,7 +123,7 @@ const T = en
         <p>三维复原与二维图像同级收录：交渲染图即可，多一份 glb 就多一个「可旋转」入口。判定标准不一样——不看像不像照片，看<b>几何能不能对回图档</b>。</p>
         <ul>
           <li>柱网、开间、进深、檐高须逐项注明出处；无出处的按图估算，并明确标出。</li>
-          <li>glb 建议 Draco/meshopt 压缩至 10MB 以内，单位米，原点在台基中心，导出 Y-up。</li>
+          <li>glb 控制在 10MB 以内（优先不开启 Draco 压缩、靠精简几何控体积，建议 ≤7MB，避免境外解码器加载瓶颈），单位米，原点在台基中心，导出 Y-up。</li>
           <li>材质与贴图自制或取自公有领域；不使用来源不明的扫描图。</li>
           <li>模型同样是考据级复原，不是测绘成果，不得作修复施工或论文依据。</li>
         </ul>

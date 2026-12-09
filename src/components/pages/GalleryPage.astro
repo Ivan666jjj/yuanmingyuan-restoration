@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import scenes from '../../data/scenes.json';
-import { tGarden, tCategory } from '../../data/i18n.js';
+import { tGarden, tCategory, TIER_META, tTier } from '../../data/i18n.js';
 
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
@@ -37,6 +37,9 @@ const T = en
         showImg: 'Show still image',
         failed: 'Model failed to load — retry',
         metaModelPrefix: 'Model ',
+        tierLink: 'Criteria ↗',
+        tierHref: u('en/method/#evidence'),
+        tiers: { A: TIER_META.A.en, B: TIER_META.B.en },
       },
     }
   : {
@@ -59,6 +62,9 @@ const T = en
         showImg: '查看平面图',
         failed: '模型加载失败，点此重试',
         metaModelPrefix: '生成模型 ',
+        tierLink: '分级标准 ↗',
+        tierHref: u('method/#evidence'),
+        tiers: { A: TIER_META.A.zh, B: TIER_META.B.zh },
       },
     };
 ---
@@ -88,10 +94,12 @@ const T = en
           const gardenLabel = tGarden(s.garden, lang);
           const catLabel = tCategory(s.category, lang);
           const dlPrefix = en ? `${s.en} · ${gardenLabel}` : `圆明园-${s.name}`;
+          const tierInfo = tTier(s.tier, lang);
           return (
             <figure
               class="g"
               data-cat={s.category}
+              data-tier={s.tier}
               data-full={cdn(s.image)}
               data-full-local={u(s.image)}
               data-hero={s.model3d?.hero ? cdn(s.model3d.hero) : undefined}
@@ -113,7 +121,7 @@ const T = en
                 {s.model3d && <span class="badge-3d">3D</span>}
               </div>
               <figcaption>
-                <div><h3>{sName}</h3><div class="meta">{gardenLabel} · {catLabel}</div></div>
+                <div><h3>{sName}</h3><div class="meta">{gardenLabel} · {catLabel}{tierInfo && <span class:list={['tier-pill', `tier-${s.tier.toLowerCase()}`]} title={tierInfo.desc}>{tierInfo.short}</span>}</div></div>
                 <div class="side">
                   <div class="ref">{s.ref}</div>
                   <div class="model">{T.modelPrefix}{s.model}</div>
@@ -158,6 +166,7 @@ const T = en
     </div>
     <p class="lb-license">{T.license}</p>
     <div class="cap" id="lb-cap"></div>
+    <div class="lb-tier" id="lb-tier" hidden></div>
     <div class="meta" id="lb-meta"></div>
   </dialog>
 
@@ -182,6 +191,7 @@ const T = en
     const cmpBtn = document.getElementById('lb-compare-btn');
     const mv = document.getElementById('lb-3d');
     const cap = document.getElementById('lb-cap');
+    const lbTier = document.getElementById('lb-tier');
     const meta = document.getElementById('lb-meta');
     const toggle = document.getElementById('lb-toggle');
     const dl = document.getElementById('lb-dl');
@@ -292,6 +302,22 @@ const T = en
       cmpBase.removeAttribute('src');
       cmpTop.removeAttribute('src');
       cap.textContent = d.title;
+      const ti = d.tier && GL.tiers?.[d.tier];
+      lbTier.textContent = '';
+      if (ti) {
+        const pill = document.createElement('span');
+        pill.className = `tier-pill tier-${d.tier.toLowerCase()}`;
+        pill.textContent = ti.short;
+        const desc = document.createElement('span');
+        desc.textContent = ti.desc;
+        const link = document.createElement('a');
+        link.href = GL.tierHref;
+        link.textContent = GL.tierLink;
+        lbTier.append(pill, desc, link);
+        lbTier.hidden = false;
+      } else {
+        lbTier.hidden = true;
+      }
       meta.textContent = [d.model && `${GL.metaModelPrefix}${d.model}`, d.basis].filter(Boolean).join(' · ');
       dl.href = d.full;
       dl.download = `${d.dlbase}.webp`;

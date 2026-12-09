@@ -12,6 +12,7 @@ const PUBLIC_DIR = await fs.realpath(path.join(ROOT, 'public'));
 
 const VALID_GARDENS = new Set(['圆明园', '长春园', '绮春园']);
 const VALID_STATUSES = new Set(['done', 'open']);
+const VALID_TIERS = new Set(['A', 'B']);
 const MAX_REF_LEN = 60;
 const SVG_MAX_X = 1000;
 const SVG_MAX_Y = 700;
@@ -187,6 +188,12 @@ async function validateScenes() {
     }
     if (!VALID_STATUSES.has(s?.status)) {
       err(scope, `status 值非法（须为 done/open）：${JSON.stringify(s?.status)}`);
+    }
+    if (s?.tier !== undefined && !VALID_TIERS.has(s.tier)) {
+      err(scope, `tier 值非法（正式收录景须为 A 或 B，参见复原方法页证据分级）：${JSON.stringify(s.tier)}`);
+    }
+    if (s?.status === 'done' && !s?.tier) {
+      warn(scope, '已复原景点缺少考据分级字段 tier（建议标注 A 或 B）');
     }
     if (typeof s?.x !== 'number' || !Number.isFinite(s.x) || s.x < 0 || s.x > SVG_MAX_X) {
       err(scope, `x 坐标越界（须在 0..${SVG_MAX_X}）：${s?.x}`);
