@@ -500,5 +500,175 @@
       "note": "据铜版画第十九图「线法山东门」，东门呈凯旋门式三券结构，券额密饰西洋贝壳、卷涡、军鼓旗帜与花瓶浮雕，俗称「螺蛳牌楼」。",
       "noteEn": "After Plate 19: triple-arched triumphal Baroque gate richly carved with conch shells, volutes, martial trophies, and urns."
     }
+  ],
+  "hanjingtang": [
+    {
+      "pos": [0.0, 5.75, 1.8],
+      "norm": [0, 0.2, 1],
+      "label": "七间明黄琉璃「堂經含」正殿",
+      "labelEn": "7-bay “Hanjing Tang” yellow-glazed main hall",
+      "note": "长春园中轴规模最大的中式宫殿，乾隆十年（1745）仿紫禁城宁寿宫归政寝宫规制兴建，正殿面阔七间、覆明黄琉璃瓦，南檐悬「堂經含」御匾。",
+      "noteEn": "Largest Chinese palace group in Changchun Yuan (built 1745 after the Forbidden City's Ningshou Palace): seven-bay yellow-glazed main hall."
+    },
+    {
+      "pos": [0.0, 5.3, -20.0],
+      "norm": [0, 0.2, 1],
+      "label": "后殿「淳化轩」与《淳化阁帖》石刻院",
+      "labelEn": "Rear “Chunhuaxuan” Hall (Chunhua Pav. Stele)",
+      "note": "中轴第二进七间重殿，乾隆年间专门庋藏御刻《重刻淳化阁帖》一百四十四块石刻，构成皇家书画金石收藏核心院落。",
+      "noteEn": "Seven-bay rear hall housing Emperor Qianlong's 144 stone tablets of the imperial re-engraved Chunhua Pavilion Calligraphy Compendium."
+    },
+    {
+      "pos": [0.0, 8.8, 17.8],
+      "norm": [0, 0.4, 0.9],
+      "label": "五间含经堂宫门与琉璃牌楼",
+      "labelEn": "5-bay palace gate & glazed ceremonial archway",
+      "note": "南跨湖道白石拱桥入前广场，经三间琉璃牌楼与五间明黄琉璃宫门进入正院，仪制仅次于圆明园前朝正大光明。",
+      "noteEn": "Five-bay yellow-glazed palace gate preceded by a glazed archway and marble bridge, second only to Zhengda Guangming in ceremonial rank."
+    },
+    {
+      "pos": [33.0, 11.2, -5.0],
+      "norm": [-0.4, 0.75, 0.5],
+      "label": "东路「霞翥楼」与西路「梵香楼」",
+      "labelEn": "East Xiazhu Library & West Fanxiang Buddhist Tower",
+      "note": "主院东西两翼对称布局两层高楼：东路藏书楼「霞翥楼」、西路佛楼「梵香楼」，与中路明黄正殿共同组成宏阔三路合院。",
+      "noteEn": "Two-storey flanking towers—Xiazhu Library to the east and Fanxiang Buddhist Hall to the west—anchoring the three-axis palace compound."
+    }
+  ],
+  "shizilin": [
+    {
+      "pos": [0.0, 4.95, -14.0],
+      "norm": [0, 0.2, 1],
+      "label": "「林子獅」御匾与纳景堂五间主殿",
+      "labelEn": "“Shizilin” plaque & 5-bay Najing Hall",
+      "note": "仿苏州名园狮子林营建的江南文人园林，北岸五间临水主殿「纳景堂」出挑汉白玉水台，南檐悬乾隆御书右起「林子獅」匾额。",
+      "noteEn": "Five-bay waterside main hall modeled on Suzhou's Lion Grove Garden, cantilevered over the mirror lake beneath Qianlong's “Shizilin” plaque."
+    },
+    {
+      "pos": [20.0, 12.1, 1.5],
+      "norm": [-0.3, 0.9, 0.3],
+      "label": "太湖叠石迷宫与山顶「占峰亭」",
+      "labelEn": "Taihu rockery labyrinth & Zhanfeng Peak Pavilion",
+      "note": "东岸广堆奇峰峭壁太湖石山洞迷宫，峰顶矗立六角攒尖「占峰亭」与鎏金宝顶，为全园江南假山叠石精华。",
+      "noteEn": "Intricate eastern Taihu-stone rockery labyrinth crowned by the hexagonal Zhanfeng Pavilion and gilt finial."
+    },
+    {
+      "pos": [-23.5, 7.5, -6.5],
+      "norm": [0.85, 0.4, 0.35],
+      "label": "西岸两层「清閟阁」书画楼",
+      "labelEn": "West-bank “Qingbi Ge” two-storey studio",
+      "note": "取名纪念元代画师倪瓒故居，两层粉墙黛瓦文人楼阁面东临水，由临水曲廊与北岸纳景堂相连，藏历代名画真迹。",
+      "noteEn": "Two-storey white-plaster, grey-tile gallery honoring Yuan master Ni Zan, linked to Najing Hall by a winding waterside corridor."
+    },
+    {
+      "pos": [-20.0, 4.6, 14.5],
+      "norm": [0.6, 0.6, 0.5],
+      "label": "镜湖「虹桥」与西南临水画舫",
+      "labelEn": "Rainbow Bridge & moored marble Garden Boat",
+      "note": "西南湖岸泊有青白石基木构画舫，东接跨镜湖白石虹桥，重现乾隆南巡后「粉墙黛瓦、移步换景」的江南水乡意趣。",
+      "noteEn": "Moored marble-and-timber pleasure boat pavilion beside the curved Rainbow Bridge, evoking Jiangnan waterside gardens."
+    }
+  ],
+  "tiandiyijiachun": [
+    {
+      "pos": [0.0, 5.9, 7.25],
+      "norm": [0, 0.2, 1],
+      "label": "五间前后连卷「春家一地天」主殿",
+      "labelEn": "5-bay linked “Tiandi Yijia Chun” main hall",
+      "note": "同治十二年（1873）重修万春园（原绮春园）核心寝宫，据样式雷图档作五间前后连卷形制，明黄琉璃瓦顶，南檐悬「春家一地天」御匾。",
+      "noteEn": "Core five-bay linked residential palace from the 1873 Tongzhi reconstruction (after Lei-family drawings), roofed in yellow glazed tile."
+    },
+    {
+      "pos": [0.0, 8.6, 18.5],
+      "norm": [0, 0.4, 0.9],
+      "label": "三间明黄琉璃内宫门与前广场",
+      "labelEn": "3-bay yellow-glazed Inner Palace Gate",
+      "note": "南跨白石单孔拱桥入前广场，经三间明黄琉璃内宫门与东西抄手游廊步入正院，院内对称陈设铭文鎏金铜海缸。",
+      "noteEn": "Three-bay imperial palace gate leading via covered verandas into the central courtyard adorned with twin inscribed gilt bronze fire vats."
+    },
+    {
+      "pos": [0.0, 10.5, -20.0],
+      "norm": [0, 0.7, 0.7],
+      "label": "五间后寝殿与北岸后湖水码头",
+      "labelEn": "5-bay rear quarters & northern boat pier",
+      "note": "主轴北进五间后寝殿背枕绮春园后湖，北岸砌临水御码头，构成严谨的多进纵深水岛寝宫格局。",
+      "noteEn": "Five-bay rear residential hall backing onto Qichun Garden's Back Lake with a lakeside imperial boat pier."
+    },
+    {
+      "pos": [30.5, 11.2, -14.5],
+      "norm": [-0.45, 0.65, 0.6],
+      "label": "东翼两层临水楼阁（问月楼意象）",
+      "labelEn": "East two-storey waterside pavilion (Wenyue Lou)",
+      "note": "东套院临水筑两层绿琉璃瓦观景楼阁，西翼配三间清幽园居书斋，呼应样式雷图档东西配院错落有致之格局。",
+      "noteEn": "Green-glazed two-storey lakeside viewing pavilion in the east wing balancing the three-bay west garden studio."
+    }
+  ],
+  "zhengjuesi": [
+    {
+      "pos": [0.0, 4.45, 50.65],
+      "norm": [0, 0.2, 1],
+      "label": "三间山门与乾隆御书「寺覺正建敕」匾",
+      "labelEn": "Mountain Gate & Qianlong “Zhengjue Temple” plaque",
+      "note": "绮春园西侧唯一留存相对完整地上遗迹并原址复建的皇家藏传佛教古刹（今圆明园博物馆），山门额悬乾隆御书右起「寺覺正建敕」匾。",
+      "noteEn": "Only imperial temple in the Three Gardens reconstructed on surviving above-ground ruins (now the Yuanmingyuan Museum), bearing Qianlong's gate plaque."
+    },
+    {
+      "pos": [0.0, 13.8, 2.0],
+      "norm": [0, 0.75, 0.65],
+      "label": "明黄琉璃五间主殿「三圣殿」",
+      "labelEn": "5-bay yellow-glazed Hall of Three Sages",
+      "note": "四进中轴核心佛殿，面阔五间、单檐歇山明黄琉璃瓦大顶（区分于前殿天王殿之灰瓦绿剪边），前设汉白玉高台与中轴丹陛。",
+      "noteEn": "Five-bay central sanctuary in bright imperial yellow glazed tile (contrasting with the front hall's green-trimmed grey tile) on a marble Danbi terrace."
+    },
+    {
+      "pos": [0.0, 16.9, -21.5],
+      "norm": [0, 0.95, 0.3],
+      "label": "八角重檐明黄琉璃「文殊亭」与宝顶",
+      "labelEn": "Octagonal double-eave Manjushri Pavilion",
+      "note": "全寺最具标志性的八角重檐明黄琉璃攒尖亭（顶高约 17.1m），原供高约 10m 贴金文殊菩萨骑青狮巨像，现为马首铜像展区核心建筑之一。",
+      "noteEn": "Iconic octagonal double-eave yellow-glazed pavilion (~17.1 m tall), originally housing a 10 m gilded statue of Manjushri riding a blue lion."
+    },
+    {
+      "pos": [0.0, 11.6, -45.0],
+      "norm": [0, 0.7, 0.7],
+      "label": "七间两层后殿「最上楼」与古银杏群",
+      "labelEn": "7-bay two-storey Zuishang Lou & ancient ginkgos",
+      "note": "中轴末进七间两层灰瓦歇山顶大楼，院内至今犹存圆明园劫后幸存的百年古银杏与古柏群，深秋金叶映衬红墙黄瓦。",
+      "noteEn": "Seven-bay two-storey rear cloister hall framing the courtyard's surviving centuries-old ginkgo and cypress trees."
+    }
+  ],
+  "zhanshiyinglv": [
+    {
+      "pos": [0.0, 5.45, -10.05],
+      "norm": [0, 0.2, 1],
+      "label": "北侧五间「律應詩展」观戏正殿",
+      "labelEn": "North 5-bay “Zhanshi Yinglv” viewing hall",
+      "note": "嘉庆六年（1801）建于绮春园后湖南岸水岛，北侧五间观戏正殿周环以廊、覆灰瓦绿剪边歇山顶，南檐悬「律應詩展」御匾。",
+      "noteEn": "Five-bay south-facing imperial viewing hall built in 1801 on a Back Lake island, capped with a green-trimmed grey-tile hip-and-gable roof."
+    },
+    {
+      "pos": [0.0, 5.5, 4.05],
+      "norm": [0, 0.2, -1],
+      "label": "南侧坐南朝北「平升樂慶」重檐戏台",
+      "labelEn": "North-facing “Qingle Shengping” opera stage",
+      "note": "与观戏正殿隔庭相对的皇家内廷戏台，坐于 1.62m 高石台基上，北向敞开台口高悬「平升樂慶」御匾，内绘藻井与「出将/入相」屏墙。",
+      "noteEn": "Imperial court opera stage facing north toward the viewing hall across the courtyard, inscribed “Qingle Shengping” with coffered ceiling and stage screens."
+    },
+    {
+      "pos": [0.0, 12.6, 12.2],
+      "norm": [0, 0.9, -0.4],
+      "label": "重檐卷棚戏台顶、玻璃风窗与扮戏房",
+      "labelEn": "Double-eave stage roof, glass wind-screens & greenroom",
+      "note": "据样式雷平面图，戏台东西两侧安设清宫玻璃风窗以利采光避风，南侧以穿堂连廊紧接五间灰瓦扮戏房供戏班候场。",
+      "noteEn": "Double-eave roll-ridge stage fitted with imperial glass wind-screens on its flanks and linked south to a five-bay actors' dressing hall."
+    },
+    {
+      "pos": [24.0, 2.2, -1.8],
+      "norm": [0, 0.85, 0.5],
+      "label": "东湖道单孔白石拱桥与北岸水码头",
+      "labelEn": "East marble arch bridge & Back Lake boat pier",
+      "note": "东侧跨湖单孔汉白玉拱桥连通对岸半岛，主殿后出石砌水码头直临后湖，兼具步辇与御舟双线游憩交通。",
+      "noteEn": "Single-arch white-marble bridge spanning the eastern channel, paired with a northern stone boat landing directly behind the main hall."
+    }
   ]
 }
