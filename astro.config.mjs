@@ -5,4 +5,21 @@ export default defineConfig({
   base: '/yuanmingyuan-restoration',
   output: 'static',
   build: { assets: 'assets' },
+  vite: {
+    build: {
+      chunkSizeWarningLimit: 650,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'three-vendor',
+                test: /[\\/]node_modules[\\/]three[\\/]/,
+              },
+            ],
+          },
+        },
+      },
+    },
+  },
 });

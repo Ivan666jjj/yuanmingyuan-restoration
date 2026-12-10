@@ -31,7 +31,13 @@ const T = en ? {
   switch: 'EN',
 };
 const path = Astro.url.pathname.replace(base, '').replace(/^\/|\/$/g, '');
-const switchHref = path === '404' ? u(en ? '' : 'en/') : en ? u(path.replace(/^en\/?/, '')) : u('en/' + path);
+const is404 = path === '404';
+const zhRel = path.replace(/^en\/?/, '');
+const pageUrl = (rel) => new URL(u(rel ? `${rel}/` : ''), Astro.site).href;
+const zhUrl = pageUrl(zhRel);
+const enUrl = pageUrl(zhRel ? `en/${zhRel}` : 'en');
+const canonicalUrl = en ? enUrl : zhUrl;
+const switchHref = is404 ? u(en ? '' : 'en/') : en ? u(zhRel) : u('en/' + path);
 const ogImage = ogImageProp
   ? (/^https?:\/\//.test(ogImageProp) ? ogImageProp : new URL(u(ogImageProp), Astro.site).href)
   : new URL(u('og-cover.jpg'), Astro.site).href;
@@ -51,6 +57,15 @@ const isNavActive = (href) => {
     <meta property="og:title" content={title || T.defaultTitle} />
     <meta property="og:description" content={desc || T.defaultDesc} />
     <meta property="og:type" content="website" />
+    {!is404 && (
+      <>
+        <meta property="og:url" content={canonicalUrl} />
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={zhUrl} />
+      </>
+    )}
     <meta property="og:image" content={ogImage} />
     {!ogImageProp && (
       <>
