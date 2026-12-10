@@ -3,15 +3,38 @@ import Base from '../../layouts/Base.astro';
 import scenes from '../../data/scenes.json';
 import contributors from '../../data/contributors.json';
 import claimsData from '../../data/claims.json';
-import { tGarden } from '../../data/i18n.js';
+import { tCategory, tGarden } from '../../data/i18n.js';
 
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const claims = claimsData.claims || {};
+const indexById = Object.fromEntries(scenes.scenes.map((s, idx) => [s.id, String(idx + 1).padStart(2, '0')]));
+const done = scenes.scenes.filter((s) => s.status === 'done');
 const open = scenes.scenes.filter((s) => s.status === 'open');
 const claimed = open.filter((s) => claims[s.id]);
 const available = open.filter((s) => !claims[s.id]);
 const claimedRows = claimed.map((s) => ({ scene: s, claim: claims[s.id][0] }));
+const gardenTabs = [
+  { key: 'all', label: en ? 'All gardens' : '全部园区', count: available.length },
+  ...['圆明园', '长春园', '绮春园'].map((g) => ({
+    key: g,
+    label: tGarden(g, lang),
+    count: available.filter((s) => s.garden === g).length,
+  })),
+];
+const nearbyRestored = (s) =>
+  done
+    .map((d) => {
+      const dx = (d.x || 0) - (s.x || 0);
+      const dy = (d.y || 0) - (s.y || 0);
+      const score = (dx * dx + dy * dy) * (d.garden === s.garden ? 0.6 : 1);
+      return { scene: d, score };
+    })
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 2)
+    .map((x) => x.scene);
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 
 const T = en
@@ -44,6 +67,14 @@ const T = en
       photoLink: 'Submit photos →',
       photoLinkNote: "Accepted photos are cited in the scene's evidence",
       listHeading: `Scenes to claim (${available.length})`,
+      listLead: 'Filter by garden or keyword, inspect the scene site on the 3D sandbox/map, or open nearby restored examples to study how prompts and citations are structured.',
+      filterAria: 'Filter open scenes by garden',
+      searchLabel: 'Search open scenes',
+      searchPlaceholder: 'Search scene, category, #code, or source…',
+      countFmt: (shown, total) => (shown === total ? `${total} scenes open` : `${shown} of ${total} matching`),
+      locateMap: 'Map & 3D site',
+      refNearby: 'Nearby restored:',
+      noMatch: 'No open scenes match this filter — try another garden or keyword.',
       claimBtn: 'Claim',
       claimedHeading: `In progress (${claimed.length})`,
       claimedStatus: 'in progress',
@@ -85,6 +116,14 @@ const T = en
       photoLink: '提交照片与影像 →',
       photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
       listHeading: `待认领景点（${available.length}）`,
+      listLead: '按园区或关键词快速挑选，可先点击“沙盘定位”看基座所在位置，或参考相邻已复原详情页的成图风格、提示词与考据格式后再认领。',
+      filterAria: '按园区筛选待认领景点',
+      searchLabel: '搜索待认领景点',
+      searchPlaceholder: '搜景名、分类、#编号或文献出处…',
+      countFmt: (shown, total) => (shown === total ? `共 ${total} 景待认领` : `当前匹配 ${shown} / ${total} 景`),
+      locateMap: '沙盘/地图定位',
+      refNearby: '参考相邻已复原：',
+      noMatch: '没有符合条件的待认领景点，试试切换园区或更换关键词。',
       claimBtn: '认领',
       claimedHeading: `认领中（${claimed.length}）`,
       claimedStatus: '认领中',
@@ -187,7 +226,7 @@ const T = en
       {en ? (
         <>
           <ul>
-            <li>Historical photos: early photographers such as Ohlmer and Lemaire — note photographer, date and vantage point.</li>
+            <li>Historical photos: early photographers such as Ohlmer and Semallé — note photographer, date and vantage point.</li>
             <li>Current ruins: your own photos of surviving structures — where and when.</li>
             <li>Archival scans: link the digital copy if it exists; send the original when redistribution is allowed.</li>
             <li>For each photo, add one line on what it shows, and which scenes or details it informs.</li>
@@ -208,16 +247,66 @@ const T = en
       <p class="small"><a href={`${repo}/issues/new?template=submit-photo.yml`} target="_blank" rel="noopener">{T.photoLink}</a>　{T.photoLinkNote}</p>
 
       <h2 id="list">{T.listHeading}</h2>
-      <div class="claim-list">
-        {available.map((s, i) => (
-          <div class="row">
-            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{en ? s.en : s.name}</h3>
-            <span class="r">{tGarden(s.garden, lang)} · {s.ref}</span>
-            <a href={`${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent(en ? 'Claim: ' + s.en : '认领：' + s.name)}`} target="_blank" rel="noopener">{T.claimBtn}</a>
-          </div>
-        ))}
+      <p class="small">{T.listLead}</p>
+      <div class="claim-toolbar">
+        <div class="claim-filters" role="group" aria-label={T.filterAria}>
+          {gardenTabs.map((t, idx) => (
+            <button
+              type="button"
+              class:list={['claim-chip', idx === 0 ? 'on' : null]}
+              data-garden={t.key}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {t.label} <span class="claim-chip-num">{t.count}</span>
+            </button>
+          ))}
+        </div>
+        <div class="claim-search-wrap">
+          <input
+            type="search"
+            id="claim-search"
+            class="claim-search"
+            placeholder={T.searchPlaceholder}
+            aria-label={T.searchLabel}
+          />
+          <span class="claim-count" id="claim-count" aria-live="polite" data-total={available.length}>
+            {T.countFmt(available.length, available.length)}
+          </span>
+        </div>
       </div>
+      <div class="claim-list" id="claim-list">
+        {available.map((s) => {
+          const code = indexById[s.id] || '00';
+          const refs = nearbyRestored(s);
+          const queryText = `${code} ${s.name} ${s.en} ${s.garden} ${tGarden(s.garden, 'en')} ${s.category} ${tCategory(s.category, 'en')} ${s.ref}`.toLowerCase();
+          return (
+            <div class="row" data-garden={s.garden} data-q={queryText}>
+              <span class="idx">#{code}</span>
+              <h3>{en ? s.en : s.name}</h3>
+              <div class="r">
+                <div>{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {s.ref}</div>
+                <div class="claim-helpers">
+                  <a href={u((en ? 'en/' : '') + '#' + s.id)}>{T.locateMap}</a>
+                  {refs.length > 0 && (
+                    <>
+                      <span class="claim-sep" aria-hidden="true">·</span>
+                      <span>{T.refNearby}</span>
+                      {refs.map((n, ni) => (
+                        <>
+                          {ni > 0 && <span aria-hidden="true"> / </span>}
+                          <a href={u((en ? 'en/' : '') + `gallery/${n.id}/`)}>{en ? n.en : n.name} ↗</a>
+                        </>
+                      ))}
+                    </>
+                  )}
+                </div>
+              </div>
+              <a href={`${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent(en ? 'Claim: ' + s.en : '认领：' + s.name)}`} target="_blank" rel="noopener">{T.claimBtn}</a>
+            </div>
+          );
+        })}
+      </div>
+      <p class="claim-empty small" id="claim-empty" hidden>{T.noMatch}</p>
       {claimed.length > 0 && (
         <>
           <h3 id="claimed">{T.claimedHeading}</h3>
@@ -255,3 +344,51 @@ const T = en
     </div>
   </div>
 </Base>
+
+<script define:vars={{ en }}>
+  const listEl = document.getElementById('claim-list');
+  const searchEl = document.getElementById('claim-search');
+  const countEl = document.getElementById('claim-count');
+  const emptyEl = document.getElementById('claim-empty');
+  const chips = [...document.querySelectorAll('.claim-chip')];
+
+  if (listEl && countEl) {
+    const rows = [...listEl.querySelectorAll('.row')];
+    const total = rows.length;
+    let activeGarden = 'all';
+
+    const applyFilter = () => {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const row of rows) {
+        const gOk = activeGarden === 'all' || row.dataset.garden === activeGarden;
+        const qOk = !q || (row.dataset.q || '').includes(q);
+        const show = gOk && qOk;
+        row.hidden = !show;
+        if (show) shown++;
+      }
+      countEl.textContent = en
+        ? shown === total
+          ? `${total} scenes open`
+          : `${shown} of ${total} matching`
+        : shown === total
+          ? `共 ${total} 景待认领`
+          : `当前匹配 ${shown} / ${total} 景`;
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    };
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        activeGarden = chip.dataset.garden || 'all';
+        for (const c of chips) {
+          const on = c === chip;
+          c.classList.toggle('on', on);
+          c.setAttribute('aria-pressed', String(on));
+        }
+        applyFilter();
+      });
+    }
+
+    searchEl?.addEventListener('input', applyFilter);
+  }
+</script>
