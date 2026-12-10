@@ -176,6 +176,15 @@ async function setupContextRoutes(context, origin) {
         return;
       }
     }
+    if (url.includes('@google/model-viewer')) {
+      try {
+        const resp = await route.fetch();
+        await route.fulfill({ response: resp });
+      } catch {
+        await route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+      }
+      return;
+    }
     // Stub external images/fonts in CI so third-party CDNs cannot introduce flakiness or console errors
     const cleanUrl = url.split('?')[0].toLowerCase();
     if (/\.(png|jpg|jpeg|webp|gif|svg|ico)$/.test(cleanUrl)) {
@@ -299,12 +308,72 @@ async function main() {
     assert(await deskPage.locator('.sb-claim-card').isHidden(), 'Esc 未能关闭认领卡');
 
     const deskStats = JSON.parse((await deskPage.locator('.sb-canvas').getAttribute('data-stats')) || '{}');
-    assert(deskErrors.length === 0, `桌面端存在控制台错误: ${deskErrors.join('; ')}`);
     record(
       '桌面三维沙盘（1440×900）',
       true,
       `init ${deskStats.initMs}ms · 首帧 ${deskStats.firstFrameMs}ms · 0 错误`,
     );
+
+    // 2b. Gallery composite filters (/gallery/)
+    await deskPage.goto(`${origin}${BASE_PATH}/gallery/`, { waitUntil: 'load' });
+    const totalCards = await deskPage.locator('#grid .g-card').count();
+    assert(totalCards === 34, `图册初始应有 34 张，实际 ${totalCards}`);
+    await deskPage.locator('.filters .chip[data-garden="长春园"]').click();
+    await deskPage.locator('#f-3d').click();
+    await deskPage.locator('.filters .chip[data-ftier="A"]').click();
+    const filteredCards = await deskPage.locator('#grid .g-card:visible').count();
+    const fCountText = (await deskPage.locator('#f-count').textContent())?.trim();
+    assert(filteredCards > 0 && filteredCards < totalCards, `图册复合筛选后数量异常: ${filteredCards}`);
+    await deskPage.locator('#f-reset').click();
+    assert((await deskPage.locator('#grid .g-card:visible').count()) === 34, '图册重置后未恢复 34 张');
+    record('复原图册复合筛选（/gallery/）', true, `34 景 → 长春园+3D+A级 ${filteredCards} 景（${fCountText}）→ 重置 34 景`);
+
+    // 2c. Scene detail page (/gallery/zhengdaguangming/)
+    await deskPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
+    assert((await deskPage.locator('.sd-ev-card.confirmed li').count()) >= 1, '详情页缺少确证条目');
+    assert((await deskPage.locator('.sd-src-card').count()) >= 1, '详情页缺少参考来源卡片');
+    await deskPage.locator('#sd-mode-compare').click();
+    const cmpHandle = deskPage.locator('#sd-cmp-handle');
+    await cmpHandle.waitFor({ state: 'visible', timeout: 3000 });
+    const cmpBefore = await cmpHandle.getAttribute('aria-valuenow');
+    await cmpHandle.focus();
+    await deskPage.keyboard.press('ArrowRight');
+    const cmpAfter = await cmpHandle.getAttribute('aria-valuenow');
+    assert(cmpAfter !== cmpBefore, `底稿对照滑块未响应键盘 (${cmpBefore} -> ${cmpAfter})`);
+    await deskPage.locator('#sd-mode-3d').click();
+    await deskPage.locator('#sd-3d-wrap').waitFor({ state: 'visible', timeout: 5000 });
+    record('单景详情页（考据/卷帘/3D 切换）', true, `卷帘 ${cmpBefore}%→${cmpAfter}% · #sd-3d-wrap 可见`);
+
+    // 2d. Contribute claim workbench (/contribute/)
+    await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
+    const openRows = await deskPage.locator('#claim-list .row').count();
+    assert(openRows === 43, `待认领工作台应有 43 行，实际 ${openRows}`);
+    await deskPage.locator('.claim-chip[data-garden="长春园"]').click();
+    const ccCount = await deskPage.locator('#claim-list .row:not([hidden])').count();
+    assert(ccCount === 8, `长春园待认领应为 8 景，实际 ${ccCount}`);
+    await deskPage.locator('.claim-chip[data-garden="all"]').click();
+    await deskPage.locator('#claim-search').fill('书院');
+    const studyCount = await deskPage.locator('#claim-list .row:not([hidden])').count();
+    assert(studyCount === 2, `搜索「书院」应匹配 2 景，实际 ${studyCount}`);
+    await deskPage.locator('#claim-search').fill('zzzz_nomatch');
+    assert(await deskPage.locator('#claim-empty').isVisible(), '无匹配关键词时应显示空状态提示');
+    const helperHref = await deskPage.locator('#claim-list .row .claim-helpers a').first().getAttribute('href');
+    assert(Boolean(helperHref && helperHref.includes('#')), '待认领行缺少沙盘定位链接');
+    record('待认领工作台（/contribute/）', true, `43 景 · 长春园 ${ccCount} · 搜「书院」${studyCount} · 空状态正常`);
+
+    // 2e. 3D massing page (/3d/)
+    await deskPage.goto(`${origin}${BASE_PATH}/3d/`, { waitUntil: 'load' });
+    const d3Count = await deskPage.locator('.d3-item').count();
+    assert(d3Count === 20, `/3d/ 应展示 20 景模型，实际 ${d3Count}`);
+    const tdCard = deskPage.locator('.d3-view[data-id="tiandiyijiachun"]');
+    await tdCard.scrollIntoViewIfNeeded();
+    await tdCard.locator('.d3-load').click();
+    await tdCard.locator('model-viewer').waitFor({ state: 'attached', timeout: 8000 });
+    await tdCard.locator('model-viewer .mhs').first().waitFor({ state: 'attached', timeout: 8000 });
+    const hsCount = await tdCard.locator('model-viewer .mhs').count();
+    record('三维底稿页（/3d/）', true, `${d3Count} 景卡片 · 天地一家春 GLB 与 ${hsCount} 处热点挂载`);
+
+    assert(deskErrors.length === 0, `桌面端存在控制台错误: ${deskErrors.join('; ')}`);
     await deskCtx.close();
 
     // 3. Mobile 390x844 weak-device + HUD occlusion check

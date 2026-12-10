@@ -1,0 +1,36 @@
+# 圆明园数字复原计划 · 三维建模公共库 (`ymy_kit`) 使用说明
+
+`scripts/3d/ymy_kit/` 从既有 20 景脚本中抽离出通用的清代官式建材、bmesh 构件、金秋/暖光渲染环境与 GLB 导出工具，历史单景脚本保留原样以确保可独立复现；新接手的 43 景三维复原建议直接复用本套组件。
+
+## 目录结构
+
+- `ymy_kit/materials.py`
+  - `clear_scene()`：重置空场景。
+  - `build_standard_palette()`：返回统一官式 PBR 材质字典（`marble_white`、`glaze_yellow`、`glaze_green`、`glaze_blue`、`roof_gray`、`timber_red`、`wall_palace_red`、`water_lake`、四季树木等）。
+  - `generate_plaque_texture(out_path, chars_rtl)`：零外部资产生成右起金字御书匾额。
+- `ymy_kit/architecture.py`
+  - `MeshGroup(name, mats)`：按逻辑建筑合并 faces 以控制 GLB 体积与 DrawCall：
+    - `add_xumizuo_platform(...)`：汉白玉须弥座台基（带前御道缺口与踏跺）。
+    - `add_courtyard_hall(...)`：面阔开间 + 柱网 + 凹曲举折屋面（支持卷棚 / 尖脊 / 琉璃剪边）。
+    - `add_corridor(...)`：抄手/游廊。
+    - `add_marble_bridge(...)`：单孔白石拱桥。
+    - `add_tree_cluster(...)`：松柏、垂柳、金秋银杏树群。
+- `ymy_kit/export_render.py`
+  - `export_glb(path)`：严格按全站规范导出 **Y-up、应用变换、无 Draco 压缩（`≤ 7 MB`）** 的核心 glTF 2.0 文件。
+  - `render_standard_views(...)`：一键渲染 `2940×1912` 暖色主图 + 三张 `#F2EFE9` 纸色三视图（`1920×1200`）。
+
+## 快速试用模板脚本
+
+仅导出示例 GLB（用于验证环境与构件）：
+
+```bash
+blender --background --python scripts/3d/template_scene.py -- --glb-only --out /tmp/demo.glb
+```
+
+导出并渲染全套 4 张 WebP（主图 + 正立面/侧面/斜俯视）：
+
+```bash
+blender --background --python scripts/3d/template_scene.py
+```
+
+> 规范提醒：脚本内禁止写死本机绝对路径（须基于 `Path(__file__).resolve().parent`），提交前可运行 `npm run check` 检查路径洁净度与 GLB 体积规格。
