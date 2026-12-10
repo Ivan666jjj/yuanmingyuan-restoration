@@ -3,24 +3,28 @@
     "name": "严毓焕 / Yan Yuhuan",
     "scenes": 15,
     "role": "发起人 · 考据与生成",
+    "roleEn": "Founder · Archival research & image generation",
     "url": "https://github.com/Ivan666jjj"
   },
   {
     "name": "superDCF",
     "scenes": 1,
     "role": "三维复原 · 花园门",
+    "roleEn": "3D restoration · Huayuanmen (Maze Gate)",
     "url": "https://github.com/superDCF"
   },
   {
     "name": "synapse-dev0",
     "scenes": 17,
     "role": "三维复原 · 山高水长、正大光明、文源阁、澹泊宁静、安佑宫、坐石临流、正觉寺、狮子林、法慧寺、舍卫城、展诗应律、水木明瑟、九洲清晏、含经堂、线法山、曲院风荷、天地一家春",
+    "roleEn": "3D restoration · 17 scenes (Shangaoshuichang, Zhengda Guangming, Wenyuange, Danbo Ningjing, Anyougong, Zuoshi Linliu, Zhengjuesi, Shizilin, Fahuisi, Sheweicheng, Zhanshi Yinglu, Shuimu Mingse, Jiuzhou Qingyan, Hanjing Tang, Xianfa Shan, Quyuan Fenghe, Tiandi Yijiachun)",
     "url": "https://github.com/synapse-dev0"
   },
   {
     "name": "YeeBy2019",
     "scenes": 1,
     "role": "二维复原 · 坦坦荡荡",
+    "roleEn": "2D restoration · Tantandangdang",
     "url": "https://github.com/YeeBy2019"
   }
 ]

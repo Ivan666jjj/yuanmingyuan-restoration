@@ -222,6 +222,12 @@ async function validateScenes() {
           err(scope, `已复原景点缺少必填字段 ${field}`);
         }
       }
+      if (isNonEmptyStr(s.model) && CJK_RE.test(s.model) && !isNonEmptyStr(s.modelEn)) {
+        err(scope, 'model 含中文时必须提供非空 modelEn');
+      }
+      if (s.modelEn !== undefined && (!isNonEmptyStr(s.modelEn) || CJK_RE.test(s.modelEn))) {
+        err(scope, 'modelEn 须为非空英文字符串且不可混入中文字符');
+      }
 
       const imgPath = await resolvePublicAsset(s.image, scope, 'image');
       const thumbPath = await resolvePublicAsset(s.thumb, scope, 'thumb');
@@ -262,10 +268,16 @@ async function validateScenes() {
 
     if (s?.model3d) {
       const m = s.model3d;
-      for (const field of ['glb', 'hero', 'tool', 'basis', 'basisEn', 'license']) {
+      if (!isNonEmptyStr(s.modelEn)) {
+        err(scope, '三维景点缺少必填字段 modelEn');
+      }
+      for (const field of ['glb', 'hero', 'tool', 'toolEn', 'basis', 'basisEn', 'license']) {
         if (!isNonEmptyStr(m[field])) {
           err(scope, `model3d 缺少必填字段 ${field}`);
         }
+      }
+      if (isNonEmptyStr(m.toolEn) && CJK_RE.test(m.toolEn)) {
+        err(scope, 'model3d.toolEn 混入中文字符');
       }
       if (isNonEmptyStr(m.basisEn) && CJK_RE.test(m.basisEn)) {
         err(scope, 'model3d.basisEn 混入中文字符');
@@ -318,6 +330,11 @@ async function validateContributors(doneCount) {
     const scope = isNonEmptyStr(c?.name) ? `contributors:${c.name}` : `contributors[${i}]`;
     if (!isNonEmptyStr(c?.name)) err(scope, '缺少 name');
     if (!isNonEmptyStr(c?.role)) err(scope, '缺少 role');
+    if (!isNonEmptyStr(c?.roleEn)) {
+      err(scope, '缺少 roleEn');
+    } else if (CJK_RE.test(c.roleEn)) {
+      err(scope, 'roleEn 混入中文字符');
+    }
     if (!Number.isInteger(c?.scenes) || c.scenes < 0) {
       err(scope, `scenes 须为非负整数：${JSON.stringify(c?.scenes)}`);
     } else {

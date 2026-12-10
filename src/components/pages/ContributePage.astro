@@ -330,7 +330,7 @@ const T = en
           <div class="row">
             <span class="idx">{String(i + 1).padStart(2, '0')}</span>
             <h3>{c.name}</h3>
-            <span class="r">{c.scenes} {T.scenesUnit} · {c.role}</span>
+            <span class="r">{c.scenes} {T.scenesUnit} · {en ? (c.roleEn || c.role) : c.role}</span>
             <a href={c.url} target="_blank" rel="noopener">{T.profileLink}</a>
           </div>
         ))}
