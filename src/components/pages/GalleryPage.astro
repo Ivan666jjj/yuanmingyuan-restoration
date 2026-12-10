@@ -30,6 +30,8 @@ const T = en
       tierB: 'Tier B',
       catAria: 'Filter by architecture type',
       allCats: 'All types',
+      searchPlaceholder: 'Search scene or source…',
+      searchAria: 'Search restored scenes',
       reset: 'Reset',
       emptyMsg: 'No restored scenes match the current filters.',
       emptyReset: 'Reset all filters',
@@ -50,6 +52,8 @@ const T = en
       tierB: 'B 级',
       catAria: '按建筑类型筛选',
       allCats: '全部类型',
+      searchPlaceholder: '搜索景名或文献…',
+      searchAria: '搜索已复原景点',
       reset: '重置',
       emptyMsg: '当前筛选条件下暂无已复原景点。',
       emptyReset: '重置全部筛选',
@@ -83,6 +87,7 @@ const T = en
         <button type="button" class="chip ftoggle" data-ftier="B" aria-pressed="false">{T.tierB}</button>
       </div>
       <span class="fsep" aria-hidden="true"></span>
+      <input type="search" class="fsearch" id="f-search" placeholder={T.searchPlaceholder} aria-label={T.searchAria} autocomplete="off" />
       <span class="fcount" id="f-count" aria-live="polite">{`${done.length}/${done.length}${T.client.countUnit}`}</span>
       <button type="button" class="freset" id="f-reset" hidden>{T.reset}</button>
     </div>
@@ -113,6 +118,7 @@ const T = en
               data-cat={s.category}
               data-has3d={s.model3d ? '1' : '0'}
               data-tier={s.tier}
+              data-search={[s.name, s.en, s.id, s.garden, gardenLabel, s.category, catLabel, s.ref, s.refEn || '', s.model, s.modelEn || ''].join(' ').toLowerCase()}
               aria-label={en ? `View ${s.en} detail page` : `查看${s.name}详情页`}
             >
               <figure class="g">
@@ -146,6 +152,7 @@ const T = en
     const catBtns = [...document.querySelectorAll('[data-cat].schip')];
     const btn3d = document.getElementById('f-3d');
     const tierBtns = [...document.querySelectorAll('[data-ftier]')];
+    const searchInput = document.getElementById('f-search');
     const countEl = document.getElementById('f-count');
     const resetBtn = document.getElementById('f-reset');
     const emptyEl = document.getElementById('gallery-empty');
@@ -166,6 +173,7 @@ const T = en
     let activeCat = '__all__';
     let only3d = false;
     let activeTier = '__all__';
+    let activeQuery = '';
 
     const syncButtons = () => {
       gardenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.garden === activeGarden)));
@@ -180,6 +188,7 @@ const T = en
       if (activeCat !== '__all__') sp.set('cat', activeCat);
       if (only3d) sp.set('3d', '1');
       if (activeTier !== '__all__') sp.set('tier', activeTier);
+      if (activeQuery) sp.set('q', searchInput.value.trim());
       const q = sp.toString();
       const search = q ? `?${q}` : '';
       history.replaceState(null, '', `${location.pathname}${search}${location.hash}`);
@@ -194,12 +203,13 @@ const T = en
           (activeGarden === '__all__' || d.garden === activeGarden) &&
           (activeCat === '__all__' || d.cat === activeCat) &&
           (!only3d || d.has3d === '1') &&
-          (activeTier === '__all__' || d.tier === activeTier);
+          (activeTier === '__all__' || d.tier === activeTier) &&
+          (!activeQuery || (d.search || '').includes(activeQuery));
         card.style.display = match ? '' : 'none';
         if (match) shown++;
       });
       countEl.textContent = `${shown}/${cards.length}${GL.countUnit}`;
-      const dirty = activeGarden !== '__all__' || activeCat !== '__all__' || only3d || activeTier !== '__all__';
+      const dirty = activeGarden !== '__all__' || activeCat !== '__all__' || only3d || activeTier !== '__all__' || Boolean(activeQuery);
       resetBtn.hidden = !dirty;
       emptyEl.hidden = shown > 0;
       if (syncUrl) syncQuery();
@@ -211,10 +221,15 @@ const T = en
       const c = sp.get('cat');
       const m3 = sp.get('3d');
       const t = sp.get('tier');
+      const q = sp.get('q');
       if (g && gardenBtns.some((b) => b.dataset.garden === g)) activeGarden = g;
       if (c && catBtns.some((b) => b.dataset.cat === c)) activeCat = c;
       if (m3 === '1') only3d = true;
       if (t && tierBtns.some((b) => b.dataset.ftier === t)) activeTier = t;
+      if (q && searchInput) {
+        searchInput.value = q;
+        activeQuery = q.trim().toLowerCase();
+      }
       syncButtons();
       applyFilters({ syncUrl: false });
       try { sessionStorage.setItem('ymy_gallery_query', location.search); } catch {}
@@ -225,6 +240,8 @@ const T = en
       activeCat = '__all__';
       only3d = false;
       activeTier = '__all__';
+      activeQuery = '';
+      if (searchInput) searchInput.value = '';
       syncButtons();
       applyFilters();
     };
@@ -250,9 +267,45 @@ const T = en
       syncButtons();
       applyFilters();
     }));
+    searchInput?.addEventListener('input', () => {
+      activeQuery = searchInput.value.trim().toLowerCase();
+      applyFilters();
+    });
+    searchInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && searchInput.value) {
+        searchInput.value = '';
+        activeQuery = '';
+        applyFilters();
+      }
+    });
     resetBtn.addEventListener('click', resetAllFilters);
     emptyResetBtn.addEventListener('click', resetAllFilters);
 
     initFromQuery();
   </script>
+
+  <style>
+    .fsearch {
+      width: min(190px, 100%);
+      min-width: 0;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, .48);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      border-radius: 999px;
+    }
+    .fsearch:focus {
+      outline: 1px solid var(--ink);
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, .78);
+    }
+    @media (max-width: 720px) {
+      .fsearch {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+    }
+  </style>
 </Base>
