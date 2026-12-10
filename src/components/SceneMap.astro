@@ -1,7 +1,6 @@
 ---
 import scenes from '../data/scenes.json';
 import claimsData from '../data/claims.json';
-import sandboxHotspots from '../data/sandboxHotspots.json';
 import { GARDEN_EN, CATEGORY_EN, TIER_META } from '../data/i18n.js';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
@@ -26,12 +25,12 @@ const PLAN_POS = {
 const L = en ? {
   restored: 'Restored', open: 'To claim', claimed: 'In progress', hint: 'Click a point for sources',
   overview: 'Three gardens', plan: 'Xiyang Lou plan', sandbox: '3D sandbox',
-  load3d: 'Load interactive 3D sandbox (1.08 MB)', loading3d: 'Loading 3D sandbox…', retry3d: 'Retry loading 3D sandbox',
-  error3d: '3D sandbox failed to load (network or WebGL unavailable). You can retry or keep browsing the aerial poster and 2D maps.',
+  load3d: 'Enter interactive 3D world', loading3d: 'Initializing 3D world…', retry3d: 'Retry 3D world',
+  error3d: '3D sandbox failed to initialize (WebGL unavailable). You can retry or keep browsing the aerial poster and 2D maps.',
   backPoster: 'Aerial poster', resetCam: 'Reset angle', view3d: 'Open 3D model →',
   maximize: 'Maximize', exitMax: 'Exit full view (Esc)',
-  sandboxControls: 'Drag to orbit · Right-drag to pan · Scroll to zoom · Tab/Enter or click dots for details',
-  sandboxAttrib: '3D sandbox: schematic topography & lakes from public-domain historical plans (1.08 MB uncompressed GLB, AR-ready). Restored sites shown as colored miniatures; unclaimed sites as recessed puzzle sockets awaiting pieces. Aerial poster painted over the same 3D viewpoint — not an aerial survey.',
+  sandboxControls: 'Drag to orbit · Right-drag to pan · Scroll to zoom · Click pins or buildings for details',
+  sandboxAttrib: '3D world: real-time Three.js topography, distant West Hills, animated water, seasonal foliage, and 24-hour sun/lantern lighting driven directly by scenes.json. 34 restored scenes appear as colored miniatures with night lanterns; 43 unclaimed sites appear as recessed puzzle plinths. Aerial poster painted over the 3D layout — not an aerial survey.',
   pick: 'Pick a scene', pickBody: 'Solid dots are restored, translucent dots are claimed, hollow dots await a contributor. Select one to see its sources and notes.',
   progress: 'PROGRESS', basis: 'Basis', model: 'Model', view: 'View details', download: 'Download image', revise: 'Suggest revision',
   claimBody: 'Not yet restored. Use the sources above with any AI image tool, then submit it here.',
@@ -41,12 +40,12 @@ const L = en ? {
 } : {
   restored: '已复原', open: '待认领', claimed: '认领中', hint: '点击查看依据',
   overview: '三园示意', plan: '西洋楼精确图', sandbox: '三维沙盘',
-  load3d: '载入交互式三维沙盘（1.08 MB）', loading3d: '三维沙盘加载中…', retry3d: '重新载入三维沙盘',
-  error3d: '三维沙盘加载失败（网络波动或当前浏览器暂不支持 WebGL），可点击重试，或继续浏览鸟瞰海报与二维地图。',
+  load3d: '进入三维全景沙盘', loading3d: '三维全景沙盘启动中…', retry3d: '重新启动三维沙盘',
+  error3d: '三维沙盘启动失败（当前浏览器暂不支持 WebGL），可点击重试，或继续浏览鸟瞰海报与二维地图。',
   backPoster: '返回鸟瞰海报', resetCam: '重置视角', view3d: '查看单体 3D →',
   maximize: '全屏最大化', exitMax: '退出全屏 (Esc)',
-  sandboxControls: '左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · Tab/回车或点击圆点查看景点',
-  sandboxAttrib: '三维沙盘：三园宏观水系与格局据公有领域历史总图与遗址地形示意建模（1.08 MB 无压缩 GLB，支持手机 AR）；已复原景为彩色微缩地标，待认领景为带十字定位线的素白待补拼图槽位；鸟瞰海报以同视角 3D 底模精绘，非实测航拍。',
+  sandboxControls: '左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · 点击竖排地标或建筑查看景点',
+  sandboxAttrib: '三维全景沙盘：基于 Three.js 实时构建圆明三园水系格局、京西西山、动态水波、四季林木与昼夜宫灯光影（由 scenes.json 实时驱动）；34 处已复原景为琉璃微缩建筑与竖排地标，43 处待认领景为素白拼图基座；鸟瞰海报据同构三维底模精绘，非实测航拍。',
   pick: '从地图上选一景', pickBody: '实心圆为已复原，半透明为认领中，空心为待认领。选中后可看到参照文献、复原说明。',
   progress: 'PROGRESS', basis: '依据', model: '模型', view: '查看详情', download: '下载原图', revise: '提出修订',
   claimBody: '这项复原尚未完成。可依据上述文献，用任意 AI 图像工具完成，再提交到本站。',
@@ -68,17 +67,11 @@ const L = en ? {
         <button class="vt" data-view="sandbox" aria-pressed="false">{L.sandbox}</button>
       </span>
     </div>
-    <div class="sandboxview" id="sandboxview" hidden role="region" aria-label={L.sandbox} data-glb={cdn('models/yuanmingyuan-sandbox.glb')} data-glb-local={u('models/yuanmingyuan-sandbox.glb')}>
+    <div class="sandboxview" id="sandboxview" hidden role="region" aria-label={L.sandbox}>
       <div class="sandbox-stage" id="sandbox-stage">
         <img class="sandbox-poster" src={cdn('images/maps/three-gardens-poster.webp')} onerror={fb('images/maps/three-gardens-poster.webp')} alt={en ? 'Yuanmingyuan Three Gardens 3D sandbox aerial poster' : '圆明三园三维沙盘同视角鸟瞰海报'} loading="lazy" />
         <p class="sandbox-err" id="sandbox-err" role="status" aria-live="polite" hidden></p>
         <button type="button" class="sandbox-load" id="sandbox-load">{L.load3d}</button>
-        <div class="sandbox-bar" id="sandbox-bar" hidden>
-          <button type="button" class="sb-btn" id="sb-max" aria-pressed="false">{L.maximize}</button>
-          <button type="button" class="sb-btn" id="sb-reset">{L.resetCam}</button>
-          <button type="button" class="sb-btn" id="sb-poster">{L.backPoster}</button>
-        </div>
-        <div class="sandbox-hint" id="sandbox-hint" hidden>{L.sandboxControls}</div>
       </div>
       <p class="small attrib">{L.sandboxAttrib}</p>
     </div>
@@ -134,7 +127,6 @@ const L = en ? {
 
 <script type="application/json" id="scene-data" set:html={JSON.stringify(scenes.scenes)}></script>
 <script type="application/json" id="claim-data" set:html={JSON.stringify(claims)}></script>
-<script type="application/json" id="hotspot-data" set:html={JSON.stringify(sandboxHotspots)}></script>
 <script type="application/json" id="map-i18n" set:html={JSON.stringify({
   ...L,
   gardens: GARDEN_EN,
@@ -193,14 +185,15 @@ const L = en ? {
   }
 
   const activate = (el, s, opts = {}) => {
-    document.querySelectorAll('.hs.active,.mk.active,.hs3d.active').forEach((x) => {
+    document.querySelectorAll('.hs.active,.mk.active').forEach((x) => {
       x.classList.remove('active');
-      if (x.classList.contains('hs3d')) x.setAttribute('aria-pressed', 'false');
     });
-    el.classList.add('active');
-    if (el.classList.contains('hs3d')) el.setAttribute('aria-pressed', 'true');
+    if (el) el.classList.add('active');
     if (!opts.skipHash && s?.id) {
       history.replaceState(null, '', '#' + encodeURIComponent(s.id));
+    }
+    if (!opts.skipSandboxSync && s?.id && sandboxCtrl) {
+      sandboxCtrl.selectScene(s.id, { fly: false });
     }
     render(s);
   };
@@ -214,12 +207,19 @@ const L = en ? {
   const overview = document.getElementById('overview');
   const sandboxview = document.getElementById('sandboxview');
   const vts = document.querySelectorAll('.vt');
+  let sandboxCtrl = null;
+  let sbLoaded = false;
+
   function setView(v) {
     if (v !== 'sandbox' && root.classList.contains('is-max')) setMaximized(false);
     vts.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
     planview.hidden = v !== 'plan';
     overview.hidden = v !== 'overview';
     sandboxview.hidden = v !== 'sandbox';
+    if (sandboxCtrl) {
+      if (v === 'sandbox' && sbStage.classList.contains('loaded')) sandboxCtrl.resume();
+      else sandboxCtrl.pause();
+    }
   }
   vts.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
   if (location.hash === '#plan') setView('plan');
@@ -242,48 +242,23 @@ const L = en ? {
     el.addEventListener('click', () => activate(el, byId[el.dataset.id]));
   });
 
-  // 双轨三维沙盘：按需懒加载 model-viewer + 77 景精确 3D 热点（等模型 load 完成再淡出海报，20s 超时降级）
-  const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
-  const hotspotMap = JSON.parse(document.getElementById('hotspot-data').textContent);
+  // 电影感中式三维全景沙盘：按需动态导入 Three.js 引擎（零重体积 GLB 下载，实时昼夜/时节/西山/宫灯/竖排地标）
   const sbStage = document.getElementById('sandbox-stage');
   const sbLoad = document.getElementById('sandbox-load');
   const sbErr = document.getElementById('sandbox-err');
-  const sbBar = document.getElementById('sandbox-bar');
-  const sbHint = document.getElementById('sandbox-hint');
-  const sbMax = document.getElementById('sb-max');
-  const sbReset = document.getElementById('sb-reset');
-  const sbPoster = document.getElementById('sb-poster');
-  const DEFAULT_ORBIT = '0deg 54deg 132m';
-  const DEFAULT_TARGET = '0m -0.5m 2.5m';
-  let mvReady = null;
-  let sbViewer = null;
-  let sbLoaded = false;
-  let glbTimer = null;
 
-  const statusText = (s, isClaimed) => s.status === 'done' ? L.restored : (isClaimed ? L.claimed : L.open);
-  const clearGlbTimer = () => {
-    if (glbTimer) {
-      clearTimeout(glbTimer);
-      glbTimer = null;
-    }
-  };
   const setMaximized = (on) => {
     root.classList.toggle('is-max', on);
     document.body.classList.toggle('sb-noscroll', on);
-    if (sbMax) {
-      sbMax.setAttribute('aria-pressed', String(on));
-      sbMax.textContent = on ? L.exitMax : L.maximize;
-    }
+    sandboxCtrl?.setMaximizedState(on);
   };
+
   const fallbackToPoster = (msg) => {
-    clearGlbTimer();
     setMaximized(false);
     sbStage.classList.remove('loaded');
-    sbBar.hidden = true;
-    sbHint.hidden = true;
-    if (sbViewer) {
-      sbViewer.remove();
-      sbViewer = null;
+    if (sandboxCtrl) {
+      sandboxCtrl.dispose();
+      sandboxCtrl = null;
     }
     sbLoaded = false;
     sbLoad.disabled = false;
@@ -293,114 +268,48 @@ const L = en ? {
       sbErr.hidden = false;
     }
   };
-  sbMax?.addEventListener('click', () => setMaximized(!root.classList.contains('is-max')));
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.classList.contains('is-max')) setMaximized(false);
   });
 
-  const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
-    if (customElements.get('model-viewer')) return resolve();
-    const el = document.createElement('script');
-    el.type = 'module';
-    el.src = MV_CDN;
-    const timer = setTimeout(() => { mvReady = null; reject(new Error('timeout')); }, 15000);
-    el.onload = () => { clearTimeout(timer); resolve(); };
-    el.onerror = () => { clearTimeout(timer); mvReady = null; reject(new Error('cdn')); };
-    document.head.appendChild(el);
-  }));
-
   sbLoad?.addEventListener('click', async () => {
     if (sbErr) sbErr.hidden = true;
-    if (sbViewer && sbLoaded) {
+    if (sandboxCtrl && sbLoaded) {
       sbStage.classList.add('loaded');
-      sbBar.hidden = false;
-      sbHint.hidden = false;
+      sandboxCtrl.resume();
       return;
     }
-    if (sbViewer) return;
     sbLoad.disabled = true;
     sbLoad.textContent = L.loading3d;
     try {
-      await loadMV();
-      const mv = document.createElement('model-viewer');
-      mv.setAttribute('loading', 'eager');
-      mv.setAttribute('src', sandboxview.dataset.glb);
-      mv.addEventListener('error', () => {
-        const local = sandboxview.dataset.glbLocal;
-        if (local && mv.getAttribute('src') !== local) mv.setAttribute('src', local);
-      }, { once: true });
-      mv.setAttribute('environment-image', 'neutral');
-      mv.setAttribute('shadow-intensity', '0.85');
-      mv.setAttribute('shadow-softness', '0.9');
-      mv.setAttribute('exposure', '1.0');
-      mv.setAttribute('field-of-view', '34deg');
-      mv.setAttribute('camera-orbit', DEFAULT_ORBIT);
-      mv.setAttribute('camera-target', DEFAULT_TARGET);
-      mv.setAttribute('min-camera-orbit', 'auto 12deg 36m');
-      mv.setAttribute('max-camera-orbit', 'auto 82deg 220m');
-      mv.setAttribute('camera-controls', '');
-      mv.setAttribute('touch-action', 'pan-y');
-      mv.setAttribute('ar', '');
-      mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
-      mv.setAttribute('alt', EN ? 'Yuanmingyuan Three Gardens 3D Sandbox' : '圆明三园三维沙盘');
-
-      scenes.forEach((s) => {
-        const hs = hotspotMap[s.id];
-        if (!hs) return;
-        const btn = document.createElement('button');
-        const isClaimed = Boolean(claimMap[s.id]);
-        btn.type = 'button';
-        btn.slot = `hotspot-${s.id}`;
-        btn.className = `hs3d ${s.status}${isClaimed ? ' claimed' : ''}`;
-        btn.dataset.id = s.id;
-        btn.dataset.position = `${hs.pos[0]}m ${hs.pos[1]}m ${hs.pos[2]}m`;
-        btn.dataset.normal = `${hs.norm[0]}m ${hs.norm[1]}m ${hs.norm[2]}m`;
-        btn.setAttribute('aria-pressed', 'false');
-        btn.setAttribute('aria-label', `${name(s)} · ${gardenName(s.garden)} · ${statusText(s, isClaimed)}`);
-        btn.innerHTML = `<span class="dot"></span><span class="lbl">${esc(name(s))}</span>`;
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          activate(btn, s);
-        });
-        btn.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            e.stopPropagation();
-            activate(btn, s);
-          }
-        });
-        mv.appendChild(btn);
+      const { createYuanmingyuanSandbox } = await import('../sandbox3d/engine.js');
+      sandboxCtrl = createYuanmingyuanSandbox({
+        container: sbStage,
+        scenes,
+        claimMap,
+        lang: EN ? 'en' : 'zh',
+        isMaximized: root.classList.contains('is-max'),
+        onSelectScene: (s) => {
+          const mk = document.querySelector(`.mk[data-id="${CSS.escape(s.id)}"]`);
+          activate(mk, s, { skipSandboxSync: true });
+        },
+        onRequestPoster: () => {
+          setMaximized(false);
+          sbStage.classList.remove('loaded');
+          sandboxCtrl?.pause();
+          sbLoad.disabled = false;
+          sbLoad.textContent = L.load3d;
+        },
+        onToggleMax: () => {
+          setMaximized(!root.classList.contains('is-max'));
+        },
       });
-
-      glbTimer = setTimeout(() => fallbackToPoster(L.error3d), 20000);
-      mv.addEventListener('load', () => {
-        clearGlbTimer();
-        sbLoaded = true;
-        sbStage.classList.add('loaded');
-        sbBar.hidden = false;
-        sbHint.hidden = false;
-      }, { once: true });
-      mv.addEventListener('error', () => fallbackToPoster(L.error3d), { once: true });
-
-      sbStage.prepend(mv);
-      sbViewer = mv;
-    } catch {
+      sbLoaded = true;
+      sbStage.classList.add('loaded');
+    } catch (err) {
+      console.error('[sandbox3d]', err);
       fallbackToPoster(L.error3d);
     }
-  });
-
-  sbReset?.addEventListener('click', () => {
-    if (!sbViewer) return;
-    sbViewer.cameraOrbit = DEFAULT_ORBIT;
-    sbViewer.cameraTarget = DEFAULT_TARGET;
-  });
-
-  sbPoster?.addEventListener('click', () => {
-    setMaximized(false);
-    sbStage.classList.remove('loaded');
-    sbBar.hidden = true;
-    sbHint.hidden = true;
-    sbLoad.disabled = false;
-    sbLoad.textContent = L.load3d;
   });
 </script>
