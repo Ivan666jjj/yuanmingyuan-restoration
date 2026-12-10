@@ -13,6 +13,7 @@ const PUBLIC_DIR = await fs.realpath(path.join(ROOT, 'public'));
 const VALID_GARDENS = new Set(['圆明园', '长春园', '绮春园']);
 const VALID_STATUSES = new Set(['done', 'open']);
 const VALID_TIERS = new Set(['A', 'B']);
+const VALID_SOURCE_TYPES = new Set(['painting', 'engraving', 'photo', 'plan', 'archive', 'site']);
 const MAX_REF_LEN = 60;
 const SVG_MAX_X = 1000;
 const SVG_MAX_Y = 700;
@@ -380,6 +381,62 @@ async function validateModelHotspots(scenes) {
   }
 }
 
+async function validateSceneEvidence(scenes) {
+  const evidence = await readJson('src/data/sceneEvidence.json');
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
+    err('sceneEvidence.json', '须为以景点 id 为键的对象');
+    return;
+  }
+  const byId = new Map(scenes.map((s) => [s.id, s]));
+  for (const s of scenes) {
+    if (s.status === 'done' && !evidence[s.id]) {
+      err('sceneEvidence.json', `已复原景点 ${s.id} 缺少考据条目`);
+    }
+  }
+  for (const [id, entry] of Object.entries(evidence)) {
+    const scope = `sceneEvidence:${id}`;
+    const s = byId.get(id);
+    if (!s) {
+      err(scope, `存在未知景点 id：${id}`);
+      continue;
+    }
+    if (s.status !== 'done') {
+      err(scope, `${id} 当前状态为 ${s.status}，不应提前配置已复原详情考据`);
+    }
+    for (const arrField of ['confirmed', 'inferred']) {
+      if (!Array.isArray(entry?.[arrField]) || entry[arrField].length === 0 || !entry[arrField].every(isNonEmptyStr)) {
+        err(scope, `${arrField} 须为非空字符串数组`);
+      }
+    }
+    if (!Array.isArray(entry?.sources) || entry.sources.length === 0) {
+      err(scope, 'sources 须为非空参考来源数组');
+      continue;
+    }
+    for (let i = 0; i < entry.sources.length; i++) {
+      const src = entry.sources[i];
+      const srcScope = `${scope}.sources[${i}]`;
+      if (!VALID_SOURCE_TYPES.has(src?.type)) {
+        err(srcScope, `type 非法（${src?.type}），须为 ${[...VALID_SOURCE_TYPES].join('/')}`);
+      }
+      for (const f of ['title', 'titleEn', 'note', 'noteEn']) {
+        if (!isNonEmptyStr(src?.[f])) err(srcScope, `缺少必填字符串字段 ${f}`);
+      }
+      if (src?.url !== undefined && (!isNonEmptyStr(src.url) || !/^https?:\/\//.test(src.url))) {
+        err(srcScope, `url 须为有效的 http/https 链接：${src?.url}`);
+      }
+      if (src?.image !== undefined) {
+        if (!isNonEmptyStr(src.image)) {
+          err(srcScope, 'image 若配置则不可为空');
+        } else if (src.image.startsWith('/')) {
+          await resolvePublicAsset(src.image, srcScope, 'image');
+        } else if (!/^https?:\/\//.test(src.image)) {
+          err(srcScope, `image 须为站内路径（以 / 开头）或 http/https 链接：${src.image}`);
+        }
+      }
+    }
+  }
+}
+
 async function validate3dScripts() {
   const dir = path.join(ROOT, 'scripts/3d');
   let entries;
@@ -405,6 +462,7 @@ async function main() {
   await validateContributors(doneCount);
   await validateSandboxHotspots(ids);
   await validateModelHotspots(scenes);
+  await validateSceneEvidence(scenes);
   await validate3dScripts();
 
   const model3dCount = scenes.filter((s) => s.model3d).length;

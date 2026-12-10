@@ -3,7 +3,7 @@
     "confirmed": [
       "圆明园四十景第一景前朝正殿，坐北朝南、面阔七间、进深五间、周围廊，单檐灰瓦卷棚歇山顶，悬雍正御书右起「明光大正」匾。",
       "院落南轴为五间三启「出入贤良门」，东西列对称五间卷棚灰瓦配殿，主殿前设宽月台与三出陛云龙丹陛御路。",
-      "据样式雷图档转述，主殿通面阔 101.5 营造尺（约 32.48 m）、总进深 50 尺（约 16.00 m）、檐柱高 16 尺（约 5.12 m）。"
+      "据样式雷图档转述（未见原图），主殿通面阔 101.5 营造尺（约 32.48 m）、总进深 50 尺（约 16.00 m）、檐柱高 16 尺（约 5.12 m）。"
     ],
     "inferred": [
       "台基高度（约 1.76 m）、斗栱踩数、举折脊高（约 12.30 m）与配殿进深，据《四十景图咏》比例及清代前朝官式权衡推演。",
@@ -14,7 +14,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·正大光明》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Hall of Rectitude and Honor (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Hall_of_Rectitude_and_Honor.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hall_of_Rectitude_and_Honor.jpg?width=720",
         "note": "确证七间灰瓦卷棚歇山正殿、宽月台三出陛、出入贤良门、东西配殿及院落古松格局。",
@@ -45,7 +45,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·九洲清晏》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Emperor's Private Residence (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Emperor%E2%80%99s_Private_Residence.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Emperor%E2%80%99s_Private_Residence.jpg?width=720",
         "note": "确证九洲清晏三进青灰瓦大殿中轴序列、前湖桥梁及西路楼阁山水意象。",
@@ -74,7 +74,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·上下天光》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Island of Heavenly Light (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Island_of_Heavenly_Light.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Island_of_Heavenly_Light.jpg?width=720",
         "note": "为该景的核心形制依据，清晰记录临水两层楼阁、回廊曲桥与柳岸湖石布局。",
@@ -96,7 +96,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·坦坦荡荡》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: The Magnanimous World (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:The_Magnanimous_World.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Magnanimous_World.jpg?width=720",
         "note": "明确中央矩形金鱼池、素心堂、光风霁月匾额及陆地庭院的空间关系。",
@@ -117,7 +117,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·万方安和》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Universal Peace Building (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Universal_Peace_Building.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Universal_Peace_Building.jpg?width=720",
         "note": "清晰呈现三十三间「卍」字形殿宇及水中汉白玉台基的俯瞰构图。",
@@ -129,7 +129,7 @@
     "confirmed": [
       "位于圆明园西南隅，主体「引见楼」坐东朝西、上下各九间灰瓦卷棚歇山重楼，悬乾隆御书右起「長水高山」匾。",
       "文献确载「前临平衍演武场、后拥连岗、前带河流」，楼前设西向宽月台、中轴御道、《教谕骑射碑》与三孔石桥。",
-      "据圆明园管理处学者转述国图样式雷 018-1 号图，楼前空间亦用于节日武帐宴、骑射及元宵火戏。"
+      "据圆明园管理处学者转述国图样式雷 018-1 号图（未见原图），楼前空间亦用于节日武帐宴、骑射及元宵火戏。"
     ],
     "inferred": [
       "因未见 018-7 等原图档，主楼按清代官式次间约 3.60 m 推算（通面阔约 32.40 m、台基高约 1.52 m、总高约 12.0 m）。",
@@ -140,7 +140,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·山高水长》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Hills High and Waters Long (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Hills_High_and_Waters_Long.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hills_High_and_Waters_Long.jpg?width=720",
         "note": "展示九间两层灰瓦重楼、西前月台、石桥流水及后拥连岗苍松风貌。",
@@ -171,7 +171,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·澹泊宁静》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Simple Life in Quietude (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Simple_Life_in_Quietude.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Simple_Life_in_Quietude.jpg?width=720",
         "note": "确证素雅青灰瓦「田」字形十字卷棚屋顶、环岛水渠与田园意象。",
@@ -202,7 +202,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·水木明瑟》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Sounds of Trees and Water (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Sounds_of_Trees_and_Water.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sounds_of_Trees_and_Water.jpg?width=720",
         "note": "确证骑溪而建的主殿、前塘石桥、修竹垂柳及东侧水闸瀑布空间布局。",
@@ -231,7 +231,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·方壶胜境》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Beautiful Scene of the Square Pot (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Beautiful_Scene_of_the_Square_Pot.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_Scene_of_the_Square_Pot.jpg?width=720",
         "note": "详尽描绘福海东北岸「山」字形临水三亭、九座楼阁与三色琉璃屋顶格局。",
@@ -252,7 +252,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·蓬岛瑶台》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Jade Terrace of Paradise Island (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Jade_Terrace_of_Paradise_Island.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jade_Terrace_of_Paradise_Island.jpg?width=720",
         "note": "确证福海一池三山岛群位置、红栏曲桥及蓝瓦黄剪边宫殿屋色。",
@@ -275,7 +275,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·坐石临流》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Market Street at Sitting Rocks and Winding Stream (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Market_Street_at_Sitting_Rocks_and_Winding_Stream.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_at_Sitting_Rocks_and_Winding_Stream.jpg?width=720",
         "note": "记录曲水流觞溪石、重檐亭榭、抱朴草堂与修竹古松的山水格局。",
@@ -307,7 +307,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·曲院风荷》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Bridge at the Distillery and Lotus Pond (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Bridge_at_the_Distillery_and_Lotus_Pond.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_at_the_Distillery_and_Lotus_Pond.jpg?width=720",
         "note": "确证九孔汉白玉长桥、东西双牌楼、北岸主殿与东岸「饮练长虹」重檐亭布局。",
@@ -334,7 +334,7 @@
     "sources": [
       {
         "type": "archive",
-        "title": "中国国家博物馆藏 · 样式雷「同乐园」烫样（1:200/1:100 立体模型）",
+        "title": "中国国家博物馆藏 · 样式雷「同乐园」烫样",
         "titleEn": "Lei-family architectural scale model (Tangyang) of Tongleyuan",
         "institution": "中国国家博物馆藏清代样式雷建筑烫样",
         "note": "完整保留清音阁三层大戏楼、后台扮戏楼、看戏殿与东西游廊的空间比例。",
@@ -344,7 +344,7 @@
   },
   "sheweicheng": {
     "confirmed": [
-      "圆明园东北部唯一独立城池式皇家佛城（建于 1727 年前），据 1882 年谢满禄南门实景老照片确证南城门楼悬雍正御书右起「城衛舍」匾，门前御路立木牌楼与汉白玉夹杆石。",
+      "圆明园东北部唯一独立城池式皇家佛城（建于 1727 年前），据 1882 年谢满禄南门实景老照片，南城门楼悬雍正御书右起「城衛舍」匾，门前御路立木牌楼与汉白玉夹杆石。",
       "2019 年北京市文物研究所考古发掘实测南城门墩台宽 15.4 m、进深 12.6 m，并清理出东西城墙、城内马道、门外东西值房与暗涵洞。",
       "《钦定日下旧闻考》确载城外环护城河，城内中轴自南向北依次建寿国寿民殿、仁慈殿、普福宫与北城关最胜阁。"
     ],
@@ -355,18 +355,26 @@
     "sources": [
       {
         "type": "photo",
-        "title": "1882 年谢满禄《舍卫城南门》历史老照片",
-        "titleEn": "Shewei City South Gate ruins, Ernst Ohlmer / Théophile Piry (1882)",
-        "institution": "公有领域历史影像（Wikimedia Commons）",
-        "url": "https://commons.wikimedia.org/wiki/File:Shewi_City_Gate_ruins_in_the_Yuanmingyuan.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shewi_City_Gate_ruins_in_the_Yuanmingyuan.jpg?width=720",
-        "note": "实景记录南城门墩台、三间城楼、「城衛舍」匾额以及门前木牌楼与夹杆石。",
-        "noteEn": "Historic photograph capturing the southern gate tower, the imperial plaque, and the front wooden archway."
+        "title": "1882 年谢满禄（René de Semallé）《舍卫城南门》历史老照片",
+        "titleEn": "Shewei City South Gate historic photograph by René de Semallé (1882)",
+        "institution": "1882 年圆明园实景历史摄影文献记录",
+        "note": "记录南城门墩台、三间城楼、「城衛舍」匾额以及门前木牌楼与夹杆石。",
+        "noteEn": "Documents the southern gate tower, the imperial plaque, and the front wooden archway."
       },
       {
         "type": "photo",
-        "title": "舍卫城城垣遗址历史照片",
-        "titleEn": "Shewei City wall ruins historic photograph",
+        "title": "1920 年约翰·詹布鲁恩（John David Zumbrun）《圆明园舍卫城城门废墟》历史照片",
+        "titleEn": "Ruins of Shewei City Gate in the Yuanmingyuan, John David Zumbrun (1920)",
+        "institution": "John David Zumbrun 1920 年摄 · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Shewi_City_Gate_ruins_in_the_Yuanmingyuan.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shewi_City_Gate_ruins_in_the_Yuanmingyuan.jpg?width=720",
+        "note": "实景拍摄民国初年尚存的舍卫城砖砌城门门洞与墩台结构。",
+        "noteEn": "1920 photograph capturing the surviving brick gate portal and battered masonry platform."
+      },
+      {
+        "type": "photo",
+        "title": "约 1920 年前后《圆明园舍卫城废墟》历史照片",
+        "titleEn": "Ruins of Shewei City in the Yuanmingyuan (c. 1920)",
         "institution": "公有领域历史影像（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Shewi_City_ruins_of_the_Yuanmingyuan.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shewi_City_ruins_of_the_Yuanmingyuan.jpg?width=720",
@@ -385,7 +393,7 @@
   },
   "anyougong": {
     "confirmed": [
-      "圆明园西北隅最高礼制皇家祖祠（乾隆五年 1740 年始建，仿景山寿皇殿），据国图样式雷图档转述正殿面阔九间、通面阔十三丈八尺五寸（约 44.32 m），成熟期为明黄琉璃瓦重檐庑殿顶。",
+      "圆明园西北隅最高礼制皇家祖祠（乾隆五年 1740 年始建，仿景山寿皇殿），据国图样式雷图档转述（未见原图）正殿面阔九间、通面阔十三丈八尺五寸（约 44.32 m），成熟期为明黄琉璃瓦重檐庑殿顶。",
       "《钦定日下旧闻考》确载坐北朝南格局，含两层须弥座台基、东西五间配殿、碑亭燎亭、南向琉璃券门（安佑门）、门前月河三石桥与两对（4 座）汉白玉华表。",
       "流散至今的安佑宫华表（现存北大西门内与国图文津街分馆）实测通高约 8 m、柱径约 1 m，雕蟠龙、云板与望天吼。"
     ],
@@ -398,7 +406,7 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·鸿慈永祜（安佑宫）》（1744 年绢本彩绘）",
         "titleEn": "Forty Scenes of the Yuanmingyuan: Ancestral Shrine / Anyou Palace (1744)",
-        "institution": "法国国家图书馆藏（公有领域 · Wikimedia Commons）",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Ancestral_Shrine.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancestral_Shrine.jpg?width=720",
         "note": "展现早期院落全貌：三座安佑门、月河三桥、四座汉白玉华表、碑亭及九间正殿。",
@@ -418,7 +426,7 @@
     "confirmed": [
       "乾隆四十年（1775）仿宁波天一阁「天一生水、以水克火」规制所建《四库全书》皇家藏书楼，专采黑琉璃瓦绿剪边、深翠绿漆柱与水磨青砖墙（非红墙黄瓦）。",
       "建筑坐北朝南、面阔六间（西尽间窄间作防火楼梯间、东五间阅览），外观重檐实为明二暗三层，明间悬乾隆御书「閣源文」匾。",
-      "据样式雷转述总面阔约 22.53 m、进深约 12.32 m；遗址现存方形防火水池基址、御碑及黑琉璃瓦残片，池内立太湖奇石「玲峰」。"
+      "据样式雷转述（未见原图），总面阔约 22.53 m、进深约 12.32 m；遗址现存方形防火水池基址、御碑及黑琉璃瓦残片，池内立太湖奇石「玲峰」。"
     ],
     "inferred": [
       "因未见原图，台基高（约 1.36 m）、底层与上层柱高及正脊高（约 15.0 m）参照同属北四阁的故宫文渊阁及官式规制推演。",
@@ -445,8 +453,8 @@
   },
   "xieqiqu": {
     "confirmed": [
-      "长春园西洋楼最早建成的巴洛克宫殿（乾隆十六年 1751 年），坐北朝南，主楼三层七开间（顶层收进五开间），覆中式琉璃瓦庑殿顶配粉红灰墙与汉白玉卷草柱。",
-      "东西两侧以九间弧形游廊连接两座两层八角乐亭；楼前设海棠形喷水池，内有翻尾石鱼及吐水铜雁铜羊，见于 1786 年铜版画与 1873 年奥尔末老照片。"
+      "长春园西洋楼最早建成的巴洛克宫殿，坐北朝南，主楼三层七开间（顶层收进五开间），覆中式琉璃瓦庑殿顶配粉红灰墙与汉白玉卷草柱。",
+      "东西两侧以九间弧形游廊连接两座两层八角乐亭；楼前设海棠形喷水池，内有翻尾石鱼及吐水铜雁铜羊，见于 1786 年铜版画与 1872–1873 年奥尔末老照片。"
     ],
     "inferred": [
       "铜版画未标施工尺幅，弧形游廊半径（约 20 m）、水池尺寸与八角乐亭高度按铜版画透视比例及遗址轮廓估算。",
@@ -475,13 +483,13 @@
       },
       {
         "type": "photo",
-        "title": "1873 年奥尔末（Ernst Ohlmer）《谐奇趣废墟》历史照片",
-        "titleEn": "Xieqiqu Ruins, Ernst Ohlmer photograph (1870s)",
+        "title": "1872–1873 年奥尔末（Ernst Ohlmer）《谐奇趣废墟》历史照片",
+        "titleEn": "Xieqiqu Ruins, Ernst Ohlmer photograph (1872–1873)",
         "institution": "公有领域历史照片（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Xieqiqu_Ruins_of_the_Yuanmingyuan,_Ernst_Ohlmer,_1870's.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Xieqiqu_Ruins_of_the_Yuanmingyuan,_Ernst_Ohlmer,_1870's.jpg?width=720",
         "note": "提供 1860 年焚毁十余年后的真实石构残迹、砖石砌法与空间尺度校验。",
-        "noteEn": "Rare 1873 photograph verifying the masonry structure, carved marble columns, and actual proportions."
+        "noteEn": "1872–1873 photograph verifying the masonry structure, carved marble columns, and actual proportions."
       },
       {
         "type": "plan",
@@ -537,7 +545,7 @@
     "sources": [
       {
         "type": "engraving",
-        "title": "《西洋楼二十景》铜版画 · 「养雀笼西面」（1786 年）",
+        "title": "《西洋楼二十景》铜版画 · 第六图「养雀笼西面」（1786 年）",
         "titleEn": "Twenty Views of Xiyanglou: Western Gate of Yangquelong (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'Western_Gate_of_Yangquelong',_Copperplate_etching.jpg",
@@ -547,13 +555,23 @@
       },
       {
         "type": "engraving",
-        "title": "《西洋楼二十景》铜版画 · 「养雀笼东面」（1786 年）",
+        "title": "《西洋楼二十景》铜版画 · 第七图「养雀笼东面」（1786 年）",
         "titleEn": "Twenty Views of Xiyanglou: Eastern Gate of Yangquelong (1786)",
-        "institution": "檀香山艺术博物馆藏（Wikimedia Commons）",
+        "institution": "檀香山艺术博物馆藏（Honolulu Museum of Art 13078）· Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:'Eastern_Gate_of_Yangquelong',_1786,_Honolulu_Museum_of_Art_13078.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'Eastern_Gate_of_Yangquelong',_1786,_Honolulu_Museum_of_Art_13078.jpg?width=720",
         "note": "提供养雀笼东向正立面及连通方外观庭院的轴线衔接关系。",
         "noteEn": "Documents the eastern façade and axial transition toward Fangwaiguan."
+      },
+      {
+        "type": "photo",
+        "title": "19 世纪 70 年代托马斯·查尔德（Thomas Child）《养雀笼东门废墟》历史照片",
+        "titleEn": "Eastern Gate of Yangquelong ruins, Thomas Child photograph (1870s)",
+        "institution": "Thomas Child 1870s 摄 · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Eastern_Gate_of_Yangquelong,_Thomas_Child,_1870's.jpg",
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eastern_Gate_of_Yangquelong,_Thomas_Child,_1870's.jpg?width=720",
+        "note": "实景留存养雀笼东门三座石券门洞及汉白玉墩台残构比例。",
+        "noteEn": "1870s photograph documenting the surviving three stone arch portals and marble piers of Yangquelong's east façade."
       },
       {
         "type": "plan",
@@ -578,7 +596,7 @@
     "sources": [
       {
         "type": "engraving",
-        "title": "《西洋楼二十景》铜版画 · 「竹亭北面」（1786 年）",
+        "title": "《西洋楼二十景》铜版画 · 第九图「竹亭北面」（1786 年）",
         "titleEn": "Twenty Views of Xiyanglou: North Side of the Five Bamboo Pavilions (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'North_Side_of_the_Zhuting',_1786.jpg",
@@ -600,8 +618,8 @@
   },
   "fangwaiguan": {
     "confirmed": [
-      "建于乾隆二十四年（1759），为南向两层三间西式小楼，由四根汉白玉方柱承重檐庑殿顶，覆孔雀绿琉璃瓦。",
-      "正立面两侧设半环形贴墙石阶登二层，楼前跨五孔石桥，是乾隆礼拜伊斯兰妃嫔香妃或观景之所（学界另有赏景说）。"
+      "西洋楼中段南向两层三间西式小楼，由四根汉白玉方柱承重檐庑殿顶，覆孔雀绿琉璃瓦。",
+      "正立面两侧设半环形贴墙石阶登二层，楼前跨五孔石桥，立面形制完整见于 1786 年铜版画。"
     ],
     "inferred": [
       "汉白玉方柱刻花、绿琉璃屋瓦釉色及墙面粉彩细节据铜版画与西洋楼出土琉璃构件复原。"
@@ -609,7 +627,7 @@
     "sources": [
       {
         "type": "engraving",
-        "title": "《西洋楼二十景》铜版画 · 第九图「方外观正面」（1786 年）",
+        "title": "《西洋楼二十景》铜版画 · 第八图「方外观正面」（1786 年）",
         "titleEn": "Twenty Views of Xiyanglou: Front of Fangwaiguan (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'Front_of_the_fangwaiguan'_copperplate_etching,_1786.jpg",
@@ -631,7 +649,7 @@
   },
   "haiyantang": {
     "confirmed": [
-      "西洋楼规模最大的建筑（乾隆二十四年 1759 年），主体为孔雀绿琉璃瓦顶配粉红灰墙，文献记为上下各十一间（含东西蓄水楼）。",
+      "西洋楼规模最大的建筑，主体为孔雀绿琉璃瓦顶配粉红灰墙，文献记为上下各十一间（含东端蓄水楼）。",
       "西立面正前设弧形喷水池与八字形十二座石台，台上手持玉笏的十二生肖兽首人身铜像按十二时辰依次喷水报时；池心置石蟾驮蛤蜊与转轮水法。"
     ],
     "inferred": [
@@ -651,13 +669,13 @@
       },
       {
         "type": "engraving",
-        "title": "《西洋楼二十景》铜版画 · 「海晏堂南面 / 北面」（1786 年）",
-        "titleEn": "Twenty Views of Xiyanglou: South & North Sides of Haiyantang (1786)",
+        "title": "《西洋楼二十景》铜版画 · 第十三图「海晏堂南面」（1786 年）",
+        "titleEn": "Twenty Views of Xiyanglou: South Side of Haiyantang (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'South_Side_of_the_Haiyantang',_1786.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'South_Side_of_the_Haiyantang',_1786.jpg?width=720",
-        "note": "展示海晏堂南北侧立面与东端「锡铅蓄水楼」的工字形全貌。",
-        "noteEn": "Documents the side elevations and the rear water-reservoir tower of the H-shaped Haiyantang complex."
+        "note": "展示海晏堂南侧立面与东端蓄水楼的工字形体量关系。",
+        "noteEn": "Documents the south elevation and the rear water-reservoir tower of the H-shaped Haiyantang complex."
       },
       {
         "type": "plan",
@@ -673,8 +691,8 @@
   },
   "yuanyingguan": {
     "confirmed": [
-      "乾隆四十八年（1783）建成的西洋楼中轴北端主殿，坐落于高台之上的钟楼式大殿，汉白玉巨柱雕刻下垂葡萄花纹，檐口山花满布石雕。",
-      "门窗镶嵌玻璃一千二百余块（乾隆朝「香妃」后寝传闻与宫廷陈设所在），南面即面对大水法水景，1873 年奥尔末老照片清晰保留了南立面残柱与山花。"
+      "西洋楼中轴北端主殿，坐落于高台之上的钟楼式大殿，汉白玉巨柱雕刻下垂葡萄花纹，檐口山花满布石雕。",
+      "门窗镶嵌大量玻璃，南面正对大水法水景，1872–1873 年奥尔末老照片清晰保留了南立面残柱与山花。"
     ],
     "inferred": [
       "屋顶形制、琉璃瓦色彩与两侧门窗完整玻璃格局在 1860 年毁损后仅存石构，需结合 1786 铜版画与老照片对比推演。"
@@ -692,13 +710,13 @@
       },
       {
         "type": "photo",
-        "title": "1873 年奥尔末《远瀛观南面废墟》历史照片",
-        "titleEn": "South Side of Yuanyingguan, Ernst Ohlmer photograph (1870s)",
+        "title": "1872–1873 年奥尔末（Ernst Ohlmer）《远瀛观南面废墟》历史照片",
+        "titleEn": "South Side of Yuanyingguan, Ernst Ohlmer photograph (1872–1873)",
         "institution": "公有领域历史照片（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:South_Side_of_Yuanyingguan,_Ernst_Ohlmer,_1870s.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Side_of_Yuanyingguan,_Ernst_Ohlmer,_1870s.jpg?width=720",
         "note": "清晰印证汉白玉葡萄纹巨柱、石券与高台雕栏的真实比例与雕刻深度。",
-        "noteEn": "Authentic 1873 photograph verifying the carved grape-vine marble columns and stone archway proportions."
+        "noteEn": "Authentic 1872–1873 photograph verifying the carved grape-vine marble columns and stone archway proportions."
       },
       {
         "type": "plan",
@@ -796,9 +814,9 @@
       },
       {
         "type": "photo",
-        "title": "西洋楼花园门历史老照片",
-        "titleEn": "Historic photograph at the Garden Gate in Xiyanglou",
-        "institution": "公有领域历史影像（Wikimedia Commons）",
+        "title": "1872–1873 年奥尔末（Ernst Ohlmer）《西洋楼花园门南侧》历史照片",
+        "titleEn": "South side of the Garden Gate in Xiyanglou, Ernst Ohlmer (1872–1873)",
+        "institution": "Ernst Ohlmer 1872–1873 年摄 · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Foreigners_take_photos_in_front_of_the_garden_gate_in_xiyanglou.jpg",
         "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Foreigners_take_photos_in_front_of_the_garden_gate_in_xiyanglou.jpg?width=720",
         "note": "提供晚清时期花园门残存门洞石券、侧墙比例与真人尺度参照。",
@@ -860,8 +878,8 @@
     "sources": [
       {
         "type": "photo",
-        "title": "1882 年谢满禄（Théophile Piry）《海岳开襟》历史照片",
-        "titleEn": "Haiyue Kaijin ruins historic photograph by Théophile Piry (1882)",
+        "title": "1882 年谢满禄（René de Semallé）《海岳开襟》历史照片",
+        "titleEn": "Haiyue Kaijin ruins historic photograph by René de Semallé (1882)",
         "institution": "1882 年长春园西湖实景历史摄影档案",
         "note": "唯一存世晚清实景照片，证实三层四出轩楼阁在当时尚存的柱网与檐口轮廓。",
         "noteEn": "Key 1882 photograph verifying the three-storey multi-wing pavilion silhouette prior to final collapse."
@@ -986,7 +1004,7 @@
   "zhengjuesi": {
     "confirmed": [
       "位于绮春园正宫门之西，为圆明三园中唯一留存相对完整地上遗迹并在 2002–2011 年原址整体复建的清代皇家藏传佛教古刹。",
-      "据考古勘探、历史老照片与样式雷图档，西路主院呈四进中轴序列：三间山门（悬乾隆御书「敕建正觉寺」匾）、钟鼓楼、天王殿、五间明黄琉璃三圣殿、八角重檐文殊亭及七间两层最上楼。",
+      "据考古勘探、历史文献与样式雷图档，西路主院呈四进中轴序列：三间山门（悬乾隆御书「敕建正觉寺」匾）、钟鼓楼、天王殿、五间明黄琉璃三圣殿、八角重檐文殊亭及七间两层最上楼。",
       "院内至今保存百年古银杏与古柏群落。"
     ],
     "inferred": [
@@ -994,22 +1012,20 @@
     ],
     "sources": [
       {
-        "type": "photo",
-        "title": "正觉寺清末民初历史老照片（德国联邦档案馆藏）",
-        "titleEn": "Zhengjue Temple historic photograph (Bundesarchiv)",
-        "institution": "Bundesarchiv Bild 137-000605 · Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_137-000605,_China,_Peking,_Tempel.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv_Bild_137-000605,_China,_Peking,_Tempel.jpg?width=720",
-        "note": "记录正觉寺劫后遗存的山门与院落古建筑形制。",
-        "noteEn": "Archival photograph documenting the surviving temple structures before modern restoration."
-      },
-      {
         "type": "site",
         "title": "2002–2011 年正觉寺遗址考古勘探与原址复建实景",
         "titleEn": "Zhengjue Temple archaeological survey & 2002–2011 on-site restoration",
         "institution": "圆明园管理处 · 正觉寺现存复建建筑群",
         "note": "确证山门、天王殿、三圣殿、八角重檐文殊亭、最上楼及古银杏的实际空间尺度。",
         "noteEn": "On-site survey and restoration confirming the four-courtyard sequence, octagonal Manjusri Pavilion, and ancient ginkgos."
+      },
+      {
+        "type": "archive",
+        "title": "清宫样式雷正觉寺图档与《钦定日下旧闻考》",
+        "titleEn": "Lei-family architectural drawings of Zhengjue Temple & Qing imperial records",
+        "institution": "清宫样式雷档案与官方志书文献",
+        "note": "记录山门题额「敕建正觉寺」及各进殿宇的形制名称与布局规制。",
+        "noteEn": "Documents the imperial gate plaque and the axial layout of the Qing Tibetan Buddhist temple."
       }
     ]
   },
