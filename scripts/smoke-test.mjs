@@ -199,6 +199,64 @@ function assert(cond, msg) {
   if (!cond) throw new Error(msg);
 }
 
+function auditEnglishHtml(distDir) {
+  const CJK = /[\u4e00-\u9fff]/;
+  const failures = [];
+
+  const detailRoot = path.join(distDir, 'en', 'gallery');
+  const detailDirs = fsSync
+    .readdirSync(detailRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory());
+  assert(detailDirs.length > 0, 'dist/en/gallery/ 缺少单景详情页目录');
+
+  for (const d of detailDirs) {
+    const html = fsSync.readFileSync(path.join(detailRoot, d.name, 'index.html'), 'utf8');
+    const metaDesc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] || '';
+    const ogDesc = html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/)?.[1] || '';
+    const metaList = html.match(/<dl class="sd-meta-list"[\s\S]*?<\/dl>/)?.[0] || '';
+    if (!metaDesc || CJK.test(metaDesc)) failures.push(`${d.name} meta[name=description]`);
+    if (!ogDesc || CJK.test(ogDesc)) failures.push(`${d.name} meta[property=og:description]`);
+    if (!metaList || CJK.test(metaList)) failures.push(`${d.name} .sd-meta-list`);
+  }
+
+  const galleryHtml = fsSync.readFileSync(path.join(distDir, 'en', 'gallery', 'index.html'), 'utf8');
+  const galleryRefs = [...galleryHtml.matchAll(/<div class="ref"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  const galleryModels = [...galleryHtml.matchAll(/<div class="model"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  assert(galleryModels.length > 0, 'dist/en/gallery/index.html 缺少 .model 节点');
+  galleryRefs.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/gallery/ .ref[${i}]`);
+  });
+  galleryModels.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/gallery/ .model[${i}]`);
+  });
+
+  const d3Html = fsSync.readFileSync(path.join(distDir, 'en', '3d', 'index.html'), 'utf8');
+  const d3Metas = [...d3Html.matchAll(/<p class="d3-meta"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+  const d3Bases = [...d3Html.matchAll(/<p class="d3-basis"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+  assert(d3Metas.length > 0, 'dist/en/3d/index.html 缺少 .d3-meta 节点');
+  d3Metas.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/3d/ .d3-meta[${i}]`);
+  });
+  d3Bases.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/3d/ .d3-basis[${i}]`);
+  });
+
+  const contribHtml = fsSync.readFileSync(path.join(distDir, 'en', 'contribute', 'index.html'), 'utf8');
+  const contribRoles = [...contribHtml.matchAll(/<span class="r"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1]);
+  assert(contribRoles.length > 0, 'dist/en/contribute/index.html 缺少 .r 节点');
+  contribRoles.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/contribute/ .r[${i}]`);
+  });
+
+  assert(failures.length === 0, `英文产物混入中文字符: ${failures.slice(0, 8).join(', ')}`);
+  return {
+    detailCount: detailDirs.length,
+    galleryCount: galleryModels.length,
+    d3Count: d3Metas.length,
+    contribCount: contribRoles.length,
+  };
+}
+
 async function appendStepSummary(rows) {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY?.trim();
   if (!summaryPath) return;
@@ -235,6 +293,13 @@ async function main() {
 
   let browser;
   try {
+    const enAudit = auditEnglishHtml(DIST_DIR);
+    record(
+      '英文产物零中文泄漏（dist/en/）',
+      true,
+      `详情页 ${enAudit.detailCount} · 图册 ${enAudit.galleryCount} · 3D ${enAudit.d3Count} · 贡献墙 ${enAudit.contribCount} 条目均 0 CJK`,
+    );
+
     browser = await pw.chromium.launch({
       headless: true,
       executablePath,
