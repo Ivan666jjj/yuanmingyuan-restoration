@@ -28,6 +28,15 @@
         "note": "明确正大光明殿坐北朝南前朝规制、匾额题署及通面阔、进深与檐柱营造尺数据。",
         "noteEn": "Documents the hall's south-facing audience layout, plaque inscription, and Qing building-chi dimensions."
       }
+    ],
+    "confirmedEn": [
+      "First of the Forty Views of Yuanmingyuan: south-facing front court main hall, 7 bays wide by 5 bays deep with wrap-around veranda, single-eave grey-tile rolled-ridge hip-and-gable roof, and Yongzheng's right-to-left \"Mingguang Dazheng\" plaque.",
+      "Southern courtyard axis passes through the 5-bay 3-portal Churu Xianliang Gate flanked by symmetrical 5-bay grey-tile side halls; broad marble terrace with three flights of steps and central dragon-carved imperial ramp.",
+      "Secondary citation of Yangshi Lei drawings (originals not inspected): total frontage 101.5 Qing chi (~32.48 m), total depth 50 chi (~16.00 m), eaves columns 16 chi (~5.12 m)."
+    ],
+    "inferredEn": [
+      "Sumeru terrace height (~1.76 m), bracket-set tiers, roof ridge elevation (~12.30 m), and side-hall depths inferred from Forty Views proportions and Qing imperial court carpentry standards.",
+      "Courtyard brick paving, ancient pine placements, and perimeter woodland backdrop supplemented for full spatial context."
     ]
   },
   "jiuzhou": {
@@ -59,6 +68,15 @@
         "note": "印证了前湖东南侧汉白玉如意桥桥基及寝宫区「不施丹雘」的素雅屋面规制。",
         "noteEn": "Confirms the excavated Ruyi Bridge abutments and the plain grey-tile roof hierarchy of the residential core."
       }
+    ],
+    "confirmedEn": [
+      "Third of the Forty Views on the central islet between Qianhu and Houhu Lakes, serving as the emperors' primary imperial residential compound in Yuanmingyuan.",
+      "South-to-north axis comprises three main halls in sequence: 5-bay Yuanmingyuan Hall (Kangxi's \"Yuan Ming Yuan\" plaque), 7-bay Fengsan Wusi Hall, and 7-bay Jiuzhou Qingyan Hall with north portico, all roofed in plain grey cylinder-tile rolled-ridge hip-and-gable roofs.",
+      "White marble Ruyi Bridge spans the southeast arm of Qianhu Lake (bridge footings excavated); 2-story Qinghui Pavilion and rockery pines occupy the western court."
+    ],
+    "inferredEn": [
+      "With timber structures destroyed in 1860, hall frontages (5-bay ~19.5 m, 7-bay ~26.6 m), winding corridor detailing, and eastern inner palace courts are inferred from Qing carpentry proportions.",
+      "Twin-lake shorelines, south/Ruyi bridge arches, and early-autumn ginkgo/willow plantings are environmental reconstructions."
     ]
   },
   "shangxiatiantian": {
@@ -80,6 +98,13 @@
         "note": "为该景的核心形制依据，清晰记录临水两层楼阁、回廊曲桥与柳岸湖石布局。",
         "noteEn": "Primary visual source depicting the two-storey lakeside pavilion, winding bridges, and willow banks."
       }
+    ],
+    "confirmedEn": [
+      "One of the Forty Views on the northern shore of Houhu Lake; its centerpiece is an open 2-story viewing pavilion projecting over the water.",
+      "Encircled by winding verandas and zigzag bridges over the water, with weeping willows and Taihu garden rocks lining the shore for panoramic viewing and summer breeze."
+    ],
+    "inferredEn": [
+      "Exact 2-story column heights, window latticework, under-eave polychrome painting, and water reflections inferred visually from the Forty Views album plate."
     ]
   },
   "tantandangdang": {
@@ -102,6 +127,14 @@
         "note": "明确中央矩形金鱼池、素心堂、光风霁月匾额及陆地庭院的空间关系。",
         "noteEn": "Establishes the central rectangular goldfish pond, Suxin Hall, and surrounding dry courtyard layout."
       }
+    ],
+    "confirmedEn": [
+      "One of the Forty Views inspired by \"royal path unobstructed\" and Zhou Dunyi's \"clear breeze and bright moon\", centered on a goldfish viewing pond.",
+      "Central raised hall bears the \"Guangfeng Jiyue\" plaque, with Suxin Hall centered on the south; perimeter buildings stand on level courtyard terraces rather than open lake.",
+      "An oblong goldfish pond lies below stone embankments at the center, edged by covered galleries, stone bridges, and rockeries."
+    ],
+    "inferredEn": [
+      "Southern courtyard paving textures, minor rockery shapes, and carpentry joinery inferred from the Forty Views painting and Qing garden precedents."
     ]
   },
   "wanfang": {
@@ -123,6 +156,13 @@
         "note": "清晰呈现三十三间「卍」字形殿宇及水中汉白玉台基的俯瞰构图。",
         "noteEn": "Shows the distinctive 33-bay swastika-shaped hall rising directly from its marble water terrace."
       }
+    ],
+    "confirmedEn": [
+      "Unique swastika-shaped (\"Wan\"-character) pavilion of the Forty Views standing entirely on a white marble terrace at the center of a pond.",
+      "Thirty-three interconnected bays trace the four-armed swastika perimeter with continuous verandas surrounded by water on all sides."
+    ],
+    "inferredEn": [
+      "Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms."
     ]
   },
   "shangaoshuichang": {
@@ -154,6 +194,15 @@
         "note": "补充演武场、《教谕骑射碑》、武帐布设与元宵火戏格局的文献依据。",
         "noteEn": "Documents the parade ground, imperial archery stele, ceremonial tents, and Lantern Festival fireworks layout."
       }
+    ],
+    "confirmedEn": [
+      "Located in southwest Yuanmingyuan; main Yinjian Lou faces west as a 2-story 9-bay grey-tile rolled-ridge building bearing Qianlong's right-to-left \"Changshui Gaoshan\" plaque.",
+      "Archives record a level parade ground in front, hills behind, and a river across the front, complemented by a broad west terrace, imperial way, Archery Instruction Stele, and 3-arch stone bridge.",
+      "Scholarly citation of Yangshi Lei drawing 018-1 (original not inspected) notes the forecourt hosted imperial martial banquets, mounted archery, and Lantern Festival fireworks."
+    ],
+    "inferredEn": [
+      "Without 018-7 archival sheets, main building bay spacing (~3.60 m) yields ~32.40 m width, ~1.52 m plinth height, and ~12.0 m total elevation per Qing carpentry norms.",
+      "River width, 3-arch bridge curvature, and pine placement along the eastern hills inferred per Qing imperial garden layout."
     ]
   },
   "danbohingjing": {
@@ -185,6 +234,15 @@
         "note": "提供三十三间精确柱网尺度（14 营造尺开间）、四天井排水暗沟及御稻田植物考古实证。",
         "noteEn": "Supplies exact excavated bay dimensions (4.48 m), four courtyard drains, and phytolith proof of imperial rice paddies."
       }
+    ],
+    "confirmedEn": [
+      "Built before 1727 in northwest Yuanmingyuan; its centerpiece is the cross-shaped (\"tian\"-character) 33-bay single-story hall (7x7 grid minus 4 lightwells) bearing the \"Jingning Bodan\" plaque.",
+      "2020-2023 excavations measured 4.48 m square bays (14 chi), 3.68 m eaves columns, four ~3.8 m paved lightwells with hidden drains, and four-sided stepped ramps.",
+      "Archaeobotany recovered rice phytoliths and paddy-bund traces, confirming the imperial rice paddies described in Qianlong's Tianzi Fang Ji north and aside of the hall."
+    ],
+    "inferredEn": [
+      "With timber superstructure lost, intersecting grey-tile rolled-ridge roof curvature (~7.29 m ridge), Suzhou painting bands, and lattice doors are inferred per Qing carpentry rules.",
+      "Surrounding \"Bizhao\" canal revetments, twin single-arch marble bridges, rockeries, willows, and pines are landscape reconstructions."
     ]
   },
   "shuimumingse": {
@@ -216,6 +274,15 @@
         "note": "明确记载「用泰西水法引入室中，以转风扇」的水力机械纳凉原理。",
         "noteEn": "Documents the Western hydraulic waterwheel mechanism driving an indoor mechanical cooling fan."
       }
+    ],
+    "confirmedEn": [
+      "View 31 on Houhu's northeast bank, modeled on Yangzhou's Shuizhu Ju; main hall sits astride a stream facing south under Qianlong's \"Se Ming Mu Shui\" plaque.",
+      "Forty Views poem notes and Rixia Jiuwen Kao explicitly record Western hydraulic engineering (\"Taixi Shuifa\") channeling water indoors to drive cooling fans.",
+      "Fronted by a lotus pond and stone bridge, flanked on the west by a winding waterside gallery, study, bamboo groves, and willows."
+    ],
+    "inferredEn": [
+      "With 1860 fire destroying timber and mechanics, ~13.8 m hall width, twin culvert arches under the plinth, and Shuizhu Study scale are inferred from the painting.",
+      "Eastern overshot wooden waterwheel (~3.2 m diameter), bronze drive shaft, elevated wooden flume, and rockery sluice reconstructed from Ming-Qing Taixi Shuifa treatises."
     ]
   },
   "fanghu": {
@@ -237,6 +304,13 @@
         "note": "详尽描绘福海东北岸「山」字形临水三亭、九座楼阁与三色琉璃屋顶格局。",
         "noteEn": "Illustrates the triad of waterfront pavilions, nine elevated halls connected by skyways, and polychrome glazed roofs."
       }
+    ],
+    "confirmedEn": [
+      "Most sumptuous of the Forty Views on Fu Hai's northeast bay, evoking the Isle of Fanghu with three double-eave pavilions arranged in a \"Shan\"-character plan jutting into the lake.",
+      "Behind them, nine multi-story towers link via elevated skybridges at varied heights, roofed in a vivid palette of yellow, green, and purple glazed tiles."
+    ],
+    "inferredEn": [
+      "Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views composition."
     ]
   },
   "pengdao": {
@@ -258,6 +332,13 @@
         "note": "确证福海一池三山岛群位置、红栏曲桥及蓝瓦黄剪边宫殿屋色。",
         "noteEn": "Confirms the three-islet Fu Hai layout, red-balustrade zigzag bridges, and blue-and-yellow glazed tiles."
       }
+    ],
+    "confirmedEn": [
+      "Set in the center of Fu Hai, recreating the \"One Pool, Three Immortal Isles\" triad; the main hall on the large central island features blue glazed tiles trimmed in yellow.",
+      "A hexagonal pavilion bearing the \"Yinghai Xianshan\" plaque occupies the east islet, linked by vermilion-railed timber zigzag bridges."
+    ],
+    "inferredEn": [
+      "Detailed timber joinery ratios, islet rock contours, and misty dawn atmosphere inferred directly from the Forty Views album plate."
     ]
   },
   "zuoshilinliu": {
@@ -290,6 +371,15 @@
         "note": "八根刻字青白石柱与御制诗石屏实物留存，直接印证兰亭的平面与柱式。",
         "noteEn": "The eight inscribed marble columns and imperial stele survive intact in Zhongshan Park, confirming the octagonal plan."
       }
+    ],
+    "confirmedEn": [
+      "Forty Views pavilion named Liubei Ting under Yongzheng and Zuoshi Linliu in 1744, paired with Baopu Cottage to the west under the \"Liu Lin Shi Zuo\" plaque.",
+      "Rebuilt in 1779 as a double-eave octagonal pavilion whose eight stone columns bear Lanting Xu calligraphic rubbings alongside a central stone screen.",
+      "All eight inscribed columns and the stele survived 1860 and were re-erected in Beijing's Zhongshan Park in 1971, confirming exact structural form."
+    ],
+    "inferredEn": [
+      "Octagonal plinth radius (~6.20 m), finial height (~13.75 m), grey-tile green-trimmed eaves, and 3-bay Baopu Cottage dimensions inferred from Qing garden standards.",
+      "Winding stone-lined stream channel, 3-bend bridge, single-arch bridge, and northwest rockery waterfall inferred from the silk painting."
     ]
   },
   "quyuanfenghe": {
@@ -321,6 +411,15 @@
         "note": "印证荷湖水系尺度及东西向九孔长桥跨越的岸线起止点。",
         "noteEn": "Corroborates the lotus-lake basin geometry and the east-west span of the nine-arch bridge."
       }
+    ],
+    "confirmedEn": [
+      "Largest lotus-lake view among the Forty Views, linking Houhu and Fu Hai in homage to West Lake's Quyuan Fenghe and Sudi Chunxiao.",
+      "Spanning east-west across the lake is Yuanmingyuan's longest 9-arch white marble bridge (Jin'ao Yudong Bridge), flanked by Jin'ao and Yudong archways and the Yinlian Changhong square pavilion.",
+      "On the north lakeside peninsula stands the 5-bay south-facing rolled-ridge Quyuan Fenghe Hall (\"He Feng Yuan Qu\" plaque) with side waterside verandas."
+    ],
+    "inferredEn": [
+      "Destroyed in 1860, ~56 m bridge length, graduated arch spans, ~19.6 m hall frontage, and grey-tile green-trim finishes are inferred from the painting and Qing bridge norms.",
+      "Archway and pavilion proportions, lotus pad density, and willow embankments reconstructed for spatial context."
     ]
   },
   "tongleyuan": {
@@ -340,6 +439,13 @@
         "note": "完整保留清音阁三层大戏楼、后台扮戏楼、看戏殿与东西游廊的空间比例。",
         "noteEn": "Surviving Qing architectural scale model preserving the three-storey Qingyinge stage and surrounding courtyard."
       }
+    ],
+    "confirmedEn": [
+      "Home to Qingyin Ge, the earliest 3-story grand opera stage built in Qing imperial gardens, featuring three superimposed eaves with vermilion columns and blue-green polychrome painting.",
+      "Together with the backstage dressing hall, opposite 2-story viewing hall, and enclosed side galleries, it formed a complete imperial theatre courtyard."
+    ],
+    "inferredEn": [
+      "Interior woodwork carvings, stage backdrops, and spatial lighting inferred from photos of the National Museum Yangshi Lei Tangyang model and archival descriptions."
     ]
   },
   "sheweicheng": {
@@ -389,6 +495,15 @@
         "note": "实测确认南城门墩台 15.4 m × 12.6 m 尺寸、城墙马道、门外值房及排水暗涵洞。",
         "noteEn": "Provides exact excavated gate base dimensions (15.4 m × 12.6 m), ramps, guardrooms, and stone drainage culvert."
       }
+    ],
+    "confirmedEn": [
+      "Sole independent walled Buddhist citadel in northeast Yuanmingyuan (pre-1727); Semallé's 1882 South Gate photo confirms Yongzheng's right-to-left \"Cheng Wei She\" plaque, wooden pailou archway, and marble clamp stones.",
+      "2019 Beijing archaeological excavations measured the 15.4 m x 12.6 m south bastion and uncovered flanking ramparts, horse ramps, guardhouses, and a stone-slab culvert.",
+      "Rixia Jiuwen Kao records the outer moat and interior central sequence: Shouguo Shoumin Hall, Renci Hall, Pufu Palace, and north gatehouse Zuisheng Pavilion."
+    ],
+    "inferredEn": [
+      "Demolished completely by the early Republic; ~4.65 m wall height, crenelations, corner towers, and archway tile colors inferred from the 1882 photo and Qing temple city rules.",
+      "Interior roof-tile finishes, side-hall proportions, and autumn ginkgo/maple grounds are inferred."
     ]
   },
   "anyougong": {
@@ -420,6 +535,15 @@
         "note": "样式雷标注成熟期重檐黄琉璃庑殿与 44.32 m 通面阔；现存华表实测通高约 8 m。",
         "noteEn": "Lei-family plans document the mature double-eave yellow hip roof and 44.32 m width; four 8 m marble columns survive."
       }
+    ],
+    "confirmedEn": [
+      "Highest-rank imperial ancestral shrine in northwest Yuanmingyuan (begun 1740, modeled on Shouhuang Dian); Yangshi Lei notes describe a 9-bay main hall (138.5 chi / ~44.32 m) with mature yellow-glazed double-eave hip roof.",
+      "Rixia Jiuwen Kao confirms the south-facing layout with 2-tier Sumeru terrace, 5-bay side halls, stele/burner pavilions, three glazed portals, three marble canal bridges, and four marble cloud columns.",
+      "Three surviving columns at Peking University West Gate and National Library Wenjin branch measure ~8 m tall and ~1 m in shaft diameter, carved with coiled dragons and hou finials."
+    ],
+    "inferredEn": [
+      "Graduated 9-bay widths, 5-bay ~21.60 m depth, ~17.85 m ridge height, and dragon-ramp carvings inferred per Qing Shouhuang Dian ritual hierarchy.",
+      "Side-hall details, glazed archways, and courtyard pine arrangements are inferred."
     ]
   },
   "wenyuange": {
@@ -449,6 +573,15 @@
         "note": "提供六间通面阔 22.53 m、明二暗三层内部楼梯间布局及深翠绿漆柱「以水克火」制度依据。",
         "noteEn": "Supplies the six-bay asymmetric staircase plan (22.53 m width) and the dark-green/black Tianyi Pavilion color system."
       }
+    ],
+    "confirmedEn": [
+      "Imperial Siku Quanshu library built in 1775 after Ningbo's Tianyi Ge (\"water conquers fire\"), finished in black glazed tiles with green trim, deep jade-green columns, and grey brick walls.",
+      "South-facing 6-bay facade (narrow western bay for interior stair, five eastern reading bays) presents double eaves hiding three stories under Qianlong's \"Ge Yuan Wen\" plaque.",
+      "Yangshi Lei citations note ~22.53 m frontage and ~12.32 m depth; site retains the square fire-prevention pool, imperial stele, black tile shards, and Taihu rockery \"Lingfeng\"."
+    ],
+    "inferredEn": [
+      "Without original drawings, plinth (~1.36 m), floor heights, and ~15.0 m ridge are inferred from sister northern library Wenyuan Ge in the Forbidden City.",
+      "Southern 3-bay black-tile gate, single-arch stone bridge, rear stele pavilion, and courtyard evergreens inferred as precinct context."
     ]
   },
   "xieqiqu": {
@@ -501,6 +634,14 @@
         "note": "定位谐奇趣在西洋楼西端水系中的精确平面方位与轴线关系。",
         "noteEn": "Locates Xieqiqu's exact footprint and axial alignment at the western end of Xiyang Lou."
       }
+    ],
+    "confirmedEn": [
+      "Earliest Baroque palace in Changchun Yuan's Xiyang Lou: south-facing 3-story main block (7 bays below, 5 bays above) pairing Chinese glazed-tile hip roofs and pink walls with marble scroll columns.",
+      "Flanked by 9-bay curved arcades linking twin 2-story octagonal music pavilions, facing a begonia-shaped fountain basin with bronze birds, sheep, and spouting fish (1786 plates; 1872-1873 Ohlmer photos)."
+    ],
+    "inferredEn": [
+      "Engravings carry no scale bars; ~20 m arcade radius, basin dimensions, and pavilion heights estimated from copperplate perspective and site contours.",
+      "Window mullions, arch spandrel carvings, and bronze animal fountains are simplified artistic reconstructions."
     ]
   },
   "wanhuazhen": {
@@ -532,6 +673,13 @@
         "note": "确证黄花阵位于蓄水楼与花园门北侧的平面几何尺寸与朝向。",
         "noteEn": "Confirms the rectangular geometry and orientation north of the Garden Gate."
       }
+    ],
+    "confirmedEn": [
+      "Rectangular European brick hedge maze (\"Huanghua Zhen\") in Xiyang Lou with ~1.2 m walls carved with swastika fretwork over an ~89 m x 59 m footprint.",
+      "At the center stands an octagonal Western stone kiosk; north of the kiosk sits a lion fountain pedestal, with exact maze corridors recorded on Plate 3 (1786)."
+    ],
+    "inferredEn": [
+      "Monochrome engravings omit color; pink-grey brick plaster, white marble fretwork, and flanking cypress foliage inferred from Xiyang Lou palette and later photos."
     ]
   },
   "yangquelong": {
@@ -583,6 +731,13 @@
         "note": "标明养雀笼在西洋楼东西通道上的节点位置。",
         "noteEn": "Marks Yangquelong's gate position along the east-west Xiyang Lou axis."
       }
+    ],
+    "confirmedEn": [
+      "Sited between the Reservoir (Xushuilou) and Fangwaiguan: a 5-bay Chinese ceremonial archway with three portals, 24 square stone piers, and green-and-polychrome glazed tile roofs.",
+      "Copper-mesh aviary cages once flanked the side bays for peacocks, with jellyfish-shaped Taihu rocks standing east and west, documented in east and west copperplates."
+    ],
+    "inferredEn": [
+      "No colors or material notes appear in the monochrome engravings; 5-color glazed tile hues and stone textures inferred from Xiyang Lou shards and texts."
     ]
   },
   "wuzhuting": {
@@ -614,6 +769,13 @@
         "note": "显示五竹亭位于养雀笼南侧水池南岸的平面轮廓。",
         "noteEn": "Shows the Five Bamboo Pavilions curved along the southern edge of the pool."
       }
+    ],
+    "confirmedEn": [
+      "Set between Yangquelong and Fangwaiguan, composed of five Western-style double-eave open pavilions connected by four winding galleries totaling 18 bays.",
+      "Timber members were carved as bamboo joints with mottled-bamboo painted finish inlaid with colored glass and mother-of-pearl, facing circular fountains and lotus ponds."
+    ],
+    "inferredEn": [
+      "Mottled-bamboo pigments, glass/nacre sheen, and joinery details inferred from monochrome copperplate views and Qing court archival descriptions."
     ]
   },
   "fangwaiguan": {
@@ -645,6 +807,13 @@
         "note": "标注方外观在五竹亭东侧、海晏堂西侧的平面坐标。",
         "noteEn": "Locates Fangwaiguan between the Bamboo Pavilions and Haiyantang."
       }
+    ],
+    "confirmedEn": [
+      "South-facing 2-story 3-bay Western kiosk mid-Xiyang Lou, featuring a double-eave hip roof in peacock-green glazed tiles supported on four square marble piers.",
+      "Curved exterior staircases hug both flanks to the upper floor behind a 5-arch stone bridge, cleanly recorded in Plate 10 of the 1786 engravings."
+    ],
+    "inferredEn": [
+      "Marble pier carvings, peacock-green glaze tones, and pink stucco accents reconstructed from copperplates and excavated Xiyang Lou ceramic fragments."
     ]
   },
   "haiyantang": {
@@ -687,6 +856,14 @@
         "note": "明确海晏堂在西洋楼东西中段的主体占地轮廓。",
         "noteEn": "Shows Haiyantang's central footprint along the Xiyang Lou axis."
       }
+    ],
+    "confirmedEn": [
+      "Largest palace in Xiyang Lou, combining peacock-green glazed roofs with pink-grey stucco walls across 11 documented bays per story including the eastern Xushuilou reservoir.",
+      "Its west forecourt held a curved basin lined by two diagonal rows of 6 seated bronze-headed zodiac statues spouting water in bi-hourly succession, centered on a stone toad-and-clam fountain."
+    ],
+    "inferredEn": [
+      "The present 3D model and main view focus on the central 5-bay west facade composition as a visual synecdoche rather than the full 11-bay span.",
+      "Scrollwork portal reliefs, wall tones, and zodiac figure postures inferred from copperplates and surviving bronze animal heads."
     ]
   },
   "yuanyingguan": {
@@ -728,6 +905,13 @@
         "note": "显示远瀛观位于大水法正北高台的中轴位置。",
         "noteEn": "Marks Yuanyingguan directly north of the Great Fountain (Dashuifa)."
       }
+    ],
+    "confirmedEn": [
+      "Grand bell-tower palace at the northern end of the central Xiyang Lou axis on a tall marble terrace, featuring colossal marble columns carved with hanging grapevines and richly sculpted pediments.",
+      "Heavily glazed windows overlooked the Dashuifa fountains directly south; Thomas Ohlmer's 1872-1873 photos clearly record the standing marble columns and pediment."
+    ],
+    "inferredEn": [
+      "After losing its roof and glazing in 1860, only marble piers remained; roof geometry, tile palette, and full window mullions are inferred by pairing 1786 plates with 1870s photos."
     ]
   },
   "dashuifa": {
@@ -759,6 +943,13 @@
         "note": "明确大水法居于远瀛观与观水法之间的喷泉广场轴心。",
         "noteEn": "Shows Dashuifa's exact axial placement between Yuanyingguan and Guanshuifa."
       }
+    ],
+    "confirmedEn": [
+      "Yuanmingyuan's most iconic Western fountain ruin just south of Yuanyingguan, backed by a grand Baroque stone niche arch crowned with shell and volute carvings.",
+      "Its chrysanthemum-shaped main basin featured a bronze \"Hounds Chasing a Stag\" fountain (10 hounds and 1 stag), flanked east and west by 13-tier white marble fountain obelisks."
+    ],
+    "inferredEn": [
+      "With bronze sculptures lost, metallic patina, jet arc density, and flanking clipped conical pines (\"Xianfa pines\") are inferred from copperplates and standing stonework."
     ]
   },
   "guanshuifa": {
@@ -790,6 +981,13 @@
         "note": "标出观水法在大水法南岸的坐南朝北观演关系。",
         "noteEn": "Shows Guanshuifa facing north across the Great Fountain basin."
       }
+    ],
+    "confirmedEn": [
+      "Imperial fountain-viewing dais directly south of Dashuifa, centering a throne in front of a curved 5-panel carved white marble screen.",
+      "Both faces of the stone screen carry high reliefs of European banners, armor, blades, and cannon (fragments survive on site), flanked by marble obelisks facing Dashuifa."
+    ],
+    "inferredEn": [
+      "Wooden throne furnishings, embroidered canopy, and surrounding parterres inferred from the 1786 engraving and surviving stone screen reliefs."
     ]
   },
   "huayuanmen": {
@@ -822,6 +1020,14 @@
         "note": "提供晚清时期花园门残存门洞石券、侧墙比例与真人尺度参照。",
         "noteEn": "Late-Qing photograph providing human-scale reference against the surviving stone portal."
       }
+    ],
+    "confirmedEn": [
+      "Southern entrance to the Wanhuazhen maze: north elevation shows a semicircular arched doorway with double doors, radial fanlight grille, flanked by engaged columns and crouching stone lions.",
+      "Main cornice arches over a broken scroll pediment topped by a cupola kiosk with finial orb, flanked by high plaster wing walls with begonia panels and fan-shaped stone paving."
+    ],
+    "inferredEn": [
+      "Copperplate lacks dimensions; using an ~1.55 m eye-level horizon estimates ~4.0 m width (3.5-4.7 m range) and ~5.25 m height; wall thickness and south facade are inferred.",
+      "Monochrome copperplate leaves materials uncolored; white marble, pink stucco, and bronze door leaves are inferred from Xiyang Lou precedents."
     ]
   },
   "xianfashan": {
@@ -865,6 +1071,15 @@
         "note": "呈现三券凯旋门式巴洛克东门（「螺蛳牌楼」）及军鼓番草浮雕细节。",
         "noteEn": "Documents the triumphal-arch eastern gate decorated with Baroque scrolls and military-trophy reliefs."
       }
+    ],
+    "confirmedEn": [
+      "Eastern Xiyang Lou (\"Zhuanmatai\"): circular grass-sloped earthen mound climbed by a 3-turn spiral bridle ramp with yellow-green glazed balustrades, topped by a 4-arch octagonal marble pavilion.",
+      "East-west axis features the 4-pillar Western Gate (\"Xianfa Shan Gate\") and the 3-arch Baroque Triumphal East Gate (\"Spiral Archway\") carved with shells, drums, and urns.",
+      "Round earthen mound and brick-stone foundations survive on site, matching Plates 17-19 of Twenty Views of Xiyang Lou (1786)."
+    ],
+    "inferredEn": [
+      "With the hilltop pavilion and archways shattered after 1860, ~48.8 m mound diameter, ~8.4 m height, and ramp width are inferred from site contours and engravings.",
+      "Peacock-blue and imperial-yellow octagonal roof glaze inferred from Sino-Western roof palettes at Xieqiqu and Fangwaiguan."
     ]
   },
   "haiyuekaijin": {
@@ -892,6 +1107,13 @@
         "note": "遗址圆形岛基与周边湖泊岸线直接确定了建筑群的平面尺度。",
         "noteEn": "The surviving 90 m circular island terrace directly anchors the complex's footprint."
       }
+    ],
+    "confirmedEn": [
+      "Centered in Changchun Yuan's West Lake atop a ~90 m-diameter double-tier white marble balustraded circular terrace whose round island foundation still survives.",
+      "Per Semallé's 1882 photographs and archives, the centerpiece was a 3-story four-portico pavilion with 24 upturned eaves, ringed symmetrically by four archways, square pavilions, curved galleries, and side halls."
+    ],
+    "inferredEn": [
+      "With partial deterioration visible by 1882, roof glaze colors, painted timberwork, and surrounding summer lotus lake are inferred per Qing lake-island pavilion norms."
     ]
   },
   "hanjingtang": {
@@ -921,6 +1143,15 @@
         "note": "明确含经堂、淳化轩、梵香楼与霞翥楼的功能分区及匾额题名。",
         "noteEn": "Documents the hall names, plaques, Buddhist tower (Fanxianglou), and library wing (Xiazhulou)."
       }
+    ],
+    "confirmedEn": [
+      "Occupying Changchun Yuan's central core island (begun 1745), planned by Qianlong on Ningshou Palace lines as his retirement compound and the garden's largest Chinese palace complex.",
+      "2001-2003 excavation report and Yangshi Lei plans confirm three parallel axes: central 4-pillar glazed pailou, 5-bay gate, 7-bay yellow-glazed Hanjing Tang, and rear 7-bay Chunhua Xuan.",
+      "West axis housed the 2-story yellow-glazed Fanxiang Lou Buddhist pavilion; east axis housed the 2-story Xiazhu Lou / Weiyu Study library compound."
+    ],
+    "inferredEn": [
+      "Timber structures lost in 1860; roof elevations, ~27 m main hall width, and roof-tile hierarchy (imperial yellow vs green-trimmed grey/yellow) inferred per Qing standards.",
+      "Island revetments, white marble arch bridge, and late-autumn pine/ginkgo/maple plantings are environmental reconstructions."
     ]
   },
   "shizilin": {
@@ -950,6 +1181,15 @@
         "note": "印证皇家「粉墙黛瓦」江南园中园形制及东部太湖叠石迷宫遗存。",
         "noteEn": "Corroborates the Jiangnan white-plaster/dark-tile idiom and the eastern Taihu rockery labyrinth remains."
       }
+    ],
+    "confirmedEn": [
+      "Northeast Changchun Yuan (1772), built from Qianlong's sketch and a 1:20 Tangyang of Suzhou's Lion Grove in Jiangnan \"whitewashed wall and dark tile\" style.",
+      "Divided by Mirror Lake: 5-bay Najing Hall (\"Lin Zi Shi\" plaque) on the north, 2-story Qingbi Pavilion and winding corridors on the west, Taihu rockery labyrinth (\"Jiushi Peak\") and hexagonal Zhanfeng Pavilion on the east-southeast.",
+      "Crossed by the single-arch marble Rainbow Bridge with a painted boat moored in the southwest cove, matching Yangshi Lei's Shizilin plan and surviving rockeries."
+    ],
+    "inferredEn": [
+      "Timber buildings lost; ~20 m hall frontage, double-eave Qingbi proportions, boat roof curvature, and pierced wall apertures inferred from Yangshi Lei and Suzhou's original.",
+      "Taihu limestone peak silhouettes and late-autumn maple/willow foliage inferred as Jiangnan imperial garden atmosphere."
     ]
   },
   "fahuisi": {
@@ -971,6 +1211,15 @@
         "note": "精确标明 23.55 m 七层三段琉璃塔各段高程、五彩瓦色及东院工字殿平面。",
         "noteEn": "Precisely specifies the 23.55 m pagoda's square-octagonal-round tiers, five glazed colors, and eastern I-shaped hall."
       }
+    ],
+    "confirmedEn": [
+      "On the sunny north slope of Changchun Yuan (1749-1751), entered on the west through the fortified \"Puxiang Jie\" mountain gate bearing Qianlong's \"Jie Xiang Pu\" plaque.",
+      "Western court housed Yuanmingyuan's tallest pagoda, the 7-story 73.5-chi (~23.55 m) Multi-Treasure Polychrome Glazed Pagoda in \"round heaven, square earth\" tiers (2 square, 2 octagonal, 3 round) crowned by a gilt finial.",
+      "Eastern main court formed an I-shaped plan linking the 5-bay main hall to the 5-bay rear hall (Guangming Xinghai), fronted on the south by the 2-story 5-bay Fuyou Daqian hall."
+    ],
+    "inferredEn": [
+      "Reduced to ruins in 1860; tier taper curves, Buddha niches, wind bells, gate battlements, and I-hall roof details inferred from Yangshi Lei elevation plans and Qing temple norms.",
+      "Slope terrace grading and autumn ginkgo/maple landscape are environmental inferences."
     ]
   },
   "tiandiyijiachun": {
@@ -999,6 +1248,14 @@
         "note": "遗址岛屿基址与南北水系直接对应图档中的合院跨度与水码头方位。",
         "noteEn": "Surviving island foundations and waterways corroborate the courtyard span and northern boat landing."
       }
+    ],
+    "confirmedEn": [
+      "Originally an inner consort court east of Jiuzhou Qingyan; during the 1873 Tongzhi restoration of Qichun (Wanchun) Garden, the central Fuchuntang compound was rebuilt and renamed Tiandi Yijia Chun for Empress Dowager Cixi.",
+      "Per National Library Yangshi Lei drawings and Tangyang: south canal stone bridge leads to a 3-bay inner gate, side halls with covered corridors, 5-bay linked Main Hall (\"Chun Jia Yi Di Tian\" plaque), and 5-bay rear hall."
+    ],
+    "inferredEn": [
+      "Left incomplete when reconstruction halted; roof heights, ~21.6 m main frontage, and yellow-glazed vs grey-green side-hall palette inferred per Yangshi Lei standards.",
+      "Twin-island shorelines, marble arch bridge height, and midspring crabapple/magnolia plantings inferred as garden context."
     ]
   },
   "zhengjuesi": {
@@ -1027,6 +1284,14 @@
         "note": "记录山门题额「敕建正觉寺」及各进殿宇的形制名称与布局规制。",
         "noteEn": "Documents the imperial gate plaque and the axial layout of the Qing Tibetan Buddhist temple."
       }
+    ],
+    "confirmedEn": [
+      "West of Qichun Garden's Main Gate, the sole imperial Tibetan Buddhist temple with substantial surviving ground fabric, fully rebuilt on site in 2002-2011.",
+      "Excavations, archives, and Yangshi Lei plans confirm the 4-courtyard axis: 3-bay Mountain Gate (\"Chi Jian Zhengjue Si\" plaque), Bell/Drum Towers, Heavenly Kings Hall, 5-bay yellow-glazed Sansheng Hall, octagonal Wenshu Pavilion, and 2-story Zuishang Lou.",
+      "Century-old ginkgoes and ancient cypresses still survive inside the temple courts."
+    ],
+    "inferredEn": [
+      "Color hierarchy between grey cylinder tiles with green trim and imperial yellow glaze, exact column heights, and perimeter walls align on-site reconstruction with Qing temple standards."
     ]
   },
   "zhanshiyinglv": {
@@ -1056,6 +1321,15 @@
         "note": "确证约 100 m × 60 m 独立水岛地形与东邻涵秋馆的湖岸格局。",
         "noteEn": "Confirms the isolated island topography (~100 m × 60 m) along the south shore of Hou Hu."
       }
+    ],
+    "confirmedEn": [
+      "On a dedicated island on Houhu's south shore in Qichun Garden (built 1801), serving as the inner court opera theatre courtyard during Jiaqing-Xianfeng reigns (distinct from Tongleyuan's 3-story tower).",
+      "Per Yangshi Lei plans and archives: north 5-bay wrap-veranda Main Hall (\"Lu Ying Shi Zhan\" plaque) backs onto a stone Houhu boat dock.",
+      "Opposite to the south stands the north-facing Opera Stage (\"Ping Sheng Le Qing\" plaque) with glazed wind-screens, 5-bay dressing rooms behind, and side viewing galleries."
+    ],
+    "inferredEn": [
+      "Timber buildings destroyed in 1860; ~19.6 m main hall width, green-trimmed grey hip-and-gable roof, ~1.62 m stage plinth, and backstage partition inferred per inner court stage conventions.",
+      "Island revetments, eastern marble arch bridge, and late-spring crabapple/peony beds are courtyard garden reconstructions."
     ]
   }
 }

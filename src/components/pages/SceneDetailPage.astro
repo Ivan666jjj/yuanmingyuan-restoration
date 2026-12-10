@@ -59,7 +59,7 @@ const submitPhotoHref = `${repo}/issues/new?template=submit-photo.yml&title=${en
 const T = en
   ? {
       title: `${scene.en} · Gallery · Yuanmingyuan Restoration`,
-      desc: `${scene.en} (${gardenLabel} · ${catLabel}) — ${scene.ref}. Model: ${scene.model}.`,
+      desc: `${scene.en} (${gardenLabel} · ${catLabel}) — ${scene.refEn || scene.ref}. Model: ${scene.model}.`,
       back: '← Back to gallery',
       modeImg: 'Photorealistic',
       modeCompare: 'Compare 3D',
@@ -345,27 +345,31 @@ const T = en
               <a href={u(en ? 'en/method/#evidence' : 'method/#evidence')}>{T.tierCriteria}</a>
             </div>
           )}
-          {ev ? (
-            <div class="sd-ev-grid">
-              {ev.confirmed?.length ? (
-                <div class="sd-ev-card confirmed">
-                  <h3 class="sd-ev-title">{T.confirmedTitle}</h3>
-                  <ul>
-                    {ev.confirmed.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
-              ) : null}
-              {ev.inferred?.length ? (
-                <div class="sd-ev-card inferred">
-                  <h3 class="sd-ev-title">{T.inferredTitle}</h3>
-                  <ul>
-                    {ev.inferred.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-          ) : (
-            <p class="sd-basis">{m3d?.basis || T.basisFallback}</p>
+          {ev ? (() => {
+            const confirmedItems = (en && ev.confirmedEn?.length) ? ev.confirmedEn : ev.confirmed;
+            const inferredItems = (en && ev.inferredEn?.length) ? ev.inferredEn : ev.inferred;
+            return (
+              <div class="sd-ev-grid">
+                {confirmedItems?.length ? (
+                  <div class="sd-ev-card confirmed">
+                    <h3 class="sd-ev-title">{T.confirmedTitle}</h3>
+                    <ul>
+                      {confirmedItems.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                ) : null}
+                {inferredItems?.length ? (
+                  <div class="sd-ev-card inferred">
+                    <h3 class="sd-ev-title">{T.inferredTitle}</h3>
+                    <ul>
+                      {inferredItems.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })() : (
+            <p class="sd-basis">{(en ? (m3d?.basisEn || m3d?.basis) : m3d?.basis) || T.basisFallback}</p>
           )}
         </div>
 
@@ -454,7 +458,7 @@ const T = en
             {m3d?.basis && (
               <details class="sd-prompt-box sd-tech-box">
                 <summary>{T.techNotesSummary}</summary>
-                <p class="sd-prompt">{m3d.basis}</p>
+                <p class="sd-prompt">{en ? (m3d.basisEn || m3d.basis) : m3d.basis}</p>
               </details>
             )}
             {sUrl && (
@@ -471,7 +475,7 @@ const T = en
           <div><dt>{T.metaGarden}</dt><dd>{gardenLabel}</dd></div>
           <div><dt>{T.metaCat}</dt><dd>{catLabel}</dd></div>
           {tierInfo && <div><dt>{T.metaTier}</dt><dd>{tierInfo.code}</dd></div>}
-          <div><dt>{T.metaRef}</dt><dd>{scene.ref}</dd></div>
+          <div><dt>{T.metaRef}</dt><dd>{en ? (scene.refEn || scene.ref) : scene.ref}</dd></div>
           <div><dt>{T.metaModel}</dt><dd>{scene.model}</dd></div>
           {m3d?.tool && <div><dt>{T.metaTool}</dt><dd>{m3d.tool}</dd></div>}
           {has3d && hsList.length > 0 && (

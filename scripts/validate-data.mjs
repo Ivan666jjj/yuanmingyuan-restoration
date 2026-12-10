@@ -184,10 +184,14 @@ async function validateScenes() {
       ids.add(s.id);
     }
 
-    for (const field of ['name', 'en', 'category', 'ref']) {
+    for (const field of ['name', 'en', 'category', 'ref', 'refEn']) {
       if (!isNonEmptyStr(s?.[field])) {
         err(scope, `缺少必填字符串字段 ${field}`);
       }
+    }
+    if (isNonEmptyStr(s?.refEn)) {
+      if (CJK_RE.test(s.refEn)) err(scope, `refEn 混入中文字符：${s.refEn}`);
+      if (s.refEn.length > 140) err(scope, `refEn 长度 ${s.refEn.length} 超出 140 字符上限`);
     }
     if (!VALID_GARDENS.has(s?.garden)) {
       err(scope, `garden 值非法（须为 圆明园/长春园/绮春园）：${JSON.stringify(s?.garden)}`);
@@ -258,10 +262,13 @@ async function validateScenes() {
 
     if (s?.model3d) {
       const m = s.model3d;
-      for (const field of ['glb', 'hero', 'tool', 'basis', 'license']) {
+      for (const field of ['glb', 'hero', 'tool', 'basis', 'basisEn', 'license']) {
         if (!isNonEmptyStr(m[field])) {
           err(scope, `model3d 缺少必填字段 ${field}`);
         }
+      }
+      if (isNonEmptyStr(m.basisEn) && CJK_RE.test(m.basisEn)) {
+        err(scope, 'model3d.basisEn 混入中文字符');
       }
       const glbPath = await resolvePublicAsset(m.glb, scope, 'model3d.glb');
       if (glbPath) {
@@ -427,10 +434,22 @@ async function validateSceneEvidence(scenes) {
     if (s.status !== 'done') {
       err(scope, `${id} 当前状态为 ${s.status}，不应提前配置已复原详情考据`);
     }
-    for (const arrField of ['confirmed', 'inferred']) {
+    for (const arrField of ['confirmed', 'inferred', 'confirmedEn', 'inferredEn']) {
       if (!Array.isArray(entry?.[arrField]) || entry[arrField].length === 0 || !entry[arrField].every(isNonEmptyStr)) {
         err(scope, `${arrField} 须为非空字符串数组`);
       }
+    }
+    if (Array.isArray(entry?.confirmed) && Array.isArray(entry?.confirmedEn)) {
+      if (entry.confirmed.length !== entry.confirmedEn.length) {
+        err(scope, `confirmedEn 条目数（${entry.confirmedEn.length}）须与 confirmed（${entry.confirmed.length}）一致`);
+      }
+      if (entry.confirmedEn.some((t) => CJK_RE.test(t))) err(scope, 'confirmedEn 混入中文字符');
+    }
+    if (Array.isArray(entry?.inferred) && Array.isArray(entry?.inferredEn)) {
+      if (entry.inferred.length !== entry.inferredEn.length) {
+        err(scope, `inferredEn 条目数（${entry.inferredEn.length}）须与 inferred（${entry.inferred.length}）一致`);
+      }
+      if (entry.inferredEn.some((t) => CJK_RE.test(t))) err(scope, 'inferredEn 混入中文字符');
     }
     if (!Array.isArray(entry?.sources) || entry.sources.length === 0) {
       err(scope, 'sources 须为非空参考来源数组');
