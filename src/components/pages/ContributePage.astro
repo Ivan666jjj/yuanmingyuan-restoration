@@ -278,13 +278,13 @@ const T = en
         {available.map((s) => {
           const code = indexById[s.id] || '00';
           const refs = nearbyRestored(s);
-          const queryText = `${code} ${s.name} ${s.en} ${s.garden} ${tGarden(s.garden, 'en')} ${s.category} ${tCategory(s.category, 'en')} ${s.ref}`.toLowerCase();
+          const queryText = `${code} ${s.name} ${s.en} ${s.garden} ${tGarden(s.garden, 'en')} ${s.category} ${tCategory(s.category, 'en')} ${s.ref} ${s.refEn || ''}`.toLowerCase();
           return (
             <div class="row" data-garden={s.garden} data-q={queryText}>
               <span class="idx">#{code}</span>
               <h3>{en ? s.en : s.name}</h3>
               <div class="r">
-                <div>{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {s.ref}</div>
+                <div>{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {en ? (s.refEn || s.ref) : s.ref}</div>
                 <div class="claim-helpers">
                   <a href={u((en ? 'en/' : '') + '#' + s.id)}>{T.locateMap}</a>
                   {refs.length > 0 && (

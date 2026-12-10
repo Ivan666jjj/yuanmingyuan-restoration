@@ -737,7 +737,7 @@ export function createYuanmingyuanSandbox({
       : en ? `#${code} · Open plinth` : `#${code} · 虚位待认领`;
     claimTitle.textContent = sceneTitle;
     claimMeta.textContent = `${gName} · ${cName}`;
-    claimRef.textContent = s.ref || '';
+    claimRef.textContent = (en ? s.refEn || s.ref : s.ref) || '';
     if (claim) {
       claimLink.href = claim.url;
       claimLink.textContent = en ? `Claim Issue #${claim.issue} ↗` : `查看认领 Issue #${claim.issue} ↗`;

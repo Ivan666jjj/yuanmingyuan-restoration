@@ -238,7 +238,7 @@ const T = en
       <div class="feat" data-reveal>
         <figure class="main">
           <a href={lp(`gallery/${featured.id}/`)}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} loading="lazy" decoding="async" /></a>
-          <figcaption><span>{sName(featured)} · {tGarden(featured.garden, lang)}</span><span>{featured.ref}</span></figcaption>
+          <figcaption><span>{sName(featured)} · {tGarden(featured.garden, lang)}</span><span>{en ? (featured.refEn || featured.ref) : featured.ref}</span></figcaption>
         </figure>
         <div class="side">
           {side.map((s) => (
