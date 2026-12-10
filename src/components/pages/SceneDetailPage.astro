@@ -1,0 +1,788 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import modelHotspots from '../../data/modelHotspots.json';
+import sceneEvidence from '../../data/sceneEvidence.json';
+import { tGarden, tCategory, tTier } from '../../data/i18n.js';
+
+const {
+  lang = 'zh',
+  scene,
+  prev,
+  next,
+  index = 0,
+  total = 1,
+  related = [],
+} = Astro.props;
+
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
+const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+
+const galleryHref = u(en ? 'en/gallery/' : 'gallery/');
+const sceneHref = (id) => u((en ? 'en/gallery/' : 'gallery/') + id + '/');
+
+const scriptUrl = (id) => {
+  const pyPath = path.join(process.cwd(), 'scripts/3d', `${id}.py`);
+  if (fs.existsSync(pyPath)) return `${repo}/blob/main/scripts/3d/${id}.py`;
+  const dirPath = path.join(process.cwd(), 'scripts/3d', id);
+  if (fs.existsSync(dirPath) && fs.statSync(dirPath).isDirectory()) {
+    return `${repo}/tree/main/scripts/3d/${id}`;
+  }
+  return undefined;
+};
+
+const sName = en ? scene.en : scene.name;
+const subName = en ? scene.name : scene.en;
+const gardenLabel = tGarden(scene.garden, lang);
+const catLabel = tCategory(scene.category, lang);
+const tierInfo = tTier(scene.tier, lang);
+const ev = sceneEvidence[scene.id] || null;
+const hsList = modelHotspots[scene.id] || [];
+const sUrl = scriptUrl(scene.id);
+const dlPrefix = en ? `Yuanmingyuan-${scene.en}` : `圆明园-${scene.name}`;
+const m3d = scene.model3d || null;
+const hasCompare = Boolean(m3d?.hero);
+const has3d = Boolean(m3d?.glb);
+const viewLabels = en ? ['Front', 'Side', 'Oblique'] : ['正立面', '侧面', '斜俯视'];
+
+const prevName = prev ? (en ? prev.en : prev.name) : '';
+const nextName = next ? (en ? next.en : next.name) : '';
+const reviseHref = `${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((en ? '[Revise] ' : '[修订] ') + sName)}&scene=${encodeURIComponent(sName)}`;
+const submitPhotoHref = `${repo}/issues/new?template=submit-photo.yml&title=${encodeURIComponent((en ? '[Source] ' : '[资料] ') + sName)}`;
+
+const T = en
+  ? {
+      title: `${scene.en} · Gallery · Yuanmingyuan Restoration`,
+      desc: `${scene.en} (${gardenLabel} · ${catLabel}) — ${scene.ref}. Model: ${scene.model}.`,
+      back: '← Back to gallery',
+      modeImg: 'Photorealistic',
+      modeCompare: 'Compare 3D',
+      mode3d: 'Rotate 3D',
+      hsShow: 'Annotations',
+      hsHide: 'Hide annotations',
+      fullImg: 'Full image ↗',
+      dlImg: 'Download image',
+      dlGlb: 'Download GLB',
+      copyLink: 'Copy link',
+      copied: 'Link copied ✓',
+      copyFailed: 'Copy failed',
+      cmpLeft: '3D massing',
+      cmpRight: 'Photorealistic',
+      cmpAria: 'Drag to compare 3D massing and photorealistic restoration',
+      loading3d: 'Loading 3D model…',
+      failed3d: 'Model failed to load — click Rotate 3D to retry',
+      closeNote: 'Close annotation',
+      license: 'Images shared under CC BY-SA 4.0 — please credit the author and “Yuanmingyuan Digital Restoration”.',
+      revise: 'Suggest revision ↗',
+      reviseSide: 'Suggest revision',
+      evidenceHeading: 'Evidence & Inference',
+      confirmedTitle: 'Confirmed evidence',
+      inferredTitle: 'Inferred boundaries',
+      sourcesHeading: 'Reference Sources & Archives',
+      srcTypes: {
+        painting: 'Silk Painting',
+        engraving: 'Copperplate',
+        photo: 'Historic Photo',
+        plan: 'Plan / Drawing',
+        archive: 'Archive / Text',
+        site: 'Archaeology / Site',
+      },
+      srcCtaLead: 'Have additional historic photos, archival drawings, or records for this scene?',
+      srcCtaLink: 'Submit reference evidence ↗',
+      tierCriteria: 'Criteria ↗',
+      basisFallback: 'Reconstructed from the historical references and prompt constraints listed on this page; ornament and secondary proportions are inferred where drawings are lacking.',
+      viewsHeading: '3D Orthographic & Reference Views',
+      promptHeading: 'Prompt & Script Source',
+      promptSummary: 'View full generation prompt',
+      techNotesSummary: 'Full 3D technical notes',
+      scriptLink: '3D script source',
+      metaGarden: 'Garden',
+      metaCat: 'Type',
+      metaTier: 'Evidence tier',
+      metaRef: 'Reference',
+      metaModel: 'Image model',
+      metaTool: '3D tool',
+      metaHotspots: '3D annotations',
+      metaHotspotsUnit: ' items',
+      openHotspots: 'Inspect in 3D →',
+      metaLicense: 'Licence',
+      mapLink: 'Locate on the three-garden map',
+      all3dLink: 'Browse all 3D models',
+      prevLabel: 'Previous scene',
+      nextLabel: 'Next scene',
+      allScenes: 'All scenes',
+      relatedHeading: `More in ${gardenLabel}`,
+      client: {
+        en: true,
+        hsShow: 'Annotations',
+        hsHide: 'Hide annotations',
+        closeNote: 'Close annotation',
+        loading3d: 'Loading 3D model…',
+        failed3d: 'Model failed to load — click Rotate 3D to retry',
+        copyLink: 'Copy link',
+        copied: 'Link copied ✓',
+        copyFailed: 'Copy failed',
+      },
+    }
+  : {
+      title: `${scene.name} · 复原图册 · 圆明园数字复原计划`,
+      desc: `${scene.name}（${gardenLabel} · ${catLabel}）—— 参照 ${scene.ref}，生成模型：${scene.model}。`,
+      back: '← 返回复原图册',
+      modeImg: '写实复原图',
+      modeCompare: '底稿对照',
+      mode3d: '三维模型',
+      hsShow: '构件标注',
+      hsHide: '隐藏标注',
+      fullImg: '查看原图 ↗',
+      dlImg: '下载此图',
+      dlGlb: '下载 GLB',
+      copyLink: '复制链接',
+      copied: '已复制链接 ✓',
+      copyFailed: '复制失败',
+      cmpLeft: '三维几何底稿',
+      cmpRight: '同视角写实精绘',
+      cmpAria: '拖动对比三维几何底稿与写实精绘',
+      loading3d: '三维模型加载中…',
+      failed3d: '模型加载失败，可再次点击「三维模型」重试',
+      closeNote: '关闭说明',
+      license: '图片以 CC BY-SA 4.0 共享 · 转载请署名作者与「圆明园数字复原计划」',
+      revise: '提出修订 ↗',
+      reviseSide: '提出考据修订',
+      evidenceHeading: '考据依据与推断边界',
+      confirmedTitle: '确证依据',
+      inferredTitle: '推断边界',
+      sourcesHeading: '参考证据与档案',
+      srcTypes: {
+        painting: '绢本彩绘',
+        engraving: '铜版画',
+        photo: '历史照片',
+        plan: '图档平面',
+        archive: '文献档案',
+        site: '遗址考古',
+      },
+      srcCtaLead: '有更多该景的历史照片、图档或文献线索？',
+      srcCtaLink: '补充参考证据 ↗',
+      tierCriteria: '分级标准 ↗',
+      basisFallback: '依据本页所列历史文献与形制提示词约束复原；图纸未及之处按清代官式建筑规制推演。',
+      viewsHeading: '三维多视角底稿',
+      promptHeading: '提示词与脚本源码',
+      promptSummary: '展开完整生成提示词',
+      techNotesSummary: '查看完整三维建模备注',
+      scriptLink: '三维建模脚本源码',
+      metaGarden: '所属园林',
+      metaCat: '建筑类型',
+      metaTier: '证据分级',
+      metaRef: '参照文献',
+      metaModel: '图像模型',
+      metaTool: '建模工具',
+      metaHotspots: '构件标注',
+      metaHotspotsUnit: ' 处',
+      openHotspots: '进入三维查看 →',
+      metaLicense: '图像许可',
+      mapLink: '在三园地图中查看位置',
+      all3dLink: '查看全部三维底稿',
+      prevLabel: '上一景',
+      nextLabel: '下一景',
+      allScenes: '全部复原景观',
+      relatedHeading: `同属${gardenLabel}的其他已复原景观`,
+      client: {
+        en: false,
+        hsShow: '构件标注',
+        hsHide: '隐藏标注',
+        closeNote: '关闭说明',
+        loading3d: '三维模型加载中…',
+        failed3d: '模型加载失败，可再次点击「三维模型」重试',
+        copyLink: '复制链接',
+        copied: '已复制链接 ✓',
+        copyFailed: '复制失败',
+      },
+    };
+---
+<Base lang={lang} title={T.title} desc={T.desc} ogImage={scene.image}>
+  <div class="sd-head">
+    <div class="wrap">
+      <div class="sd-crumb">
+        <a class="sd-back" id="sd-back" href={galleryHref}>{T.back}</a>
+        <span class="sd-idx">{index + 1} / {total}</span>
+      </div>
+      <div class="sd-title-row">
+        <div>
+          <p class="kicker">
+            <span>{gardenLabel} · {catLabel}</span>
+            {tierInfo && (
+              <a class:list={['tier-pill', `tier-${scene.tier.toLowerCase()}`]} href={u(en ? 'en/method/#evidence' : 'method/#evidence')} title={tierInfo.desc}>
+                {tierInfo.short}
+              </a>
+            )}
+          </p>
+          <h1>{sName}</h1>
+          <p class="sd-sub">{subName}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sd-stage-sec">
+    <div class="wrap">
+      <div class="sd-toolbar">
+        <div class="sd-modes" role="group" aria-label={en ? 'View mode' : '查看模式'}>
+          <button type="button" class="sd-mode-btn" id="sd-mode-img" aria-pressed="true">{T.modeImg}</button>
+          {hasCompare && <button type="button" class="sd-mode-btn" id="sd-mode-compare" aria-pressed="false">{T.modeCompare}</button>}
+          {has3d && <button type="button" class="sd-mode-btn" id="sd-mode-3d" aria-pressed="false">{T.mode3d}</button>}
+          {has3d && hsList.length > 0 && (
+            <button type="button" class="sd-mode-btn" id="sd-hs-toggle" hidden aria-pressed="true">{T.hsHide}</button>
+          )}
+        </div>
+        <div class="sd-actions">
+          <a class="sd-act-btn" href={u(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
+          <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
+          {has3d && <a class="sd-act-btn" href={u(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
+          <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
+        </div>
+      </div>
+
+      <div class="sd-stage">
+        <div class="sd-img-view" id="sd-img-view">
+          <img
+            id="sd-img"
+            src={cdn(scene.image)}
+            onerror={fb(scene.image)}
+            alt={en ? `${scene.en} restoration` : `${scene.name}复原图`}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+
+        {hasCompare && (
+          <div class="sd-compare" id="sd-compare" hidden>
+            <img
+              class="sd-cmp-base"
+              id="sd-cmp-base"
+              data-src={cdn(scene.image)}
+              data-local={u(scene.image)}
+              alt={`${sName} (${T.cmpRight})`}
+              draggable="false"
+            />
+            <img
+              class="sd-cmp-top"
+              id="sd-cmp-top"
+              data-src={cdn(m3d.hero)}
+              data-local={u(m3d.hero)}
+              alt={`${sName} (${T.cmpLeft})`}
+              draggable="false"
+            />
+            <span class="sd-cmp-tag left">{T.cmpLeft}</span>
+            <span class="sd-cmp-tag right">{T.cmpRight}</span>
+            <div class="sd-cmp-line" aria-hidden="true"></div>
+            <div
+              class="sd-cmp-handle"
+              id="sd-cmp-handle"
+              role="slider"
+              tabindex="0"
+              aria-label={T.cmpAria}
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 6 3 12 9 18" />
+                <polyline points="15 6 21 12 15 18" />
+              </svg>
+            </div>
+          </div>
+        )}
+
+        {has3d && (
+          <div class="sd-3d-wrap" id="sd-3d-wrap" hidden>
+            <model-viewer
+              id="sd-3d"
+              loading="eager"
+              min-camera-orbit="auto auto 20m"
+              max-camera-orbit="auto auto 260m"
+              autoplay
+              camera-controls
+              auto-rotate
+              touch-action="pan-y"
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              shadow-intensity="1"
+              exposure="1"
+              alt={`${sName} · ${en ? '3D massing' : '三维底稿'}`}
+              data-glb={cdn(m3d.glb)}
+              data-glb-local={u(m3d.glb)}
+              data-sky={u('images/3d/sky.jpg')}
+              data-camera={m3d.camera || '195deg 62deg auto'}
+              data-target={m3d.target || ''}
+            ></model-viewer>
+            <div class="mhs-card" id="sd-mhs-card" hidden></div>
+            <p class="sd-3d-status" id="sd-3d-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        )}
+      </div>
+
+      <div class="sd-license">
+        <span>{T.license}</span>
+        <a href={reviseHref} target="_blank" rel="noopener">{T.revise}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap sd-body">
+      <div class="sd-main">
+        <div class="sd-block">
+          <h2>{T.evidenceHeading}</h2>
+          {tierInfo && (
+            <div class="sd-tier-box">
+              <span class:list={['tier-pill', `tier-${scene.tier.toLowerCase()}`]}>{tierInfo.short}</span>
+              <p>{tierInfo.desc}</p>
+              <a href={u(en ? 'en/method/#evidence' : 'method/#evidence')}>{T.tierCriteria}</a>
+            </div>
+          )}
+          {ev ? (
+            <div class="sd-ev-grid">
+              {ev.confirmed?.length ? (
+                <div class="sd-ev-card confirmed">
+                  <h3 class="sd-ev-title">{T.confirmedTitle}</h3>
+                  <ul>
+                    {ev.confirmed.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              ) : null}
+              {ev.inferred?.length ? (
+                <div class="sd-ev-card inferred">
+                  <h3 class="sd-ev-title">{T.inferredTitle}</h3>
+                  <ul>
+                    {ev.inferred.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <p class="sd-basis">{m3d?.basis || T.basisFallback}</p>
+          )}
+        </div>
+
+        {ev?.sources?.length ? (
+          <div class="sd-block sd-sources-block">
+            <h2>{T.sourcesHeading}</h2>
+            <div class="sd-src-grid">
+              {ev.sources.map((src) => {
+                const srcTitle = en ? (src.titleEn || src.title) : src.title;
+                const srcNote = en ? (src.noteEn || src.note) : src.note;
+                const typeLabel = T.srcTypes[src.type] || src.type;
+                const isExternalImg = src.image && /^https?:\/\//.test(src.image);
+                return (
+                  <article class="sd-src-card">
+                    {src.image && (
+                      <a class="sd-src-thumb" href={src.url || (isExternalImg ? src.image : u(src.image))} target="_blank" rel="noopener">
+                        {isExternalImg ? (
+                          <img
+                            src={src.image}
+                            alt={srcTitle}
+                            decoding="async"
+                            referrerpolicy="no-referrer"
+                            onload="this.parentElement?.classList.add('loaded')"
+                            onerror="this.closest('.sd-src-thumb')?.remove()"
+                          />
+                        ) : (
+                          <img
+                            src={cdn(src.image)}
+                            alt={srcTitle}
+                            decoding="async"
+                            onload="this.parentElement?.classList.add('loaded')"
+                            onerror={`if(!this.dataset.fb){this.dataset.fb='1';this.src='${u(src.image)}';}else{this.closest('.sd-src-thumb')?.remove();}`}
+                          />
+                        )}
+                      </a>
+                    )}
+                    <div class="sd-src-body">
+                      <span class="sd-src-type">{typeLabel}</span>
+                      <div class="sd-src-title">
+                        {src.url ? (
+                          <a href={src.url} target="_blank" rel="noopener">{srcTitle} ↗</a>
+                        ) : (
+                          <span>{srcTitle}</span>
+                        )}
+                      </div>
+                      {src.institution && <div class="sd-src-inst">{src.institution}</div>}
+                      {srcNote && <p class="sd-src-note">{srcNote}</p>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <div class="sd-src-cta">
+              <span>{T.srcCtaLead}</span>
+              <a href={submitPhotoHref} target="_blank" rel="noopener">{T.srcCtaLink}</a>
+            </div>
+          </div>
+        ) : null}
+
+        {m3d?.views?.length ? (
+          <div class="sd-block">
+            <h2>{T.viewsHeading}</h2>
+            <div class="sd-views-grid">
+              {m3d.views.map((v, i) => {
+                const lbl = (en ? m3d.viewLabelsEn?.[i] : m3d.viewLabels?.[i]) || viewLabels[i] || `${en ? 'View' : '视角'} ${i + 1}`;
+                return (
+                  <a class="sd-view-card" href={u(v)} target="_blank" rel="noopener">
+                    <img src={cdn(v)} onerror={fb(v)} alt={`${sName} · ${lbl}`} loading="lazy" decoding="async" />
+                    <span>{lbl} ↗</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
+        {(scene.prompt || m3d?.basis || sUrl) && (
+          <div class="sd-block">
+            <h2>{T.promptHeading}</h2>
+            {scene.prompt && (
+              <details class="sd-prompt-box">
+                <summary>{T.promptSummary}</summary>
+                <p class="sd-prompt">{scene.prompt}</p>
+              </details>
+            )}
+            {m3d?.basis && (
+              <details class="sd-prompt-box sd-tech-box">
+                <summary>{T.techNotesSummary}</summary>
+                <p class="sd-prompt">{m3d.basis}</p>
+              </details>
+            )}
+            {sUrl && (
+              <p class="sd-script-row">
+                <a class="link-arrow" href={sUrl} target="_blank" rel="noopener">{T.scriptLink}</a>
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+
+      <aside class="sd-aside">
+        <dl class="sd-meta-list">
+          <div><dt>{T.metaGarden}</dt><dd>{gardenLabel}</dd></div>
+          <div><dt>{T.metaCat}</dt><dd>{catLabel}</dd></div>
+          {tierInfo && <div><dt>{T.metaTier}</dt><dd>{tierInfo.code}</dd></div>}
+          <div><dt>{T.metaRef}</dt><dd>{scene.ref}</dd></div>
+          <div><dt>{T.metaModel}</dt><dd>{scene.model}</dd></div>
+          {m3d?.tool && <div><dt>{T.metaTool}</dt><dd>{m3d.tool}</dd></div>}
+          {has3d && hsList.length > 0 && (
+            <div>
+              <dt>{T.metaHotspots}</dt>
+              <dd>
+                {hsList.length}{T.metaHotspotsUnit}
+                <button type="button" class="sd-inline-btn" id="sd-open-hs">{T.openHotspots}</button>
+              </dd>
+            </div>
+          )}
+          <div><dt>{T.metaLicense}</dt><dd>{m3d?.license || 'CC BY-SA 4.0'}</dd></div>
+        </dl>
+
+        <div class="sd-aside-links">
+          <a class="link-arrow" href={u((en ? 'en/' : '') + '#' + encodeURIComponent(scene.id))}>{T.mapLink}</a>
+          {has3d && <a class="link-arrow" href={u(en ? 'en/3d/' : '3d/')}>{T.all3dLink}</a>}
+          <a class="link-arrow" href={reviseHref} target="_blank" rel="noopener">{T.reviseSide}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {(prev || next) && (
+    <nav class="sd-pager" aria-label={en ? 'Scene navigation' : '景点翻页'}>
+      <div class="wrap sd-pager-row">
+        {prev ? (
+          <a class="sd-pager-link prev" href={sceneHref(prev.id)}>
+            <span class="small">← {T.prevLabel}</span>
+            <b>{prevName}</b>
+          </a>
+        ) : <span />}
+        <a class="sd-pager-home" href={galleryHref}>{T.allScenes}</a>
+        {next ? (
+          <a class="sd-pager-link next" href={sceneHref(next.id)}>
+            <span class="small">{T.nextLabel} →</span>
+            <b>{nextName}</b>
+          </a>
+        ) : <span />}
+      </div>
+    </nav>
+  )}
+
+  {related.length > 0 && (
+    <section class="tight sd-related">
+      <div class="wrap">
+        <h2 class="h2">{T.relatedHeading}</h2>
+        <div class="sd-rel-grid">
+          {related.map((r) => {
+            const rName = en ? r.en : r.name;
+            const rCat = tCategory(r.category, lang);
+            return (
+              <a class="g-card" href={sceneHref(r.id)}>
+                <figure class="g">
+                  <div class="ph">
+                    <img src={cdn(r.thumb)} onerror={fb(r.thumb)} alt={rName} loading="lazy" decoding="async" />
+                    {r.model3d && <span class="badge-3d">3D</span>}
+                  </div>
+                  <figcaption>
+                    <h3>{rName}</h3>
+                    <div class="meta">{gardenLabel} · {rCat}</div>
+                  </figcaption>
+                </figure>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <script type="application/json" id="sd-i18n" set:html={JSON.stringify(T.client)}></script>
+  <script type="application/json" id="sd-hotspots" set:html={JSON.stringify(hsList)}></script>
+  <script>
+    import { mountModelHotspots } from '../../utils/modelHotspots.js';
+
+    const SD = JSON.parse(document.getElementById('sd-i18n').textContent);
+    const HOTSPOTS = JSON.parse(document.getElementById('sd-hotspots').textContent);
+
+    document.querySelectorAll('.sd-src-thumb img').forEach((im) => {
+      if (im.complete && im.naturalWidth > 0) im.parentElement?.classList.add('loaded');
+    });
+
+    const backLink = document.getElementById('sd-back');
+    try {
+      const savedQuery = sessionStorage.getItem('ymy_gallery_query');
+      if (savedQuery && backLink) {
+        backLink.href = backLink.getAttribute('href').split('?')[0] + savedQuery;
+      }
+    } catch {}
+
+    const btnImg = document.getElementById('sd-mode-img');
+    const btnCmp = document.getElementById('sd-mode-compare');
+    const btn3d = document.getElementById('sd-mode-3d');
+    const btnHs = document.getElementById('sd-hs-toggle');
+    const openHsBtn = document.getElementById('sd-open-hs');
+    const copyBtn = document.getElementById('sd-copy-link');
+
+    const viewImg = document.getElementById('sd-img-view');
+    const viewCmp = document.getElementById('sd-compare');
+    const cmpBase = document.getElementById('sd-cmp-base');
+    const cmpTop = document.getElementById('sd-cmp-top');
+    const cmpHandle = document.getElementById('sd-cmp-handle');
+    const view3d = document.getElementById('sd-3d-wrap');
+    const mv = document.getElementById('sd-3d');
+    const mhsCard = document.getElementById('sd-mhs-card');
+    const status3d = document.getElementById('sd-3d-status');
+
+    const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    let mvReady = null;
+    let modelLoaded = false;
+    let hsCtrl = null;
+    let pos = 50;
+    let dragging = false;
+    let copyTimer = null;
+
+    const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
+      if (customElements.get('model-viewer')) return resolve();
+      const el = document.createElement('script');
+      el.type = 'module';
+      el.src = MV_CDN;
+      el.onload = resolve;
+      el.onerror = () => { mvReady = null; reject(new Error('cdn')); };
+      document.head.appendChild(el);
+    }));
+
+    const setPressed = (active) => {
+      btnImg?.setAttribute('aria-pressed', String(active === 'img'));
+      btnCmp?.setAttribute('aria-pressed', String(active === 'compare'));
+      btn3d?.setAttribute('aria-pressed', String(active === '3d'));
+    };
+
+    const showImgMode = ({ syncHash = true } = {}) => {
+      viewImg.hidden = false;
+      if (viewCmp) viewCmp.hidden = true;
+      if (view3d) view3d.hidden = true;
+      if (btnHs) btnHs.hidden = true;
+      hsCtrl?.clearActive();
+      setPressed('img');
+      if (syncHash && location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    };
+
+    const setPos = (v) => {
+      if (!viewCmp || !cmpHandle) return;
+      pos = Math.max(0, Math.min(100, v));
+      viewCmp.style.setProperty('--pos', `${pos.toFixed(2)}%`);
+      cmpHandle.setAttribute('aria-valuenow', String(Math.round(pos)));
+      viewCmp.classList.toggle('hide-left', pos < 14);
+      viewCmp.classList.toggle('hide-right', pos > 86);
+    };
+
+    const showCompareMode = ({ syncHash = true } = {}) => {
+      if (!viewCmp || !cmpBase || !cmpTop) return;
+      if (!cmpBase.getAttribute('src')) {
+        cmpBase.onerror = () => { cmpBase.onerror = null; cmpBase.src = cmpBase.dataset.local || cmpBase.dataset.src; };
+        cmpBase.src = cmpBase.dataset.src;
+      }
+      if (!cmpTop.getAttribute('src')) {
+        cmpTop.onerror = () => { cmpTop.onerror = null; cmpTop.src = cmpTop.dataset.local || cmpTop.dataset.src; };
+        cmpTop.src = cmpTop.dataset.src;
+      }
+      viewImg.hidden = true;
+      viewCmp.hidden = false;
+      if (view3d) view3d.hidden = true;
+      if (btnHs) btnHs.hidden = true;
+      hsCtrl?.clearActive();
+      setPos(50);
+      setPressed('compare');
+      if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}#compare`);
+    };
+
+    const show3dMode = async ({ syncHash = true } = {}) => {
+      if (!view3d || !mv) return;
+      viewImg.hidden = true;
+      if (viewCmp) viewCmp.hidden = true;
+      view3d.hidden = false;
+      setPressed('3d');
+      if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}#3d`);
+
+      if (modelLoaded) {
+        if (btnHs && hsCtrl?.count) btnHs.hidden = false;
+        return;
+      }
+
+      if (status3d) {
+        status3d.textContent = SD.loading3d;
+        status3d.hidden = false;
+      }
+      if (btn3d) btn3d.disabled = true;
+
+      try {
+        await loadMV();
+        if (!mv.getAttribute('src')) {
+          mv.setAttribute('src', mv.dataset.glb);
+          mv.addEventListener('error', () => {
+            const local = mv.dataset.glbLocal;
+            if (local && mv.getAttribute('src') !== local) {
+              mv.setAttribute('src', local);
+            } else if (status3d) {
+              status3d.textContent = SD.failed3d;
+              status3d.hidden = false;
+            }
+          }, { once: true });
+        }
+        if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
+        mv.setAttribute('environment-image', 'neutral');
+        mv.setAttribute('shadow-softness', '0.9');
+        mv.setAttribute('field-of-view', '30deg');
+        mv.setAttribute('camera-orbit', mv.dataset.camera || '195deg 62deg auto');
+        if (mv.dataset.target) mv.setAttribute('camera-target', mv.dataset.target);
+
+        hsCtrl = mountModelHotspots(mv, mhsCard, HOTSPOTS, { en: SD.en, closeLabel: SD.closeNote });
+        mv.classList.remove('hide-hotspots');
+        if (btnHs) {
+          btnHs.hidden = hsCtrl.count === 0;
+          btnHs.setAttribute('aria-pressed', 'true');
+          btnHs.textContent = SD.hsHide;
+        }
+
+        mv.addEventListener('load', () => {
+          modelLoaded = true;
+          if (status3d) status3d.hidden = true;
+          const kick = (n) => {
+            try { if (!mv.availableAnimations.length) return; mv.play(); } catch { return; }
+            if (mv.paused && n < 10) setTimeout(() => kick(n + 1), 150);
+          };
+          kick(0);
+        }, { once: true });
+      } catch {
+        if (status3d) {
+          status3d.textContent = SD.failed3d;
+          status3d.hidden = false;
+        }
+      } finally {
+        if (btn3d) btn3d.disabled = false;
+      }
+    };
+
+    btnImg?.addEventListener('click', () => showImgMode());
+    btnCmp?.addEventListener('click', () => showCompareMode());
+    btn3d?.addEventListener('click', () => show3dMode());
+    openHsBtn?.addEventListener('click', () => {
+      show3dMode();
+      view3d?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    btnHs?.addEventListener('click', () => {
+      if (!mv) return;
+      const hide = !mv.classList.contains('hide-hotspots');
+      mv.classList.toggle('hide-hotspots', hide);
+      btnHs.setAttribute('aria-pressed', String(!hide));
+      btnHs.textContent = hide ? SD.hsShow : SD.hsHide;
+      if (hide) hsCtrl?.clearActive();
+    });
+
+    if (viewCmp && cmpHandle) {
+      const updateFromX = (x) => {
+        const rect = viewCmp.getBoundingClientRect();
+        if (!rect.width) return;
+        setPos(((x - rect.left) / rect.width) * 100);
+      };
+      viewCmp.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragging = true;
+        viewCmp.setPointerCapture(e.pointerId);
+        updateFromX(e.clientX);
+      });
+      viewCmp.addEventListener('pointermove', (e) => { if (dragging) updateFromX(e.clientX); });
+      const endDrag = () => { dragging = false; };
+      viewCmp.addEventListener('pointerup', endDrag);
+      viewCmp.addEventListener('pointercancel', endDrag);
+      cmpHandle.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 10 : 3;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(pos - step); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); setPos(pos + step); }
+        else if (e.key === 'Home') { e.preventDefault(); setPos(0); }
+        else if (e.key === 'End') { e.preventDefault(); setPos(100); }
+      });
+    }
+
+    copyBtn?.addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}`;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        copyBtn.textContent = SD.copied;
+      } catch {
+        copyBtn.textContent = SD.copyFailed;
+      }
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { copyBtn.textContent = SD.copyLink; copyTimer = null; }, 1800);
+    });
+
+    const syncFromHash = () => {
+      if (location.hash === '#3d' && btn3d) show3dMode({ syncHash: false });
+      else if (location.hash === '#compare' && btnCmp) showCompareMode({ syncHash: false });
+      else showImgMode({ syncHash: false });
+    };
+    if (location.hash === '#3d' || location.hash === '#compare') syncFromHash();
+    addEventListener('hashchange', syncFromHash);
+  </script>
+</Base>
