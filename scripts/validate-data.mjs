@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// 零依赖数据与资源完整性校验脚本：校验 scenes.json / contributors.json / sandboxHotspots.json、
-// public/ 下图片与 GLB 资源真实存在性及规格，以及 scripts/3d/*.py 路径洁净度。
+// 零依赖数据与资源完整性校验脚本：校验 scenes.json / contributors.json / modelHotspots.json / sceneEvidence.json、
+// 中英双语字段一致性（i18n.js）、public/ 下图片与 GLB 资源真实存在性及孤立资产清理、以及 scripts/3d/*.py 路径洁净度。
 // 用法：npm run check  或  node scripts/validate-data.mjs
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CATEGORY_EN, GARDEN_EN, STANDARD_AUTHORS } from '../src/data/i18n.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC_DIR = await fs.realpath(path.join(ROOT, 'public'));
@@ -21,8 +22,11 @@ const GLB_WARN_BYTES = 7 * 1024 * 1024;
 const GLB_MAX_BYTES = 10 * 1024 * 1024;
 const LOCAL_PATH_PATTERNS = ['/home/', '/Users/', 'C:\\'];
 
+const CJK_RE = /[\u4e00-\u9fff]/;
+
 const errors = [];
 const warnings = [];
+const referencedPublicAssets = new Set();
 
 const err = (scope, msg) => errors.push(`[${scope}] ${msg}`);
 const warn = (scope, msg) => warnings.push(`[${scope}] ${msg}`);
@@ -56,6 +60,7 @@ async function resolvePublicAsset(relUrl, scope, fieldLabel) {
       err(scope, `${fieldLabel} 符号链接越界出 public/：${relUrl}`);
       return null;
     }
+    referencedPublicAssets.add(real);
     return real;
   } catch {
     const hint = fieldLabel === 'thumb' ? '（可运行 npm run thumb 自动从主图生成）' : '';
@@ -320,27 +325,41 @@ async function validateContributors(doneCount) {
   }
 }
 
-async function validateSandboxHotspots(sceneIds) {
-  const hotspots = await readJson('src/data/sandboxHotspots.json');
-  if (!hotspots || typeof hotspots !== 'object' || Array.isArray(hotspots)) {
-    err('sandboxHotspots.json', '须为以景点 id 为键的对象');
-    return;
-  }
-  const hsIds = new Set(Object.keys(hotspots));
-  for (const id of sceneIds) {
-    if (!hsIds.has(id)) err('sandboxHotspots.json', `缺少景点热点坐标：${id}`);
-  }
-  for (const id of hsIds) {
-    if (!sceneIds.has(id)) {
-      err('sandboxHotspots.json', `存在未知景点 id：${id}`);
-      continue;
+function validateI18nParity(scenes) {
+  const byId = new Map(scenes.map((s) => [s.id, s]));
+
+  for (const s of scenes) {
+    const scope = isNonEmptyStr(s?.id) ? s.id : 'i18n';
+    if (s?.garden && !GARDEN_EN[s.garden]) {
+      err(scope, `garden 缺少 i18n.js 英文映射：${s.garden}`);
     }
-    const h = hotspots[id];
-    if (!Array.isArray(h?.pos) || h.pos.length !== 3 || !h.pos.every((n) => typeof n === 'number' && Number.isFinite(n))) {
-      err('sandboxHotspots.json', `${id}.pos 须为 3 元数字数组`);
+    if (s?.category && !CATEGORY_EN[s.category]) {
+      err(scope, `category 缺少 i18n.js 英文映射：${s.category}`);
     }
-    if (!Array.isArray(h?.norm) || h.norm.length !== 3 || !h.norm.every((n) => typeof n === 'number' && Number.isFinite(n))) {
-      err('sandboxHotspots.json', `${id}.norm 须为 3 元数字数组`);
+    if (isNonEmptyStr(s?.en) && CJK_RE.test(s.en)) {
+      err(scope, `en 字段混入中文字符：${s.en}`);
+    }
+    const m = s?.model3d;
+    if (m && (m.viewLabels !== undefined || m.viewLabelsEn !== undefined)) {
+      const len = Array.isArray(m.views) ? m.views.length : 0;
+      if (!Array.isArray(m.viewLabels) || m.viewLabels.length !== len || !m.viewLabels.every(isNonEmptyStr)) {
+        err(scope, `model3d.viewLabels 长度须与 views（${len}）一致且全部为非空字符串`);
+      }
+      if (!Array.isArray(m.viewLabelsEn) || m.viewLabelsEn.length !== len || !m.viewLabelsEn.every(isNonEmptyStr)) {
+        err(scope, `model3d.viewLabelsEn 长度须与 views（${len}）一致且全部为非空字符串`);
+      } else if (m.viewLabelsEn.some((v) => CJK_RE.test(v))) {
+        err(scope, 'model3d.viewLabelsEn 混入中文字符');
+      }
+    }
+  }
+
+  for (const author of STANDARD_AUTHORS) {
+    const scope = `i18n:author:${author.name}`;
+    const seen = new Set();
+    for (const id of author.sceneIds || []) {
+      if (seen.has(id)) err(scope, `存在重复 sceneId：${id}`);
+      seen.add(id);
+      if (!byId.has(id)) err(scope, `引用了未知景点 id：${id}`);
     }
   }
 }
@@ -352,6 +371,11 @@ async function validateModelHotspots(scenes) {
     return;
   }
   const byId = new Map(scenes.map((s) => [s.id, s]));
+  for (const s of scenes) {
+    if (s.model3d && !hotspots[s.id]) {
+      warn(s.id, '已配置 model3d 但尚无 modelHotspots.json 三维构件热点');
+    }
+  }
   for (const [id, list] of Object.entries(hotspots)) {
     const s = byId.get(id);
     if (!s) {
@@ -385,7 +409,7 @@ async function validateSceneEvidence(scenes) {
   const evidence = await readJson('src/data/sceneEvidence.json');
   if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
     err('sceneEvidence.json', '须为以景点 id 为键的对象');
-    return;
+    return 0;
   }
   const byId = new Map(scenes.map((s) => [s.id, s]));
   for (const s of scenes) {
@@ -435,6 +459,37 @@ async function validateSceneEvidence(scenes) {
       }
     }
   }
+  return Object.keys(evidence).length;
+}
+
+async function validateOrphanAssets(referenced) {
+  const allowRel = ['images/3d/sky.jpg'];
+  const allowReal = new Set();
+  for (const rel of allowRel) {
+    try {
+      allowReal.add(await fs.realpath(path.join(PUBLIC_DIR, rel)));
+    } catch {
+      // ignore if absent
+    }
+  }
+
+  for (const relDir of ['models', 'images/restorations', 'images/thumbs', 'images/3d']) {
+    const dirPath = path.join(PUBLIC_DIR, relDir);
+    let entries;
+    try {
+      entries = await fs.readdir(dirPath, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const ent of entries) {
+      if (!ent.isFile() || ent.name.startsWith('.')) continue;
+      const full = path.join(dirPath, ent.name);
+      const real = await fs.realpath(full);
+      if (!referenced.has(real) && !allowReal.has(real)) {
+        err('orphan-asset', `未被数据引用的孤立资源文件：public/${relDir}/${ent.name}`);
+      }
+    }
+  }
 }
 
 async function validate3dScripts() {
@@ -458,11 +513,12 @@ async function validate3dScripts() {
 }
 
 async function main() {
-  const { scenes, doneCount, ids } = await validateScenes();
+  const { scenes, doneCount } = await validateScenes();
   await validateContributors(doneCount);
-  await validateSandboxHotspots(ids);
+  validateI18nParity(scenes);
   await validateModelHotspots(scenes);
-  await validateSceneEvidence(scenes);
+  const evidenceCount = await validateSceneEvidence(scenes);
+  await validateOrphanAssets(referencedPublicAssets);
   await validate3dScripts();
 
   const model3dCount = scenes.filter((s) => s.model3d).length;
@@ -472,7 +528,7 @@ async function main() {
     for (const w of warnings) console.warn(`  ⚠ ${w}`);
   }
 
-  await writeStepSummary({ scenes, doneCount, model3dCount });
+  await writeStepSummary({ scenes, doneCount, model3dCount, evidenceCount });
 
   if (errors.length > 0) {
     console.error(`\n[validate] 校验失败，共发现 ${errors.length} 处错误：`);
@@ -513,7 +569,7 @@ async function readModelHotspotsStats() {
   }
 }
 
-async function writeStepSummary({ scenes, doneCount, model3dCount }) {
+async function writeStepSummary({ scenes, doneCount, model3dCount, evidenceCount = 0 }) {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY?.trim();
   if (!summaryPath) return;
 
@@ -553,6 +609,7 @@ async function writeStepSummary({ scenes, doneCount, model3dCount }) {
   if (hotspotStats) {
     lines.push(`| 三维构件热点 | ${hotspotStats.sceneCount} 景 · ${hotspotStats.pointCount} 处 |`);
   }
+  lines.push(`| 考据详情证据 | ${evidenceCount} 景 |`);
   lines.push(`| 校验结果 | 错误 **${errors.length}** · 提示 **${warnings.length}** |`);
 
   if (errors.length > 0) {
