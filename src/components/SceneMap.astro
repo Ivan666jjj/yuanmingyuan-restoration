@@ -175,7 +175,7 @@ const L = en ? {
       <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}${tierBadge}</div>
       <div class="kv"><b>${L.basis}</b>　${esc(EN ? (s.refEn || s.ref) : s.ref)}</div>
       ${s.status === 'done' ? `
-        <div class="kv"><b>${L.model}</b>　${esc(s.model)} · 2940×1912</div>
+        <div class="kv"><b>${L.model}</b>　${esc(EN ? (s.modelEn || s.model) : s.model)} · 2940×1912</div>
         <div class="kv" style="margin-top:14px">${esc(s.prompt)}</div>
         <div class="actions">
           <a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/` : `/gallery/${s.id}/`)}">${L.view}</a>

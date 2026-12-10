@@ -161,7 +161,7 @@ const T = en
             </div>
             <div class="d3-text">
               <h2>{title}<span>{subTitle}</span></h2>
-              <p class="d3-meta">{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {s.model3d.tool}{hsList?.length ? ` · ${hsList.length}${T.hsMetaUnit}` : ''}</p>
+              <p class="d3-meta">{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {en ? (s.model3d.toolEn || s.model3d.tool) : s.model3d.tool}{hsList?.length ? ` · ${hsList.length}${T.hsMetaUnit}` : ''}</p>
               <p class="d3-basis">{en ? (s.model3d.basisEn || s.model3d.basis) : s.model3d.basis}</p>
               {s.model3d.views?.length ? (
                 <p class="d3-views">

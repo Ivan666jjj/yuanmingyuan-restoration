@@ -59,7 +59,7 @@ const submitPhotoHref = `${repo}/issues/new?template=submit-photo.yml&title=${en
 const T = en
   ? {
       title: `${scene.en} · Gallery · Yuanmingyuan Restoration`,
-      desc: `${scene.en} (${gardenLabel} · ${catLabel}) — ${scene.refEn || scene.ref}. Model: ${scene.model}.`,
+      desc: `${scene.en} (${gardenLabel} · ${catLabel}) — ${scene.refEn || scene.ref}. Model: ${scene.modelEn || scene.model}.`,
       back: '← Back to gallery',
       modeImg: 'Photorealistic',
       modeCompare: 'Compare 3D',
@@ -476,8 +476,8 @@ const T = en
           <div><dt>{T.metaCat}</dt><dd>{catLabel}</dd></div>
           {tierInfo && <div><dt>{T.metaTier}</dt><dd>{tierInfo.code}</dd></div>}
           <div><dt>{T.metaRef}</dt><dd>{en ? (scene.refEn || scene.ref) : scene.ref}</dd></div>
-          <div><dt>{T.metaModel}</dt><dd>{scene.model}</dd></div>
-          {m3d?.tool && <div><dt>{T.metaTool}</dt><dd>{m3d.tool}</dd></div>}
+          <div><dt>{T.metaModel}</dt><dd>{en ? (scene.modelEn || scene.model) : scene.model}</dd></div>
+          {m3d?.tool && <div><dt>{T.metaTool}</dt><dd>{en ? (m3d.toolEn || m3d.tool) : m3d.tool}</dd></div>}
           {has3d && hsList.length > 0 && (
             <div>
               <dt>{T.metaHotspots}</dt>

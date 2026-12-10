@@ -124,7 +124,7 @@ const T = en
                   <div><h3>{sName}</h3><div class="meta">{gardenLabel} · {catLabel}{tierInfo && <span class:list={['tier-pill', `tier-${s.tier.toLowerCase()}`]} title={tierInfo.desc}>{tierInfo.short}</span>}</div></div>
                   <div class="side">
                     <div class="ref">{en ? (s.refEn || s.ref) : s.ref}</div>
-                    <div class="model">{T.modelPrefix}{s.model}</div>
+                    <div class="model">{T.modelPrefix}{en ? (s.modelEn || s.model) : s.model}</div>
                   </div>
                 </figcaption>
               </figure>
