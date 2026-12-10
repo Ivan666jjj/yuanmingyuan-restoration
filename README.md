@@ -24,6 +24,7 @@
 
 - 站点：https://Ivan666jjj.github.io/yuanmingyuan-restoration/
 - 图册：`/gallery`
+- 三维：`/3d`
 - 方法：`/method`
 - 参与：`/contribute`
 
@@ -39,11 +40,17 @@
 ## 数据与结构
 
 ```
-src/data/scenes.json        景点清单（坐标、状态、参考、提示词）
+src/data/scenes.json        景点清单（坐标、状态、分级、参考、双语与三维字段）
+src/data/sceneEvidence.json 各景详情页结构化考据（确证/推断条文与参考来源）
+src/data/modelHotspots.json 三维模型构件热点标注
+src/data/contributors.json  贡献者墙与双语角色说明
 public/images/restorations  复原图 WebP（1600px）
 public/images/thumbs        缩略图 WebP（720px）
-src/components/SceneMap.astro  景区分区地图与热区
-src/pages/*.astro           首页 / 图册 / 方法 / 参与
+scripts/3d/ymy_kit/         Blender 清代官式建模公共库与 template_scene.py 新景模板
+scripts/validate-data.mjs   数据完整性、双语字段、图片尺寸与 GLB 校验
+scripts/smoke-test.mjs      Playwright 页面交互与三维沙盘冒烟测试
+src/components/SceneMap.astro  景区分区地图、精确平面与三维沙盘入口
+src/pages/*.astro           首页 / 图册 / 单景详情 / 三维 / 方法 / 参与（中英文）
 ```
 
 新增一个景点 = 在 `scenes.json` 增加一条记录，并把两张 WebP 放进对应目录。
@@ -52,8 +59,11 @@ src/pages/*.astro           首页 / 图册 / 方法 / 参与
 
 ```bash
 npm install
+npm run check    # 校验数据、双语字段、图片尺寸与 GLB
+npm run thumb    # 从 restorations 生成 720px 缩略图
 npm run dev      # http://localhost:4321/yuanmingyuan-restoration/
 npm run build
+npm run smoke    # 需 playwright-core；构建后跑交互冒烟测试
 ```
 
 ## 参与
