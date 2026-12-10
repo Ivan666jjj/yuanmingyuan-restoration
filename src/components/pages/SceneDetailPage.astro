@@ -70,6 +70,7 @@ const T = en
       dlImg: 'Download image',
       dlGlb: 'Download GLB',
       copyLink: 'Copy link',
+      copyCite: 'Copy citation',
       copied: 'Link copied ✓',
       copyFailed: 'Copy failed',
       cmpLeft: '3D massing',
@@ -117,6 +118,7 @@ const T = en
       prevLabel: 'Previous scene',
       nextLabel: 'Next scene',
       allScenes: 'All scenes',
+      kbdHint: 'Shortcuts: ← / → previous or next scene · 1 / 2 / 3 switch view',
       relatedHeading: `More in ${gardenLabel}`,
       client: {
         en: true,
@@ -127,6 +129,9 @@ const T = en
         failed3d: 'Model failed to load — click Rotate 3D to retry',
         copyLink: 'Copy link',
         copied: 'Link copied ✓',
+        copyCite: 'Copy citation',
+        citeCopied: 'Citation copied ✓',
+        citeText: `${scene.en} (${scene.name}) — Yuanmingyuan Digital Restoration, ${m3d?.license || 'CC BY-SA 4.0'}. Source: ${scene.refEn || scene.ref}. AI-assisted scholarly reconstruction, not archaeological survey.`,
         copyFailed: 'Copy failed',
       },
     }
@@ -143,6 +148,7 @@ const T = en
       dlImg: '下载此图',
       dlGlb: '下载 GLB',
       copyLink: '复制链接',
+      copyCite: '复制署名引用',
       copied: '已复制链接 ✓',
       copyFailed: '复制失败',
       cmpLeft: '三维几何底稿',
@@ -190,6 +196,7 @@ const T = en
       prevLabel: '上一景',
       nextLabel: '下一景',
       allScenes: '全部复原景观',
+      kbdHint: '快捷键：← / → 切换上下景 · 1 / 2 / 3 切换视图',
       relatedHeading: `同属${gardenLabel}的其他已复原景观`,
       client: {
         en: false,
@@ -200,6 +207,9 @@ const T = en
         failed3d: '模型加载失败，可再次点击「三维模型」重试',
         copyLink: '复制链接',
         copied: '已复制链接 ✓',
+        copyCite: '复制署名引用',
+        citeCopied: '已复制引用 ✓',
+        citeText: `「${scene.name}」— 圆明园数字复原计划，${m3d?.license || 'CC BY-SA 4.0'} 许可，参照：${scene.ref}（AI 考据级复原，非考古测绘）。`,
         copyFailed: '复制失败',
       },
     };
@@ -244,6 +254,7 @@ const T = en
           <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
           {has3d && <a class="sd-act-btn" href={u(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
           <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
+          <button type="button" class="sd-act-btn" id="sd-copy-cite">{T.copyCite}</button>
         </div>
       </div>
 
@@ -516,6 +527,7 @@ const T = en
           </a>
         ) : <span />}
       </div>
+      <p class="sd-kbd-hint">{T.kbdHint}</p>
     </nav>
   )}
 
@@ -573,6 +585,7 @@ const T = en
     const btnHs = document.getElementById('sd-hs-toggle');
     const openHsBtn = document.getElementById('sd-open-hs');
     const copyBtn = document.getElementById('sd-copy-link');
+    const citeBtn = document.getElementById('sd-copy-cite');
 
     const viewImg = document.getElementById('sd-img-view');
     const viewCmp = document.getElementById('sd-compare');
@@ -590,7 +603,6 @@ const T = en
     let hsCtrl = null;
     let pos = 50;
     let dragging = false;
-    let copyTimer = null;
 
     const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
       if (customElements.get('model-viewer')) return resolve();
@@ -758,14 +770,15 @@ const T = en
       });
     }
 
-    copyBtn?.addEventListener('click', async () => {
-      const url = `${location.origin}${location.pathname}`;
+    const copyTimers = new WeakMap();
+    const copyWithFeedback = async (btn, text, okLabel, idleLabel) => {
+      if (!btn) return;
       try {
         if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(url);
+          await navigator.clipboard.writeText(text);
         } else {
           const ta = document.createElement('textarea');
-          ta.value = url;
+          ta.value = text;
           ta.style.position = 'fixed';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
@@ -773,12 +786,56 @@ const T = en
           document.execCommand('copy');
           ta.remove();
         }
-        copyBtn.textContent = SD.copied;
+        btn.textContent = okLabel;
       } catch {
-        copyBtn.textContent = SD.copyFailed;
+        btn.textContent = SD.copyFailed;
       }
-      if (copyTimer) clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => { copyBtn.textContent = SD.copyLink; copyTimer = null; }, 1800);
+      const prevTimer = copyTimers.get(btn);
+      if (prevTimer) clearTimeout(prevTimer);
+      copyTimers.set(btn, setTimeout(() => {
+        btn.textContent = idleLabel;
+        copyTimers.delete(btn);
+      }, 1800));
+    };
+
+    copyBtn?.addEventListener('click', () => {
+      copyWithFeedback(copyBtn, `${location.origin}${location.pathname}`, SD.copied, SD.copyLink);
+    });
+
+    citeBtn?.addEventListener('click', () => {
+      const text = `${SD.citeText} ${location.origin}${location.pathname}`;
+      copyWithFeedback(citeBtn, text, SD.citeCopied, SD.copyCite);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      const target = e.target;
+      if (target instanceof HTMLElement) {
+        const tag = target.tagName;
+        if (
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          tag === 'MODEL-VIEWER' ||
+          target.isContentEditable ||
+          target.id === 'sd-cmp-handle'
+        ) {
+          return;
+        }
+      }
+      if (e.key === 'ArrowLeft') {
+        const prevHref = document.querySelector('.sd-pager-link.prev')?.getAttribute('href');
+        if (prevHref) location.href = prevHref;
+      } else if (e.key === 'ArrowRight') {
+        const nextHref = document.querySelector('.sd-pager-link.next')?.getAttribute('href');
+        if (nextHref) location.href = nextHref;
+      } else if (e.key === '1') {
+        showImgMode();
+      } else if (e.key === '2' && btnCmp) {
+        showCompareMode();
+      } else if (e.key === '3' && btn3d) {
+        show3dMode();
+      }
     });
 
     const syncFromHash = () => {
@@ -789,4 +846,18 @@ const T = en
     if (location.hash === '#3d' || location.hash === '#compare') syncFromHash();
     addEventListener('hashchange', syncFromHash);
   </script>
+
+  <style>
+    .sd-kbd-hint {
+      margin: 14px auto 0;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .sd-kbd-hint { display: none; }
+    }
+  </style>
 </Base>
