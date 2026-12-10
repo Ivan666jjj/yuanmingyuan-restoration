@@ -578,6 +578,46 @@ export function createYuanmingyuanSandbox({
     qualityBtn.textContent = en
       ? `Quality: ${qualityMode === 'high' ? 'Ultra' : 'Smooth'}`
       : `画质：${qualityMode === 'high' ? '极致' : '流畅'}`;
+    refreshHudRects();
+  }
+
+  let hudRects = [];
+  function refreshHudRects() {
+    const cr = container.getBoundingClientRect();
+    if (!cr.width || !cr.height) return;
+    const controlsList = hud.querySelectorAll(
+      '.sb-top-btn,.sb-compass,.sb-preset-btn,.sb-arc-svg,.sb-time-btn,.sb-toggle,.sb-ctrl-text,.sb-shichen',
+    );
+    const next = [];
+    for (const node of controlsList) {
+      const r = node.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) continue;
+      next.push({
+        left: r.left - cr.left,
+        top: r.top - cr.top,
+        right: r.right - cr.left,
+        bottom: r.bottom - cr.top,
+      });
+    }
+    hudRects = next;
+  }
+
+  function hitsHudControl(x, y, pad = 6) {
+    for (const r of hudRects) {
+      if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function hitsHudBox(x0, y0, x1, y1, pad = 4) {
+    for (const r of hudRects) {
+      if (!(x1 < r.left - pad || x0 > r.right + pad || y1 < r.top - pad || y0 > r.bottom + pad)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   syncPresetUI();
@@ -715,6 +755,7 @@ export function createYuanmingyuanSandbox({
   }
 
   container.append(hud);
+  requestAnimationFrame(refreshHudRects);
 
   const isSpace = (e) => e.code === 'Space' || e.key === ' ';
   const isTourKey = (e) =>
@@ -879,6 +920,12 @@ export function createYuanmingyuanSandbox({
       p.el.style.transform = `translate3d(${c.sx.toFixed(1)}px, ${c.sy.toFixed(1)}px, 0)`;
 
       const isActive = p.id === selectedSceneId;
+      // Hide non-active pins whose rendered box/dot would be covered by interactive HUD controls
+      if (!isActive && (hitsHudControl(c.sx, c.sy + 18, 6) || hitsHudBox(c.sx - 10, c.sy, c.sx + 10, c.sy + 32, 4))) {
+        p.el.style.opacity = '0';
+        p.el.style.pointerEvents = 'none';
+        continue;
+      }
       // Open plinths show compact #NN atlas badges nearby without colliding, and full vertical callout on hover/active
       if (!p.isDone && !isActive) {
         p.el.classList.remove('hide-lbl');
@@ -893,7 +940,7 @@ export function createYuanmingyuanSandbox({
         const badgeCollides = occupiedBoxes.some(
           (b) => !(badgeBox.x1 < b.x0 || badgeBox.x0 > b.x1 || badgeBox.y1 < b.y0 || badgeBox.y0 > b.y1),
         );
-        const badgeHitsHud = c.sy > h - 76;
+        const badgeHitsHud = hitsHudBox(c.sx - 16, c.sy + 16, c.sx + 16, c.sy + 40, 4);
         if (c.dist < 115 && !badgeCollides && !badgeHitsHud && shownOpenBadges < maxOpenBadges) {
           occupiedBoxes.push(badgeBox);
           shownOpenBadges++;
@@ -963,6 +1010,7 @@ export function createYuanmingyuanSandbox({
         renderer.setSize(stageW, stageH, false);
         camera.aspect = stageW / stageH;
         camera.updateProjectionMatrix();
+        refreshHudRects();
       }
     }
   });
@@ -1080,6 +1128,7 @@ export function createYuanmingyuanSandbox({
     setMaximizedState(on) {
       maxBtn.textContent = on ? (en ? 'Exit' : '退出全屏') : (en ? 'Fullscreen' : '全屏');
       maxBtn.setAttribute('aria-pressed', String(Boolean(on)));
+      requestAnimationFrame(refreshHudRects);
     },
     getStats,
     resetView() {
