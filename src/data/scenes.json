@@ -809,7 +809,7 @@
         "tool": "Blender 4.5 LTS · 参数化建模",
         "basis": "三层楼身、七开间与台基柱网按参数集推定；顶层收进五开间、重檐、红瓦蓝脊，瓦垄改为按举折曲面采样贴合，四条戗脊收头、正脊两端加兽吻，檐角起翘收细；琉璃瓦、汉白玉、粉墙、木构与石板地使用 PBR 贴图（漫反射 1K、法线 512），按世界尺度投影 UV；弧形游廊半径 20 米、展开 50 度与八角亭尺度无图纸依据，按铜版画比例估算；水池直径约 20 米、铜鱼与十二铜禽为示意；喷泉、铜禽与铜鱼有循环动画；门窗格心、券脸雕饰与砖石纹样仍为简化表达。",
         "license": "CC BY-SA 4.0",
-        "camera": "195deg 62deg auto",
+        "camera": "340deg 45deg auto",
         "basisEn": "Parameterized 3-story, 7-bay Baroque pavilion (upper floor inset to 5 bays) with curved Chinese glazed-tile double-eave roof, red tiles with blue ridge, corner upturned eaves, and ridge beasts. PBR textures (1K albedo, 512 normal) projected in world scale for tiles, marble, plaster, timber, and paving. Curved arcade radius (20 m, 50 deg arc) and octagonal music pavilions estimated from 1786 copperplates without construction drawings; ~20 m fountain basin with animated fountains, bronze birds, and spouting fish; simplified window mullions and relief trim."
       },
       "refEn": "Twenty Views of Xiyang Lou engravings · Xieqiqu south facade"
