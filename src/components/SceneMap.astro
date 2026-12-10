@@ -25,8 +25,10 @@ const PLAN_POS = {
 const L = en ? {
   restored: 'Restored', open: 'To claim', claimed: 'In progress', hint: 'Click a point for sources',
   overview: 'Three gardens', plan: 'Xiyang Lou plan', sandbox: '3D sandbox',
-  load3d: 'Enter interactive 3D world', loading3d: 'Initializing 3D world…', retry3d: 'Retry 3D world',
+  load3d: 'Enter interactive 3D world (~165 KB · WebGL)', loading3d: 'Initializing 3D world…', retry3d: 'Retry 3D world (~165 KB · WebGL)',
   error3d: '3D sandbox failed to initialize (WebGL unavailable). You can retry or keep browsing the aerial poster and 2D maps.',
+  weakHint: 'Mobile, low-memory, or reduced-motion preference detected — keeping the crisp static aerial poster by default. You can still enter the 3D world below (starts in Smooth mode).',
+  ctxLost: 'WebGL graphics context was interrupted by the browser. Restored the aerial poster — you can retry anytime.',
   backPoster: 'Aerial poster', resetCam: 'Reset angle', view3d: 'Open 3D model →',
   maximize: 'Maximize', exitMax: 'Exit full view (Esc)',
   sandboxControls: 'Drag to orbit · Right-drag to pan · Scroll to zoom · Click pins or buildings for details',
@@ -40,8 +42,10 @@ const L = en ? {
 } : {
   restored: '已复原', open: '待认领', claimed: '认领中', hint: '点击查看依据',
   overview: '三园示意', plan: '西洋楼精确图', sandbox: '三维沙盘',
-  load3d: '进入三维全景沙盘', loading3d: '三维全景沙盘启动中…', retry3d: '重新启动三维沙盘',
+  load3d: '进入三维全景沙盘（约 165 KB · 需 WebGL）', loading3d: '三维全景沙盘启动中…', retry3d: '重新启动三维沙盘（约 165 KB · 需 WebGL）',
   error3d: '三维沙盘启动失败（当前浏览器暂不支持 WebGL），可点击重试，或继续浏览鸟瞰海报与二维地图。',
+  weakHint: '检测到移动端或轻量性能/省流设置，默认保留静态高清鸟瞰海报；点击下方按钮仍可进入交互沙盘（将以“流畅”省电档位启动）。',
+  ctxLost: '浏览器的 WebGL 图形上下文已中断，已自动回退到鸟瞰海报，可随时点击重新启动。',
   backPoster: '返回鸟瞰海报', resetCam: '重置视角', view3d: '查看单体 3D →',
   maximize: '全屏最大化', exitMax: '退出全屏 (Esc)',
   sandboxControls: '左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · 点击竖排地标或建筑查看景点',
@@ -70,8 +74,11 @@ const L = en ? {
     <div class="sandboxview" id="sandboxview" hidden role="region" aria-label={L.sandbox}>
       <div class="sandbox-stage" id="sandbox-stage">
         <img class="sandbox-poster" src={cdn('images/maps/three-gardens-poster.webp')} onerror={fb('images/maps/three-gardens-poster.webp')} alt={en ? 'Yuanmingyuan Three Gardens 3D sandbox aerial poster' : '圆明三园三维沙盘同视角鸟瞰海报'} loading="lazy" />
-        <p class="sandbox-err" id="sandbox-err" role="status" aria-live="polite" hidden></p>
-        <button type="button" class="sandbox-load" id="sandbox-load">{L.load3d}</button>
+        <div class="sandbox-cta-stack">
+          <p class="sandbox-err" id="sandbox-err" role="status" aria-live="polite" hidden></p>
+          <p class="sandbox-device-hint" id="sandbox-device-hint" hidden></p>
+          <button type="button" class="sandbox-load" id="sandbox-load">{L.load3d}</button>
+        </div>
       </div>
       <p class="small attrib">{L.sandboxAttrib}</p>
     </div>
@@ -246,6 +253,21 @@ const L = en ? {
   const sbStage = document.getElementById('sandbox-stage');
   const sbLoad = document.getElementById('sandbox-load');
   const sbErr = document.getElementById('sandbox-err');
+  const sbHint = document.getElementById('sandbox-device-hint');
+
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+  const saveData = Boolean(navigator.connection?.saveData);
+  const isWeakDevice =
+    window.innerWidth < 768 ||
+    saveData ||
+    reducedMotion ||
+    (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4) ||
+    (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
+
+  if (sbHint && isWeakDevice) {
+    sbHint.textContent = L.weakHint;
+    sbHint.hidden = false;
+  }
 
   const setMaximized = (on) => {
     root.classList.toggle('is-max', on);
@@ -282,14 +304,19 @@ const L = en ? {
     }
     sbLoad.disabled = true;
     sbLoad.textContent = L.loading3d;
+    const loadStartMs = performance.now();
     try {
       const { createYuanmingyuanSandbox } = await import('../sandbox3d/engine.js');
       sandboxCtrl = createYuanmingyuanSandbox({
         container: sbStage,
         scenes,
         claimMap,
+        repo,
         lang: EN ? 'en' : 'zh',
         isMaximized: root.classList.contains('is-max'),
+        initialQuality: isWeakDevice ? 'medium' : 'high',
+        reducedMotion,
+        loadStartMs,
         onSelectScene: (s) => {
           const mk = document.querySelector(`.mk[data-id="${CSS.escape(s.id)}"]`);
           activate(mk, s, { skipSandboxSync: true });
@@ -303,6 +330,9 @@ const L = en ? {
         },
         onToggleMax: () => {
           setMaximized(!root.classList.contains('is-max'));
+        },
+        onContextLost: () => {
+          fallbackToPoster(L.ctxLost);
         },
       });
       sbLoaded = true;

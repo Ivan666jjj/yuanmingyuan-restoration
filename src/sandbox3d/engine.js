@@ -17,6 +17,7 @@ import {
 } from './skyWater.js';
 import { buildScenes3D } from './architecture.js';
 import { buildFoliage } from './foliage.js';
+import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -36,19 +37,25 @@ export function createYuanmingyuanSandbox({
   container,
   scenes,
   claimMap,
+  repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration',
   lang = 'zh',
   onSelectScene,
   onRequestPoster,
   onToggleMax,
+  onContextLost,
   isMaximized = false,
+  initialQuality,
+  reducedMotion = false,
+  loadStartMs = performance.now(),
 }) {
   const en = lang === 'en';
   const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
+  const sceneIndexMap = Object.fromEntries(scenes.map((s, idx) => [s.id, String(idx + 1).padStart(2, '0')]));
 
   // State
   let currentHour = 16.55; // 申时 16:33
   let seasonIdx = 0; // 金秋
-  let qualityMode = window.innerWidth < 768 ? 'medium' : 'high';
+  let qualityMode = initialQuality || (window.innerWidth < 768 ? 'medium' : 'high');
   let showLabels = true;
   let showOpen = true;
   let showBoats = true;
@@ -57,6 +64,7 @@ export function createYuanmingyuanSandbox({
   let activePresetId = 'overview';
   let selectedSceneId = null;
   let paused = false;
+  let pausedByVisibility = false;
   let disposed = false;
 
   // 1. Renderer & Scene
@@ -65,9 +73,17 @@ export function createYuanmingyuanSandbox({
     powerPreference: 'high-performance',
   });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = qualityMode === 'high';
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.className = 'sb-canvas';
+  renderer.domElement.tabIndex = 0;
+  renderer.domElement.setAttribute('role', 'application');
+  renderer.domElement.setAttribute(
+    'aria-label',
+    en
+      ? 'Interactive 3D Yuanmingyuan sandbox. Drag to orbit, scroll to zoom, press P or Space to toggle tour.'
+      : '圆明三园交互式三维沙盘画布：可拖拽旋转、滚轮缩放，按 P 或空格键切换自动巡游。',
+  );
   container.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -115,9 +131,12 @@ export function createYuanmingyuanSandbox({
   // Quality application
   function applyQuality(mode) {
     qualityMode = mode;
-    const dpr = mode === 'high' ? Math.min(window.devicePixelRatio || 1, 2) : Math.min(window.devicePixelRatio || 1, 1.25);
+    const isHigh = mode === 'high';
+    const dpr = isHigh ? Math.min(window.devicePixelRatio || 1, 2) : Math.min(window.devicePixelRatio || 1, 1.25);
     renderer.setPixelRatio(dpr);
-    const sSize = mode === 'high' ? 2048 : 1024;
+    renderer.shadowMap.enabled = isHigh;
+    sunLight.castShadow = isHigh;
+    const sSize = isHigh ? 2048 : 1024;
     if (sunLight.shadow.mapSize.width !== sSize) {
       sunLight.shadow.mapSize.set(sSize, sSize);
       if (sunLight.shadow.map) {
@@ -125,6 +144,11 @@ export function createYuanmingyuanSandbox({
         sunLight.shadow.map = null;
       }
     }
+    if (!isHigh && sunLight.shadow.map) {
+      sunLight.shadow.map.dispose();
+      sunLight.shadow.map = null;
+    }
+    renderer.shadowMap.needsUpdate = isHigh;
     const w = container.clientWidth || 960;
     const h = container.clientHeight || 640;
     renderer.setSize(w, h, false);
@@ -167,6 +191,14 @@ export function createYuanmingyuanSandbox({
   // Camera flight
   let flight = null;
   function flyTo(posArr, targetArr, durationMs = 1150, targetHour = null) {
+    if (reducedMotion || durationMs <= 0) {
+      flight = null;
+      camera.position.set(...posArr);
+      controls.target.set(...targetArr);
+      controls.update();
+      if (targetHour !== null) applyAtmosphere(targetHour);
+      return;
+    }
     flight = {
       startTime: performance.now(),
       duration: durationMs,
@@ -185,9 +217,32 @@ export function createYuanmingyuanSandbox({
     if (autoTour) {
       autoTour = false;
       syncToggleUI();
+      announce(en ? 'Tour paused' : '已暂停巡游');
     }
   };
   controls.addEventListener('start', onUserControlStart);
+
+  // Pause rendering cleanly when browser tab goes hidden
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      if (!paused) {
+        paused = true;
+        pausedByVisibility = true;
+      }
+    } else if (pausedByVisibility) {
+      pausedByVisibility = false;
+      paused = false;
+      lastFrame = performance.now();
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  const onWebglContextLost = (e) => {
+    e.preventDefault();
+    paused = true;
+    onContextLost?.();
+  };
+  renderer.domElement.addEventListener('webglcontextlost', onWebglContextLost);
 
   // -------------------------------------------------------------------------
   // Video-Style Floating HUD
@@ -195,7 +250,13 @@ export function createYuanmingyuanSandbox({
   const hud = el('div', 'sb-hud');
   const vignette = el('div', 'sb-vignette');
   const labelsLayer = el('div', 'sb-labels');
-  hud.append(vignette, labelsLayer);
+  const liveAnnouncer = el('div', 'sb-sr-only');
+  liveAnnouncer.setAttribute('aria-live', 'polite');
+  liveAnnouncer.setAttribute('aria-atomic', 'true');
+  const announce = (msg) => {
+    if (liveAnnouncer) liveAnnouncer.textContent = msg;
+  };
+  hud.append(vignette, labelsLayer, liveAnnouncer);
 
   // Top-left seal & title
   const sealBox = el('div', 'sb-seal-box');
@@ -209,6 +270,8 @@ export function createYuanmingyuanSandbox({
 
   // Top-right compass + max/poster quick buttons
   const topRight = el('div', 'sb-topright');
+  topRight.setAttribute('role', 'group');
+  topRight.setAttribute('aria-label', en ? 'Sandbox actions' : '沙盘窗口操作');
   const compassBtn = el('button', 'sb-compass');
   compassBtn.type = 'button';
   compassBtn.title = en ? 'Reset North' : '正北回正';
@@ -228,6 +291,7 @@ export function createYuanmingyuanSandbox({
 
   const maxBtn = el('button', 'sb-top-btn', isMaximized ? (en ? 'Exit' : '退出全屏') : (en ? 'Fullscreen' : '全屏'));
   maxBtn.type = 'button';
+  maxBtn.setAttribute('aria-pressed', String(Boolean(isMaximized)));
   maxBtn.addEventListener('click', () => onToggleMax?.());
 
   const posterBtn = el('button', 'sb-top-btn', en ? 'Poster' : '海报');
@@ -239,6 +303,8 @@ export function createYuanmingyuanSandbox({
 
   // Bottom-left presets (2 rows of 5)
   const presetsBox = el('div', 'sb-presets');
+  presetsBox.setAttribute('role', 'group');
+  presetsBox.setAttribute('aria-label', en ? 'Camera presets' : '视角预设');
   const presetBtns = {};
   for (let row = 0; row < 2; row++) {
     const rowEl = el('div', 'sb-preset-row');
@@ -248,11 +314,17 @@ export function createYuanmingyuanSandbox({
       btn.dataset.preset = p.id;
       btn.addEventListener('click', () => {
         activePresetId = p.id;
+        if (autoTour) {
+          autoTour = false;
+          syncToggleUI();
+          announce(en ? 'Tour paused' : '已暂停巡游');
+        }
         syncPresetUI();
         flyTo(p.pos, p.target, 1200, p.hour ?? null);
         if (p.sceneId && byId[p.sceneId]) {
           selectSceneInternal(p.sceneId, { fly: false, notify: true });
         }
+        announce((en ? p.en : p.zh) + (en ? ' viewpoint' : '视角'));
       });
       presetBtns[p.id] = btn;
       rowEl.append(btn);
@@ -263,10 +335,19 @@ export function createYuanmingyuanSandbox({
 
   // Bottom-center SVG Sun-Arc & Shichen Time Dial
   const sunBox = el('div', 'sb-sunarc');
+  sunBox.setAttribute('role', 'group');
+  sunBox.setAttribute('aria-label', en ? 'Time of day' : '时辰光影');
   const svgNS = 'http://www.w3.org/2000/svg';
   const arcSvg = document.createElementNS(svgNS, 'svg');
   arcSvg.setAttribute('viewBox', '0 0 220 52');
   arcSvg.setAttribute('class', 'sb-arc-svg');
+  arcSvg.setAttribute('role', 'slider');
+  arcSvg.setAttribute('tabindex', '0');
+  arcSvg.setAttribute('aria-label', en ? 'Shichen time of day' : '时辰太阳轨迹滑块');
+  arcSvg.setAttribute('aria-valuemin', '4.5');
+  arcSvg.setAttribute('aria-valuemax', '22');
+  arcSvg.setAttribute('aria-valuenow', currentHour.toFixed(1));
+  arcSvg.setAttribute('aria-valuetext', formatShichen(currentHour, en));
 
   // Horizon line
   const horizonLine = document.createElementNS(svgNS, 'line');
@@ -336,6 +417,21 @@ export function createYuanmingyuanSandbox({
     draggingArc = false;
     arcSvg.releasePointerCapture(e.pointerId);
   });
+  arcSvg.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 1.5 : 0.5;
+    let next = null;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = Math.max(4.5, currentHour - step);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = Math.min(22.0, currentHour + step);
+    else if (e.key === 'Home') next = 4.5;
+    else if (e.key === 'End') next = 22.0;
+    if (next !== null) {
+      e.preventDefault();
+      e.stopPropagation();
+      flight = null;
+      applyAtmosphere(next);
+      announce(formatShichen(currentHour, en));
+    }
+  });
 
   function updateSunArcUI() {
     const u = THREE.MathUtils.clamp((currentHour - 4.5) / (22.0 - 4.5), 0, 1);
@@ -357,7 +453,10 @@ export function createYuanmingyuanSandbox({
 
     const isNight = currentAtmo.nightFactor > 0.55;
     sunBox.classList.toggle('is-night', isNight);
-    shichenEl.textContent = formatShichen(currentHour, en);
+    const labelText = formatShichen(currentHour, en);
+    shichenEl.textContent = labelText;
+    arcSvg.setAttribute('aria-valuenow', currentHour.toFixed(1));
+    arcSvg.setAttribute('aria-valuetext', labelText);
 
     let closestId = null;
     let bestDiff = 0.45;
@@ -369,12 +468,16 @@ export function createYuanmingyuanSandbox({
       }
     }
     for (const [id, b] of Object.entries(timeBtns)) {
-      b.classList.toggle('active', id === closestId);
+      const active = id === closestId;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
     }
   }
 
   // Bottom-right utility toggles
   const controlsBox = el('div', 'sb-controls');
+  controlsBox.setAttribute('role', 'group');
+  controlsBox.setAttribute('aria-label', en ? 'Sandbox display and quality toggles' : '沙盘显示与画质控制');
   const row1 = el('div', 'sb-ctrl-row');
   const row2 = el('div', 'sb-ctrl-row');
 
@@ -383,6 +486,7 @@ export function createYuanmingyuanSandbox({
     b.type = 'button';
     b.innerHTML = `<i class="sb-sq"></i><span>${en ? labelEn : labelZh}</span>`;
     b.classList.toggle('on', initial);
+    b.setAttribute('aria-pressed', String(Boolean(initial)));
     b.addEventListener('click', () => onToggle(b));
     return b;
   };
@@ -406,6 +510,7 @@ export function createYuanmingyuanSandbox({
     autoTour = !autoTour;
     if (autoTour) flight = null;
     syncToggleUI();
+    announce(autoTour ? (en ? 'Tour started' : '已开启自动巡游') : (en ? 'Tour paused' : '已暂停巡游'));
   });
 
   const seasonBtn = el('button', 'sb-ctrl-text');
@@ -451,15 +556,23 @@ export function createYuanmingyuanSandbox({
 
   function syncPresetUI() {
     for (const [id, b] of Object.entries(presetBtns)) {
-      b.classList.toggle('active', id === activePresetId);
+      const active = id === activePresetId;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
     }
   }
 
   function syncToggleUI() {
     labelsBtn.classList.toggle('on', showLabels);
+    labelsBtn.setAttribute('aria-pressed', String(showLabels));
     openBtn.classList.toggle('on', showOpen);
+    openBtn.setAttribute('aria-pressed', String(showOpen));
     boatsBtn.classList.toggle('on', showBoats);
+    boatsBtn.setAttribute('aria-pressed', String(showBoats));
     tourBtn.classList.toggle('on', autoTour);
+    tourBtn.setAttribute('aria-pressed', String(autoTour));
+    const tourSpan = tourBtn.querySelector('span');
+    if (tourSpan) tourSpan.textContent = autoTour ? (en ? 'Pause tour' : '暂停巡游') : (en ? 'Tour' : '巡游');
     const s = SEASONS[seasonIdx];
     seasonBtn.textContent = en ? `Season: ${s.en}` : `时节：${s.zh}`;
     qualityBtn.textContent = en
@@ -479,19 +592,34 @@ export function createYuanmingyuanSandbox({
     const anchor = arch.sceneAnchors[s.id];
     if (!anchor) continue;
     const isDone = s.status === 'done';
-    const isClaimed = Boolean(claimMap[s.id]);
+    const claim = (claimMap[s.id] || [])[0];
+    const isClaimed = Boolean(claim);
+    const code = sceneIndexMap[s.id] || '';
+    const sceneTitle = en ? s.en : s.name;
+    const statusText = isDone
+      ? en ? 'Restored' : '已复原'
+      : isClaimed
+        ? en ? 'Claimed' : '认领中'
+        : en ? 'Open to claim' : '待认领';
     const pin = el(
       'button',
       `sb-pin ${isDone ? 'done' : 'open'}${isClaimed ? ' claimed' : ''}${PRIORITY_IDS.has(s.id) ? ' prio' : ''}`,
     );
     pin.type = 'button';
     pin.dataset.id = s.id;
-    pin.setAttribute('aria-label', en ? s.en : s.name);
+    pin.setAttribute('aria-pressed', 'false');
+    pin.setAttribute('aria-label', `#${code} ${sceneTitle} · ${statusText}`);
+    pin.title = `#${code} ${sceneTitle} · ${statusText}`;
 
-    const txt = el('span', 'sb-pin-txt', en ? s.en : s.name);
+    const txt = el('span', 'sb-pin-txt', sceneTitle);
     const line = el('i', 'sb-pin-line');
     const dot = el('i', 'sb-pin-dot');
-    pin.append(txt, line, dot);
+    if (!isDone && code) {
+      const numBadge = el('span', 'sb-pin-num', `#${code}`);
+      pin.append(txt, line, dot, numBadge);
+    } else {
+      pin.append(txt, line, dot);
+    }
 
     pin.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -523,12 +651,103 @@ export function createYuanmingyuanSandbox({
     };
   });
 
+  // Quick Claim Plinth floating card (shown inside HUD when selecting an open/claimed plinth)
+  const claimCard = el('div', 'sb-claim-card');
+  claimCard.hidden = true;
+  claimCard.setAttribute('role', 'region');
+  claimCard.setAttribute('aria-label', en ? 'Quick claim plinth card' : '待认领景位快捷卡片');
+
+  const claimTop = el('div', 'sb-claim-top');
+  const claimBadge = el('span', 'sb-claim-badge');
+  const claimClose = el('button', 'sb-claim-close', '×');
+  claimClose.type = 'button';
+  claimClose.setAttribute('aria-label', en ? 'Close claim card' : '关闭认领卡');
+  claimClose.addEventListener('click', (e) => {
+    e.stopPropagation();
+    claimCard.hidden = true;
+  });
+  claimTop.append(claimBadge, claimClose);
+
+  const claimTitle = el('h4', 'sb-claim-title');
+  const claimMeta = el('div', 'sb-claim-meta');
+  const claimRef = el('p', 'sb-claim-ref');
+  const claimActions = el('div', 'sb-claim-actions');
+  const claimLink = el('a', 'sb-claim-cta');
+  claimLink.target = '_blank';
+  claimLink.rel = 'noopener';
+  const claimDetailBtn = el('button', 'sb-claim-more', en ? 'View panel →' : '右侧看详单 →');
+  claimDetailBtn.type = 'button';
+  claimActions.append(claimLink, claimDetailBtn);
+  claimCard.append(claimTop, claimTitle, claimMeta, claimRef, claimActions);
+  hud.append(claimCard);
+
+  function updateClaimCard(s) {
+    if (!s || s.status === 'done') {
+      claimCard.hidden = true;
+      return;
+    }
+    const code = sceneIndexMap[s.id] || '';
+    const claim = (claimMap[s.id] || [])[0];
+    const sceneTitle = en ? s.en : s.name;
+    const gName = en ? GARDEN_EN[s.garden] || s.garden : s.garden;
+    const cName = en ? CATEGORY_EN[s.category] || s.category : s.category;
+    claimCard.classList.toggle('is-claimed', Boolean(claim));
+    claimBadge.textContent = claim
+      ? en ? `#${code} · Claimed @${claim.user}` : `#${code} · 认领中 @${claim.user}`
+      : en ? `#${code} · Open plinth` : `#${code} · 虚位待认领`;
+    claimTitle.textContent = sceneTitle;
+    claimMeta.textContent = `${gName} · ${cName}`;
+    claimRef.textContent = s.ref || '';
+    if (claim) {
+      claimLink.href = claim.url;
+      claimLink.textContent = en ? `Claim Issue #${claim.issue} ↗` : `查看认领 Issue #${claim.issue} ↗`;
+    } else {
+      const titleParam = encodeURIComponent((en ? 'Claim: ' : '认领：') + sceneTitle);
+      claimLink.href = `${repo}/issues/new?template=claim-scene.yml&title=${titleParam}`;
+      claimLink.textContent = en ? 'Claim this scene ↗' : '认领此景 ↗';
+    }
+    claimDetailBtn.onclick = (e) => {
+      e.stopPropagation();
+      onSelectScene?.(s);
+      document.getElementById('panel')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+    };
+    claimCard.hidden = false;
+  }
+
   container.append(hud);
+
+  const isSpace = (e) => e.code === 'Space' || e.key === ' ';
+  const isTourKey = (e) =>
+    isSpace(e) || ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey);
+
+  const onCanvasKeyDown = (e) => {
+    if (isTourKey(e) && (e.target === renderer.domElement || e.target === container)) {
+      e.preventDefault();
+      e.stopPropagation();
+      autoTour = !autoTour;
+      if (autoTour) flight = null;
+      syncToggleUI();
+      announce(autoTour ? (en ? 'Tour started' : '已开启自动巡游') : (en ? 'Tour paused' : '已暂停巡游'));
+    } else if (e.key === 'Escape' && !claimCard.hidden) {
+      e.stopPropagation();
+      claimCard.hidden = true;
+      announce(en ? 'Closed claim card' : '已关闭认领卡片');
+    }
+  };
+  const onCanvasKeyPress = (e) => {
+    if (isSpace(e) && (e.target === renderer.domElement || e.target === container)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  container.addEventListener('keydown', onCanvasKeyDown, true);
+  container.addEventListener('keypress', onCanvasKeyPress, true);
 
   // Canvas direct 3D picking (tap/click on building or plinth without dragging)
   let downPt = null;
   renderer.domElement.addEventListener('pointerdown', (e) => {
     downPt = { x: e.clientX, y: e.clientY };
+    renderer.domElement.focus({ preventScroll: true });
   });
   renderer.domElement.addEventListener('pointerup', (e) => {
     if (!downPt) return;
@@ -568,10 +787,18 @@ export function createYuanmingyuanSandbox({
   function selectSceneInternal(id, { fly = true, notify = true } = {}) {
     if (!byId[id]) return;
     selectedSceneId = id;
+    if (autoTour) {
+      autoTour = false;
+      syncToggleUI();
+    }
     arch.setSelected(id);
     for (const p of pinItems) {
-      p.el.classList.toggle('active', p.id === id);
+      const active = p.id === id;
+      p.el.classList.toggle('active', active);
+      p.el.setAttribute('aria-pressed', String(active));
     }
+    updateClaimCard(byId[id]);
+    announce(`${en ? byId[id].en : byId[id].name}`);
     if (fly && arch.sceneAnchors[id]) {
       const a = arch.sceneAnchors[id];
       // Keep current camera angle offset, gently bring closer to inspect
@@ -643,18 +870,41 @@ export function createYuanmingyuanSandbox({
 
     const occupiedBoxes = [];
     const maxPins = w < 640 ? 16 : 28;
+    const maxOpenBadges = w < 640 ? 8 : 16;
     let shownLabels = 0;
+    let shownOpenBadges = 0;
 
     for (const c of visibleCandidates) {
       const p = c.item;
       p.el.style.transform = `translate3d(${c.sx.toFixed(1)}px, ${c.sy.toFixed(1)}px, 0)`;
 
       const isActive = p.id === selectedSceneId;
-      // Open dots stay tiny and subtle unless hovered/active; restored pins show vertical callouts if space allows
+      // Open plinths show compact #NN atlas badges nearby without colliding, and full vertical callout on hover/active
       if (!p.isDone && !isActive) {
         p.el.classList.remove('hide-lbl');
-        p.el.style.opacity = c.dist < 90 ? '0.78' : '0';
-        p.el.style.pointerEvents = c.dist < 90 ? 'auto' : 'none';
+        const badgeW = 30;
+        const badgeH = 16;
+        const badgeBox = {
+          x0: c.sx - badgeW * 0.5,
+          x1: c.sx + badgeW * 0.5,
+          y0: c.sy - badgeH - 4,
+          y1: c.sy + 6,
+        };
+        const badgeCollides = occupiedBoxes.some(
+          (b) => !(badgeBox.x1 < b.x0 || badgeBox.x0 > b.x1 || badgeBox.y1 < b.y0 || badgeBox.y0 > b.y1),
+        );
+        const badgeHitsHud = c.sy > h - 76;
+        if (c.dist < 115 && !badgeCollides && !badgeHitsHud && shownOpenBadges < maxOpenBadges) {
+          occupiedBoxes.push(badgeBox);
+          shownOpenBadges++;
+          p.el.classList.remove('hide-num');
+          p.el.style.opacity = '0.94';
+          p.el.style.pointerEvents = 'auto';
+        } else {
+          p.el.classList.add('hide-num');
+          p.el.style.opacity = c.dist < 115 ? '0.68' : '0';
+          p.el.style.pointerEvents = c.dist < 115 ? 'auto' : 'none';
+        }
         continue;
       }
 
@@ -721,8 +971,37 @@ export function createYuanmingyuanSandbox({
   applyQuality(qualityMode);
   applyAtmosphere(currentHour);
 
-  // Opening gentle swoop + intro clouds
-  flyTo([2, 62, 86], [0, 0.5, -2], 2100);
+  // Opening gentle swoop + intro clouds (instant settle for reduced-motion)
+  flyTo([2, 62, 86], [0, 0.5, -2], reducedMotion ? 0 : 2100);
+
+  // Runtime benchmark telemetry
+  const initMs = Math.max(0, Math.round(performance.now() - loadStartMs));
+  let firstFrameMs = null;
+  let fps = 0;
+  let frameCount = 0;
+  let fpsWindowStart = performance.now();
+  const getStats = () => ({
+    initMs,
+    firstFrameMs,
+    fps,
+    qualityMode,
+    paused,
+    reducedMotion,
+    viewportW: stageW,
+    viewportH: stageH,
+    drawCalls: renderer.info.render.calls,
+    triangles: renderer.info.render.triangles,
+    heapMB: performance.memory
+      ? Math.round((performance.memory.usedJSHeapSize / (1024 * 1024)) * 10) / 10
+      : null,
+  });
+  const syncStats = () => {
+    const s = getStats();
+    window.__ymySandboxStats = s;
+    renderer.domElement.dataset.stats = JSON.stringify(s);
+    return s;
+  };
+  syncStats();
 
   // Main render loop
   let rafId = 0;
@@ -763,6 +1042,18 @@ export function createYuanmingyuanSandbox({
       introClouds.update(elapsed);
 
       renderer.render(scene, camera);
+      if (firstFrameMs === null) {
+        firstFrameMs = Math.max(initMs, Math.round(performance.now() - loadStartMs));
+      }
+      frameCount++;
+      if (now - fpsWindowStart >= 500) {
+        fps = Math.round((frameCount * 1000) / (now - fpsWindowStart));
+        frameCount = 0;
+        fpsWindowStart = now;
+        syncStats();
+      } else if (frameCount === 1) {
+        syncStats();
+      }
       updateCompass();
       updateProjectedLabels(stageW, stageH);
     } else {
@@ -776,9 +1067,11 @@ export function createYuanmingyuanSandbox({
   return {
     pause() {
       paused = true;
+      pausedByVisibility = false;
     },
     resume() {
       paused = false;
+      pausedByVisibility = false;
       lastFrame = performance.now();
     },
     selectScene(id, { fly = true } = {}) {
@@ -788,6 +1081,7 @@ export function createYuanmingyuanSandbox({
       maxBtn.textContent = on ? (en ? 'Exit' : '退出全屏') : (en ? 'Fullscreen' : '全屏');
       maxBtn.setAttribute('aria-pressed', String(Boolean(on)));
     },
+    getStats,
     resetView() {
       activePresetId = 'overview';
       syncPresetUI();
@@ -797,6 +1091,10 @@ export function createYuanmingyuanSandbox({
       disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      container.removeEventListener('keydown', onCanvasKeyDown, true);
+      container.removeEventListener('keypress', onCanvasKeyPress, true);
+      renderer.domElement.removeEventListener('webglcontextlost', onWebglContextLost);
       controls.removeEventListener('start', onUserControlStart);
       controls.dispose();
       scene.traverse((obj) => {
