@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://Ivan666jjj.github.io/yuanmingyuan-restoration/sitemap.xml
