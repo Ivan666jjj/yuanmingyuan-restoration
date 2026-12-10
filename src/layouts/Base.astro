@@ -3,7 +3,7 @@ import '../styles/global.css';
 
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-const { lang = 'zh', title, desc } = Astro.props;
+const { lang = 'zh', title, desc, ogImage: ogImageProp } = Astro.props;
 const en = lang === 'en';
 const T = en ? {
   brand: 'Yuanmingyuan Restoration', sub: '圆明园数字复原计划',
@@ -32,8 +32,14 @@ const T = en ? {
 };
 const path = Astro.url.pathname.replace(base, '').replace(/^\/|\/$/g, '');
 const switchHref = path === '404' ? u(en ? '' : 'en/') : en ? u(path.replace(/^en\/?/, '')) : u('en/' + path);
-const ogImage = new URL(u('og-cover.jpg'), Astro.site).href;
+const ogImage = ogImageProp
+  ? (/^https?:\/\//.test(ogImageProp) ? ogImageProp : new URL(u(ogImageProp), Astro.site).href)
+  : new URL(u('og-cover.jpg'), Astro.site).href;
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+const isNavActive = (href) => {
+  const target = ((en ? 'en/' : '') + href).replace(/\/$/, '');
+  return path === target || (Boolean(href) && path.startsWith(`${target}/`));
+};
 ---
 <!doctype html>
 <html lang={en ? 'en' : 'zh-CN'}>
@@ -63,7 +69,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
           <span><b>{T.brand}</b><span>{T.sub}</span></span>
         </a>
         <nav class="main">
-          {T.nav.map(([href, label]) => <a href={u((en ? 'en/' : '') + href)} aria-current={path === ((en ? 'en/' : '') + href).replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
+          {T.nav.map(([href, label]) => <a href={u((en ? 'en/' : '') + href)} aria-current={isNavActive(href) ? 'page' : undefined}>{label}</a>)}
           <a class="gh" href={switchHref}>{T.switch}</a>
         </nav>
       </div>

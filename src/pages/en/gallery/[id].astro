@@ -1,0 +1,20 @@
+---
+import scenes from '../../../data/scenes.json';
+import SceneDetailPage from '../../../components/pages/SceneDetailPage.astro';
+
+export function getStaticPaths() {
+  const done = scenes.scenes.filter((s) => s.status === 'done');
+  return done.map((scene, i) => ({
+    params: { id: scene.id },
+    props: {
+      scene,
+      prev: done[(i - 1 + done.length) % done.length],
+      next: done[(i + 1) % done.length],
+      index: i,
+      total: done.length,
+      related: done.filter((x) => x.garden === scene.garden && x.id !== scene.id).slice(0, 3),
+    },
+  }));
+}
+---
+<SceneDetailPage lang="en" {...Astro.props} />

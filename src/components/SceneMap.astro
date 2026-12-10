@@ -32,7 +32,7 @@ const L = en ? {
   sandboxControls: 'Drag to orbit · Right-drag to pan · Scroll to zoom · Click pins or buildings for details',
   sandboxAttrib: '3D world: real-time Three.js topography, distant West Hills, animated water, seasonal foliage, and 24-hour sun/lantern lighting driven directly by scenes.json. 34 restored scenes appear as colored miniatures with night lanterns; 43 unclaimed sites appear as recessed puzzle plinths. Aerial poster painted over the 3D layout — not an aerial survey.',
   pick: 'Pick a scene', pickBody: 'Solid dots are restored, translucent dots are claimed, hollow dots await a contributor. Select one to see its sources and notes.',
-  progress: 'PROGRESS', basis: 'Basis', model: 'Model', view: 'View full image', download: 'Download image', revise: 'Suggest revision',
+  progress: 'PROGRESS', basis: 'Basis', model: 'Model', view: 'View details', download: 'Download image', revise: 'Suggest revision',
   claimBody: 'Not yet restored. Use the sources above with any AI image tool, then submit it here.',
   claim: 'Claim this scene', claimIssue: 'Claim issue', claimedNote: 'Already claimed — follow the issue for progress.',
   attrib: 'Plan © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5',
@@ -47,7 +47,7 @@ const L = en ? {
   sandboxControls: '左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · 点击竖排地标或建筑查看景点',
   sandboxAttrib: '三维全景沙盘：基于 Three.js 实时构建圆明三园水系格局、京西西山、动态水波、四季林木与昼夜宫灯光影（由 scenes.json 实时驱动）；34 处已复原景为琉璃微缩建筑与竖排地标，43 处待认领景为素白拼图基座；鸟瞰海报据同构三维底模精绘，非实测航拍。',
   pick: '从地图上选一景', pickBody: '实心圆为已复原，半透明为认领中，空心为待认领。选中后可看到参照文献、复原说明。',
-  progress: 'PROGRESS', basis: '依据', model: '模型', view: '查看大图', download: '下载原图', revise: '提出修订',
+  progress: 'PROGRESS', basis: '依据', model: '模型', view: '查看详情', download: '下载原图', revise: '提出修订',
   claimBody: '这项复原尚未完成。可依据上述文献，用任意 AI 图像工具完成，再提交到本站。',
   claim: '认领这个景点', claimIssue: '认领 Issue', claimedNote: '这一景已有认领，进度见 issue。',
   attrib: '平面图 © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5 · 编号与景点对应',
@@ -171,9 +171,9 @@ const L = en ? {
         <div class="kv"><b>${L.model}</b>　${esc(s.model)} · 2940×1912</div>
         <div class="kv" style="margin-top:14px">${esc(s.prompt)}</div>
         <div class="actions">
-          <a class="btn ghost" href="${asset(s.image)}" target="_blank" rel="noopener">${L.view}</a>
+          <a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/` : `/gallery/${s.id}/`)}">${L.view}</a>
           <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp" data-jpg="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.jpg">${L.download}</a>
-          ${s.model3d ? `<a class="btn ghost" href="${asset(EN ? '/en/3d/' : '/3d/')}">${L.view3d}</a>` : ''}
+          ${s.model3d ? `<a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/#3d` : `/gallery/${s.id}/#3d`)}">${L.view3d}</a>` : ''}
           <a class="link-arrow" href="${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((EN ? '[Revise] ' : '[修订] ') + name(s))}&scene=${encodeURIComponent(name(s))}" target="_blank" rel="noopener">${L.revise}</a>
         </div>` : claim ? `
         <div class="kv" style="margin-top:14px"><b>${L.claimed}</b>　@${esc(claim.user)}</div>
