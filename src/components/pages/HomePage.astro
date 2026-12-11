@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import SceneMap from '../SceneMap.astro';
 import scenes from '../../data/scenes.json';
 import claimsData from '../../data/claims.json';
-import { tGarden } from '../../data/i18n.js';
+import { tGarden, tCategory } from '../../data/i18n.js';
 
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
@@ -79,6 +79,10 @@ const T = en
         ],
       ],
       methodLink: 'Full method & limits',
+      heroCtaGallery: 'Explore Gallery →',
+      heroCtaMap: 'Map & 3D Sandbox',
+      featuredBadge: 'FEATURED PLATE',
+      swipeHint: 'Swipe to browse →',
       ctaTitle: 'The next piece might be yours',
       ctaStyle: 'max-width:22ch',
       ctaBtn: 'Contribute →',
@@ -134,6 +138,10 @@ const T = en
         ],
       ],
       methodLink: '阅读完整方法与边界声明',
+      heroCtaGallery: '浏览复原图册 →',
+      heroCtaMap: '三园地图与沙盘',
+      featuredBadge: '精选展品',
+      swipeHint: '左右滑动浏览 →',
       ctaTitle: '下一块拼图，可能是你补的',
       ctaStyle: 'max-width:18em',
       ctaBtn: '参与共建 →',
@@ -154,6 +162,10 @@ const T = en
         <h1>把 1860 年前的<span class="nw">圆明园</span>，<br />一块一块拼回来</h1>
       )}
       <p class="sub">{T.sub}</p>
+      <div class="hero-actions">
+        <a class="hero-cta-primary" href={lp('gallery/')}>{T.heroCtaGallery}</a>
+        <a class="hero-cta-secondary" href="#map">{T.heroCtaMap}</a>
+      </div>
       <div class="foot">
         <div class="stats">
           <span><b>{done.length}</b> {T.statDone}</span>
@@ -207,21 +219,21 @@ const T = en
     <div class="wrap">
       <p class="kicker" data-reveal>1860 · THE RUIN</p>
       <div class="grid12" data-reveal>
-        <div style="grid-column:1/9">
+        <div class="night-lead">
           {en ? (
             <div class="big">{T.ruinBig}</div>
           ) : (
             <div class="big">十天大火之后，<br />这些建筑只剩石头的轮廓。</div>
           )}
         </div>
-        <div style="grid-column:9/13;align-self:end">
-          <p class="small" style="line-height:2">{T.ruinNote}</p>
+        <div class="night-note">
+          <p class="small">{T.ruinNote}</p>
         </div>
       </div>
       <div class="cols">
-        <p style="grid-column:1/5">{T.ruinCols[0]}</p>
-        <p style="grid-column:5/9">{T.ruinCols[1]}</p>
-        <p style="grid-column:9/13">{T.ruinCols[2]}</p>
+        <p>{T.ruinCols[0]}</p>
+        <p>{T.ruinCols[1]}</p>
+        <p>{T.ruinCols[2]}</p>
       </div>
     </div>
   </section>
@@ -237,14 +249,31 @@ const T = en
       </div>
       <div class="feat" data-reveal>
         <figure class="main">
-          <a href={lp(`gallery/${featured.id}/`)}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} loading="lazy" decoding="async" /></a>
+          <div class="main-ph">
+            <span class="main-badge">{T.featuredBadge}</span>
+            <a href={lp(`gallery/${featured.id}/`)}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} loading="lazy" decoding="async" /></a>
+          </div>
           <figcaption><span>{sName(featured)} · {tGarden(featured.garden, lang)}</span><span>{en ? (featured.refEn || featured.ref) : featured.ref}</span></figcaption>
         </figure>
         <div class="side">
-          {side.map((s) => (
-            <a href={lp(`gallery/${s.id}/`)}><span>{sName(s)}</span><span>{tGarden(s.garden, lang)}</span></a>
-          ))}
-          <a href={lp('gallery/')} style="border-bottom:0;margin-top:8px"><span class="link-arrow">{T.allScenes}</span></a>
+          <p class="feat-swipe-hint">{T.swipeHint}</p>
+          <div class="feat-grid">
+            {side.map((s) => (
+              <a class="feat-card" href={lp(`gallery/${s.id}/`)}>
+                <div class="feat-card-ph">
+                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? s.en : `${s.name}缩略图`} loading="lazy" decoding="async" />
+                  {s.model3d && <span class="badge-3d">3D</span>}
+                </div>
+                <div class="feat-card-body">
+                  <b>{sName(s)}</b>
+                  <span>{tGarden(s.garden, lang)} · {tCategory(s.category, lang)}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div class="feat-all">
+            <a class="btn ghost" href={lp('gallery/')}>{T.allScenes} →</a>
+          </div>
         </div>
       </div>
     </div>

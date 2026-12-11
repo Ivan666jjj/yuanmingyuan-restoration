@@ -36,6 +36,8 @@ const T = en
       emptyMsg: 'No restored scenes match the current filters.',
       emptyReset: 'Reset all filters',
       modelPrefix: 'Model: ',
+      backTop: 'Top ↑',
+      backTopAria: 'Back to top',
       client: {
         countUnit: '',
       },
@@ -58,6 +60,8 @@ const T = en
       emptyMsg: '当前筛选条件下暂无已复原景点。',
       emptyReset: '重置全部筛选',
       modelPrefix: '生成模型：',
+      backTop: '回顶 ↑',
+      backTopAria: '返回顶部',
       client: {
         countUnit: ' 景',
       },
@@ -127,7 +131,11 @@ const T = en
                   {s.model3d && <span class="badge-3d">3D</span>}
                 </div>
                 <figcaption>
-                  <div><h3>{sName}</h3><div class="meta">{gardenLabel} · {catLabel}{tierInfo && <span class:list={['tier-pill', `tier-${s.tier.toLowerCase()}`]} title={tierInfo.desc}>{tierInfo.short}</span>}</div></div>
+                  <div class="g-head">
+                    <h3>{sName}</h3>
+                    {tierInfo && <span class:list={['tier-pill', `tier-${s.tier.toLowerCase()}`]} title={tierInfo.desc}>{tierInfo.short}</span>}
+                  </div>
+                  <div class="meta">{gardenLabel} · {catLabel}</div>
                   <div class="side">
                     <div class="ref">{en ? (s.refEn || s.ref) : s.ref}</div>
                     <div class="model">{T.modelPrefix}{en ? (s.modelEn || s.model) : s.model}</div>
@@ -144,6 +152,8 @@ const T = en
       </div>
     </div>
   </section>
+
+  <button type="button" class="back-top" id="gallery-back-top" hidden aria-label={T.backTopAria}>{T.backTop}</button>
 
   <script type="application/json" id="gallery-i18n" set:html={JSON.stringify(T.client)}></script>
   <script>
@@ -282,29 +292,43 @@ const T = en
     emptyResetBtn.addEventListener('click', resetAllFilters);
 
     initFromQuery();
+
+    const backTopBtn = document.getElementById('gallery-back-top');
+    const syncBackTop = () => {
+      if (backTopBtn) backTopBtn.hidden = window.scrollY <= 600;
+    };
+    syncBackTop();
+    addEventListener('scroll', syncBackTop, { passive: true });
+    backTopBtn?.addEventListener('click', () => {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
   </script>
 
   <style>
     .fsearch {
-      width: min(190px, 100%);
+      width: min(210px, 100%);
       min-width: 0;
-      padding: 4px 10px;
-      background: rgba(255, 255, 255, .48);
-      border: 1px solid var(--line);
+      padding: 6px 12px;
+      min-height: 34px;
+      background: var(--paper-card);
+      border: 1px solid var(--line-strong);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 12px;
-      border-radius: 999px;
+      font-size: 13px;
+      border-radius: var(--r-ctl);
     }
     .fsearch:focus {
       outline: 1px solid var(--ink);
       border-color: var(--ink);
-      background: rgba(255, 255, 255, .78);
+      background: #fff;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 860px) {
       .fsearch {
         flex: 1 1 100%;
         width: 100%;
+        font-size: 16px;
+        min-height: 42px;
       }
     }
   </style>
