@@ -57,6 +57,12 @@ const isNavActive = (href) => {
   const target = ((en ? 'en/' : '') + href).replace(/\/$/, '');
   return path === target || (Boolean(href) && path.startsWith(`${target}/`));
 };
+const fontSrc = (file) =>
+  import.meta.env.DEV
+    ? `url("${u(`fonts/${file}`)}") format("woff2")`
+    : `url("https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/${file}") format("woff2"),url("https://gcore.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/${file}") format("woff2"),url("${u(`fonts/${file}`)}") format("woff2")`;
+const NR_RANGE = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD';
+const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
 ---
 <!doctype html>
 <html lang={en ? 'en' : 'zh-CN'}>
@@ -87,8 +93,14 @@ const isNavActive = (href) => {
     <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin />
     <style is:inline set:html={`
-      @font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSerifSC-400.woff2") format("woff2"),url("https://gcore.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSerifSC-400.woff2") format("woff2"),url("${u('fonts/NotoSerifSC-400.woff2')}") format("woff2")}
-      @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSansSC-400.woff2") format("woff2"),url("https://gcore.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSansSC-400.woff2") format("woff2"),url("${u('fonts/NotoSansSC-400.woff2')}") format("woff2")}
+      @font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-400.v1.woff2')}}
+      @font-face{font-family:"Newsreader";font-style:normal;font-weight:500;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-500.v1.woff2')}}
+      @font-face{font-family:"Newsreader";font-style:normal;font-weight:600;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-600.v1.woff2')}}
+      @font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-400i.v1.woff2')}}
+      @font-face{font-family:"Zhuque Fangsong";font-style:normal;font-weight:400;font-display:swap;src:${fontSrc('ZhuqueFangsong-400.v1.woff2')}}
+      @font-face{font-family:"Zhuque Fangsong";font-style:normal;font-weight:400;font-display:swap;unicode-range:${ZQ_EXT_RANGE};src:${fontSrc('ZhuqueFangsong-ext.v1.woff2')}}
+      @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:400;font-display:swap;src:${fontSrc('NotoSansSC-400.v2.woff2')}}
+      @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:500 700;font-display:swap;src:${fontSrc('NotoSansSC-500.v2.woff2')}}
     `}></style>
     {!is404 && (
       <script is:inline define:vars={{ curLang: en ? 'en' : 'zh', zhPath, enPath }}>
