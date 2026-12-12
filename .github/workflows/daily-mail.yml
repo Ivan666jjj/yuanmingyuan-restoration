@@ -1,0 +1,51 @@
+name: Daily mail
+
+# 每天北京时间 10:05 发一封日报到邮箱。
+# GitHub 的 cron 按 UTC 计算，中国全年 UTC+8，所以 02:05 UTC = 10:05 北京时间。
+# 定时任务高峰期可能延迟数分钟到半小时，属正常。
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5 2 * * *'
+
+permissions:
+  contents: read
+  issues: read
+  actions: read
+
+concurrency:
+  group: daily-mail
+  cancel-in-progress: false
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Refresh claims snapshot
+        run: node scripts/fetch-claims.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Send daily report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 scripts/daily-mail.py
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          python3 scripts/daily-mail.py --fail "日报没发出去，看 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
