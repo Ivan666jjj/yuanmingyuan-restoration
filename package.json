@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "node scripts/validate-data.mjs",
+    "fonts": "node scripts/subset-fonts.mjs",
     "thumb": "node scripts/gen-thumbs.mjs",
     "build": "astro build",
     "preview": "astro preview",

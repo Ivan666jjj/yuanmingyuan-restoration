@@ -17,6 +17,10 @@ const T = en ? {
   copy: '© 2026 Yan Yuhuan',
   disclaimer: 'Images are AI-assisted scholarly reconstructions, not archaeological survey; not for restoration or academic citation.',
   switch: '中文',
+  menuOpen: 'Open navigation menu',
+  menuClose: 'Close navigation menu',
+  menuTitle: 'Exhibition Guide',
+  navAria: 'Primary navigation',
 } : {
   brand: '圆明园数字复原计划', sub: 'Yuanmingyuan Restoration',
   nav: [['', '首页'], ['gallery', '复原图册'], ['3d', '三维底稿'], ['method', '复原方法'], ['contribute', '参与共建']],
@@ -29,15 +33,22 @@ const T = en ? {
   copy: '© 2026 严毓焕 / Yan Yuhuan',
   disclaimer: '本站图像为 AI 考据级复原，非考古测绘，不可作为修复或论文依据。',
   switch: 'EN',
+  menuOpen: '打开导航菜单',
+  menuClose: '关闭导航菜单',
+  menuTitle: '展厅导览',
+  navAria: '主导航',
 };
 const path = Astro.url.pathname.replace(base, '').replace(/^\/|\/$/g, '');
 const is404 = path === '404';
 const zhRel = path.replace(/^en\/?/, '');
 const pageUrl = (rel) => new URL(u(rel ? `${rel}/` : ''), Astro.site).href;
+const zhPath = u(zhRel ? `${zhRel}/` : '');
+const enPath = u(zhRel ? `en/${zhRel}/` : 'en/');
 const zhUrl = pageUrl(zhRel);
 const enUrl = pageUrl(zhRel ? `en/${zhRel}` : 'en');
 const canonicalUrl = en ? enUrl : zhUrl;
-const switchHref = is404 ? u(en ? '' : 'en/') : en ? u(zhRel) : u('en/' + path);
+const switchHref = is404 ? u(en ? '' : 'en/') : en ? zhPath : enPath;
+const targetLangOnSwitch = en ? 'zh' : 'en';
 const ogImage = ogImageProp
   ? (/^https?:\/\//.test(ogImageProp) ? ogImageProp : new URL(u(ogImageProp), Astro.site).href)
   : new URL(u('og-cover.jpg'), Astro.site).href;
@@ -46,12 +57,18 @@ const isNavActive = (href) => {
   const target = ((en ? 'en/' : '') + href).replace(/\/$/, '');
   return path === target || (Boolean(href) && path.startsWith(`${target}/`));
 };
+const fontSrc = (file) =>
+  import.meta.env.DEV
+    ? `url("${u(`fonts/${file}`)}") format("woff2")`
+    : `url("https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/${file}") format("woff2"),url("https://gcore.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/${file}") format("woff2"),url("${u(`fonts/${file}`)}") format("woff2")`;
+const NR_RANGE = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD';
+const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
 ---
 <!doctype html>
 <html lang={en ? 'en' : 'zh-CN'}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title || T.defaultTitle}</title>
     <meta name="description" content={desc || T.defaultDesc} />
     <meta property="og:title" content={title || T.defaultTitle} />
@@ -76,9 +93,44 @@ const isNavActive = (href) => {
     <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin />
     <style is:inline set:html={`
-      @font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSerifSC-400.woff2") format("woff2"),url("https://gcore.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSerifSC-400.woff2") format("woff2"),url("${u('fonts/NotoSerifSC-400.woff2')}") format("woff2")}
-      @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSansSC-400.woff2") format("woff2"),url("https://gcore.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/fonts/NotoSansSC-400.woff2") format("woff2"),url("${u('fonts/NotoSansSC-400.woff2')}") format("woff2")}
+      @font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-400.v1.woff2')}}
+      @font-face{font-family:"Newsreader";font-style:normal;font-weight:500;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-500.v1.woff2')}}
+      @font-face{font-family:"Newsreader";font-style:normal;font-weight:600;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-600.v1.woff2')}}
+      @font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-400i.v1.woff2')}}
+      @font-face{font-family:"Zhuque Fangsong";font-style:normal;font-weight:400;font-display:swap;src:${fontSrc('ZhuqueFangsong-400.v1.woff2')}}
+      @font-face{font-family:"Zhuque Fangsong";font-style:normal;font-weight:400;font-display:swap;unicode-range:${ZQ_EXT_RANGE};src:${fontSrc('ZhuqueFangsong-ext.v1.woff2')}}
+      @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:400;font-display:swap;src:${fontSrc('NotoSansSC-400.v2.woff2')}}
+      @font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:500 700;font-display:swap;src:${fontSrc('NotoSansSC-500.v2.woff2')}}
     `}></style>
+    {!is404 && (
+      <script is:inline define:vars={{ curLang: en ? 'en' : 'zh', zhPath, enPath }}>
+        (() => {
+          try {
+            if (navigator.webdriver) return;
+            if (/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|twitterbot|prerender|lighthouse|headless/i.test(navigator.userAgent || '')) return;
+            let saved = null;
+            try { saved = localStorage.getItem('ymy_lang'); } catch {}
+            if (!saved) {
+              try { saved = sessionStorage.getItem('ymy_lang'); } catch {}
+            }
+            let desired = null;
+            if (saved === 'zh' || saved === 'en') {
+              desired = saved;
+            } else {
+              const primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+              if (!primary) return;
+              desired = /^zh\b/i.test(primary) ? 'zh' : 'en';
+            }
+            if (desired === curLang) return;
+            const dest = desired === 'en' ? enPath : zhPath;
+            const normCur = location.pathname.replace(/\/?$/, '/');
+            if (normCur !== dest) {
+              location.replace(dest + location.search + location.hash);
+            }
+          } catch {}
+        })();
+      </script>
+    )}
   </head>
   <body>
     <header class="site">
@@ -87,12 +139,58 @@ const isNavActive = (href) => {
           <span class="seal">圆</span>
           <span><b>{T.brand}</b><span>{T.sub}</span></span>
         </a>
-        <nav class="main">
+        <nav class="main" aria-label={T.navAria}>
           {T.nav.map(([href, label]) => <a href={u((en ? 'en/' : '') + href)} aria-current={isNavActive(href) ? 'page' : undefined}>{label}</a>)}
-          <a class="gh" href={switchHref}>{T.switch}</a>
+          <a class="gh" href={switchHref} data-lang-switch={targetLangOnSwitch}>{T.switch}</a>
         </nav>
+        <div class="header-mob-actions">
+          <a class="gh" href={switchHref} data-lang-switch={targetLangOnSwitch}>{T.switch}</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label={T.menuOpen}
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </header>
+
+    <div
+      class="mob-drawer"
+      id="mobile-drawer"
+      hidden
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label={T.menuTitle}
+    >
+      <div class="mob-drawer-panel">
+        <div class="mob-drawer-top">
+          <span class="mob-drawer-title">{T.menuTitle}</span>
+          <button type="button" class="mob-drawer-close" id="nav-close" aria-label={T.menuClose}>×</button>
+        </div>
+        <nav class="mob-drawer-nav" aria-label={T.navAria}>
+          {T.nav.map(([href, label], idx) => (
+            <a href={u((en ? 'en/' : '') + href)} aria-current={isNavActive(href) ? 'page' : undefined}>
+              <span class="mob-nav-idx">{String(idx + 1).padStart(2, '0')}</span>
+              <span class="mob-nav-lbl">{label}</span>
+            </a>
+          ))}
+        </nav>
+        <div class="mob-drawer-foot">
+          <div class="mob-drawer-links">
+            <a href={repo} target="_blank" rel="noopener">{T.repo}</a>
+            <a href={`${repo}/issues`} target="_blank" rel="noopener">{T.issues}</a>
+          </div>
+          <a class="gh" href={switchHref} data-lang-switch={targetLangOnSwitch}>{T.switch}</a>
+        </div>
+      </div>
+    </div>
 
     <main><slot /></main>
 
@@ -125,6 +223,41 @@ const isNavActive = (href) => {
       const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
       onScroll();
       addEventListener('scroll', onScroll, { passive: true });
+
+      const navToggle = document.getElementById('nav-toggle');
+      const navClose = document.getElementById('nav-close');
+      const mobDrawer = document.getElementById('mobile-drawer');
+      const setDrawerOpen = (open, restoreFocus = false) => {
+        if (!mobDrawer || !navToggle) return;
+        mobDrawer.hidden = !open;
+        mobDrawer.setAttribute('aria-hidden', String(!open));
+        navToggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('nav-open', open);
+        if (open) {
+          navClose?.focus();
+        } else if (restoreFocus) {
+          navToggle.focus();
+        }
+      };
+      navToggle?.addEventListener('click', () => {
+        const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+        setDrawerOpen(!isOpen, isOpen);
+      });
+      navClose?.addEventListener('click', () => setDrawerOpen(false, true));
+      mobDrawer?.addEventListener('click', (e) => {
+        if (e.target === mobDrawer) setDrawerOpen(false, true);
+        else if (e.target.closest('a')) setDrawerOpen(false, false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobDrawer && !mobDrawer.hidden) {
+          setDrawerOpen(false, true);
+        }
+      });
+      addEventListener('resize', () => {
+        if (window.innerWidth > 860 && mobDrawer && !mobDrawer.hidden) {
+          setDrawerOpen(false, false);
+        }
+      });
 
       // 站点图均为 WebP；下载时在本地转成 JPG，避免仓库存双份
       const downloadJpg = async (url, name) => {
@@ -166,6 +299,15 @@ const isNavActive = (href) => {
         }
       };
       document.addEventListener('click', (e) => {
+        const langLink = e.target.closest('a[data-lang-switch]');
+        if (langLink) {
+          const nextLang = langLink.dataset.langSwitch;
+          if (nextLang === 'zh' || nextLang === 'en') {
+            try { localStorage.setItem('ymy_lang', nextLang); } catch {}
+            try { sessionStorage.setItem('ymy_lang', nextLang); } catch {}
+          }
+          return;
+        }
         const a = e.target.closest('a[data-jpg]');
         if (!a) return;
         e.preventDefault();

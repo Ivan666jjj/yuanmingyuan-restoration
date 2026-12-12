@@ -39,6 +39,7 @@ const L = en ? {
   claim: 'Claim this scene', claimIssue: 'Claim issue', claimedNote: 'Already claimed — follow the issue for progress.',
   attrib: 'Plan © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5',
   toClaim: 'To claim',
+  promptLabel: 'View full generation prompt',
 } : {
   restored: '已复原', open: '待认领', claimed: '认领中', hint: '点击查看依据',
   overview: '三园示意', plan: '西洋楼精确图', sandbox: '三维沙盘',
@@ -56,6 +57,7 @@ const L = en ? {
   claim: '认领这个景点', claimIssue: '认领 Issue', claimedNote: '这一景已有认领，进度见 issue。',
   attrib: '平面图 © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5 · 编号与景点对应',
   toClaim: '待认领',
+  promptLabel: '查看完整生成提示词',
 };
 ---
 <div class="mapwrap" data-base={base} data-lang={lang}>
@@ -116,6 +118,7 @@ const L = en ? {
           <text class="xylabel" x="700" y="130">{en ? 'XIYANG LOU' : '西洋楼'}</text>
           {scenes.scenes.map((s) => (
             <g class:list={['mk', s.status, claimedIds.has(s.id) ? 'claimed' : null]} data-id={s.id} tabindex="0" role="button" aria-label={en ? s.en : s.name}>
+              <circle class="hit" cx={s.x} cy={s.y} r="16" fill="transparent" />
               <circle class="dot" cx={s.x} cy={s.y} r={s.status === 'done' ? 6 : 4.5} />
               <text class="lbl" x={s.x + 10} y={s.y + 4}>{en ? s.en : s.name}</text>
             </g>
@@ -176,7 +179,7 @@ const L = en ? {
       <div class="kv"><b>${L.basis}</b>　${esc(EN ? (s.refEn || s.ref) : s.ref)}</div>
       ${s.status === 'done' ? `
         <div class="kv"><b>${L.model}</b>　${esc(EN ? (s.modelEn || s.model) : s.model)} · 2940×1912</div>
-        <div class="kv" style="margin-top:14px">${esc(s.prompt)}</div>
+        ${s.prompt ? `<details class="panel-prompt"><summary>${L.promptLabel}</summary><p>${esc(s.prompt)}</p></details>` : ''}
         <div class="actions">
           <a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/` : `/gallery/${s.id}/`)}">${L.view}</a>
           <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp" data-jpg="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.jpg">${L.download}</a>
