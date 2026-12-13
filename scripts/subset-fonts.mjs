@@ -4,8 +4,8 @@
  *   - Newsreader (400, 500, 600, 400 italic) for Latin, digits & punctuation
  *   - Zhuque Fangsong (400) for CJK display/UI serif
  *   - Zhuque Fangsong ext (LXGW Neo ZhiSong 400 subset) for rare CJK/symbols absent in Zhuque Fangsong
- *   - Noto Sans SC (400, 500) for body & UI sans-serif
  *
+ * Body/UI sans-serif uses system fonts directly (aligned with PR #158).
  * Scans all source files under src/ so zero used characters are ever missing.
  */
 import fs from 'node:fs';
@@ -28,9 +28,6 @@ const DOWNLOAD_SOURCES = {
   'ZhuqueFangsong-Regular.ttf': 'https://cdn.jsdelivr.net/npm/@fontpkg/zhuque-fangsong-technical-preview@0.212.0/ZhuqueFangsong-Regular.ttf',
   'LXGWNeoZhiSong.woff2': 'https://cdn.jsdelivr.net/npm/lxgw-neo-zhisong-webfont@1.0.0/fonts/LXGWNeoZhiSong.woff2',
 };
-
-const NOTO_SANS_REGULAR_TTC = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc';
-const NOTO_SANS_MEDIUM_TTC = '/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc';
 
 function walkSrc(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -143,10 +140,6 @@ async function main() {
   const zhuqueSrc = await resolveSourceFont('ZhuqueFangsong-Regular.ttf');
   const zhisongSrc = await resolveSourceFont('LXGWNeoZhiSong.woff2');
 
-  if (!fs.existsSync(NOTO_SANS_REGULAR_TTC) || !fs.existsSync(NOTO_SANS_MEDIUM_TTC)) {
-    throw new Error(`Missing system NotoSansCJK TTC fonts under /usr/share/fonts/opentype/noto/`);
-  }
-
   // Copy Newsreader latin woff2 files (small, preserves full kern/liga/lnum & accents)
   fs.copyFileSync(nr400Src, path.join(OUT_DIR, 'Newsreader-400.v1.woff2'));
   fs.copyFileSync(nr500Src, path.join(OUT_DIR, 'Newsreader-500.v1.woff2'));
@@ -162,31 +155,21 @@ async function main() {
 
   const zhuqueOut = path.join(OUT_DIR, 'ZhuqueFangsong-400.v1.woff2');
   const extOut = path.join(OUT_DIR, 'ZhuqueFangsong-ext.v1.woff2');
-  const sans400Out = path.join(OUT_DIR, 'NotoSansSC-400.v2.woff2');
-  const sans500Out = path.join(OUT_DIR, 'NotoSansSC-500.v2.woff2');
 
   runSubset(runner, zhuqueSrc, zhuqueOut, zhuqueSubsetCps);
   runSubset(runner, zhisongSrc, extOut, extSubsetCps);
-  runSubset(runner, NOTO_SANS_REGULAR_TTC, sans400Out, allCps, ['--font-number=2']);
-  runSubset(runner, NOTO_SANS_MEDIUM_TTC, sans500Out, allCps, ['--font-number=2']);
 
-  // Verify zero missing glyphs across both stacks
+  // Verify zero missing glyphs across serif stack
   const nrOutCps = getCharSet(path.join(OUT_DIR, 'Newsreader-400.v1.woff2'));
   const zqOutCps = getCharSet(zhuqueOut);
   const extOutCps = getCharSet(extOut);
-  const sans400Cps = getCharSet(sans400Out);
-  const sans500Cps = getCharSet(sans500Out);
 
   const serifCombined = new Set([...nrOutCps, ...zqOutCps, ...extOutCps]);
   const missSerif = allCps.filter((cp) => !serifCombined.has(cp));
-  const missSans400 = allCps.filter((cp) => !sans400Cps.has(cp));
-  const missSans500 = allCps.filter((cp) => !sans500Cps.has(cp));
 
-  if (missSerif.length || missSans400.length || missSans500.length) {
+  if (missSerif.length) {
     throw new Error(
-      `Missing glyphs detected! serif=${missSerif.map((c) => String.fromCodePoint(c)).join('')}, ` +
-      `sans400=${missSans400.map((c) => String.fromCodePoint(c)).join('')}, ` +
-      `sans500=${missSans500.map((c) => String.fromCodePoint(c)).join('')}`
+      `Missing glyphs detected! serif=${missSerif.map((c) => String.fromCodePoint(c)).join('')}`
     );
   }
 
@@ -198,8 +181,6 @@ async function main() {
     'Newsreader-400i.v1.woff2',
     'ZhuqueFangsong-400.v1.woff2',
     'ZhuqueFangsong-ext.v1.woff2',
-    'NotoSansSC-400.v2.woff2',
-    'NotoSansSC-500.v2.woff2',
   ]) {
     const kb = (fs.statSync(path.join(OUT_DIR, f)).size / 1024).toFixed(1);
     console.log(`  ${f}: ${kb} KB`);

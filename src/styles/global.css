@@ -9,7 +9,7 @@
   --r-frame:2px; --r-ctl:4px; --r-pill:999px;
   --header-h:68px; --header-h-mob:56px;
   --serif:"Newsreader","Zhuque Fangsong","FangSong","STFangsong","Songti SC","STSong",serif;
-  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --max:1320px; --gut:32px;
 }
