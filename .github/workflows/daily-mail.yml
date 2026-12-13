@@ -1,17 +1,19 @@
 name: Daily mail
 
-# 每天北京时间 10:05 发一封日报到邮箱。
+# 每天北京时间 10:05 起发一封日报到邮箱。
 # GitHub 的 cron 按 UTC 计算，中国全年 UTC+8，所以 02:05 UTC = 10:05 北京时间。
-# 定时任务高峰期可能延迟数分钟到半小时，属正常。
+# 定时任务不保证准点，会延迟几分钟到半小时，所以一早上试四次
+# （10:05 / 10:20 / 10:35 / 10:50）。脚本开头会读 issue 里的发送日期，
+# 当天已发过就直接退出，不会重复发信。
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5 2 * * *'
+    - cron: '5,20,35,50 2 * * *'
 
 permissions:
   contents: read
-  issues: read
+  issues: write
   actions: read
 
 concurrency:
@@ -39,6 +41,7 @@ jobs:
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          STATE_ISSUE: '156'
         run: python3 scripts/daily-mail.py
 
       - name: Alert on failure

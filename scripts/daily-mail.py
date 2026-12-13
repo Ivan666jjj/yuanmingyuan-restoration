@@ -57,6 +57,43 @@ def gh(path, token):
         return json.loads(resp.read().decode("utf-8"))
 
 
+def gh_write(path, token, payload):
+    req = urllib.request.Request(
+        f"{API}{path}", data=json.dumps(payload).encode("utf-8"), method="PATCH",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "yuanmingyuan-daily-mail",
+            "Content-Type": "application/json",
+        })
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def state_done(repo, token, issue_no):
+    """今天是否已经成功发送过。读不出来就当没发，宁可重发也不漏。"""
+    if not issue_no or not token:
+        return False
+    try:
+        j = gh(f"/repos/{repo}/issues/{issue_no}", token)
+        first = ((j.get("body") or "").strip().split("\n") or [""])[0].strip()
+        return first == datetime.now(CST).strftime("%Y-%m-%d")
+    except Exception as exc:
+        print(f"warn: state read failed: {exc}", file=sys.stderr)
+        return False
+
+
+def state_mark(repo, token, issue_no, now):
+    if not issue_no or not token:
+        return
+    try:
+        gh_write(f"/repos/{repo}/issues/{issue_no}", token,
+                 {"body": f"{now:%Y-%m-%d}\n\n最后发送：{now:%Y-%m-%d %H:%M} 北京时间"})
+    except Exception as exc:
+        print(f"warn: state write failed: {exc}", file=sys.stderr)
+
+
 def is_claim(issue):
     labels = [str(l.get("name", "")).lower() for l in issue.get("labels", [])]
     title = (issue.get("title") or "").strip().lower()
@@ -328,6 +365,11 @@ def main():
         print("sent to", send(subject, html))
         return
 
+    state_issue = int(os.environ.get("STATE_ISSUE", "0") or 0)
+    if not dry and state_done(repo, token, state_issue):
+        print(f"already sent today, skip (issue #{state_issue})")
+        return
+
     scenes, claims, snap = load_data()
     issues, runs = [], []
     try:
@@ -360,6 +402,7 @@ def main():
         print(f"urgent={len(rep['urgent'])} pending={len(rep['pending'])} claimed={len(rep['claimed'])} failed_runs={len(rep['failed'])}")
         return
     print("sent to", send(subject, html))
+    state_mark(repo, token, state_issue, now)
 
 
 rep_claims = {}
