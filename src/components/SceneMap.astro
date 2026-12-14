@@ -135,7 +135,7 @@ const L = en ? {
   </aside>
 </div>
 
-<script type="application/json" id="scene-data" set:html={JSON.stringify(scenes.scenes)}></script>
+<script type="application/json" id="scene-data" set:html={JSON.stringify(scenes.scenes.map(({ model3d, ...rest }) => ({ ...rest, has3d: Boolean(model3d) })))}></script>
 <script type="application/json" id="claim-data" set:html={JSON.stringify(claims)}></script>
 <script type="application/json" id="map-i18n" set:html={JSON.stringify({
   ...L,
@@ -183,7 +183,7 @@ const L = en ? {
         <div class="actions">
           <a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/` : `/gallery/${s.id}/`)}">${L.view}</a>
           <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp" data-jpg="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.jpg">${L.download}</a>
-          ${s.model3d ? `<a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/#3d` : `/gallery/${s.id}/#3d`)}">${L.view3d}</a>` : ''}
+          ${s.has3d ? `<a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/#3d` : `/gallery/${s.id}/#3d`)}">${L.view3d}</a>` : ''}
           <a class="link-arrow" href="${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((EN ? '[Revise] ' : '[修订] ') + name(s))}&scene=${encodeURIComponent(name(s))}" target="_blank" rel="noopener">${L.revise}</a>
         </div>` : claim ? `
         <div class="kv" style="margin-top:14px"><b>${L.claimed}</b>　@${esc(claim.user)}</div>
