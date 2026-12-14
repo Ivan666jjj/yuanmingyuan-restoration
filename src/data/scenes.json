@@ -51,9 +51,31 @@
       "category": "寝宫",
       "x": 350,
       "y": 520,
-      "ref": "《圆明园四十景图咏》绢本彩绘",
-      "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "ref": "《圆明园四十景图咏》绢本彩绘·勤政亲贤",
+      "status": "done",
+      "refEn": "Forty Views of the Yuanmingyuan · Qinzheng Qinxian plate (1744)",
+      "tier": "A",
+      "image": "/images/restorations/qinzhengqinxian.webp",
+      "thumb": "/images/thumbs/qinzhengqinxian.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 圆明园勤政亲贤全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆盛期初秋晴午的圆明园外朝听政核心院落（正大光明殿之东）——中景坐北朝南五间单檐青灰筒瓦卷棚歇山顶「勤政亲贤殿」（平滑圆弧卷棚脊、无黄瓦、无尖脊），朱红柱廊与青绿和玺彩画额枋，明间悬石青地鎏金自右向左横书「勤政亲贤」匾，立于二层汉白玉须弥座、三出陛云龙丹陛御路之上；南向三间卷棚灰瓦「勤政门」、东西对称三间配殿与五间北殿围合深青砖墁地古松庭院；东翼经灰瓦游廊通向三间临水「飞云轩」，东侧碧绿水池水面明显低于青石驳岸，单孔汉白玉石拱桥横跨水面，岸边太湖叠石、古松垂柳与初秋微金银杏相映，远景衔接皇家园林疏林与淡黛京西西山，北京初秋晴午暖金斜阳写实古建摄影质感。",
+      "model3d": {
+        "glb": "/models/qinzhengqinxian.glb",
+        "hero": "/images/3d/qinzhengqinxian-hero.webp",
+        "views": [
+          "/images/3d/qinzhengqinxian-front.webp",
+          "/images/3d/qinzhengqinxian-side.webp",
+          "/images/3d/qinzhengqinxian-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "文献与画档确证：圆明园四十景第二景，位于正大光明殿以东，为雍正、乾隆两朝帝王园居听政理政的核心前殿（《钦定日下旧闻考》卷八十及样式雷图档/同治重修烫样转述）。据 1744 年《圆明园四十景图咏·勤政亲贤》绢本彩绘：中轴依次为南向三间「勤政门」、东西对称三间配殿、五间单檐青灰筒瓦卷棚歇山顶「勤政亲贤殿」（悬雍正御书自右向左横书「勤政亲贤」匾额）及北殿；东翼经游廊接临水「飞云轩」，东临规整水池与石桥。建筑与周边环境推断（非逐寸实测，均写入 0.91 MB 无压缩 GLB 与脚本）：因 1860 年焚毁后地上木构无存，主殿面阔（20.5 m）与进深（11.4 m）、二层须弥座与丹陛踏跺比例、东翼游廊与飞云轩尺幅、东池净水面（24 m × 52 m）与单孔白石拱桥券弧，以及 88 m × 78 m 有界基底与初秋古松/垂柳/银杏配植均据四十景彩绘与清代官式权衡推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/qinzhengqinxian.py 可完全复现。",
+        "basisEn": "Documented & depicted: Second of the Forty Views immediately east of Zhengda Guangming, the primary imperial governance court (Qinding Rixia Jiuwen Kao, juan 80; Yangshi Lei references). Per the 1744 Forty Views album: south 3-bay Qinzheng Gate, symmetrical 3-bay side halls, 5-bay plain grey-tile rolled-ridge Qinzheng Qinxian Hall bearing Yongzheng's \"Qinzheng Qinxian\" plaque (inscribed right-to-left), rear hall, and eastern gallery linking to waterside Feiyun Xuan and garden pond. Inferred in this 0.91 MB uncompressed GLB: 20.5 m x 11.4 m hall footprint, 2-tier Sumeru terrace, 24 m x 52 m eastern pond with single-arch marble bridge, and 88 m x 78 m early-autumn courtyard; reproducible via scripts/3d/qinzhengqinxian.py.",
+        "license": "CC BY-SA 4.0",
+        "camera": "313deg 73deg 86m",
+        "target": "2.0m 4.2m 2.0m"
+      }
     },
     {
       "id": "jiuzhou",
@@ -97,9 +119,31 @@
       "category": "湖景",
       "x": 360,
       "y": 430,
-      "ref": "《圆明园四十景图咏》绢本彩绘",
-      "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "ref": "《圆明园四十景图咏》绢本彩绘·镂月开云",
+      "status": "done",
+      "refEn": "Forty Views of the Yuanmingyuan · Louyue Kaiyun plate (1744)",
+      "tier": "A",
+      "image": "/images/restorations/louyuekaiyun.webp",
+      "thumb": "/images/thumbs/louyuekaiyun.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 圆明园镂月开云（牡丹台）全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆盛期暮春牡丹盛放晴日的后湖东南岸「镂月开云」——中景坐北朝南三间单檐青灰筒瓦卷棚歇山顶「镂月开云殿」，通体采用不施丹雘的温润金丝楠木柱廊与菱花隔扇门窗，明间檐下悬石青地鎏金自右向左横书「镂月开云」匾，两侧配一间灰瓦耳房、后承三间「纪恩堂」，西侧经金丝楠木曲廊连至临水方形小轩；殿前筑两层错落汉白玉石砌「牡丹台」花台，密植盛开红、粉、白、鹅黄各色暮春牡丹；前景与左侧为明显低于青石驳岸的后湖碧绿清波，左下方跨水架设优雅单孔汉白玉石拱桥，岸畔修竹翠柳、古松太湖石掩映，远景承接晚春浓绿园林树海与淡青京西西山，北京暮春晴午暖金斜阳写实古建摄影质感。",
+      "model3d": {
+        "glb": "/models/louyuekaiyun.glb",
+        "hero": "/images/3d/louyuekaiyun-hero.webp",
+        "views": [
+          "/images/3d/louyuekaiyun-front.webp",
+          "/images/3d/louyuekaiyun-side.webp",
+          "/images/3d/louyuekaiyun-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "文献与画档确证：圆明园四十景第四景，位于后湖东南岸，康熙朝初称「牡丹台」，康雍乾三帝曾同赏牡丹于此，乾隆九年（1744）定名「镂月开云」（《钦定日下旧闻考》及《圆明园四十景图咏》）。主殿「镂月开云殿」坐北朝南三间（悬康熙或御书自右向左横书「镂月开云」匾），文献明确记载全殿以珍贵「金丝楠木」不施油漆彩绘成造，覆素雅青灰筒瓦卷棚歇山顶，前筑层叠石砌牡丹花台，后连「纪恩堂」，西设曲廊小轩与后湖石桥。建筑与周边环境推断（非逐寸实测，均写入 0.96 MB 无压缩 GLB 与脚本）：因 1860 年焚毁后地上木构无存，三间主殿（13.8 m × 9.0 m）、耳房与纪恩堂尺度、两层汉白玉牡丹台高差与盛春各色牡丹集群、西向曲廊与临水小轩形制、左下角单孔白石拱桥跨度，以及 76 m × 72 m 后湖水岸基底与修竹/垂柳/古松配植均据四十景彩绘与清代楠木殿宇营造权衡推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/louyuekaiyun.py 可完全复现。",
+        "basisEn": "Documented & depicted: Fourth of the Forty Views on the southeast shore of Hou Hu (originally Peony Terrace under Kangxi, named Louyue Kaiyun in 1744), celebrated for three-emperor peony gatherings (Rixia Jiuwen Kao; 1744 album). The 3-bay south-facing main hall was famously built of unpainted golden Phoebe zhennan nanmu timber under a plain grey-tile rolled-ridge roof bearing the \"Louyue Kaiyun\" plaque (inscribed right-to-left), fronted by tiered stone peony beds and backed by Ji'en Hall. Inferred in this 0.96 MB uncompressed GLB: 13.8 m x 9.0 m main hall, flanking ear rooms, 2-tier white-marble peony planters, western winding gallery and lakeside kiosk, single-arch marble bridge, and 76 m x 72 m Hou Hu spring waterfront; reproducible via scripts/3d/louyuekaiyun.py.",
+        "license": "CC BY-SA 4.0",
+        "camera": "315deg 75deg 72m",
+        "target": "1.0m 3.6m -1.5m"
+      }
     },
     {
       "id": "tianrantuhua",
@@ -1152,9 +1196,31 @@
       "category": "碑林",
       "x": 790,
       "y": 260,
-      "ref": "样式雷图档 / 遗址",
-      "status": "open",
-      "refEn": "Yangshi Lei drawings / site ruins"
+      "ref": "2001–2004 考古发掘 + 样式雷《淳化轩》图档",
+      "status": "done",
+      "refEn": "2001–2004 archaeological excavation & Yangshi Lei Chunhua Xuan plans",
+      "tier": "A",
+      "image": "/images/restorations/chunhuaxuan.webp",
+      "thumb": "/images/thumbs/chunhuaxuan.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 长春园淳化轩全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆盛期深秋晴午的长春园核心藏帖殿宇「淳化轩」（紧邻含经堂之北）——坐北朝南面阔七间单檐青灰筒瓦绿琉璃剪边歇山顶「淳化轩」主殿，朱红柱廊、青绿彩画额枋、明间悬石青地鎏金自右向左横书「淳化轩」匾，立于二层汉白玉须弥座、宽月台与三出陛云龙丹陛御路之上；东西南三面由连续青灰瓦回字形游廊围合阔大青砖庭院，东廊内壁可见镶嵌成排的青黑色《淳化阁帖》石刻碑板，西南与东南转角建翠绿剪边方角亭，南向正中为三间南门殿；院内植石池苍松并立两座太湖峰石，殿后背依太湖叠石假山，宫墙外深秋金黄银杏、丹红枫树与长春园湖岛远岫相接，北京深秋晴午暖金斜阳写实古建摄影质感。",
+      "model3d": {
+        "glb": "/models/chunhuaxuan.glb",
+        "hero": "/images/3d/chunhuaxuan-hero.webp",
+        "views": [
+          "/images/3d/chunhuaxuan-front.webp",
+          "/images/3d/chunhuaxuan-side.webp",
+          "/images/3d/chunhuaxuan-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "考古实测与图档确证：位于长春园含经堂正北中轴，系乾隆时期为珍藏并嵌壁陈列内府摹刻《淳化阁帖》一百四十四块石刻而建的七间大型御书殿宇（悬乾隆御书自右向左横书「淳化轩」匾）。2001–2004 年北京市文物研究所含经堂—淳化轩遗址系统考古发掘确证了主殿七间柱网台基、东西南回字形碑廊基址、南向门殿与北侧叠石格局，并与国家图书馆藏样式雷《淳化轩》平面图档及现存《淳化阁帖》刻石残片互相印证。建筑与周边环境推断（非逐寸实测，均写入 0.74 MB 无压缩 GLB 与脚本）：因 1860 年焚毁后地上木构无存，七间主殿具体面阔（约 27.65 m）与进深（12.8 m）、青灰筒瓦绿琉璃剪边歇山顶配色（按长春园御书藏帖殿宇规制）、回字形碑廊嵌壁法帖石碑分格（36 组示意）、西南/东南角亭与 90 m × 84 m 深秋叠石庭院均据考古基址与清代官式大木作权衡推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/chunhuaxuan.py 可完全复现。",
+        "basisEn": "Excavated & archival: Immediately north of Hanjing Tang in Changchun Yuan, a 7-bay imperial hall built under Qianlong to house 144 engraved limestone slabs of the Chunhua Ge Tie calligraphy compendium under the \"Chunhua Xuan\" plaque (inscribed right-to-left). 2001–2004 Beijing excavations uncovered the 7-bay hall plinth, encircling stele-corridor footings, south gate, and rear rockery, corroborated by National Library Yangshi Lei plans and surviving carved stele fragments. Inferred in this 0.74 MB uncompressed GLB: 27.65 m x 12.8 m hall span, grey-tile roof with emerald-green glazed trim, 36 framed stele bays along the corridors, twin corner pavilions, and 90 m x 84 m late-autumn garden; reproducible via scripts/3d/chunhuaxuan.py.",
+        "license": "CC BY-SA 4.0",
+        "camera": "315deg 73deg 88m",
+        "target": "0.0m 4.2m 0.0m"
+      }
     },
     {
       "id": "shizilin",
