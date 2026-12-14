@@ -100,7 +100,7 @@ const T = en
       basisFallback: 'Reconstructed from the historical references and prompt constraints listed on this page; ornament and secondary proportions are inferred where drawings are lacking.',
       viewsHeading: '3D Orthographic & Reference Views',
       promptHeading: 'Prompt & Script Source',
-      promptSummary: 'View full generation prompt',
+      promptSummary: 'View original Chinese prompt',
       techNotesSummary: 'Full 3D technical notes',
       scriptLink: '3D script source',
       metaGarden: 'Garden',
@@ -112,7 +112,7 @@ const T = en
       metaHotspots: '3D annotations',
       metaHotspotsUnit: ' items',
       openHotspots: 'Inspect in 3D →',
-      metaLicense: 'Licence',
+      metaLicense: 'License',
       mapLink: 'Locate on the three-garden map',
       all3dLink: 'Browse all 3D models',
       prevLabel: 'Previous scene',
@@ -131,7 +131,7 @@ const T = en
         copied: 'Link copied ✓',
         copyCite: 'Copy citation',
         citeCopied: 'Citation copied ✓',
-        citeText: `${scene.en} (${scene.name}) — Yuanmingyuan Digital Restoration, ${m3d?.license || 'CC BY-SA 4.0'}. Source: ${scene.refEn || scene.ref}. AI-assisted scholarly reconstruction, not archaeological survey.`,
+        citeText: `${scene.en} (${scene.name}) — Yuanmingyuan Digital Restoration, ${m3d?.license || 'CC BY-SA 4.0'}. Source: ${scene.refEn || scene.ref}. AI-assisted scholarly reconstruction, not an archaeological survey.`,
         copyFailed: 'Copy failed',
       },
     }
@@ -192,7 +192,7 @@ const T = en
       openHotspots: '进入三维查看 →',
       metaLicense: '图像许可',
       mapLink: '在三园地图中查看位置',
-      all3dLink: '查看全部三维底稿',
+      all3dLink: '查看全部三维模型',
       prevLabel: '上一景',
       nextLabel: '下一景',
       allScenes: '全部复原景观',
@@ -318,7 +318,7 @@ const T = en
                 ar-modes="webxr scene-viewer quick-look"
                 shadow-intensity="1"
                 exposure="1"
-                alt={`${sName} · ${en ? '3D massing' : '三维底稿'}`}
+                alt={`${sName} · ${en ? '3D model' : '三维模型'}`}
                 data-glb={cdn(m3d.glb)}
                 data-glb-local={u(m3d.glb)}
                 data-sky={u('images/3d/sky.jpg')}
@@ -429,7 +429,10 @@ const T = en
                           <span>{srcTitle}</span>
                         )}
                       </div>
-                      {src.institution && <div class="sd-src-inst">{src.institution}</div>}
+                      {(() => {
+                        const srcInst = en ? (src.institutionEn || src.institution) : src.institution;
+                        return srcInst ? <div class="sd-src-inst">{srcInst}</div> : null;
+                      })()}
                       {srcNote && <p class="sd-src-note">{srcNote}</p>}
                     </div>
                   </article>
@@ -496,7 +499,7 @@ const T = en
             <div>
               <dt>{T.metaHotspots}</dt>
               <dd>
-                {hsList.length}{T.metaHotspotsUnit}
+                {hsList.length}{en ? (hsList.length === 1 ? ' item' : ' items') : T.metaHotspotsUnit}
                 <button type="button" class="sd-inline-btn" id="sd-open-hs">{T.openHotspots}</button>
               </dd>
             </div>

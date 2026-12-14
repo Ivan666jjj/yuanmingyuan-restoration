@@ -715,7 +715,7 @@ export function createYuanmingyuanSandbox({
   const claimLink = el('a', 'sb-claim-cta');
   claimLink.target = '_blank';
   claimLink.rel = 'noopener';
-  const claimDetailBtn = el('button', 'sb-claim-more', en ? 'View panel →' : '右侧看详单 →');
+  const claimDetailBtn = el('button', 'sb-claim-more', en ? 'View details →' : '查看详情 →');
   claimDetailBtn.type = 'button';
   claimActions.append(claimLink, claimDetailBtn);
   claimCard.append(claimTop, claimTitle, claimMeta, claimRef, claimActions);

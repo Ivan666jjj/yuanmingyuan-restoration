@@ -384,6 +384,7 @@ function validateI18nParity(scenes) {
       if (seen.has(id)) err(scope, `存在重复 sceneId：${id}`);
       seen.add(id);
       if (!byId.has(id)) err(scope, `引用了未知景点 id：${id}`);
+      else if (!byId.get(id).model3d) err(scope, `引用了无三维模型的景点：${id}`);
     }
   }
 }
@@ -480,6 +481,18 @@ async function validateSceneEvidence(scenes) {
       }
       for (const f of ['title', 'titleEn', 'note', 'noteEn']) {
         if (!isNonEmptyStr(src?.[f])) err(srcScope, `缺少必填字符串字段 ${f}`);
+      }
+      for (const f of ['titleEn', 'noteEn']) {
+        if (isNonEmptyStr(src?.[f]) && CJK_RE.test(src[f])) {
+          err(srcScope, `${f} 混入中文字符：${src[f]}`);
+        }
+      }
+      if (isNonEmptyStr(src?.institution)) {
+        if (!isNonEmptyStr(src?.institutionEn)) {
+          err(srcScope, '配置了 institution 时必须提供非空 institutionEn');
+        } else if (CJK_RE.test(src.institutionEn)) {
+          err(srcScope, `institutionEn 混入中文字符：${src.institutionEn}`);
+        }
       }
       if (src?.url !== undefined && (!isNonEmptyStr(src.url) || !/^https?:\/\//.test(src.url))) {
         err(srcScope, `url 须为有效的 http/https 链接：${src?.url}`);
