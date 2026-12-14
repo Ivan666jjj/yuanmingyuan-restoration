@@ -16,7 +16,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Hall of Rectitude and Honor (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Hall_of_Rectitude_and_Honor.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hall_of_Rectitude_and_Honor.jpg?width=720",
+        "image": "/images/sources/zhengdaguangming-40views.webp",
         "note": "确证七间灰瓦卷棚歇山正殿、宽月台三出陛、出入贤良门、东西配殿及院落古松格局。",
         "noteEn": "Establishes the seven-bay grey-tile hip-and-gable hall, wide terrace with triple stairways, Churu Xianliang Gate, and side halls.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons"
@@ -28,7 +28,11 @@
         "institution": "清代官修宫廷志书与样式雷文献转述",
         "note": "明确正大光明殿坐北朝南前朝规制、匾额题署及通面阔、进深与檐柱营造尺数据。",
         "noteEn": "Documents the hall's south-facing audience layout, plaque inscription, and Qing building-chi dimensions.",
-        "institutionEn": "Qing imperial gazetteer and secondary Yangshi Lei citations"
+        "institutionEn": "Qing imperial gazetteer and secondary Yangshi Lei citations",
+        "quote": "大宫门内为出入贤良门五楹，门左右为直房，前跨石桥……出入贤良门内为正大光明殿七楹，东西配殿各五楹，后为寿山殿，东为洞明堂。",
+        "quoteEn": "Inside the Main Palace Gate stands the five-bay Churu Xianliang Gate, flanked by duty rooms and fronted by a stone bridge... Within Churu Xianliang Gate rises the seven-bay Hall of Rectitude and Honor (Zhengda Guangming), flanked by five-bay east and west side halls, backed by Shoushan Hall, with Dongming Hall to the east.",
+        "citation": "《钦定日下旧闻考》卷八十 · 国朝苑囿圆明园一",
+        "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 80 (Imperial Gardens: Yuanmingyuan I)"
       }
     ],
     "confirmedEn": [
@@ -547,7 +551,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Ancestral Shrine / Anyou Palace (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Ancestral_Shrine.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancestral_Shrine.jpg?width=720",
+        "image": "/images/sources/anyougong-40views.webp",
         "note": "展现早期院落全貌：三座安佑门、月河三桥、四座汉白玉华表、碑亭及九间正殿。",
         "noteEn": "Depicts the ancestral compound's three glazed gates, three moat bridges, four marble columns, and nine-bay hall.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons"
@@ -560,6 +564,19 @@
         "note": "样式雷标注成熟期重檐黄琉璃庑殿与 44.32 m 通面阔；现存华表实测通高约 8 m。",
         "noteEn": "Yangshi Lei plans document the mature double-eave yellow hip roof and 44.32 m width; three surviving 8 m marble columns (of the original four) verify the scale.",
         "institutionEn": "National Library of China Yangshi Lei archives · Surviving relics at Peking University & NLC Wenjin"
+      },
+      {
+        "type": "archive",
+        "title": "《钦定日下旧闻考》卷八十一 · 鸿慈永祜（安佑宫）",
+        "titleEn": "Qinding Rixia Jiuwen Kao (Vol. 81): Hongci Yonghu / Anyou Palace",
+        "institution": "清代官修宫廷志书（公有领域）",
+        "institutionEn": "Imperially Commissioned Qing Gazetteer (Public Domain)",
+        "quote": "安佑宫前琉璃坊座南面额也，左右石华表各一。坊南及东西复有三坊环列，其南为月河桥……宫门五楹，南向为安佑门，门前白玉石桥三座，左右井亭各一，朝房各五楹。门内重檐正殿九楹，为安佑宫……左右配殿各五楹，碑亭各一，燎亭各一。",
+        "quoteEn": "In front of Anyou Palace stands the south-facing glazed archway flanked by twin stone Huabiao columns, with three more archways arrayed to the south, east, and west beyond the crescent moat bridge... The five-bay south-facing Anyou Gate is preceded by three white marble bridges, twin well pavilions, and five-bay court offices; inside rises the nine-bay double-eave main hall of Anyou Palace, flanked by five-bay side halls, twin stele pavilions, and twin sacrificial braziers.",
+        "citation": "《钦定日下旧闻考》卷八十一 · 国朝苑囿圆明园二",
+        "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 81 (Imperial Gardens: Yuanmingyuan II)",
+        "note": "逐项记载琉璃牌坊、汉白玉华表、月河三桥、五间安佑门、九间重檐安佑宫正殿及东西配殿、碑亭与燎亭规制。",
+        "noteEn": "Enumerates the glazed archways, marble Huabiao columns, triple marble bridges, five-bay Anyou Gate, nine-bay double-eave main hall, side halls, stele pavilions, and braziers."
       }
     ],
     "confirmedEn": [
@@ -628,7 +645,7 @@
         "titleEn": "Twenty Views of Xiyang Lou: South Façade of Xieqiqu (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 切斯特比蒂图书馆等藏（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:South_fa%C3%A7ade_of_the_Palace_of_Harmonious_Delights_(Xieqiqu_nanmian)_(CBL_C_1608).jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/South_fa%C3%A7ade_of_the_Palace_of_Harmonious_Delights_(Xieqiqu_nanmian)_(CBL_C_1608).jpg?width=720",
+        "image": "/images/sources/xieqiqu-south-engraving.webp",
         "note": "确证主楼三层七开间、弧形游廊、东西八角乐亭及海棠池喷泉的完整南立面构图。",
         "noteEn": "Primary plate establishing the three-story seven-bay palace, curved galleries, octagonal music pavilions, and fountain basin.",
         "institutionEn": "Drawn by Ilantai (1786) · Chester Beatty Library et al. (Wikimedia Commons)"
@@ -639,7 +656,7 @@
         "titleEn": "Twenty Views of Xiyang Lou: North Side of Xieqiqu (1786)",
         "institution": "檀香山艺术博物馆藏（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'North_Side_of_the_Xieqiqu',_1786,_Honolulu_Museum_of_Art_13076.JPG",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'North_Side_of_the_Xieqiqu',_1786,_Honolulu_Museum_of_Art_13076.JPG?width=720",
+        "image": "/images/sources/xieqiqu-north-engraving.webp",
         "note": "补全谐奇趣北向立面、后庭台阶与八角亭背面窗券形制。",
         "noteEn": "Complements the south plate by recording the rear north elevation, terrace stairs, and pavilion windows.",
         "institutionEn": "Honolulu Museum of Art (Wikimedia Commons)"
@@ -650,7 +667,7 @@
         "titleEn": "Xieqiqu Ruins, Ernst Ohlmer photograph (1872–1873)",
         "institution": "公有领域历史照片（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Xieqiqu_Ruins_of_the_Yuanmingyuan,_Ernst_Ohlmer,_1870's.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Xieqiqu_Ruins_of_the_Yuanmingyuan,_Ernst_Ohlmer,_1870's.jpg?width=720",
+        "image": "/images/sources/xieqiqu-ohlmer-1873.webp",
         "note": "提供 1860 年焚毁十余年后的真实石构残迹、砖石砌法与空间尺度校验。",
         "noteEn": "1872–1873 photograph verifying the masonry structure, carved marble columns, and actual proportions.",
         "institutionEn": "Public-domain historic photograph (Wikimedia Commons)"
@@ -1350,7 +1367,11 @@
         "institution": "清宫样式雷档案与官方志书文献",
         "note": "记录山门题额「敕建正觉寺」及各进殿宇的形制名称与布局规制。",
         "noteEn": "Documents the imperial gate plaque and the axial layout of the Qing Tibetan Buddhist temple.",
-        "institutionEn": "Qing Yangshi Lei archives and official imperial gazetteers"
+        "institutionEn": "Qing Yangshi Lei archives and official imperial gazetteers",
+        "quote": "乾隆三十八年十月，奏请新建正觉寺安设喇嘛住持焚修。奉旨：著由香山宝谛寺拨派大喇嘛一名、小喇嘛四十名，即于此内委署副大喇嘛两名住持焚修念经，即著伊等就近前往，在含经堂梵香楼，每月初一、十五、初八、十三、三十日念经五次。钦此。",
+        "quoteEn": "In the tenth month of the 38th year of Qianlong (1773), a memorial petitioned to station lamas at the newly built Zhengjue Temple for devotional service. Imperial rescript: Dispatch one chief lama and forty junior lamas from Baodi Temple in the Fragrant Hills, appointing two deputy chief lamas among them to preside over chanting and attend nearby at Fanxiang Lou in Hanjing Tang five times each month. Respect this.",
+        "citation": "清宫内务府档案 · 乾隆三十八年十月奏准",
+        "citationEn": "Qing Imperial Household Department Archive (10th month, 1773)"
       }
     ],
     "confirmedEn": [
@@ -1834,12 +1855,27 @@
       },
       {
         "type": "painting",
-        "title": "《圆明园四十景图咏·廓然大公》与《钦定日下旧闻考》",
-        "titleEn": "Forty Views (Kuoran Dagong) & Qing imperial gazetteer",
-        "institution": "法国国家图书馆 / 清代官方志书",
-        "note": "记录仿无锡寄畅园叠石造景沿革、御书匾额题名与「廓然大公八景」空间关系。",
-        "noteEn": "Records the 1754 Wuxi Jichang Garden remodeling, imperial plaques, and Eight Views layout.",
-        "institutionEn": "Bibliothèque nationale de France / Qing imperial archives"
+        "title": "法藏清代彩绘《圆明园·廓然大公》（「廓然大公第五」）",
+        "titleEn": "Qing Watercolor Album in BnF: Kuoran Dagong (Plate 5)",
+        "institution": "法国国家图书馆（BnF · Gallica）· Wikimedia Commons",
+        "institutionEn": "Bibliothèque nationale de France (BnF · Gallica) · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E6%B7%80(%E9%95%87)%EF%BC%9A%E4%B8%AD%E5%9B%BD%E7%9A%87%E5%B8%9D%E7%9A%84%E8%A1%8C%E5%AE%AB._%E7%AC%AC5%E5%B9%85%E5%9B%BE,_%E5%BB%93%E7%84%B6%E5%A4%A7%E5%85%ACKuoran_dagong_-_btv1b10520649m.jpg",
+        "image": "/images/sources/kuorandagong-40views.webp",
+        "note": "清代《海淀行宫》彩绘册页（对应四十景系列），直观呈现福海湖岸、岸畔亭榭及后部殿宇山石层次。",
+        "noteEn": "Qing watercolor plate from the BnF Haitien Imperial Palace album, showing the Fu Hai shoreline, waterside pavilions, rocky hills, and inner hall compound."
+      },
+      {
+        "type": "archive",
+        "title": "《钦定日下旧闻考》卷八十二 · 廓然大公（双鹤斋）",
+        "titleEn": "Qinding Rixia Jiuwen Kao (Vol. 82): Kuoran Dagong / Shuanghe Zhai",
+        "institution": "清代官修宫廷志书（公有领域）",
+        "institutionEn": "Imperially Commissioned Qing Gazetteer (Public Domain)",
+        "quote": "平湖秋月之西为廓然大公，正宇七楹，前为双鹤斋，西北为规月桥，东北为绮吟堂……西亭为启秀，又西稍南为韵石淙，西北平台临池为芰荷深处，垣外为影山楼。",
+        "quoteEn": "West of Pinghu Qiuyue lies Kuoran Dagong, with a seven-bay main hall fronted by Shuanghe Zhai, Guiyue Bridge to the northwest, and Qiyin Hall to the northeast... To the west stands Qixiu Pavilion, further southwest Yunshicong, a waterside terrace at Jihe Shenchu to the northwest, and Yingshan Lou beyond the enclosure wall.",
+        "citation": "《钦定日下旧闻考》卷八十二 · 国朝苑囿圆明园三",
+        "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 82 (Imperial Gardens: Yuanmingyuan III)",
+        "note": "确证七间廓然大公正殿、双鹤斋、规月桥、启秀亭与影山楼的方位序列。",
+        "noteEn": "Confirms the spatial sequence of the seven-bay main hall, Shuanghe Zhai, Guiyue Bridge, Qixiu Pavilion, and Yingshan Lou."
       }
     ],
     "confirmedEn": [
@@ -1914,12 +1950,27 @@
       },
       {
         "type": "painting",
-        "title": "《圆明园四十景图咏·夹镜鸣琴》与《钦定日下旧闻考》",
-        "titleEn": "Forty Views (Jiajing Mingqin) & Qing imperial gazetteer",
-        "institution": "法国国家图书馆 / 清代官方志书",
-        "note": "记载「夹镜鸣琴」「聚远楼」御匾颁悬及东岸跌水、广育宫与南屏晚钟钟亭关系。",
-        "noteEn": "Documents the imperial plaques, acoustic cliff cascade, Guangyu Gong temple, and bell pavilion.",
-        "institutionEn": "Bibliothèque nationale de France / Qing imperial archives"
+        "title": "《圆明园四十景图咏·夹镜鸣琴》（1744 年绢本彩绘）",
+        "titleEn": "Forty Views of the Yuanmingyuan: Double Reflection and Sound of the Lute / Jiajing Mingqin (1744)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Double_Reflection_and_Sound_of_the_Lute.jpg",
+        "image": "/images/sources/jiajingmingqin-40views.webp",
+        "note": "完整记录福海南岸石虹桥、桥上重檐攒尖鸣琴亭、东岸高台殿宇与水中曲岸景观。",
+        "noteEn": "Depicts the south Fu Hai stone rainbow bridge, double-eave pyramidal bridge pavilion, high eastern temple compound, and winding embankments."
+      },
+      {
+        "type": "archive",
+        "title": "《钦定日下旧闻考》卷八十二 · 夹镜鸣琴",
+        "titleEn": "Qinding Rixia Jiuwen Kao (Vol. 82): Jiajing Mingqin",
+        "institution": "清代官修宫廷志书（公有领域）",
+        "institutionEn": "Imperially Commissioned Qing Gazetteer (Public Domain)",
+        "quote": "别有洞天迤西为夹镜鸣琴，南为聚远楼，东为广育宫。前建坊座，后为凝祥殿。宫东为南屏晚钟，又东度桥为西山入画，为山容水态，夹镜鸣琴之西为湖山在望，为佳山水，为洞里长春。",
+        "quoteEn": "West of Bieyou Dongtian lies Jiajing Mingqin, with Juyuan Lou to the south and Guangyu Gong to the east, preceded by an archway and backed by Ningxiang Hall. East of the temple lies Nanping Wanzhong, and further east across a bridge lie Xishan Ruhua and Shanrong Shuitai; west of Jiajing Mingqin lie Hushan Zaiwang, Jiashanshui, and Dongli Changchun.",
+        "citation": "《钦定日下旧闻考》卷八十二 · 国朝苑囿圆明园三",
+        "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 82 (Imperial Gardens: Yuanmingyuan III)",
+        "note": "明确夹镜鸣琴与南侧聚远楼、东侧广育宫凝祥殿及南屏晚钟钟亭的周边拓扑关系。",
+        "noteEn": "Establishes the topological relationship between Jiajing Mingqin, Juyuan Lou to the south, Guangyu Gong (Ningxiang Hall), and the Nanping Wanzhong bell pavilion to the east."
       }
     ],
     "confirmedEn": [

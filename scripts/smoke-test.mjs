@@ -215,11 +215,15 @@ function auditEnglishHtml(distDir) {
     const ogDesc = html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/)?.[1] || '';
     const metaList = html.match(/<dl class="sd-meta-list"[\s\S]*?<\/dl>/)?.[0] || '';
     const srcInsts = [...html.matchAll(/<div class="sd-src-inst"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+    const srcQuotes = [...html.matchAll(/<figure class="sd-src-quote"[^>]*>([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
     if (!metaDesc || CJK.test(metaDesc)) failures.push(`${d.name} meta[name=description]`);
     if (!ogDesc || CJK.test(ogDesc)) failures.push(`${d.name} meta[property=og:description]`);
     if (!metaList || CJK.test(metaList)) failures.push(`${d.name} .sd-meta-list`);
     srcInsts.forEach((v, i) => {
       if (CJK.test(v)) failures.push(`${d.name} .sd-src-inst[${i}]`);
+    });
+    srcQuotes.forEach((v, i) => {
+      if (CJK.test(v)) failures.push(`${d.name} .sd-src-quote[${i}]`);
     });
   }
 
@@ -445,6 +449,21 @@ async function main() {
     await deskPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
     assert((await deskPage.locator('.sd-ev-card.confirmed li').count()) >= 1, '详情页缺少确证条目');
     assert((await deskPage.locator('.sd-src-card').count()) >= 1, '详情页缺少参考来源卡片');
+    const quoteCount = await deskPage.locator('.sd-src-quote blockquote').count();
+    assert(quoteCount >= 1, '详情页缺少文献原文引述');
+    const quoteText = (await deskPage.locator('.sd-src-quote blockquote').first().textContent())?.trim();
+    assert(Boolean(quoteText), '详情页文献原文引述为空');
+    const srcThumb = deskPage.locator('.sd-src-thumb.loaded').first();
+    await srcThumb.waitFor({ state: 'visible', timeout: 3000 });
+    await srcThumb.click();
+    const lightbox = deskPage.locator('#sd-lightbox');
+    await lightbox.waitFor({ state: 'visible', timeout: 3000 });
+    await deskPage.waitForFunction(() => {
+      const im = document.getElementById('sd-lb-img');
+      return Boolean(im && im.complete && im.naturalWidth > 0);
+    }, null, { timeout: 5000 });
+    await deskPage.keyboard.press('Escape');
+    assert(await lightbox.isHidden(), 'Esc 未能关闭参考证据大图灯箱');
     await deskPage.locator('#sd-mode-compare').click();
     const cmpHandle = deskPage.locator('#sd-cmp-handle');
     await cmpHandle.waitFor({ state: 'visible', timeout: 3000 });
@@ -455,7 +474,7 @@ async function main() {
     assert(cmpAfter !== cmpBefore, `底稿对照滑块未响应键盘 (${cmpBefore} -> ${cmpAfter})`);
     await deskPage.locator('#sd-mode-3d').click();
     await deskPage.locator('#sd-3d-wrap').waitFor({ state: 'visible', timeout: 5000 });
-    record('单景详情页（考据/卷帘/3D 切换）', true, `卷帘 ${cmpBefore}%→${cmpAfter}% · #sd-3d-wrap 可见`);
+    record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 卷帘 ${cmpBefore}%→${cmpAfter}% · #sd-3d-wrap 可见`);
 
     // 2d. Contribute claim workbench (/contribute/)
     await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
