@@ -1811,5 +1811,85 @@
       "Unpainted rustic cedar columns and whitewashed grey-tile yingshan roofs (distinct from formal palace red/yellow palettes) and Daoliang Lou's 15.0 m frontage follow album paintings and 1882 timber proportions.",
       "Foreground 2x4 terraced golden rice paddies, wooden canal bridge, bamboo clumps, and autumn willows represent contextual harvest landscaping."
     ]
+  },
+  "kuorandagong": {
+    "confirmed": [
+      "前身为胤禛潜邸旧址「深柳读书堂」，雍正四至五年增建题额「双鹤斋」，乾隆三年题「廓然大公」，十九年（1754）起大规模仿无锡寄畅园叠石环池形成八景。",
+      "据《四十景图》、国图及故宫藏样式雷图档/烫样与《钦定日下旧闻考》，内湖南岸建面阔七间主殿「廓然大公」（悬自右向左横书「廓然大公」匾，北设临湖水码头），南接五间双卷勾连搭殿「双鹤斋」（悬自右向左横书「双鹤斋」匾）。",
+      "西侧水湾跨弯月形石座木构廊桥「规月桥」，西北岸依山建两层三间「影山楼」（悬自右向左横书「影山楼」匾），东岸设寄畅园意象叠石假山与四角「启秀亭」。"
+    ],
+    "inferred": [
+      "1860 年焚毁后地上木构无存，七间主殿面阔（22.4 m）、规月桥弧形廊桥曲率与素雅青灰筒瓦卷棚屋面按样式雷比例推演。",
+      "内湖驳岸尺度、太湖石假山堆叠与初秋松柳红枫配植属全环境景观重构。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆 / 故宫博物院藏样式雷《廓然大公（双鹤斋）》图档及烫样",
+        "titleEn": "Yangshi Lei plans and Tangyang of Kuoran Dagong (Shuanghe Zhai)",
+        "institution": "中国国家图书馆 / 故宫博物院",
+        "note": "详载七间廓然大公殿、五间双鹤斋、弯月廊桥规月桥与两层影山楼的水系布局与开间尺度。",
+        "noteEn": "Documents the 7-bay main hall, 5-bay Shuanghe Zhai, curved Guiyue Qiao bridge, and 2-story Yingshan Lou.",
+        "institutionEn": "National Library of China / The Palace Museum"
+      },
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·廓然大公》与《钦定日下旧闻考》",
+        "titleEn": "Forty Views (Kuoran Dagong) & Qing imperial gazetteer",
+        "institution": "法国国家图书馆 / 清代官方志书",
+        "note": "记录仿无锡寄畅园叠石造景沿革、御书匾额题名与「廓然大公八景」空间关系。",
+        "noteEn": "Records the 1754 Wuxi Jichang Garden remodeling, imperial plaques, and Eight Views layout.",
+        "institutionEn": "Bibliothèque nationale de France / Qing imperial archives"
+      }
+    ],
+    "confirmedEn": [
+      "Developed from Yongzheng's early Deep Willow Study, named Shuanghe Zhai in 1726 and Kuoran Dagong in 1738, then remodeled in 1754 after Wuxi's Jichang Garden.",
+      "Forty Views, National Library/Palace Museum Yangshi Lei drawings and Tangyang confirm the 7-bay Kuoran Dagong Main Hall (\"Kuoran Dagong\" plaque (inscribed right-to-left)) with northern lakefront pier and south 5-bay dual-ridge Shuanghe Zhai (\"Shuanghe Zhai\" plaque (inscribed right-to-left)).",
+      "The west bay features the crescent covered bridge Guiyue Qiao leading to 2-story Yingshan Lou (\"Yingshan Lou\" plaque (inscribed right-to-left)), opposite Qixiu Ting and rockeries on the east bank."
+    ],
+    "inferredEn": [
+      "Destroyed in 1860; the 22.4 m main hall frontage, crescent covered bridge curvature, and plain grey rolled-ridge roof pitches follow Yangshi Lei ratios.",
+      "Inner lake stone coping, Taihu rockery clusters, and early-autumn pines, willows, and maples are contextual garden reconstructions."
+    ]
+  },
+  "changchunxianguan": {
+    "confirmed": [
+      "原名「莲花馆」，雍正七年（1729）赐居宝亲王弘历（自号长春居士），乾隆即位后改为崇庆皇太后园居核心寝宫。",
+      "据《四十景图》、国图藏样式雷《长春仙馆 / 含碧堂 / 藻园》图档/烫样及《钦定日下旧闻考》，全园四面环水，南跨石桥入三间宫门，进内为朱墙严谨围合之四合院落，设垂花门、东西三间厢房与五间正殿（悬黑漆铜镀金字自右向左横书「长春仙馆」匾）。",
+      "正殿后设五间寝居院落「绿荫轩 / 丽景轩」（悬自右向左横书「绿荫轩」匾），红墙西侧外临水筑「含碧堂」小斋与太湖奇石。"
+    ],
+    "inferred": [
+      "1860 年焚毁后无存，正殿五间面阔（17.0 m）、绿琉璃剪边青灰筒瓦配朱红宫墙之规制依清代皇太后内廷寝宫成例与样式雷烫样推演。",
+      "水岛四围岸线与呼应「长春」意境的仲春玉兰、粉红海棠及垂柳古松配植属环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《长春仙馆》图档与烫样及《清宫内务府档案》",
+        "titleEn": "Yangshi Lei drawings/Tangyang of Changchun Xianguan & Household Archives",
+        "institution": "中国国家图书馆 / 中国第一历史档案馆",
+        "note": "详载三间宫门、垂花门、东西厢房、五间正殿、绿荫轩后院与乾隆元年特制黑漆镀金字匾额记载。",
+        "noteEn": "Records the 3-bay gate, Chuihua inner gate, side halls, 5-bay main hall, rear quarters, and black-lacquer gilt plaque.",
+        "institutionEn": "National Library of China / First Historical Archives of China"
+      },
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·长春仙馆》",
+        "titleEn": "Forty Views of the Yuanmingyuan · Changchun Xianguan plate",
+        "institution": "法国国家图书馆",
+        "note": "呈现环水四合院寝宫群落与西侧含碧堂园林小斋的水岸空间关系。",
+        "noteEn": "Illustrates the moated four-sided imperial residence and west waterside Hanbi Tang court.",
+        "institutionEn": "Bibliothèque nationale de France"
+      }
+    ],
+    "confirmedEn": [
+      "Originally Lotus Pavilion, granted to Prince Bao (future Qianlong) in 1729 and serving as Empress Dowager Chongqing's primary residence during his reign.",
+      "Forty Views, Yangshi Lei plans/Tangyang, and Qing archives confirm the water-encircled compound with south bridge, 3-bay Gate, Chuihua inner gate, side halls, and 5-bay Main Hall (black-lacquer gilt \"Changchun Xianguan\" plaque (inscribed right-to-left)).",
+      "Behind the main hall lies the 5-bay Lvyin Xuan/Lijing Xuan court (\"Lvyin Xuan\" plaque (inscribed right-to-left)), flanked outside the west red wall by the lakeside Hanbi Tang study."
+    ],
+    "inferredEn": [
+      "Lost in 1860; the 17.0 m main frontage, green-trimmed grey xieshan roof over red palace walls, and column heights follow Yangshi Lei Tangyang proportions.",
+      "Island stone embankments and midspring white magnolia and pink crabapple blossoms are contextual landscape reconstructions."
+    ]
   }
 }

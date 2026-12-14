@@ -1962,5 +1962,137 @@
       "note": "水渠东岸错落排列江南白墙黛瓦「织染局」房舍，临水砌石埠头并架低矮木板小桥沟通农田村市。",
       "noteEn": "Staggered whitewashed cottages of Zhiran Ju along the eastern canal, linked to the paddies by a stone landing and wooden plank bridge."
     }
+  ],
+  "kuorandagong": [
+    {
+      "pos": [
+        2,
+        5.8,
+        9.5
+      ],
+      "norm": [
+        0,
+        0.35,
+        0.94
+      ],
+      "label": "七间「廓然大公」主殿与临湖水码头",
+      "labelEn": "7-bay “Kuoran Dagong” Main Hall & pier",
+      "note": "面阔七间卷棚灰瓦主殿临内湖南岸而筑，北侧挑出汉白玉望柱栏板水码头直探入湖，南檐悬自右向左横书「廓然大公」御匾。",
+      "noteEn": "Seven-bay rolled-ridge grey-tile main hall overlooking the inner lake with a northern marble boat terrace."
+    },
+    {
+      "pos": [
+        2,
+        5.2,
+        24.5
+      ],
+      "norm": [
+        0,
+        0.4,
+        0.92
+      ],
+      "label": "南侧五间双卷「双鹤斋」寝居庭院",
+      "labelEn": "5-bay dual-ridge “Shuanghe Zhai” court",
+      "note": "由雍正御题「双鹤斋」沿用之南路五间双卷勾连搭正殿，两侧以覆盖游廊与廓然大公殿合围成严整院落。",
+      "noteEn": "Five-bay dual-ridge southern hall linked to Kuoran Dagong by covered courtyard corridors."
+    },
+    {
+      "pos": [
+        -20.5,
+        3.8,
+        -1.5
+      ],
+      "norm": [
+        -0.65,
+        0.6,
+        0.46
+      ],
+      "label": "西湾弯月石座廊桥「规月桥」",
+      "labelEn": "Crescent covered bridge “Guiyue Qiao”",
+      "note": "弧跨内湖西湾的卷棚石座行廊桥，桥身随水岸弯成半规满月，兼具遮阳通道与借景框水之妙。",
+      "noteEn": "Curved stone-based covered timber corridor bridge arching across the western inlet like a crescent moon."
+    },
+    {
+      "pos": [
+        -22.5,
+        6.2,
+        -14
+      ],
+      "norm": [
+        -0.55,
+        0.65,
+        0.52
+      ],
+      "label": "西北两层「影山楼」与东岸「启秀亭」",
+      "labelEn": "Northwest “Yingshan Lou” & east Qixiu Ting",
+      "note": "西北坡筑两层三间「影山楼」倒映湖山，对岸仿无锡寄畅园叠设太湖假山并置四角「启秀亭」。",
+      "noteEn": "Two-story lakeside Yingshan Lou facing east bank Taihu rockeries and the square Qixiu Ting pavilion modeled on Wuxi's Jichang Garden."
+    }
+  ],
+  "changchunxianguan": [
+    {
+      "pos": [
+        0,
+        5.2,
+        0
+      ],
+      "norm": [
+        0,
+        0.35,
+        0.94
+      ],
+      "label": "五间绿剪边灰瓦「长春仙馆」正殿",
+      "labelEn": "5-bay “Changchun Xianguan” Main Hall",
+      "note": "崇庆皇太后寝宫中轴正殿，面阔五间卷棚灰瓦绿琉璃剪边，南檐高悬黑漆金字自右向左横书「长春仙馆」御匾。",
+      "noteEn": "Central 5-bay residence of Empress Dowager Chongqing roofed in green-trimmed grey tiles and bearing the black-lacquer gilt plaque."
+    },
+    {
+      "pos": [
+        0,
+        4.2,
+        13.2
+      ],
+      "norm": [
+        0,
+        0.45,
+        0.89
+      ],
+      "label": "白石拱桥、三间宫门与「垂花门」内院",
+      "labelEn": "Marble bridge, 3-bay Gate & Chuihua Gate",
+      "note": "南跨白石拱桥经三间宫门步入红墙围合四合院，前院置精巧垂花门与对称东西三间厢房。",
+      "noteEn": "South single-arch marble bridge and 3-bay Palace Gate leading into the red-walled siheyuan via an ornate Chuihua inner gate."
+    },
+    {
+      "pos": [
+        0,
+        5,
+        -13.5
+      ],
+      "norm": [
+        0,
+        0.7,
+        0.71
+      ],
+      "label": "后轴五间「绿荫轩 / 丽景轩」寝院",
+      "labelEn": "Rear 5-bay “Lvyin Xuan / Lijing Xuan” court",
+      "note": "正殿后接五间后寝院落，以朱柱游廊相连，呈内廷庄重规整、深幽宁静的多进合院格局。",
+      "noteEn": "Five-bay rear inner quarters linked to the main hall by covered corridors within the imperial red-walled enclosure."
+    },
+    {
+      "pos": [
+        -22.5,
+        4.2,
+        -6
+      ],
+      "norm": [
+        -0.55,
+        0.6,
+        0.58
+      ],
+      "label": "西岸「含碧堂」斋室与仲春玉兰海棠",
+      "labelEn": "West “Hanbi Tang” & midspring blossoms",
+      "note": "红墙西侧水岸掩映三间园林小斋「含碧堂」与太湖石，全岛遍植呼应「长春」意境的白玉兰与粉海棠。",
+      "noteEn": "Quiet 3-bay waterside study outside the west enclosure wall, surrounded by blooming midspring white magnolias and pink crabapples."
+    }
   ]
 }
