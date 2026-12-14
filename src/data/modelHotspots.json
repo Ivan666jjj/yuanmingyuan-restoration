@@ -1302,5 +1302,203 @@
       "note": "东侧跨湖单孔汉白玉拱桥连通对岸半岛，主殿后出石砌水码头直临后湖，兼具步辇与御舟双线游憩交通。",
       "noteEn": "Single-arch white-marble bridge spanning the eastern channel, paired with a northern stone boat landing directly behind the main hall."
     }
+  ],
+  "xushuilou": [
+    {
+      "pos": [
+        9.5,
+        6.9,
+        0.0
+      ],
+      "norm": [
+        0.85,
+        0.45,
+        0.25
+      ],
+      "label": "东向对称双折汉白玉大石阶",
+      "labelEn": "Symmetrical East Twin-Flight Marble Staircase",
+      "note": "据 1786 年铜版画第三图「蓄水楼东面」，主楼东立面设南北对称双折石阶直达二层挑台，下开半圆券门，为登临「锡海」水塔之核心动线。",
+      "noteEn": "Per Plate 3 (1786), twin symmetrical stone stairs ascend from the east forecourt to the 2nd-story reservoir terrace above a central arched portal."
+    },
+    {
+      "pos": [
+        -0.5,
+        13.8,
+        0.0
+      ],
+      "norm": [
+        0.6,
+        0.8,
+        0.2
+      ],
+      "label": "二层「锡海」蓄水层与直檐琉璃顶",
+      "labelEn": "Upper \"Xihai\" Reservoir Level & Straight-Eave Glazed Roof",
+      "note": "二层内置满铺防渗锡板的大型高位蓄水池（俗称「锡海」），借重力落差经地下铜管供水至谐奇趣；屋顶采用不起翘的直檐孔雀蓝琉璃庑殿顶。",
+      "noteEn": "Upper floor housed the tin-lined gravity reservoir (\"Xihai\") feeding Xieqiqu's fountains, crowned by a straight-eave peacock-blue glazed hip roof."
+    },
+    {
+      "pos": [
+        7.4,
+        13.5,
+        0.0
+      ],
+      "norm": [
+        0.9,
+        0.4,
+        0.0
+      ],
+      "label": "东檐巴洛克卷涡弧形山花",
+      "labelEn": "East Facade Baroque Scrolled Crest",
+      "note": "东立面明间檐口之上耸立西式弧形山花与双侧卷涡，心嵌孔雀蓝与明黄琉璃饰板，融合欧式巴洛克立面与清代官式琉璃工艺。",
+      "noteEn": "Curved European pediment crest with flanking volutes and turquoise-and-yellow glazed tile inlays crowning the central east bay."
+    },
+    {
+      "pos": [
+        26.0,
+        1.0,
+        0.0
+      ],
+      "norm": [
+        0.4,
+        0.9,
+        0.2
+      ],
+      "label": "前庭十六边形水法检验小池",
+      "labelEn": "Forecourt Octagonal Hydraulic Test Basin",
+      "note": "东前庭中轴线置汉白玉石池与青铜喷头，配合地下输水石槽检验蓄水楼输出水压，并衔接东侧谐奇趣水法体系。",
+      "noteEn": "White-marble basin with central bronze nozzle on the east forecourt axis, linked to the stone hydraulic conduit toward Xieqiqu."
+    }
+  ],
+  "xianfahua": [
+    {
+      "pos": [
+        -4.5,
+        8.2,
+        -9.5
+      ],
+      "norm": [
+        -0.6,
+        0.7,
+        -0.3
+      ],
+      "label": "六排八字形收口透视断墙",
+      "labelEn": "Six-Tier Splayed Perspective Wing Walls",
+      "note": "南北对称排列的六对砖砌八字断墙，间距自西向东逐排递增、长度递增，朝西面以汉白玉壁柱分格并绘欧式二层街屋拱窗立面，强化一点透视纵深。",
+      "noteEn": "Six symmetrical pairs of splayed brick screen walls spaced at widening eastward intervals, painted with two-story European townhouse facades."
+    },
+    {
+      "pos": [
+        31.6,
+        6.2,
+        0.0
+      ],
+      "norm": [
+        -0.95,
+        0.3,
+        0.0
+      ],
+      "label": "最东端 25.6 米封口大墙与通景壁画",
+      "labelEn": "25.6 m East Closing Screen Wall & Vanishing Mural",
+      "note": "第七排通宽约 25.6 m 的巴洛克封口大墙，中央凹龛绘制向消失点延伸的欧洲城镇钟楼穹顶与远山通景，顶饰卷涡山花与孔雀蓝黄琉璃嵌心。",
+      "noteEn": "Monumental 25.6 m rear screen wall featuring a recessed vanishing-point European bell-tower vista under a scrolled Baroque crest."
+    },
+    {
+      "pos": [
+        -21.8,
+        1.2,
+        0.0
+      ],
+      "norm": [
+        -0.85,
+        0.5,
+        0.0
+      ],
+      "label": "方河东岸汉白玉观景月台",
+      "labelEn": "Fanghe East-Bank White Marble Quay",
+      "note": "西临碧绿方河水面，设伸向水际的汉白玉月台与望柱栏杆，为隔河东望「湖东线法画」的近岸构图基线。",
+      "noteEn": "Projecting white-marble quay and balustrade terrace along Fanghe's eastern shore framing the optical streetscape view."
+    },
+    {
+      "pos": [
+        4.0,
+        0.6,
+        0.0
+      ],
+      "norm": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": "渐收式透视石板甬道",
+      "labelEn": "Tapered Optical Perspective Avenue",
+      "note": "中轴石板大道由西端宽 18 m 向东端渐收至 8 m，以汉白玉边条引导视线汇聚至封口大墙中心消点。",
+      "noteEn": "Stone central walkway tapering from 18 m on the west to 8 m on the east, guiding sightlines toward the central vanishing point."
+    }
+  ],
+  "fanghe": [
+    {
+      "pos": [
+        0.0,
+        -0.5,
+        0.0
+      ],
+      "norm": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": "方河规整矩形人工水镜",
+      "labelEn": "Rectangular Fanghe Optical Mirror Basin",
+      "note": "东西长约 66 m、南北宽约 40 m 的长方形人工石砌水池，平静水面低于四岸驳岸，兼具调蓄水系与倒映湖东线法画之水镜功能。",
+      "noteEn": "Formal 66 m x 40 m stone-lined rectangular lake sitting cleanly below its embankments, functioning as both reservoir and optical mirror."
+    },
+    {
+      "pos": [
+        -35.0,
+        4.2,
+        5.6
+      ],
+      "norm": [
+        0.7,
+        0.6,
+        0.3
+      ],
+      "label": "西岸观画月台与雕花门柱",
+      "labelEn": "West Bank Viewing Terrace & Baroque Gate Piers",
+      "note": "承接线法山东门（螺蛳牌楼）来路，西岸设宽阔汉白玉月台、低敞临水观景栏杆及孔雀蓝琉璃嵌板石柱，供帝后凭栏东望线法画。",
+      "noteEn": "Broad white-marble viewing terrace with low central railing and turquoise-inlaid stone piers linking east from Xianfashan's gate."
+    },
+    {
+      "pos": [
+        40.5,
+        6.2,
+        -12.5
+      ],
+      "norm": [
+        -0.7,
+        0.6,
+        -0.3
+      ],
+      "label": "东岸琉璃双亭与线法画前导墙",
+      "labelEn": "East Quay Twin Glazed Pavilions & Lead-in Screen Piers",
+      "note": "东岸码头两侧设翠绿孔雀蓝琉璃攒尖方亭与对称奶油色壁柱首墙，清晰标志方河向东过渡至「湖东线法画」的空间界面。",
+      "noteEn": "Twin emerald-and-turquoise glazed square pavilions flanking the first pair of east-bank perspective screen piers."
+    },
+    {
+      "pos": [
+        -16.0,
+        1.2,
+        20.2
+      ],
+      "norm": [
+        0.0,
+        0.6,
+        -0.8
+      ],
+      "label": "南岸青石拱券水闸涵洞",
+      "labelEn": "South Bank Arched Bluestone Hydraulic Culvert",
+      "note": "南岸驳岸设青石拱券泄水/引水涵洞，通过条石明渠连通长春园外围水系，维持方河恒定清澈水位。",
+      "noteEn": "Arched bluestone sluice gate along the south embankment connecting Fanghe to Changchun Yuan's surrounding canal network."
+    }
   ]
 }
