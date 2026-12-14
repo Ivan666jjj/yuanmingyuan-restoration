@@ -28,6 +28,10 @@
 - 方法：`/method`
 - 参与：`/contribute`
 
+## 勘误记录
+
+系统性错误与史实订正都记在 [ERRATA.md](ERRATA.md)，每条写明错在哪、为什么错、改成什么。最近一次是全站匾额文字的字序倒置，涉及六个景点。
+
 ## 社区
 
 - [参与共建指南](https://ivan666jjj.github.io/yuanmingyuan-restoration/contribute/) · [贡献说明](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
