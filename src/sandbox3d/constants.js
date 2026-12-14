@@ -303,7 +303,7 @@ export const VIEW_PRESETS = [
   {
     id: 'wenyuan',
     zh: '文源安佑',
-    en: 'Wenyuange',
+    en: 'Wenyuan',
     sceneId: 'wenyuange',
     pos: [-26, 17, -4],
     target: [-26.5, 1.5, -24.0],

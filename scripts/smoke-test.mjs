@@ -214,9 +214,13 @@ function auditEnglishHtml(distDir) {
     const metaDesc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] || '';
     const ogDesc = html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/)?.[1] || '';
     const metaList = html.match(/<dl class="sd-meta-list"[\s\S]*?<\/dl>/)?.[0] || '';
+    const srcInsts = [...html.matchAll(/<div class="sd-src-inst"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
     if (!metaDesc || CJK.test(metaDesc)) failures.push(`${d.name} meta[name=description]`);
     if (!ogDesc || CJK.test(ogDesc)) failures.push(`${d.name} meta[property=og:description]`);
     if (!metaList || CJK.test(metaList)) failures.push(`${d.name} .sd-meta-list`);
+    srcInsts.forEach((v, i) => {
+      if (CJK.test(v)) failures.push(`${d.name} .sd-src-inst[${i}]`);
+    });
   }
 
   const galleryHtml = fsSync.readFileSync(path.join(distDir, 'en', 'gallery', 'index.html'), 'utf8');

@@ -11,7 +11,7 @@ const toc = en
       ['spec', '3 · Delivery spec'],
       ['model3d', '4 · 3D restorations'],
       ['pitfall', '5 · Pitfalls'],
-      ['license', '6 · Licence & limits'],
+      ['license', '6 · License & limits'],
     ]
   : [
       ['evidence', '一、证据分级'],
@@ -52,15 +52,15 @@ const T = en
       <div class="prose">
         <h2 id="evidence">1 · Evidence tiers</h2>
         <ul>
-          <li><b>A</b>: precise imagery (copperplates, album) plus dimensioned drawings, scale models, or archaeological survey — supports form-level reconstruction. e.g. the Western Mansions, Fanghu Shengjing, Wanfang Anhe.</li>
-          <li><b>B</b>: historical photographs, excavated ruins, or partial plan drawings without original elevation sheets — outline reliable, upper form &amp; ornament inferred. e.g. Haiyue Kaijin, Hanjingtang.</li>
-          <li><b>C</b>: textual archives only — schematic at best; excluded from the formal gallery.</li>
+          <li><b>A</b>: precise imagery (copperplates, album) plus dimensioned drawings, scale models, or archaeological survey — supports form-level reconstruction. e.g. Xiyang Lou, Fanghu Shengjing, Wanfang Anhe.</li>
+          <li><b>B</b>: historical photographs, excavated ruins, or partial plan drawings without original elevation sheets — outline reliable, upper form &amp; ornament inferred. e.g. Haiyue Kaijin, Hanjing Tang.</li>
+          <li><b>C</b>: textual archives only — schematic at best; excluded from the main gallery.</li>
         </ul>
         <p class="note">Every published entry in the gallery and on the homepage map displays an A or B evidence badge with brief provenance criteria.</p>
 
         <h2 id="flow">2 · Four steps</h2>
         <div class="steps4">
-          <div class="s"><div class="idx">01</div><h3>Extract parameters</h3><p>Bays, materials, colours, scale, orientation from the 1744 album, the 1786 copperplates, Lei-family drawings and excavation reports.</p></div>
+          <div class="s"><div class="idx">01</div><h3>Extract parameters</h3><p>Bays, materials, colors, scale, orientation from the 1744 album, the 1786 copperplates, Yangshi Lei drawings and excavation reports.</p></div>
           <div class="s"><div class="idx">02</div><h3>Executable prompts</h3><p>Parameters written item by item, not atmosphere. e.g. “peacock-green glazed tiles, pink-grey plaster, twelve zodiac-headed bronze figures holding jade tablets”.</p></div>
           <div class="s"><div class="idx">03</div><h3>Reference-driven generation</h3><p>Public-domain images as references; take only the form, re-render as photography; no engraving lines, paper or seals.</p></div>
           <div class="s"><div class="idx">04</div><h3>Physical correction</h3><p>Fountains with outlets and parabolic fall; water below the rim; single light source; members with thickness, none floating; tile rows discrete.</p></div>
@@ -77,7 +77,7 @@ const T = en
         <p>3D work is collected on equal footing with images: renders alone are enough, and an optional glb adds a “rotate” entry in the gallery. The test differs — not whether it looks photographic, but whether the <b>geometry traces back to the drawings</b>.</p>
         <ul>
           <li>Column grid, bays, depth and eave height must each cite a source; estimates must be marked as such.</li>
-          <li>Keep glb under 10MB (prefer uncompressed clean geometry — ideally ≤7MB — to avoid overseas Draco decoder bottlenecks), metres as units, origin at the terrace centre, export Y-up.</li>
+          <li>Keep glb under 10MB (prefer uncompressed clean geometry — ideally ≤7MB — to avoid overseas Draco decoder bottlenecks), meters as units, origin at the terrace center, export Y-up.</li>
           <li>Procedural or public-domain textures only; no unverified scans.</li>
           <li>If you use Blender Python scripts, see the shared <a href="https://github.com/Ivan666jjj/yuanmingyuan-restoration/blob/main/scripts/3d/README.md" target="_blank" rel="noopener"><code>ymy_kit</code> toolkit</a> and <a href="https://github.com/Ivan666jjj/yuanmingyuan-restoration/blob/main/scripts/3d/template_scene.py" target="_blank" rel="noopener"><code>template_scene.py</code></a> starter scaffold for standard materials, Qing architectural elements, and Y-up export helpers.</li>
           <li>A model is still a scholarly reconstruction, not a survey; never a basis for restoration works or citation.</li>
@@ -85,15 +85,15 @@ const T = en
 
         <h2 id="pitfall">5 · Pitfalls</h2>
         <ul>
-          <li><b>Colourising the engraving</b> keeps its line work and perspective — not a reconstruction.</li>
-          <li><b>Ignoring colour rules</b>: Haiyantang is green-glazed and pink-plastered, not all white marble.</li>
+          <li><b>Colorizing the engraving</b> keeps its line work and perspective — not a reconstruction.</li>
+          <li><b>Ignoring color rules</b>: Haiyantang is green-glazed and pink-plastered, not all white marble.</li>
           <li><b>Stone “trees”</b>: the cone shapes in the plates are living topiary pines.</li>
           <li><b>Sourceless fountains</b>: jets must issue from mouths, fish or tower tops.</li>
         </ul>
 
-        <h2 id="license">6 · Licence & limits</h2>
+        <h2 id="license">6 · License &amp; limits</h2>
         <p>Code MIT; images <b>CC BY-SA 4.0</b> — share and adapt with attribution and share-alike. Historical references are public domain, cited per scene.</p>
-        <div class="note">Limit: these are AI-assisted scholarly reconstructions, not archaeological survey; not for construction or academic citation. Form and colour are sourced; ornament and proportion are not guaranteed inch-by-inch.</div>
+        <div class="note">Limit: these are AI-assisted scholarly reconstructions, not an archaeological survey; not for construction or academic citation. Form and color are sourced; ornament and proportion are not guaranteed inch-by-inch.</div>
       </div>
     ) : (
       <div class="prose">
@@ -108,9 +108,9 @@ const T = en
         <h2 id="flow">二、四步流程</h2>
         <div class="steps4">
           <div class="s"><div class="idx">01 考据</div><h3>提取形制参数</h3><p>从《圆明园四十景图咏》（1744 绢本彩绘）、《西洋楼二十景》铜版画（1786）、样式雷图档与考古报告中，记录开间、材料、色彩、尺度、朝向。</p></div>
-          <div class="s"><div class="idx">02 建模</div><h3>写成可执行的提示词</h3><p>把参数逐项写入而非描述氛围。例如“孔雀绿琉璃瓦、粉红灰墙、十二座兽首人身铜像手持玉笏”。</p></div>
+          <div class="s"><div class="idx">02 约束</div><h3>写成可执行的提示词</h3><p>把参数逐项写入而非描述氛围。例如“孔雀绿琉璃瓦、粉红灰墙、十二座兽首人身铜像手持玉笏”。</p></div>
           <div class="s"><div class="idx">03 生成</div><h3>参考图驱动</h3><p>以公有领域图像作参考，只取形制、重渲染为摄影照片；禁止保留版画刻线、纸张与印章。</p></div>
-          <div class="s"><div class="idx">04 校正</div><h3>物理与比例复核</h3><p>喷泉有明确出水口并呈抛物线落水；水面低于池沿；单一光源阴影同向；石构件有厚度不悬空；瓦垄逐片。</p></div>
+          <div class="s"><div class="idx">04 校正</div><h3>物理与比例复核</h3><p>喷泉有明确出水口并呈抛物线落水；水面低于池沿；单一光源阴影同向；石构件有厚度不悬空；瓦垄逐片分明。</p></div>
         </div>
 
         <h2 id="spec">三、交付规格</h2>

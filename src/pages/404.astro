@@ -1,29 +1,77 @@
 ---
 import Base from '../layouts/Base.astro';
 import scenes from '../data/scenes.json';
+import claimsData from '../data/claims.json';
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const claims = claimsData.claims || {};
 const done = scenes.scenes.filter((s) => s.status === 'done').length;
-const open = scenes.scenes.filter((s) => s.status === 'open').length;
+const open = scenes.scenes.filter((s) => s.status === 'open');
+const claimed = open.filter((s) => claims[s.id]).length;
+const openLeft = open.length - claimed;
 ---
 <Base title="404 · 圆明园数字复原计划" desc="这一页还没有复原。回到图册或直接认领一景。">
   <div class="page-head">
     <div class="wrap row">
-      <div><p class="kicker">404</p><h1>这一页还没有</h1></div>
-      <p>地址可能写错了，也可能这一景还没人做。已复原的 {done} 景在图册里，其余 {open} 景在等一个认领。</p>
+      <div><p class="kicker">404</p><h1 id="e404-h1">这一页还没有</h1></div>
+      <p id="e404-lead">地址可能写错了，也可能这一景还没人做。已复原的 {done} 景在图册里，其余 {openLeft} 景正在等一个认领（另有 {claimed} 景认领中）。</p>
     </div>
   </div>
 
   <div class="wrap article">
     <div class="prose">
-      <p><a class="btn" href={u('gallery')}>去看复原图册</a>　<a class="btn ghost" href={u('contribute')}>认领一景</a></p>
-      <h2>可能你要找的</h2>
-      <ul>
-        <li><a href={u('')}>首页</a></li>
-        <li><a href={u('method')}>复原方法</a>：证据分级、四步流程、交付规格</li>
-        <li><a href={u('contribute')}>参与共建</a>：{open} 景待认领清单</li>
-        <li><a href="https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues">认领与讨论</a></li>
+      <p id="e404-cta">
+        <a class="btn" id="e404-btn-gallery" href={u('gallery/')}>去看复原图册</a>
+        　<a class="btn ghost" id="e404-btn-contrib" href={u('contribute/')}>认领一景</a>
+        　<a class="btn ghost" id="e404-btn-en" href={u('en/')}>English version</a>
+      </p>
+      <h2 id="e404-h2">可能你要找的</h2>
+      <ul id="e404-list">
+        <li><a id="e404-l-home" href={u('')}>首页</a></li>
+        <li><a id="e404-l-3d" href={u('3d/')}>三维模型</a>：<span id="e404-d-3d">可旋转三维模型与构件标注</span></li>
+        <li><a id="e404-l-method" href={u('method/')}>复原方法</a>：<span id="e404-d-method">证据分级、四步流程、交付规格</span></li>
+        <li><a id="e404-l-contrib" href={u('contribute/')}>参与共建</a>：<span id="e404-d-contrib">{openLeft} 景待认领清单</span></li>
+        <li><a id="e404-l-issues" href="https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues" target="_blank" rel="noopener">认领与讨论</a></li>
       </ul>
     </div>
   </div>
+
+  <script is:inline define:vars={{
+    done, openLeft, claimed,
+    enHome: u('en/'), enGallery: u('en/gallery/'), en3d: u('en/3d/'), enMethod: u('en/method/'), enContrib: u('en/contribute/'), zhHome: u('')
+  }}>
+    (() => {
+      try {
+        let saved = null;
+        try { saved = localStorage.getItem('ymy_lang'); } catch {}
+        if (!saved) {
+          try { saved = sessionStorage.getItem('ymy_lang'); } catch {}
+        }
+        const isEn = location.pathname.includes('/en/') || saved === 'en';
+        if (!isEn) return;
+        document.documentElement.lang = 'en';
+        document.title = '404 · Yuanmingyuan Digital Restoration';
+        const set = (id, txt, href) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (txt !== null) el.textContent = txt;
+          if (href) el.setAttribute('href', href);
+        };
+        set('e404-h1', 'Page not found');
+        set('e404-lead', `The address may be mistyped, or this scene has not been restored yet. ${done} restored scenes are in the gallery, with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`);
+        set('e404-btn-gallery', 'Browse Gallery', enGallery);
+        set('e404-btn-contrib', 'Claim a scene', enContrib);
+        set('e404-btn-en', '中文版首页', zhHome);
+        set('e404-h2', 'Where you might want to go');
+        set('e404-l-home', 'Home', enHome);
+        set('e404-l-3d', '3D Models', en3d);
+        set('e404-d-3d', 'Interactive 3D models & component annotations');
+        set('e404-l-method', 'Method', enMethod);
+        set('e404-d-method', 'Evidence tiers, four steps, delivery spec');
+        set('e404-l-contrib', 'Contribute', enContrib);
+        set('e404-d-contrib', `${openLeft} scenes open to claim`);
+        set('e404-l-issues', 'Claims & discussion ↗');
+      } catch {}
+    })();
+  </script>
 </Base>

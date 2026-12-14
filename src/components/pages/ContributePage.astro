@@ -67,7 +67,7 @@ const T = en
       photoLink: 'Submit photos →',
       photoLinkNote: "Accepted photos are cited in the scene's evidence",
       listHeading: `Scenes to claim (${available.length})`,
-      listLead: 'Filter by garden or keyword, inspect the scene site on the 3D sandbox/map, or open nearby restored examples to study how prompts and citations are structured.',
+      listLead: 'Filter by garden or keyword, locate the site on the map or 3D sandbox, or open nearby restored examples to study how prompts and citations are structured.',
       filterAria: 'Filter open scenes by garden',
       searchLabel: 'Search open scenes',
       searchPlaceholder: 'Search scene, category, #code, or source…',
@@ -116,7 +116,7 @@ const T = en
       photoLink: '提交照片与影像 →',
       photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
       listHeading: `待认领景点（${available.length}）`,
-      listLead: '按园区或关键词快速挑选，可先点击“沙盘定位”看基座所在位置，或参考相邻已复原详情页的成图风格、提示词与考据格式后再认领。',
+      listLead: '按园区或关键词快速挑选，可先点击“沙盘/地图定位”查看点位与基座位置，或参考相邻已复原详情页的成图风格、提示词与考据格式后再认领。',
       filterAria: '按园区筛选待认领景点',
       searchLabel: '搜索待认领景点',
       searchPlaceholder: '搜景名、分类、#编号或文献出处…',
@@ -198,13 +198,13 @@ const T = en
         <>
           <ul>
             <li>One hero render plus front, side and oblique views, WebP ≥1600px.</li>
-            <li>Optional glb, ≤7MB recommended (10MB hard limit); metres, origin at terrace centre, Y-up. Trim geometry first — Draco shifts decoding to an overseas CDN.</li>
-            <li><b>Model the setting</b>: courtyard paving, walls, gates, water, rocks, trees and neighbouring structures belong in both the model and the final image — avoid a lone “floating” building.</li>
-            <li><b>Keep image and model consistent</b>: paint the gallery image over a render of the same angle, so form, proportions and colours match the model.</li>
+            <li>Optional glb, ≤7MB recommended (10MB hard limit); meters, origin at terrace center, Y-up. Trim geometry first — Draco shifts decoding to an overseas CDN.</li>
+            <li><b>Model the setting</b>: courtyard paving, walls, gates, water, rocks, trees and neighboring structures belong in both the model and the final image — avoid a lone “floating” building.</li>
+            <li><b>Keep image and model consistent</b>: paint the gallery image over a render of the same angle, so form, proportions and colors match the model.</li>
             <li><b>Layer the evidence</b>: state item by item which dimensions and setting elements come from drawings or the ruins, and which are estimated or inferred.</li>
             <li>Procedural or public-domain textures only; no unverified scans or images from the web.</li>
           </ul>
-          <div class="note">3D is checkable geometry, not a survey. It stands only if the column grid, bays and dimensions trace back to the drawings; materials and painted decoration remain inference and must be labelled.</div>
+          <div class="note">3D is checkable geometry, not a survey. It stands only if the column grid, bays and dimensions trace back to the drawings; materials and painted decoration remain inference and must be labeled.</div>
         </>
       ) : (
         <>
@@ -241,7 +241,7 @@ const T = en
             <li>馆藏翻拍：已有高清数字件的，给出处链接即可；能再分发的，欢迎原件。</li>
             <li>每张照片请附一句“能看清什么”，以及它能为哪些景点或细节提供依据。</li>
           </ul>
-          <div class="note">照片不吞版权：本人拍摄的以 CC BY-SA 4.0 共享；借用的注明出处，不可再分发的只引用链接。提交即说明权利状态，不允许把 AI 图当作照片。</div>
+          <div class="note">照片保留原版权：本人拍摄的以 CC BY-SA 4.0 共享；借用的注明出处，不可再分发的只引用链接。提交即说明权利状态，不允许把 AI 图当作照片。</div>
         </>
       )}
       <p class="small"><a href={`${repo}/issues/new?template=submit-photo.yml`} target="_blank" rel="noopener">{T.photoLink}</a>　{T.photoLinkNote}</p>
@@ -330,7 +330,7 @@ const T = en
           <div class="row">
             <span class="idx">{String(i + 1).padStart(2, '0')}</span>
             <h3>{c.name}</h3>
-            <span class="r">{c.scenes} {T.scenesUnit} · {en ? (c.roleEn || c.role) : c.role}</span>
+            <span class="r">{c.scenes} {en ? (c.scenes === 1 ? 'scene' : 'scenes') : T.scenesUnit} · {en ? (c.roleEn || c.role) : c.role}</span>
             <a href={c.url} target="_blank" rel="noopener">{T.profileLink}</a>
           </div>
         ))}
