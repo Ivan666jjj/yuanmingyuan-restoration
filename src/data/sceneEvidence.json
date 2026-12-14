@@ -1653,5 +1653,163 @@
       "With timber structures lost in 1860, 13.8 m x 9.0 m main hall span, flanking ear rooms, Ji'en Hall dimensions, and nanmu lattice detailing are inferred from the 1744 album and Qing carpentry norms.",
       "Two-tier white-marble planter heights, spring crimson/pink/ivory/gold peony clusters, single-arch marble bridge span, and lakeside bamboo/willow plantings are environmental reconstructions."
     ]
+  },
+  "huifangshuyuan": {
+    "confirmed": [
+      "始建于乾隆七年（1742），位于圆明园西北隅（紫碧山房之南、安佑宫之东），1744 年列为《圆明园四十景图咏》之一，并保留国家图书馆藏样式雷《汇芳书院总平面图》。",
+      "粉墙院落内南北并列五间卷棚灰瓦殿「抒藻轩」与「涵远斋」（悬自右向左横书「汇芳书院」匾），东侧设曲弧月牙形二层无顶观月露台殿「眉月轩」（悬自右向左横书「眉月轩」匾）。",
+      "东南设「问津」敞厅与石洞叠石，东溪西岸立「断桥残雪」汉白玉石牌坊与单孔白石拱桥（仿西湖十景），1882 年谢满禄曾实拍该区残存木构老照片。"
+    ],
+    "inferred": [
+      "1860 年受创并于 1900 年前彻底毁坏，各斋殿柱高（3.5–3.8 m）、眉月轩弧线露台曲率及素雅青灰筒瓦配色依样式雷图档与清代皇家书院规制推演。",
+      "东溪南湾石砌护岸、太湖石幽洞具体堆叠及深秋银杏红枫苍松配植属全环境景观重构。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园四十景图咏·汇芳书院》与国家图书馆藏样式雷总平面图",
+        "titleEn": "Forty Views (Huifang Shuyuan) & Yangshi Lei master plan",
+        "institution": "法国国家图书馆 / 中国国家图书馆",
+        "note": "确证涵远斋、抒藻轩双殿合院、月牙形眉月轩、问津敞厅与东侧断桥残雪石牌坊布局。",
+        "noteEn": "Documents the twin 5-bay courtyard halls, crescent Meiyue Xuan terrace, Wenjin pavilion, and Duanqiao marble paifang.",
+        "institutionEn": "Bibliothèque nationale de France / National Library of China"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）圆明园北部建筑遗存照片",
+        "titleEn": "Robert de Semallé 1882 photographs of surviving northern timber structures",
+        "institution": "谢满禄历史影像档案",
+        "note": "罕见实拍 1860 年焚掠后北部尚存木构建筑的屋顶、柱网与院墙尺度比例。",
+        "noteEn": "Rare post-1860 photographs documenting surviving timber roof pitches, bays, and courtyard wall proportions.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Built in 1742 in northwestern Yuanmingyuan, recorded in the 1744 Forty Views album and National Library Yangshi Lei master plans.",
+      "A whitewashed academy wall encloses two parallel 5-bay rolled-ridge halls, Shuzhao Xuan and Hanyuan Zhai (\"Huifang Shuyuan\" plaque (inscribed right-to-left)), balanced east by the crescent 2-story marble terrace hall Meiyue Xuan (\"Meiyue Xuan\" plaque (inscribed right-to-left)).",
+      "The southeast garden holds the Wenjin open pavilion, Taihu rock grotto, and the \"Duanqiao Canxue\" marble paifang beside a single-arch bridge; Robert de Semallé photographed surviving northern timber fabric around 1882."
+    ],
+    "inferredEn": [
+      "Lost before 1900; column heights (3.5-3.8 m), crescent terrace curvature, and plain grey tile roof proportions are inferred from Yangshi Lei plans and imperial academy conventions.",
+      "Stream stone coping, rockery arrangement, and autumn ginkgo/maple plantings are environmental reconstructions."
+    ]
+  },
+  "lianxilechu": {
+    "confirmed": [
+      "位居圆明园西北部，为全园占地面积最大之「园中之园」，以周敦颐（号濂溪）《爱莲说》意蕴营建水岛赏荷寝宫区。",
+      "据《四十景图》、国图藏样式雷平面图及《钦定日下旧闻考》，中心水岛坐落面阔九间主殿「慎修思永」（悬自右向左横书「慎修思永」匾），后接乾隆四十七年改建之两卷九间「知过堂」（悬自右向左横书「知过堂」匾）。",
+      "东南滨水建三间水榭「香雪廊」与方亭「荷香亭」，四周大湖广植荷花；1860 年火灾后核心大殿幸存至 19 世纪末并留有 1882 年谢满禄实拍老照片。"
+    ],
+    "inferred": [
+      "各殿具体面阔尺寸（主殿约 29.7 m）、素雅青灰筒瓦卷棚歇山屋架高度及南岸单孔汉白玉石拱桥跨度结合样式雷比例与谢满禄照片建筑剪影推演。",
+      "92 m × 92 m 有界盛夏荷花大湖水面、湖畔垂柳古松及太湖石布置属环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园四十景图咏·濂溪乐处》与国家图书馆藏样式雷平面图",
+        "titleEn": "Forty Views (Lianxi Lechu) & National Library Yangshi Lei plan",
+        "institution": "法国国家图书馆 / 中国国家图书馆",
+        "note": "确证九间慎修思永主殿、两卷知过堂后殿、东西游廊及东南香雪廊/荷香亭水榭位置。",
+        "noteEn": "Confirms the 9-bay Shenxiu Siyong hall, dual-ridge Zhiguo Tang, courtyard corridors, and southeast waterside pavilions.",
+        "institutionEn": "Bibliothèque nationale de France / National Library of China"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）慎修思永与知过堂遗存老照片",
+        "titleEn": "Robert de Semallé 1882 photographs of Shenxiu Siyong and Zhiguo Tang",
+        "institution": "谢满禄历史影像档案",
+        "note": "实拍 1860 年劫后仍屹立的九间大殿屋脊与木构开间比例，为清代中式殿宇珍贵影像实证。",
+        "noteEn": "On-site 1882 photographs capturing the surviving 9-bay timber halls' rooflines and bay rhythm.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Located in northwestern Yuanmingyuan as the largest garden-within-a-garden, themed on Zhou Dunyi's Ode to the Lotus.",
+      "Forty Views, National Library Yangshi Lei plans, and Qing gazetteers confirm the 9-bay Main Hall Shenxiu Siyong (\"Shenxiu Siyong\" plaque (inscribed right-to-left)) and the 1782 dual-ridge 9-bay Rear Hall Zhiguo Tang (\"Zhiguo Tang\" plaque (inscribed right-to-left)).",
+      "A southeast waterside wing houses the Xiangxue Lang veranda and Hexiang Ting pavilion amidst lotus pools; core halls survived 1860 and were photographed by Robert de Semallé in 1882."
+    ],
+    "inferredEn": [
+      "Exact 29.7 m frontage, rolled-ridge grey-tile roof heights, and the south single-arch marble bridge span are derived from Yangshi Lei proportions and Semallé's 1882 rooflines.",
+      "The 92 m x 92 m summer lotus lake boundary, willows, pines, and Taihu rocks are landscape reconstructions."
+    ]
+  },
+  "yuyueyuanfei": {
+    "confirmed": [
+      "建于雍正九年（1731），位处圆明园极北端大北门内偏西，取意《诗·大雅》「鸢飞戾天，鱼跃于渊」。",
+      "据《四十景图》、国图藏样式雷《鱼跃鸢飞尺寸》图档及 1882 年谢满禄实拍老照片（1900 年始彻底毁灭），核心主殿为下层五楹四面出廊、四面设门，上层内收三间之重檐四角攒尖顶方殿（南檐悬自右向左横书「鱼跃鸢飞」匾）。",
+      "东翼经转折游廊通三间「畅观轩」，西翼曲栏通「溪山」殿，南临曲水双平桥对三间「传妙」宫门与「铺翠环流」倒座房。"
+    ],
+    "inferred": [
+      "方殿出廊总宽（15.2 m）、双层攒尖灰瓦屋面曲率与鎏金宝顶细节结合样式雷尺寸记载及 1882 年照片建筑轮廓推演。",
+      "双曲环流小溪宽度、朱栏木石平桥样式及初秋土山松枫植被属全环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《鱼跃鸢飞尺寸》图档与《四十景图》",
+        "titleEn": "Yangshi Lei dimension sheet (Yuyue Yuanfei) & Forty Views (1744)",
+        "institution": "中国国家图书馆 / 法国国家图书馆",
+        "note": "精确记载五楹四面出廊重檐攒尖方殿的开间制度及畅观轩、传妙宫门等附属建筑配置。",
+        "noteEn": "Records exact bay counts of the 5x5 double-eave pyramidal hall, Changguan Xuan, and Chuanmiao gate.",
+        "institutionEn": "National Library of China / Bibliothèque nationale de France"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）鱼跃鸢飞残存实拍老照片",
+        "titleEn": "Robert de Semallé 1882 photograph of Yuyue Yuanfei before 1900 loss",
+        "institution": "谢满禄历史影像档案",
+        "note": "记录该景在 1860 年幸存至 1900 年毁灭前的真实重檐攒尖屋冠、出廊木柱与周边地貌。",
+        "noteEn": "Captures the intact double-eave pyramidal roof silhouette, wrap-around colonnade, and mound topography prior to 1900.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Built in 1731 near Yuanmingyuan's Great North Gate, named after the Book of Songs verse on soaring hawks and leaping fish.",
+      "Forty Views, National Library Yangshi Lei dimension sheets, and Robert de Semallé's 1882 photos (before its 1900 loss) confirm a 5x5-bay square double-eave pyramidal pavilion with wrap-around verandas on all four sides (\"Yuyue Yuanfei\" plaque (inscribed right-to-left)).",
+      "An east corridor links to 3-bay Changguan Xuan, a west gallery leads to Xishan Hall, and two footbridges cross a winding creek toward Chuanmiao Gate and Pucui Huanliu."
+    ],
+    "inferredEn": [
+      "The 15.2 m outer colonnade span, curved pyramidal grey roofs, and gilded finial follow Yangshi Lei ratios and 1882 photographic profiles.",
+      "Winding creek banks, red-railing footbridges, and early-autumn pines and maples are contextual landscape reconstructions."
+    ]
+  },
+  "beiyuanshancun": {
+    "confirmed": [
+      "位居圆明园东北隅（后湖东北、鱼跃鸢飞之东），为园内仿江南田园农居与村市风物建造的大型「园中之园」。",
+      "据《四十景图》、样式雷图档、嘉庆档案及 1882 年谢满禄北部木构遗存老照片，核心包含五间二层木构观稻楼阁「稻凉楼」（悬自右向左横书「稻凉楼」匾）、竹篱农院「课农轩」与「水村图」（悬自右向左横书「北远山村」匾）、东岸「织染局」房舍及成片灌溉稻田。"
+    ],
+    "inferred": [
+      "建筑采用质朴本色木构廊柱配粉墙黛瓦硬山顶之村野形制（不施皇宫红墙黄瓦），二层稻凉楼面阔（15.0 m）与硬山屋坡度依四十景画卷及老照片比例推演。",
+      "前景二乘四方金黄稻畦田埂矩阵、水渠木桥与秋收坡地竹柳配植属农庄全环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园四十景图咏·北远山村》与清宫样式雷/嘉庆修缮档案",
+        "titleEn": "Forty Views (Beiyuan Shancun), Yangshi Lei & Jiaqing archives",
+        "institution": "法国国家图书馆 / 中国第一历史档案馆",
+        "note": "详载课农轩、稻凉楼、水村图与织染局村舍及环绕稻田水系的整体田园规划。",
+        "noteEn": "Documents Kenong Xuan, Daoliang Lou, Shuicun Tu, Zhiran Ju cottages, and surrounding irrigated rice paddies.",
+        "institutionEn": "Bibliothèque nationale de France / First Historical Archives of China"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）圆明园北部村居木构老照片",
+        "titleEn": "Robert de Semallé 1882 photographs of northern Yuanmingyuan village timber halls",
+        "institution": "谢满禄历史影像档案",
+        "note": "直观佐证晚清北路木构村居建筑的硬山粉墙、灰色瓦垄与未施彩漆的质朴柱梁形制。",
+        "noteEn": "Visual proof of the surviving northern rustic timber frames, whitewashed gables, and plain grey tile roofs.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Situated in northeastern Yuanmingyuan east of Yuyue Yuanfei as an imperial garden-within-a-garden modeled on Jiangnan agricultural villages.",
+      "Forty Views, Yangshi Lei/Jiaqing archives, and Robert de Semallé's 1882 photos confirm the 2-story 5-bay timber Daoliang Lou belvedere (\"Daoliang Lou\" plaque (inscribed right-to-left)), bamboo-fenced Kenong Xuan and Shuicun Tu yard (\"Beiyuan Shancun\" plaque (inscribed right-to-left)), Zhiran Ju canal cottages, and irrigated paddy fields."
+    ],
+    "inferredEn": [
+      "Unpainted rustic cedar columns and whitewashed grey-tile yingshan roofs (distinct from formal palace red/yellow palettes) and Daoliang Lou's 15.0 m frontage follow album paintings and 1882 timber proportions.",
+      "Foreground 2x4 terraced golden rice paddies, wooden canal bridge, bamboo clumps, and autumn willows represent contextual harvest landscaping."
+    ]
   }
 }

@@ -70,6 +70,10 @@ export const STANDARD_AUTHORS = [
       'qinzhengqinxian',
       'chunhuaxuan',
       'louyuekaiyun',
+      'lianxilechu',
+      'yuyueyuanfei',
+      'huifangshuyuan',
+      'beiyuanshancun',
     ],
   },
   {
