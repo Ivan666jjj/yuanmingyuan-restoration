@@ -1539,5 +1539,119 @@
       "With masonry banks and lakeside kiosks ruined after 1860, the 66 m x 40 m water span, bluestone-and-marble balustrade rhythm, western viewing terrace, and north/south water landings are inferred from site plans.",
       "The southwest arched sluice culvert, eastern twin glazed square pavilions with lead-in screen piers, and willow-pine plantings are environmental reconstructions."
     ]
+  },
+  "qinzhengqinxian": {
+    "confirmed": [
+      "圆明园四十景第二景，位于正大光明殿以东，是清代帝王在园内听政理政、召见大臣的核心外朝院落。",
+      "中轴自南向北为三间「勤政门」、五间单檐青灰筒瓦卷棚歇山顶「勤政亲贤殿」（悬自右向左横书「勤政亲贤」匾）及北殿，东西列对称三间配殿，东翼经游廊接临水「飞云轩」与东侧水池。"
+    ],
+    "inferred": [
+      "1860 年焚毁后木构无存，主殿面阔（约 20.5 m）、二层须弥座与丹陛比例、东西配殿及飞云轩尺度依《四十景图咏》与清代官式权衡推演。",
+      "东侧水池岸线、单孔汉白玉拱桥券弧及初秋古松垂柳银杏配植属景观环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·勤政亲贤》（1744 年绢本彩绘）",
+        "titleEn": "Forty Views of the Yuanmingyuan: Diligent in State Affairs and Befriending Worthies (1744)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / 公有领域档案",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Public domain archive",
+        "note": "确证五间卷棚灰瓦正殿、勤政门、东西配殿、东翼连廊飞云轩及东侧水池桥梁格局。",
+        "noteEn": "Establishes the 5-bay grey-tile rolled-ridge main hall, Qinzheng Gate, side halls, eastern gallery to Feiyun Xuan, and garden pond."
+      },
+      {
+        "type": "archive",
+        "title": "《钦定日下旧闻考》卷八十 · 样式雷图档及同治重修烫样文献转述",
+        "titleEn": "Qinding Rixia Jiuwen Kao (Vol. 80) & Yangshi Lei / Tongzhi scale-model records",
+        "institution": "清代官修宫廷志书与国家图书馆样式雷档案文献",
+        "institutionEn": "Qing imperial gazetteer and National Library Yangshi Lei archive scholarship",
+        "note": "详载勤政亲贤殿在正大光明殿东侧的听政规制、门殿名称与后院衔接关系。",
+        "noteEn": "Documents Qinzheng Qinxian's governance role east of Zhengda Guangming and its courtyard sequence."
+      }
+    ],
+    "confirmedEn": [
+      "Second of the Forty Views east of Zhengda Guangming, serving as the emperors' primary garden-court audience and governance hall.",
+      "North-south axis runs from the 3-bay Qinzheng Gate to the 5-bay plain grey-tile rolled-ridge Qinzheng Qinxian Hall (\"Qinzheng Qinxian\" plaque, inscribed right-to-left) and rear hall, flanked by 3-bay side halls and an eastern veranda linking to waterside Feiyun Xuan."
+    ],
+    "inferredEn": [
+      "With timber halls destroyed in 1860, ~20.5 m hall frontage, 2-tier Sumeru terrace proportions, side halls, and Feiyun Xuan dimensions are inferred from the 1744 album and Qing carpentry rules.",
+      "Eastern pond shoreline, single-arch marble bridge curvature, and early-autumn pine/willow/ginkgo plantings are environmental reconstructions."
+    ]
+  },
+  "chunhuaxuan": {
+    "confirmed": [
+      "位于长春园含经堂正北中轴，为乾隆时期珍藏并嵌壁陈列内府摹刻《淳化阁帖》一百四十四块石刻的七间大型殿宇（悬自右向左横书「淳化轩」匾）。",
+      "2001–2004 年北京市文物研究所含经堂—淳化轩遗址系统考古发掘实测主殿七间台基柱网、东西南回字形碑廊基址、南向门殿与北侧叠石，并与样式雷平面图档及现存刻石残片互相印证。"
+    ],
+    "inferred": [
+      "1860 年焚毁后地上木构无存，主殿面阔（约 27.65 m）、青灰筒瓦绿琉璃剪边歇山顶配色及三出陛丹陛细部据考古基址与长春园规制推演。",
+      "回字形碑廊内壁嵌装《淳化阁帖》石碑分格（36 组示意）、西南/东南角亭形制及深秋银杏丹枫配植属空间复原推演。"
+    ],
+    "sources": [
+      {
+        "type": "site",
+        "title": "含经堂—淳化轩遗址系统考古发掘成果（2001–2004）与现存《淳化阁帖》残石",
+        "titleEn": "Hanjing Tang–Chunhua Xuan archaeological excavations (2001–2004) & surviving Chunhua Ge Tie steles",
+        "institution": "北京市文物研究所考古发掘与圆明园遗址公园档案",
+        "institutionEn": "Beijing Institute of Cultural Relics excavation & Yuanmingyuan Ruins Park archives",
+        "note": "实测确认淳化轩七间主殿台基柱网、东西南回字形碑廊遗迹、南向门殿与北侧叠石边界。",
+        "noteEn": "Confirms the excavated 7-bay hall foundation, encircling stele-corridor footings, south gatehouse, and rear rockery."
+      },
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《淳化轩》平面与装修图档 · 《钦定日下旧闻考》",
+        "titleEn": "Yangshi Lei Chunhua Xuan floor & interior drawings · Qinding Rixia Jiuwen Kao",
+        "institution": "中国国家图书馆藏清代样式雷图档",
+        "institutionEn": "National Library of China · Qing Yangshi Lei architectural archives",
+        "note": "记录淳化轩室内外开间布局、回廊嵌装法帖石刻规制及与含经堂中轴衔接。",
+        "noteEn": "Records the bay layout, stele-gallery mounting arrangement, and axial connection with Hanjing Tang."
+      }
+    ],
+    "confirmedEn": [
+      "Immediately north of Hanjing Tang in Changchun Yuan, a 7-bay imperial hall built under Qianlong to house and display 144 engraved Chunhua Ge Tie calligraphy steles under the \"Chunhua Xuan\" plaque (inscribed right-to-left).",
+      "2001–2004 Beijing archaeological excavations measured the 7-bay hall plinth, east/west/south encircling stele-corridor footings, south gatehouse, and northern rockery, corroborated by Yangshi Lei plans and surviving stele fragments."
+    ],
+    "inferredEn": [
+      "With timber superstructure lost in 1860, ~27.65 m hall frontage, grey-tile roof with emerald-green glazed trim, and triple-stairway details are inferred from excavated foundations and Changchun Yuan hierarchy.",
+      "Framed calligraphy tablet bays along the inner corridor walls (36 representative panels), corner pavilions, and late-autumn ginkgo/maple plantings are spatial reconstructions."
+    ]
+  },
+  "louyuekaiyun": {
+    "confirmed": [
+      "圆明园四十景第四景，位于后湖东南岸，康熙朝初名「牡丹台」，1744 年定名「镂月开云」，为康雍乾三帝共赏牡丹胜景。",
+      "主体「镂月开云殿」坐北朝南三间（悬自右向左横书「镂月开云」匾），文献确载全殿以金丝楠木不施丹雘成造、覆青灰筒瓦卷棚歇山顶，殿前筑层叠石砌牡丹台，后连「纪恩堂」，西设临水曲廊小轩与单孔石拱桥。"
+    ],
+    "inferred": [
+      "1860 年焚毁后木构与花台无存，三间主殿（13.8 m × 9.0 m）、耳房与纪恩堂尺幅及金丝楠木素雅木作细部依彩绘本与清代官式权衡推演。",
+      "两层汉白玉牡丹台高差、盛春红粉白黄各色牡丹花丛、左下角单孔白石拱桥及后湖竹石垂柳配植属环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·镂月开云》（1744 年绢本彩绘）",
+        "titleEn": "Forty Views of the Yuanmingyuan: Open Cloud and Carved Moon / Peony Terrace (1744)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / 公有领域档案",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Public domain archive",
+        "note": "详尽呈现楠木素雅主殿、殿前层叠牡丹花台、西向曲廊小轩、单孔石桥及后湖竹石风貌。",
+        "noteEn": "Depicts the unpainted nanmu hall, tiered front peony beds, western waterside gallery pavilion, stone arch bridge, and bamboo shore."
+      },
+      {
+        "type": "archive",
+        "title": "《钦定日下旧闻考》与样式雷图档 · 牡丹台遗址勘探",
+        "titleEn": "Qinding Rixia Jiuwen Kao, Yangshi Lei plans & Peony Terrace site survey",
+        "institution": "清代官修志书与圆明园遗址考古勘探",
+        "institutionEn": "Qing imperial gazetteer and Yuanmingyuan site archaeological survey",
+        "note": "确证全殿采用金丝楠木不施彩绘规制、纪恩堂后殿位置及后湖东南岸遗址边界。",
+        "noteEn": "Confirms the unpainted golden nanmu carpentry specification, rear Ji'en Hall placement, and southeast Hou Hu site contours."
+      }
+    ],
+    "confirmedEn": [
+      "Fourth of the Forty Views on the southeast shore of Hou Hu (originally Kangxi's Peony Terrace, named Louyue Kaiyun in 1744), famed for three-emperor peony gatherings.",
+      "South-facing 3-bay main hall bearing the \"Louyue Kaiyun\" plaque (inscribed right-to-left) was built of unpainted golden Phoebe zhennan nanmu timber under a grey-tile rolled-ridge roof, fronted by tiered stone peony terraces, backed by Ji'en Hall, and linked west to a lakeside pavilion and arch bridge."
+    ],
+    "inferredEn": [
+      "With timber structures lost in 1860, 13.8 m x 9.0 m main hall span, flanking ear rooms, Ji'en Hall dimensions, and nanmu lattice detailing are inferred from the 1744 album and Qing carpentry norms.",
+      "Two-tier white-marble planter heights, spring crimson/pink/ivory/gold peony clusters, single-arch marble bridge span, and lakeside bamboo/willow plantings are environmental reconstructions."
+    ]
   }
 }

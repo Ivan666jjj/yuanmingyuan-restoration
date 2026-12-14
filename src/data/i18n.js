@@ -67,6 +67,9 @@ export const STANDARD_AUTHORS = [
       'xushuilou',
       'xianfahua',
       'fanghe',
+      'qinzhengqinxian',
+      'chunhuaxuan',
+      'louyuekaiyun',
     ],
   },
   {
