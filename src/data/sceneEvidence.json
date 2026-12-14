@@ -1539,5 +1539,397 @@
       "With masonry banks and lakeside kiosks ruined after 1860, the 66 m x 40 m water span, bluestone-and-marble balustrade rhythm, western viewing terrace, and north/south water landings are inferred from site plans.",
       "The southwest arched sluice culvert, eastern twin glazed square pavilions with lead-in screen piers, and willow-pine plantings are environmental reconstructions."
     ]
+  },
+  "qinzhengqinxian": {
+    "confirmed": [
+      "圆明园四十景第二景，位于正大光明殿以东，是清代帝王在园内听政理政、召见大臣的核心外朝院落。",
+      "中轴自南向北为三间「勤政门」、五间单檐青灰筒瓦卷棚歇山顶「勤政亲贤殿」（悬自右向左横书「勤政亲贤」匾）及北殿，东西列对称三间配殿，东翼经游廊接临水「飞云轩」与东侧水池。"
+    ],
+    "inferred": [
+      "1860 年焚毁后木构无存，主殿面阔（约 20.5 m）、二层须弥座与丹陛比例、东西配殿及飞云轩尺度依《四十景图咏》与清代官式权衡推演。",
+      "东侧水池岸线、单孔汉白玉拱桥券弧及初秋古松垂柳银杏配植属景观环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·勤政亲贤》（1744 年绢本彩绘）",
+        "titleEn": "Forty Views of the Yuanmingyuan: Diligent in State Affairs and Befriending Worthies (1744)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / 公有领域档案",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Public domain archive",
+        "note": "确证五间卷棚灰瓦正殿、勤政门、东西配殿、东翼连廊飞云轩及东侧水池桥梁格局。",
+        "noteEn": "Establishes the 5-bay grey-tile rolled-ridge main hall, Qinzheng Gate, side halls, eastern gallery to Feiyun Xuan, and garden pond."
+      },
+      {
+        "type": "archive",
+        "title": "《钦定日下旧闻考》卷八十 · 样式雷图档及同治重修烫样文献转述",
+        "titleEn": "Qinding Rixia Jiuwen Kao (Vol. 80) & Yangshi Lei / Tongzhi scale-model records",
+        "institution": "清代官修宫廷志书与国家图书馆样式雷档案文献",
+        "institutionEn": "Qing imperial gazetteer and National Library Yangshi Lei archive scholarship",
+        "note": "详载勤政亲贤殿在正大光明殿东侧的听政规制、门殿名称与后院衔接关系。",
+        "noteEn": "Documents Qinzheng Qinxian's governance role east of Zhengda Guangming and its courtyard sequence."
+      }
+    ],
+    "confirmedEn": [
+      "Second of the Forty Views east of Zhengda Guangming, serving as the emperors' primary garden-court audience and governance hall.",
+      "North-south axis runs from the 3-bay Qinzheng Gate to the 5-bay plain grey-tile rolled-ridge Qinzheng Qinxian Hall (\"Qinzheng Qinxian\" plaque, inscribed right-to-left) and rear hall, flanked by 3-bay side halls and an eastern veranda linking to waterside Feiyun Xuan."
+    ],
+    "inferredEn": [
+      "With timber halls destroyed in 1860, ~20.5 m hall frontage, 2-tier Sumeru terrace proportions, side halls, and Feiyun Xuan dimensions are inferred from the 1744 album and Qing carpentry rules.",
+      "Eastern pond shoreline, single-arch marble bridge curvature, and early-autumn pine/willow/ginkgo plantings are environmental reconstructions."
+    ]
+  },
+  "chunhuaxuan": {
+    "confirmed": [
+      "位于长春园含经堂正北中轴，为乾隆时期珍藏并嵌壁陈列内府摹刻《淳化阁帖》一百四十四块石刻的七间大型殿宇（悬自右向左横书「淳化轩」匾）。",
+      "2001–2004 年北京市文物研究所含经堂—淳化轩遗址系统考古发掘实测主殿七间台基柱网、东西南回字形碑廊基址、南向门殿与北侧叠石，并与样式雷平面图档及现存刻石残片互相印证。"
+    ],
+    "inferred": [
+      "1860 年焚毁后地上木构无存，主殿面阔（约 27.65 m）、青灰筒瓦绿琉璃剪边歇山顶配色及三出陛丹陛细部据考古基址与长春园规制推演。",
+      "回字形碑廊内壁嵌装《淳化阁帖》石碑分格（36 组示意）、西南/东南角亭形制及深秋银杏丹枫配植属空间复原推演。"
+    ],
+    "sources": [
+      {
+        "type": "site",
+        "title": "含经堂—淳化轩遗址系统考古发掘成果（2001–2004）与现存《淳化阁帖》残石",
+        "titleEn": "Hanjing Tang–Chunhua Xuan archaeological excavations (2001–2004) & surviving Chunhua Ge Tie steles",
+        "institution": "北京市文物研究所考古发掘与圆明园遗址公园档案",
+        "institutionEn": "Beijing Institute of Cultural Relics excavation & Yuanmingyuan Ruins Park archives",
+        "note": "实测确认淳化轩七间主殿台基柱网、东西南回字形碑廊遗迹、南向门殿与北侧叠石边界。",
+        "noteEn": "Confirms the excavated 7-bay hall foundation, encircling stele-corridor footings, south gatehouse, and rear rockery."
+      },
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《淳化轩》平面与装修图档 · 《钦定日下旧闻考》",
+        "titleEn": "Yangshi Lei Chunhua Xuan floor & interior drawings · Qinding Rixia Jiuwen Kao",
+        "institution": "中国国家图书馆藏清代样式雷图档",
+        "institutionEn": "National Library of China · Qing Yangshi Lei architectural archives",
+        "note": "记录淳化轩室内外开间布局、回廊嵌装法帖石刻规制及与含经堂中轴衔接。",
+        "noteEn": "Records the bay layout, stele-gallery mounting arrangement, and axial connection with Hanjing Tang."
+      }
+    ],
+    "confirmedEn": [
+      "Immediately north of Hanjing Tang in Changchun Yuan, a 7-bay imperial hall built under Qianlong to house and display 144 engraved Chunhua Ge Tie calligraphy steles under the \"Chunhua Xuan\" plaque (inscribed right-to-left).",
+      "2001–2004 Beijing archaeological excavations measured the 7-bay hall plinth, east/west/south encircling stele-corridor footings, south gatehouse, and northern rockery, corroborated by Yangshi Lei plans and surviving stele fragments."
+    ],
+    "inferredEn": [
+      "With timber superstructure lost in 1860, ~27.65 m hall frontage, grey-tile roof with emerald-green glazed trim, and triple-stairway details are inferred from excavated foundations and Changchun Yuan hierarchy.",
+      "Framed calligraphy tablet bays along the inner corridor walls (36 representative panels), corner pavilions, and late-autumn ginkgo/maple plantings are spatial reconstructions."
+    ]
+  },
+  "louyuekaiyun": {
+    "confirmed": [
+      "圆明园四十景第四景，位于后湖东南岸，康熙朝初名「牡丹台」，1744 年定名「镂月开云」，为康雍乾三帝共赏牡丹胜景。",
+      "主体「镂月开云殿」坐北朝南三间（悬自右向左横书「镂月开云」匾），文献确载全殿以金丝楠木不施丹雘成造、覆青灰筒瓦卷棚歇山顶，殿前筑层叠石砌牡丹台，后连「纪恩堂」，西设临水曲廊小轩与单孔石拱桥。"
+    ],
+    "inferred": [
+      "1860 年焚毁后木构与花台无存，三间主殿（13.8 m × 9.0 m）、耳房与纪恩堂尺幅及金丝楠木素雅木作细部依彩绘本与清代官式权衡推演。",
+      "两层汉白玉牡丹台高差、盛春红粉白黄各色牡丹花丛、左下角单孔白石拱桥及后湖竹石垂柳配植属环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·镂月开云》（1744 年绢本彩绘）",
+        "titleEn": "Forty Views of the Yuanmingyuan: Open Cloud and Carved Moon / Peony Terrace (1744)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / 公有领域档案",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Public domain archive",
+        "note": "详尽呈现楠木素雅主殿、殿前层叠牡丹花台、西向曲廊小轩、单孔石桥及后湖竹石风貌。",
+        "noteEn": "Depicts the unpainted nanmu hall, tiered front peony beds, western waterside gallery pavilion, stone arch bridge, and bamboo shore."
+      },
+      {
+        "type": "archive",
+        "title": "《钦定日下旧闻考》与样式雷图档 · 牡丹台遗址勘探",
+        "titleEn": "Qinding Rixia Jiuwen Kao, Yangshi Lei plans & Peony Terrace site survey",
+        "institution": "清代官修志书与圆明园遗址考古勘探",
+        "institutionEn": "Qing imperial gazetteer and Yuanmingyuan site archaeological survey",
+        "note": "确证全殿采用金丝楠木不施彩绘规制、纪恩堂后殿位置及后湖东南岸遗址边界。",
+        "noteEn": "Confirms the unpainted golden nanmu carpentry specification, rear Ji'en Hall placement, and southeast Hou Hu site contours."
+      }
+    ],
+    "confirmedEn": [
+      "Fourth of the Forty Views on the southeast shore of Hou Hu (originally Kangxi's Peony Terrace, named Louyue Kaiyun in 1744), famed for three-emperor peony gatherings.",
+      "South-facing 3-bay main hall bearing the \"Louyue Kaiyun\" plaque (inscribed right-to-left) was built of unpainted golden Phoebe zhennan nanmu timber under a grey-tile rolled-ridge roof, fronted by tiered stone peony terraces, backed by Ji'en Hall, and linked west to a lakeside pavilion and arch bridge."
+    ],
+    "inferredEn": [
+      "With timber structures lost in 1860, 13.8 m x 9.0 m main hall span, flanking ear rooms, Ji'en Hall dimensions, and nanmu lattice detailing are inferred from the 1744 album and Qing carpentry norms.",
+      "Two-tier white-marble planter heights, spring crimson/pink/ivory/gold peony clusters, single-arch marble bridge span, and lakeside bamboo/willow plantings are environmental reconstructions."
+    ]
+  },
+  "huifangshuyuan": {
+    "confirmed": [
+      "始建于乾隆七年（1742），位于圆明园西北隅（紫碧山房之南、安佑宫之东），1744 年列为《圆明园四十景图咏》之一，并保留国家图书馆藏样式雷《汇芳书院总平面图》。",
+      "粉墙院落内南北并列五间卷棚灰瓦殿「抒藻轩」与「涵远斋」（悬自右向左横书「汇芳书院」匾），东侧设曲弧月牙形二层无顶观月露台殿「眉月轩」（悬自右向左横书「眉月轩」匾）。",
+      "东南设「问津」敞厅与石洞叠石，东溪西岸立「断桥残雪」汉白玉石牌坊与单孔白石拱桥（仿西湖十景），1882 年谢满禄曾实拍该区残存木构老照片。"
+    ],
+    "inferred": [
+      "1860 年受创并于 1900 年前彻底毁坏，各斋殿柱高（3.5–3.8 m）、眉月轩弧线露台曲率及素雅青灰筒瓦配色依样式雷图档与清代皇家书院规制推演。",
+      "东溪南湾石砌护岸、太湖石幽洞具体堆叠及深秋银杏红枫苍松配植属全环境景观重构。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园四十景图咏·汇芳书院》与国家图书馆藏样式雷总平面图",
+        "titleEn": "Forty Views (Huifang Shuyuan) & Yangshi Lei master plan",
+        "institution": "法国国家图书馆 / 中国国家图书馆",
+        "note": "确证涵远斋、抒藻轩双殿合院、月牙形眉月轩、问津敞厅与东侧断桥残雪石牌坊布局。",
+        "noteEn": "Documents the twin 5-bay courtyard halls, crescent Meiyue Xuan terrace, Wenjin pavilion, and Duanqiao marble paifang.",
+        "institutionEn": "Bibliothèque nationale de France / National Library of China"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）圆明园北部建筑遗存照片",
+        "titleEn": "Robert de Semallé 1882 photographs of surviving northern timber structures",
+        "institution": "谢满禄历史影像档案",
+        "note": "罕见实拍 1860 年焚掠后北部尚存木构建筑的屋顶、柱网与院墙尺度比例。",
+        "noteEn": "Rare post-1860 photographs documenting surviving timber roof pitches, bays, and courtyard wall proportions.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Built in 1742 in northwestern Yuanmingyuan, recorded in the 1744 Forty Views album and National Library Yangshi Lei master plans.",
+      "A whitewashed academy wall encloses two parallel 5-bay rolled-ridge halls, Shuzhao Xuan and Hanyuan Zhai (\"Huifang Shuyuan\" plaque (inscribed right-to-left)), balanced east by the crescent 2-story marble terrace hall Meiyue Xuan (\"Meiyue Xuan\" plaque (inscribed right-to-left)).",
+      "The southeast garden holds the Wenjin open pavilion, Taihu rock grotto, and the \"Duanqiao Canxue\" marble paifang beside a single-arch bridge; Robert de Semallé photographed surviving northern timber fabric around 1882."
+    ],
+    "inferredEn": [
+      "Lost before 1900; column heights (3.5-3.8 m), crescent terrace curvature, and plain grey tile roof proportions are inferred from Yangshi Lei plans and imperial academy conventions.",
+      "Stream stone coping, rockery arrangement, and autumn ginkgo/maple plantings are environmental reconstructions."
+    ]
+  },
+  "lianxilechu": {
+    "confirmed": [
+      "位居圆明园西北部，为全园占地面积最大之「园中之园」，以周敦颐（号濂溪）《爱莲说》意蕴营建水岛赏荷寝宫区。",
+      "据《四十景图》、国图藏样式雷平面图及《钦定日下旧闻考》，中心水岛坐落面阔九间主殿「慎修思永」（悬自右向左横书「慎修思永」匾），后接乾隆四十七年改建之两卷九间「知过堂」（悬自右向左横书「知过堂」匾）。",
+      "东南滨水建三间水榭「香雪廊」与方亭「荷香亭」，四周大湖广植荷花；1860 年火灾后核心大殿幸存至 19 世纪末并留有 1882 年谢满禄实拍老照片。"
+    ],
+    "inferred": [
+      "各殿具体面阔尺寸（主殿约 29.7 m）、素雅青灰筒瓦卷棚歇山屋架高度及南岸单孔汉白玉石拱桥跨度结合样式雷比例与谢满禄照片建筑剪影推演。",
+      "92 m × 92 m 有界盛夏荷花大湖水面、湖畔垂柳古松及太湖石布置属环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园四十景图咏·濂溪乐处》与国家图书馆藏样式雷平面图",
+        "titleEn": "Forty Views (Lianxi Lechu) & National Library Yangshi Lei plan",
+        "institution": "法国国家图书馆 / 中国国家图书馆",
+        "note": "确证九间慎修思永主殿、两卷知过堂后殿、东西游廊及东南香雪廊/荷香亭水榭位置。",
+        "noteEn": "Confirms the 9-bay Shenxiu Siyong hall, dual-ridge Zhiguo Tang, courtyard corridors, and southeast waterside pavilions.",
+        "institutionEn": "Bibliothèque nationale de France / National Library of China"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）慎修思永与知过堂遗存老照片",
+        "titleEn": "Robert de Semallé 1882 photographs of Shenxiu Siyong and Zhiguo Tang",
+        "institution": "谢满禄历史影像档案",
+        "note": "实拍 1860 年劫后仍屹立的九间大殿屋脊与木构开间比例，为清代中式殿宇珍贵影像实证。",
+        "noteEn": "On-site 1882 photographs capturing the surviving 9-bay timber halls' rooflines and bay rhythm.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Located in northwestern Yuanmingyuan as the largest garden-within-a-garden, themed on Zhou Dunyi's Ode to the Lotus.",
+      "Forty Views, National Library Yangshi Lei plans, and Qing gazetteers confirm the 9-bay Main Hall Shenxiu Siyong (\"Shenxiu Siyong\" plaque (inscribed right-to-left)) and the 1782 dual-ridge 9-bay Rear Hall Zhiguo Tang (\"Zhiguo Tang\" plaque (inscribed right-to-left)).",
+      "A southeast waterside wing houses the Xiangxue Lang veranda and Hexiang Ting pavilion amidst lotus pools; core halls survived 1860 and were photographed by Robert de Semallé in 1882."
+    ],
+    "inferredEn": [
+      "Exact 29.7 m frontage, rolled-ridge grey-tile roof heights, and the south single-arch marble bridge span are derived from Yangshi Lei proportions and Semallé's 1882 rooflines.",
+      "The 92 m x 92 m summer lotus lake boundary, willows, pines, and Taihu rocks are landscape reconstructions."
+    ]
+  },
+  "yuyueyuanfei": {
+    "confirmed": [
+      "建于雍正九年（1731），位处圆明园极北端大北门内偏西，取意《诗·大雅》「鸢飞戾天，鱼跃于渊」。",
+      "据《四十景图》、国图藏样式雷《鱼跃鸢飞尺寸》图档及 1882 年谢满禄实拍老照片（1900 年始彻底毁灭），核心主殿为下层五楹四面出廊、四面设门，上层内收三间之重檐四角攒尖顶方殿（南檐悬自右向左横书「鱼跃鸢飞」匾）。",
+      "东翼经转折游廊通三间「畅观轩」，西翼曲栏通「溪山」殿，南临曲水双平桥对三间「传妙」宫门与「铺翠环流」倒座房。"
+    ],
+    "inferred": [
+      "方殿出廊总宽（15.2 m）、双层攒尖灰瓦屋面曲率与鎏金宝顶细节结合样式雷尺寸记载及 1882 年照片建筑轮廓推演。",
+      "双曲环流小溪宽度、朱栏木石平桥样式及初秋土山松枫植被属全环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《鱼跃鸢飞尺寸》图档与《四十景图》",
+        "titleEn": "Yangshi Lei dimension sheet (Yuyue Yuanfei) & Forty Views (1744)",
+        "institution": "中国国家图书馆 / 法国国家图书馆",
+        "note": "精确记载五楹四面出廊重檐攒尖方殿的开间制度及畅观轩、传妙宫门等附属建筑配置。",
+        "noteEn": "Records exact bay counts of the 5x5 double-eave pyramidal hall, Changguan Xuan, and Chuanmiao gate.",
+        "institutionEn": "National Library of China / Bibliothèque nationale de France"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）鱼跃鸢飞残存实拍老照片",
+        "titleEn": "Robert de Semallé 1882 photograph of Yuyue Yuanfei before 1900 loss",
+        "institution": "谢满禄历史影像档案",
+        "note": "记录该景在 1860 年幸存至 1900 年毁灭前的真实重檐攒尖屋冠、出廊木柱与周边地貌。",
+        "noteEn": "Captures the intact double-eave pyramidal roof silhouette, wrap-around colonnade, and mound topography prior to 1900.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Built in 1731 near Yuanmingyuan's Great North Gate, named after the Book of Songs verse on soaring hawks and leaping fish.",
+      "Forty Views, National Library Yangshi Lei dimension sheets, and Robert de Semallé's 1882 photos (before its 1900 loss) confirm a 5x5-bay square double-eave pyramidal pavilion with wrap-around verandas on all four sides (\"Yuyue Yuanfei\" plaque (inscribed right-to-left)).",
+      "An east corridor links to 3-bay Changguan Xuan, a west gallery leads to Xishan Hall, and two footbridges cross a winding creek toward Chuanmiao Gate and Pucui Huanliu."
+    ],
+    "inferredEn": [
+      "The 15.2 m outer colonnade span, curved pyramidal grey roofs, and gilded finial follow Yangshi Lei ratios and 1882 photographic profiles.",
+      "Winding creek banks, red-railing footbridges, and early-autumn pines and maples are contextual landscape reconstructions."
+    ]
+  },
+  "beiyuanshancun": {
+    "confirmed": [
+      "位居圆明园东北隅（后湖东北、鱼跃鸢飞之东），为园内仿江南田园农居与村市风物建造的大型「园中之园」。",
+      "据《四十景图》、样式雷图档、嘉庆档案及 1882 年谢满禄北部木构遗存老照片，核心包含五间二层木构观稻楼阁「稻凉楼」（悬自右向左横书「稻凉楼」匾）、竹篱农院「课农轩」与「水村图」（悬自右向左横书「北远山村」匾）、东岸「织染局」房舍及成片灌溉稻田。"
+    ],
+    "inferred": [
+      "建筑采用质朴本色木构廊柱配粉墙黛瓦硬山顶之村野形制（不施皇宫红墙黄瓦），二层稻凉楼面阔（15.0 m）与硬山屋坡度依四十景画卷及老照片比例推演。",
+      "前景二乘四方金黄稻畦田埂矩阵、水渠木桥与秋收坡地竹柳配植属农庄全环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园四十景图咏·北远山村》与清宫样式雷/嘉庆修缮档案",
+        "titleEn": "Forty Views (Beiyuan Shancun), Yangshi Lei & Jiaqing archives",
+        "institution": "法国国家图书馆 / 中国第一历史档案馆",
+        "note": "详载课农轩、稻凉楼、水村图与织染局村舍及环绕稻田水系的整体田园规划。",
+        "noteEn": "Documents Kenong Xuan, Daoliang Lou, Shuicun Tu, Zhiran Ju cottages, and surrounding irrigated rice paddies.",
+        "institutionEn": "Bibliothèque nationale de France / First Historical Archives of China"
+      },
+      {
+        "type": "photo",
+        "title": "1882 年谢满禄（Robert de Semallé）圆明园北部村居木构老照片",
+        "titleEn": "Robert de Semallé 1882 photographs of northern Yuanmingyuan village timber halls",
+        "institution": "谢满禄历史影像档案",
+        "note": "直观佐证晚清北路木构村居建筑的硬山粉墙、灰色瓦垄与未施彩漆的质朴柱梁形制。",
+        "noteEn": "Visual proof of the surviving northern rustic timber frames, whitewashed gables, and plain grey tile roofs.",
+        "institutionEn": "Robert de Semallé historical photographic archive"
+      }
+    ],
+    "confirmedEn": [
+      "Situated in northeastern Yuanmingyuan east of Yuyue Yuanfei as an imperial garden-within-a-garden modeled on Jiangnan agricultural villages.",
+      "Forty Views, Yangshi Lei/Jiaqing archives, and Robert de Semallé's 1882 photos confirm the 2-story 5-bay timber Daoliang Lou belvedere (\"Daoliang Lou\" plaque (inscribed right-to-left)), bamboo-fenced Kenong Xuan and Shuicun Tu yard (\"Beiyuan Shancun\" plaque (inscribed right-to-left)), Zhiran Ju canal cottages, and irrigated paddy fields."
+    ],
+    "inferredEn": [
+      "Unpainted rustic cedar columns and whitewashed grey-tile yingshan roofs (distinct from formal palace red/yellow palettes) and Daoliang Lou's 15.0 m frontage follow album paintings and 1882 timber proportions.",
+      "Foreground 2x4 terraced golden rice paddies, wooden canal bridge, bamboo clumps, and autumn willows represent contextual harvest landscaping."
+    ]
+  },
+  "kuorandagong": {
+    "confirmed": [
+      "前身为胤禛潜邸旧址「深柳读书堂」，雍正四至五年增建题额「双鹤斋」，乾隆三年题「廓然大公」，十九年（1754）起大规模仿无锡寄畅园叠石环池形成八景。",
+      "据《四十景图》、国图及故宫藏样式雷图档/烫样与《钦定日下旧闻考》，内湖南岸建面阔七间主殿「廓然大公」（悬自右向左横书「廓然大公」匾，北设临湖水码头），南接五间双卷勾连搭殿「双鹤斋」（悬自右向左横书「双鹤斋」匾）。",
+      "西侧水湾跨弯月形石座木构廊桥「规月桥」，西北岸依山建两层三间「影山楼」（悬自右向左横书「影山楼」匾），东岸设寄畅园意象叠石假山与四角「启秀亭」。"
+    ],
+    "inferred": [
+      "1860 年焚毁后地上木构无存，七间主殿面阔（22.4 m）、规月桥弧形廊桥曲率与素雅青灰筒瓦卷棚屋面按样式雷比例推演。",
+      "内湖驳岸尺度、太湖石假山堆叠与初秋松柳红枫配植属全环境景观重构。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆 / 故宫博物院藏样式雷《廓然大公（双鹤斋）》图档及烫样",
+        "titleEn": "Yangshi Lei plans and Tangyang of Kuoran Dagong (Shuanghe Zhai)",
+        "institution": "中国国家图书馆 / 故宫博物院",
+        "note": "详载七间廓然大公殿、五间双鹤斋、弯月廊桥规月桥与两层影山楼的水系布局与开间尺度。",
+        "noteEn": "Documents the 7-bay main hall, 5-bay Shuanghe Zhai, curved Guiyue Qiao bridge, and 2-story Yingshan Lou.",
+        "institutionEn": "National Library of China / The Palace Museum"
+      },
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·廓然大公》与《钦定日下旧闻考》",
+        "titleEn": "Forty Views (Kuoran Dagong) & Qing imperial gazetteer",
+        "institution": "法国国家图书馆 / 清代官方志书",
+        "note": "记录仿无锡寄畅园叠石造景沿革、御书匾额题名与「廓然大公八景」空间关系。",
+        "noteEn": "Records the 1754 Wuxi Jichang Garden remodeling, imperial plaques, and Eight Views layout.",
+        "institutionEn": "Bibliothèque nationale de France / Qing imperial archives"
+      }
+    ],
+    "confirmedEn": [
+      "Developed from Yongzheng's early Deep Willow Study, named Shuanghe Zhai in 1726 and Kuoran Dagong in 1738, then remodeled in 1754 after Wuxi's Jichang Garden.",
+      "Forty Views, National Library/Palace Museum Yangshi Lei drawings and Tangyang confirm the 7-bay Kuoran Dagong Main Hall (\"Kuoran Dagong\" plaque (inscribed right-to-left)) with northern lakefront pier and south 5-bay dual-ridge Shuanghe Zhai (\"Shuanghe Zhai\" plaque (inscribed right-to-left)).",
+      "The west bay features the crescent covered bridge Guiyue Qiao leading to 2-story Yingshan Lou (\"Yingshan Lou\" plaque (inscribed right-to-left)), opposite Qixiu Ting and rockeries on the east bank."
+    ],
+    "inferredEn": [
+      "Destroyed in 1860; the 22.4 m main hall frontage, crescent covered bridge curvature, and plain grey rolled-ridge roof pitches follow Yangshi Lei ratios.",
+      "Inner lake stone coping, Taihu rockery clusters, and early-autumn pines, willows, and maples are contextual garden reconstructions."
+    ]
+  },
+  "changchunxianguan": {
+    "confirmed": [
+      "原名「莲花馆」，雍正七年（1729）赐居宝亲王弘历（自号长春居士），乾隆即位后改为崇庆皇太后园居核心寝宫。",
+      "据《四十景图》、国图藏样式雷《长春仙馆 / 含碧堂 / 藻园》图档/烫样及《钦定日下旧闻考》，全园四面环水，南跨石桥入三间宫门，进内为朱墙严谨围合之四合院落，设垂花门、东西三间厢房与五间正殿（悬黑漆铜镀金字自右向左横书「长春仙馆」匾）。",
+      "正殿后设五间寝居院落「绿荫轩 / 丽景轩」（悬自右向左横书「绿荫轩」匾），红墙西侧外临水筑「含碧堂」小斋与太湖奇石。"
+    ],
+    "inferred": [
+      "1860 年焚毁后无存，正殿五间面阔（17.0 m）、绿琉璃剪边青灰筒瓦配朱红宫墙之规制依清代皇太后内廷寝宫成例与样式雷烫样推演。",
+      "水岛四围岸线与呼应「长春」意境的仲春玉兰、粉红海棠及垂柳古松配植属环境推演。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《长春仙馆》图档与烫样及《清宫内务府档案》",
+        "titleEn": "Yangshi Lei drawings/Tangyang of Changchun Xianguan & Household Archives",
+        "institution": "中国国家图书馆 / 中国第一历史档案馆",
+        "note": "详载三间宫门、垂花门、东西厢房、五间正殿、绿荫轩后院与乾隆元年特制黑漆镀金字匾额记载。",
+        "noteEn": "Records the 3-bay gate, Chuihua inner gate, side halls, 5-bay main hall, rear quarters, and black-lacquer gilt plaque.",
+        "institutionEn": "National Library of China / First Historical Archives of China"
+      },
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·长春仙馆》",
+        "titleEn": "Forty Views of the Yuanmingyuan · Changchun Xianguan plate",
+        "institution": "法国国家图书馆",
+        "note": "呈现环水四合院寝宫群落与西侧含碧堂园林小斋的水岸空间关系。",
+        "noteEn": "Illustrates the moated four-sided imperial residence and west waterside Hanbi Tang court.",
+        "institutionEn": "Bibliothèque nationale de France"
+      }
+    ],
+    "confirmedEn": [
+      "Originally Lotus Pavilion, granted to Prince Bao (future Qianlong) in 1729 and serving as Empress Dowager Chongqing's primary residence during his reign.",
+      "Forty Views, Yangshi Lei plans/Tangyang, and Qing archives confirm the water-encircled compound with south bridge, 3-bay Gate, Chuihua inner gate, side halls, and 5-bay Main Hall (black-lacquer gilt \"Changchun Xianguan\" plaque (inscribed right-to-left)).",
+      "Behind the main hall lies the 5-bay Lvyin Xuan/Lijing Xuan court (\"Lvyin Xuan\" plaque (inscribed right-to-left)), flanked outside the west red wall by the lakeside Hanbi Tang study."
+    ],
+    "inferredEn": [
+      "Lost in 1860; the 17.0 m main frontage, green-trimmed grey xieshan roof over red palace walls, and column heights follow Yangshi Lei Tangyang proportions.",
+      "Island stone embankments and midspring white magnolia and pink crabapple blossoms are contextual landscape reconstructions."
+    ]
+  },
+  "jiajingmingqin": {
+    "confirmed": [
+      "位于福海南岸，取李白「两水夹明镜，双桥落彩虹」诗意；北枕浩渺福海，南邻内湾小湖，两水之间飞跨单孔白石虹桥，桥心凌空建四面敞座重檐四角攒尖「夹镜鸣琴」桥亭（自右向左横书「夹镜鸣琴」匾）。",
+      "据《四十景图》、国图藏样式雷《夹镜鸣琴亭平面图》与道光修缮档案，西南岸建两层三间「聚远楼」（悬自右向左横书「聚远楼」匾）。",
+      "东岸崖坡叠石引泉跌水（鸣琴意象），旁置水闸涵洞，上行石阶穿白石牌坊抵明黄琉璃「广育宫凝祥殿」高台庙宇（祀碧霞元君），并配东坡「南屏晚钟」意象钟亭。"
+    ],
+    "inferred": [
+      "1860 年毁后地上木构无存，虹桥 25.0 m 跨径、透空半圆拱洞净高、桥亭双檐曲度及聚远楼（8.7 m 面阔）比例据样式雷平面图与《四十景图》推演。",
+      "94 m × 94 m 福海南岸双半岛轮廓、泉瀑水花与清秋红枫银杏配植属全环境景观重构。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《夹镜鸣琴亭平面图》与道光十二年修缮档案",
+        "titleEn": "Yangshi Lei plan of Jiajing Mingqin Pavilion & 1832 repair records",
+        "institution": "中国国家图书馆 / 中国第一历史档案馆",
+        "note": "精确标注桥亭四面敞廊柱网、广育宫凝祥殿及福海南岸水闸桥梁位置。",
+        "noteEn": "Maps the open 4-sided bridge pavilion column grid, Guangyu Gong hall, and south Fu Hai sluice.",
+        "institutionEn": "National Library of China / First Historical Archives of China"
+      },
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·夹镜鸣琴》与《钦定日下旧闻考》",
+        "titleEn": "Forty Views (Jiajing Mingqin) & Qing imperial gazetteer",
+        "institution": "法国国家图书馆 / 清代官方志书",
+        "note": "记载「夹镜鸣琴」「聚远楼」御匾颁悬及东岸跌水、广育宫与南屏晚钟钟亭关系。",
+        "noteEn": "Documents the imperial plaques, acoustic cliff cascade, Guangyu Gong temple, and bell pavilion.",
+        "institutionEn": "Bibliothèque nationale de France / Qing imperial archives"
+      }
+    ],
+    "confirmedEn": [
+      "Located on Fu Hai's south shore after Li Bai's verse on mirrored waters and rainbow bridges: a single-arch marble Rainbow Bridge separates Fu Hai and a southern cove, crowned mid-span by the open double-eave pyramidal pavilion (\"Jiajing Mingqin\" plaque (inscribed right-to-left)).",
+      "Forty Views and National Library Yangshi Lei plans confirm the southwest 2-story 3-bay Juyuan Lou belvedere (\"Juyuan Lou\" plaque (inscribed right-to-left)).",
+      "The east rocky bank holds an acoustic cliff waterfall, stone sluice culvert, marble paifang and stairs ascending to the yellow-glazed Guangyu Gong (Ningxiang Hall), and a hillside bell pavilion."
+    ],
+    "inferredEn": [
+      "Timber fabric destroyed in 1860; the 25.0 m bridge span, open semicircular arch vault, double-eave pavilion profile, and 8.7 m Juyuan Lou frontage follow Yangshi Lei ratios.",
+      "Fu Hai peninsula shorelines, stepped waterfall cascade, and autumn maple/ginkgo plantings are landscape reconstructions."
+    ]
   }
 }
