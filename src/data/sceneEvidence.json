@@ -1891,5 +1891,45 @@
       "Lost in 1860; the 17.0 m main frontage, green-trimmed grey xieshan roof over red palace walls, and column heights follow Yangshi Lei Tangyang proportions.",
       "Island stone embankments and midspring white magnolia and pink crabapple blossoms are contextual landscape reconstructions."
     ]
+  },
+  "jiajingmingqin": {
+    "confirmed": [
+      "位于福海南岸，取李白「两水夹明镜，双桥落彩虹」诗意；北枕浩渺福海，南邻内湾小湖，两水之间飞跨单孔白石虹桥，桥心凌空建四面敞座重檐四角攒尖「夹镜鸣琴」桥亭（自右向左横书「夹镜鸣琴」匾）。",
+      "据《四十景图》、国图藏样式雷《夹镜鸣琴亭平面图》与道光修缮档案，西南岸建两层三间「聚远楼」（悬自右向左横书「聚远楼」匾）。",
+      "东岸崖坡叠石引泉跌水（鸣琴意象），旁置水闸涵洞，上行石阶穿白石牌坊抵明黄琉璃「广育宫凝祥殿」高台庙宇（祀碧霞元君），并配东坡「南屏晚钟」意象钟亭。"
+    ],
+    "inferred": [
+      "1860 年毁后地上木构无存，虹桥 25.0 m 跨径、透空半圆拱洞净高、桥亭双檐曲度及聚远楼（8.7 m 面阔）比例据样式雷平面图与《四十景图》推演。",
+      "94 m × 94 m 福海南岸双半岛轮廓、泉瀑水花与清秋红枫银杏配植属全环境景观重构。"
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "国家图书馆藏样式雷《夹镜鸣琴亭平面图》与道光十二年修缮档案",
+        "titleEn": "Yangshi Lei plan of Jiajing Mingqin Pavilion & 1832 repair records",
+        "institution": "中国国家图书馆 / 中国第一历史档案馆",
+        "note": "精确标注桥亭四面敞廊柱网、广育宫凝祥殿及福海南岸水闸桥梁位置。",
+        "noteEn": "Maps the open 4-sided bridge pavilion column grid, Guangyu Gong hall, and south Fu Hai sluice.",
+        "institutionEn": "National Library of China / First Historical Archives of China"
+      },
+      {
+        "type": "painting",
+        "title": "《圆明园四十景图咏·夹镜鸣琴》与《钦定日下旧闻考》",
+        "titleEn": "Forty Views (Jiajing Mingqin) & Qing imperial gazetteer",
+        "institution": "法国国家图书馆 / 清代官方志书",
+        "note": "记载「夹镜鸣琴」「聚远楼」御匾颁悬及东岸跌水、广育宫与南屏晚钟钟亭关系。",
+        "noteEn": "Documents the imperial plaques, acoustic cliff cascade, Guangyu Gong temple, and bell pavilion.",
+        "institutionEn": "Bibliothèque nationale de France / Qing imperial archives"
+      }
+    ],
+    "confirmedEn": [
+      "Located on Fu Hai's south shore after Li Bai's verse on mirrored waters and rainbow bridges: a single-arch marble Rainbow Bridge separates Fu Hai and a southern cove, crowned mid-span by the open double-eave pyramidal pavilion (\"Jiajing Mingqin\" plaque (inscribed right-to-left)).",
+      "Forty Views and National Library Yangshi Lei plans confirm the southwest 2-story 3-bay Juyuan Lou belvedere (\"Juyuan Lou\" plaque (inscribed right-to-left)).",
+      "The east rocky bank holds an acoustic cliff waterfall, stone sluice culvert, marble paifang and stairs ascending to the yellow-glazed Guangyu Gong (Ningxiang Hall), and a hillside bell pavilion."
+    ],
+    "inferredEn": [
+      "Timber fabric destroyed in 1860; the 25.0 m bridge span, open semicircular arch vault, double-eave pavilion profile, and 8.7 m Juyuan Lou frontage follow Yangshi Lei ratios.",
+      "Fu Hai peninsula shorelines, stepped waterfall cascade, and autumn maple/ginkgo plantings are landscape reconstructions."
+    ]
   }
 }

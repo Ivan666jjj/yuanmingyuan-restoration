@@ -730,9 +730,31 @@
       "category": "桥亭",
       "x": 420,
       "y": 480,
-      "ref": "《圆明园四十景图咏》绢本彩绘",
-      "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "ref": "《四十景图》· 样式雷《夹镜鸣琴亭平面图》",
+      "status": "done",
+      "tier": "A",
+      "image": "/images/restorations/jiajingmingqin.webp",
+      "thumb": "/images/thumbs/jiajingmingqin.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
+      "prompt": "以 Blender 5.3.1 圆明园夹镜鸣琴全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清秋晴空下的福海南岸「两水夹明镜」胜境——北侧烟波浩渺的福海与前景静谧内湾之间筑东西双崖半岛，正中飞跨单孔透空半圆白石虹桥（桥洞透见碧水倒影），桥心凌空高耸重檐四角攒尖灰瓦四面敞座「夹镜鸣琴」桥亭（朱红坐栏、鎏金宝顶）；左下岸矗立两层三间灰瓦「聚远楼」；右岸岩壁太湖奇石间飞漱银白叠水清泉（鸣琴意象）并旁设石砌水闸涵洞，石阶上行穿白石牌坊抵红墙明黄琉璃「广育宫凝祥殿」庙宇台院，右坡掩映四角灰瓦钟亭（南屏晚钟意象），红枫银杏苍松交映水天，写实古建纪实摄影质感。",
+      "model3d": {
+        "glb": "/models/jiajingmingqin.glb",
+        "hero": "/images/3d/jiajingmingqin-hero.webp",
+        "views": [
+          "/images/3d/jiajingmingqin-front.webp",
+          "/images/3d/jiajingmingqin-side.webp",
+          "/images/3d/jiajingmingqin-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "历史文献、图档与诗文确证：位居福海南岸，取李白「两水夹明镜，双桥落彩虹」诗意。据 1744 年《圆明园四十景图咏》、国图藏样式雷《夹镜鸣琴亭平面图》、道光朝修缮档案及《钦定日下旧闻考》，确证单孔白石虹桥飞跨福海与内湾之间、桥心凌空建四面敞座重檐四角攒尖桥亭（乾隆四年颁悬自右向左横书「夹镜鸣琴」匾），西南岸筑两层三间「聚远楼」（悬自右向左横书「聚远楼」匾），东坡叠石引泉跌水（鸣琴意象）配水闸涵洞、阶梯高台「广育宫」（石牌坊与凝祥殿，祀碧霞元君）及「南屏晚钟」意象钟亭。建筑与全环境推断（非逐寸实测，均写入 0.39 MB 无压缩 GLB 与脚本）：单孔虹桥 25.0 m 跨径与拱券净高、桥亭双层檐冠比例、聚远楼 8.7 m 面阔、广育宫黄琉璃屋顶及 94 m × 94 m 清秋福海两岸地形，均据样式雷平面尺度与画卷构图推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/jiajingmingqin.py 可完全复现。",
+        "license": "CC BY-SA 4.0",
+        "camera": "322deg 73deg 82m",
+        "target": "2.0m 3.5m 2.0m",
+        "basisEn": "Archives & imperial records: Along Fu Hai's south shore, named after Li Bai's verse on twin waters mirroring a rainbow bridge. Forty Views (1744), National Library Yangshi Lei pavilion plans, and Qing records confirm the single-arch marble Rainbow Bridge crowned at mid-span by the open double-eave pyramidal bridge pavilion (\"Jiajing Mingqin\" plaque (inscribed right-to-left)), the southwest 2-story 3-bay Juyuan Lou (\"Juyuan Lou\" plaque (inscribed right-to-left)), east rockery spring cascade, stone sluice culvert, Guangyu Gong temple compound (marble paifang and Ningxiang Hall), and hillside bell pavilion. Inferred in 0.39 MB uncompressed GLB: 25.0 m arch bridge span, pavilion roof ratios, 8.7 m Juyuan Lou width, and 94 m x 94 m autumn shore topography; reproducible via scripts/3d/jiajingmingqin.py."
+      },
+      "refEn": "Forty Views (1744) & Yangshi Lei pavilion plan"
     },
     {
       "id": "hanxulangjian",

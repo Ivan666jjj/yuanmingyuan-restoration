@@ -2094,5 +2094,71 @@
       "note": "红墙西侧水岸掩映三间园林小斋「含碧堂」与太湖石，全岛遍植呼应「长春」意境的白玉兰与粉海棠。",
       "noteEn": "Quiet 3-bay waterside study outside the west enclosure wall, surrounded by blooming midspring white magnolias and pink crabapples."
     }
+  ],
+  "jiajingmingqin": [
+    {
+      "pos": [
+        0,
+        8.8,
+        0
+      ],
+      "norm": [
+        0,
+        0.65,
+        0.76
+      ],
+      "label": "单孔白石虹桥与重檐「夹镜鸣琴」桥亭",
+      "labelEn": "Rainbow Bridge & “Jiajing Mingqin” pavilion",
+      "note": "飞跨福海与内湾之间的高弧透空单孔汉白玉虹桥，桥心凌空建重檐四角攒尖灰瓦四面敞座桥亭并冠鎏金宝顶。",
+      "noteEn": "High open single-arch white-marble bridge linking Fu Hai and the southern cove, crowned by an open double-eave pyramidal pavilion."
+    },
+    {
+      "pos": [
+        31.5,
+        6.6,
+        -9.5
+      ],
+      "norm": [
+        0.4,
+        0.6,
+        0.69
+      ],
+      "label": "东岸高台黄瓦「广育宫 · 凝祥殿」",
+      "labelEn": "East hill “Guangyu Gong” yellow-tile temple",
+      "note": "循东坡石阶穿汉白玉牌坊登临高台庙宇广育宫（祀碧霞元君），正殿「凝祥殿」作红墙明黄琉璃瓦屋顶。",
+      "noteEn": "Red-walled, yellow-glazed imperial temple compound (Ningxiang Hall) reached via stone stairs and a marble paifang archway."
+    },
+    {
+      "pos": [
+        19.5,
+        2.2,
+        4
+      ],
+      "norm": [
+        0.3,
+        0.7,
+        0.65
+      ],
+      "label": "东崖叠石跌水、水闸涵洞与坡顶钟亭",
+      "labelEn": "Rockery cascade, sluice culvert & bell pavilion",
+      "note": "桥东太湖奇石间清泉飞瀑直泻入湾（应「鸣琴」清音），旁筑福海石砌水闸与东坡「南屏晚钟」钟亭。",
+      "noteEn": "Acoustic cliff spring cascading over Taihu rocks into the cove beside the stone sluice culvert and hillside bell pavilion."
+    },
+    {
+      "pos": [
+        -23.5,
+        6.8,
+        14.5
+      ],
+      "norm": [
+        -0.45,
+        0.6,
+        0.66
+      ],
+      "label": "西南临水两层三间「聚远楼」",
+      "labelEn": "Southwest 2-story “Juyuan Lou” belvedere",
+      "note": "坐落西南半岛岸线，二层三间青灰卷棚楼阁登临兼收南湾静水与北侧浩渺福海烟波。",
+      "noteEn": "Two-story three-bay lakeside belvedere on the southwest peninsula overlooking both the quiet cove and expansive Fu Hai."
+    }
   ]
 }

@@ -76,6 +76,7 @@ export const STANDARD_AUTHORS = [
       'beiyuanshancun',
       'kuorandagong',
       'changchunxianguan',
+      'jiajingmingqin',
     ],
   },
   {
