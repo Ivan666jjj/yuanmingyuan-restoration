@@ -203,9 +203,31 @@
       "category": "寝宫",
       "x": 200,
       "y": 430,
-      "ref": "《圆明园四十景图咏》绢本彩绘",
-      "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "ref": "《四十景图》· 样式雷图档及烫样",
+      "status": "done",
+      "tier": "A",
+      "image": "/images/restorations/changchunxianguan.webp",
+      "thumb": "/images/thumbs/changchunxianguan.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
+      "prompt": "以 Blender 5.3.1 圆明园长春仙馆全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰仲春花朝晴阳下的圆明园水环皇太后寝宫园中园——右前景单孔白石拱桥跨水面引向三间灰瓦绿剪边宫门，朱红官墙严谨围合四进合院，院内列繁饰垂花门、对称东西三间厢房与抄手游廊；中轴台基之上矗立面阔五间灰瓦绿琉璃剪边卷棚歇山正殿「长春仙馆」（檐下高悬黑漆金字御匾），后轴接五间后寝院「绿荫轩 / 丽景轩」；左红墙外水岸掩映三间园林书斋「含碧堂」与太湖奇石；全岛遍植盛放粉红海棠、洁白玉兰、苍松翠柳，碧水远山映照，北京仲春写实古建纪实摄影质感。",
+      "model3d": {
+        "glb": "/models/changchunxianguan.glb",
+        "hero": "/images/3d/changchunxianguan-hero.webp",
+        "views": [
+          "/images/3d/changchunxianguan-front.webp",
+          "/images/3d/changchunxianguan-side.webp",
+          "/images/3d/changchunxianguan-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "历史文献、图档与烫样确证：原名「莲花馆」，雍正七年（1729）赐居宝亲王弘历（自号长春居士），乾隆朝改作崇庆皇太后在园中之主要寝宫并留存《圆明园四十景图咏》、国图藏样式雷《长春仙馆 / 含碧堂 / 藻园》图档及烫样、《钦定日下旧闻考》详载：四面环水、南跨石桥入三间宫门，进内为朱墙四合院落，设垂花门、东西厢房、五间正殿「长春仙馆」（据内廷档案悬黑漆铜镀金字自右向左横书「长春仙馆」匾）、后轴绿荫轩/丽景轩（悬自右向左横书「绿荫轩」匾）及西岸含碧堂。建筑与全环境推断（非逐寸实测，均写入 0.45 MB 无压缩 GLB 与脚本）：五间正殿面阔（17.0 m）、绿琉璃剪边青灰筒瓦屋面举折、四合院红墙围廓及 92 m × 92 m 仲春玉兰海棠苍松水岛布局，均据样式雷烫样规制与清代内廷寝宫法式推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/changchunxianguan.py 可完全复现。",
+        "license": "CC BY-SA 4.0",
+        "camera": "326deg 71deg 84m",
+        "target": "0.0m 3.0m 2.0m",
+        "basisEn": "Archives & Tangyang: Originally Lotus Pavilion, granted to Prince Bao (future Qianlong) in 1729 and later Empress Dowager Chongqing's primary residence in Yuanmingyuan. Forty Views (1744), National Library Yangshi Lei plans/Tangyang, and imperial records confirm the moated island, south bridge, 3-bay Gate, Chuihua inner gate, side halls, 5-bay Main Hall (black-lacquer gilt \"Changchun Xianguan\" plaque (inscribed right-to-left)), rear Lvyin Xuan quarters (\"Lvyin Xuan\" plaque (inscribed right-to-left)), and west Hanbi Tang studio. Inferred in 0.45 MB uncompressed GLB: 17.0 m main frontage, green-trimmed grey xieshan roofs, red courtyard walls, and 92 m x 92 m midspring magnolia/crabapple landscape; reproducible via scripts/3d/changchunxianguan.py."
+      },
+      "refEn": "Forty Views (1744) & Yangshi Lei drawings/Tangyang"
     },
     {
       "id": "wanfang",
@@ -576,9 +598,31 @@
       "category": "桥亭",
       "x": 420,
       "y": 480,
-      "ref": "《圆明园四十景图咏》绢本彩绘",
-      "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "ref": "《四十景图》· 样式雷《夹镜鸣琴亭平面图》",
+      "status": "done",
+      "tier": "A",
+      "image": "/images/restorations/jiajingmingqin.webp",
+      "thumb": "/images/thumbs/jiajingmingqin.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
+      "prompt": "以 Blender 5.3.1 圆明园夹镜鸣琴全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清秋晴空下的福海南岸「两水夹明镜」胜境——北侧烟波浩渺的福海与前景静谧内湾之间筑东西双崖半岛，正中飞跨单孔透空半圆白石虹桥（桥洞透见碧水倒影），桥心凌空高耸重檐四角攒尖灰瓦四面敞座「夹镜鸣琴」桥亭（朱红坐栏、鎏金宝顶）；左下岸矗立两层三间灰瓦「聚远楼」；右岸岩壁太湖奇石间飞漱银白叠水清泉（鸣琴意象）并旁设石砌水闸涵洞，石阶上行穿白石牌坊抵红墙明黄琉璃「广育宫凝祥殿」庙宇台院，右坡掩映四角灰瓦钟亭（南屏晚钟意象），红枫银杏苍松交映水天，写实古建纪实摄影质感。",
+      "model3d": {
+        "glb": "/models/jiajingmingqin.glb",
+        "hero": "/images/3d/jiajingmingqin-hero.webp",
+        "views": [
+          "/images/3d/jiajingmingqin-front.webp",
+          "/images/3d/jiajingmingqin-side.webp",
+          "/images/3d/jiajingmingqin-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "历史文献、图档与诗文确证：位居福海南岸，取李白「两水夹明镜，双桥落彩虹」诗意。据 1744 年《圆明园四十景图咏》、国图藏样式雷《夹镜鸣琴亭平面图》、道光朝修缮档案及《钦定日下旧闻考》，确证单孔白石虹桥飞跨福海与内湾之间、桥心凌空建四面敞座重檐四角攒尖桥亭（乾隆四年颁悬自右向左横书「夹镜鸣琴」匾），西南岸筑两层三间「聚远楼」（悬自右向左横书「聚远楼」匾），东坡叠石引泉跌水（鸣琴意象）配水闸涵洞、阶梯高台「广育宫」（石牌坊与凝祥殿，祀碧霞元君）及「南屏晚钟」意象钟亭。建筑与全环境推断（非逐寸实测，均写入 0.39 MB 无压缩 GLB 与脚本）：单孔虹桥 25.0 m 跨径与拱券净高、桥亭双层檐冠比例、聚远楼 8.7 m 面阔、广育宫黄琉璃屋顶及 94 m × 94 m 清秋福海两岸地形，均据样式雷平面尺度与画卷构图推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/jiajingmingqin.py 可完全复现。",
+        "license": "CC BY-SA 4.0",
+        "camera": "322deg 73deg 82m",
+        "target": "2.0m 3.5m 2.0m",
+        "basisEn": "Archives & imperial records: Along Fu Hai's south shore, named after Li Bai's verse on twin waters mirroring a rainbow bridge. Forty Views (1744), National Library Yangshi Lei pavilion plans, and Qing records confirm the single-arch marble Rainbow Bridge crowned at mid-span by the open double-eave pyramidal bridge pavilion (\"Jiajing Mingqin\" plaque (inscribed right-to-left)), the southwest 2-story 3-bay Juyuan Lou (\"Juyuan Lou\" plaque (inscribed right-to-left)), east rockery spring cascade, stone sluice culvert, Guangyu Gong temple compound (marble paifang and Ningxiang Hall), and hillside bell pavilion. Inferred in 0.39 MB uncompressed GLB: 25.0 m arch bridge span, pavilion roof ratios, 8.7 m Juyuan Lou width, and 94 m x 94 m autumn shore topography; reproducible via scripts/3d/jiajingmingqin.py."
+      },
+      "refEn": "Forty Views (1744) & Yangshi Lei pavilion plan"
     },
     {
       "id": "hanxulangjian",
@@ -600,9 +644,31 @@
       "category": "湖景",
       "x": 430,
       "y": 320,
-      "ref": "《圆明园四十景图咏》绢本彩绘",
-      "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "ref": "《四十景图》· 样式雷图档及烫样",
+      "status": "done",
+      "tier": "A",
+      "image": "/images/restorations/kuorandagong.webp",
+      "thumb": "/images/thumbs/kuorandagong.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
+      "prompt": "以 Blender 5.3.1 圆明园廓然大公全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清秋暖阳下的圆明园仿寄畅园内湖山水景群——碧波如镜的方阔内湖居于中央，南岸石砌台基上巍然矗立面阔七间素雅青灰筒瓦卷棚歇山主殿「廓然大公」（北侧挑出汉白玉石栏水码头月台）；主殿之南以游廊围合庭院衔接面阔五间双卷勾连搭「双鹤斋」与石径前导；左西水湾弯弧横跨优美石座木构卷棚廊桥「规月桥」连向西北岸两层三间「影山楼」；对岸掩映仿寄畅园叠石假山与四角「启秀亭」，点缀苍松垂柳与秋日红枫，远景淡黛群山，写实古建纪实摄影质感。",
+      "model3d": {
+        "glb": "/models/kuorandagong.glb",
+        "hero": "/images/3d/kuorandagong-hero.webp",
+        "views": [
+          "/images/3d/kuorandagong-front.webp",
+          "/images/3d/kuorandagong-side.webp",
+          "/images/3d/kuorandagong-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "历史文献、图档与烫样确证：康熙朝「深柳读书堂」潜邸旧址，雍正间扩建题额「双鹤斋」，乾隆三年题「廓然大公」，十九年（1754）起大规模仿无锡惠山寄畅园叠石环池，形成「廓然大公八景」。据《四十景图》、国图与故宫藏样式雷图档/烫样及《钦定日下旧闻考》，确证内湖南岸七间主殿「廓然大公」（悬自右向左横书「廓然大公」匾，北设临湖水码头）、南接五间双卷殿「双鹤斋」（悬自右向左横书「双鹤斋」匾）、西侧弯月廊桥「规月桥」、西北两层三间「影山楼」（悬自右向左横书「影山楼」匾）及东岸假山与「启秀亭」。建筑与全环境推断（非逐寸实测，均写入 0.43 MB 无压缩 GLB 与脚本）：七间主殿面阔（22.4 m）、规月桥弧形廊架曲率、青灰卷棚屋面及 92 m × 92 m 环湖叠石与初秋松枫配植，均据样式雷比例与《四十景图》构图推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/kuorandagong.py 可完全复现。",
+        "license": "CC BY-SA 4.0",
+        "camera": "325deg 72deg 85m",
+        "target": "1.0m 3.0m 2.0m",
+        "basisEn": "Archives & Tangyang: Built on Yongzheng's early residence Deep Willow Study, named Shuanghe Zhai in 1726 and Kuoran Dagong in 1738, then remodeled in 1754 after Wuxi's Jichang Garden. Forty Views, National Library/Palace Museum Yangshi Lei drawings and Tangyang confirm the inner lake, 7-bay Kuoran Dagong Main Hall (\"Kuoran Dagong\" plaque (inscribed right-to-left)) with northern marble boat terrace, south 5-bay dual-ridge Shuanghe Zhai (\"Shuanghe Zhai\" plaque (inscribed right-to-left)), curved west covered bridge Guiyue Qiao, northwest 2-story Yingshan Lou (\"Yingshan Lou\" plaque (inscribed right-to-left)), and east Qixiu Ting rockeries. Inferred in 0.43 MB uncompressed GLB: 22.4 m main frontage, crescent corridor bridge arc, and 92 m x 92 m autumn lake setting; reproducible via scripts/3d/kuorandagong.py."
+      },
+      "refEn": "Forty Views (1744) & Yangshi Lei drawings/Tangyang"
     },
     {
       "id": "zuoshilinliu",
