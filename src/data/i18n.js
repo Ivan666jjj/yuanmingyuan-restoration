@@ -64,6 +64,7 @@ export const STANDARD_AUTHORS = [
       'xianfashan',
       'quyuanfenghe',
       'tiandiyijiachun',
+      'jiajingmingqin',
     ],
   },
   {
