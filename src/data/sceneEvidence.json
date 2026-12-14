@@ -1402,6 +1402,144 @@
       "Island revetments, eastern marble arch bridge, and late-spring crabapple/peony beds are courtyard garden reconstructions."
     ]
   },
+  "xushuilou": {
+    "confirmed": [
+      "位于长春园西洋楼西端、谐奇趣西北侧（区别于海晏堂东端后楼储水体系），为《西洋楼二十景》铜版画第三图「蓄水楼东面」所绘的专职高位水塔。",
+      "主体坐西朝东为二层中西合璧砖石建筑，东面设对称双折登楼大石阶通往二层挑台，上层设包锡蓄水池（「锡海」）与提水机械，借重力水压经地下铜管供给谐奇趣等处喷泉。"
+    ],
+    "inferred": [
+      "1860 年焚毁后地上木构及水力机件无存，南北五开间（26.0 m）、进深 15.5 m、总高约 15.8 m 及孔雀蓝绿黄琉璃直檐四坡屋顶配色据第三图透视与西洋楼规制推演。",
+      "东向巴洛克卷涡山花细部、前庭十六边形水法检验小池、暗渠石槽与柏篱围墙环境据铜版画及清代皇家西洋园林布局补充。"
+    ],
+    "sources": [
+      {
+        "type": "engraving",
+        "title": "《西洋楼二十景》铜版画 · 第三图「蓄水楼东面」（1786 年）",
+        "titleEn": "Twenty Views of Xiyang Lou: East Facade of Xushuilou (1786)",
+        "institution": "清乾隆五十一年伊兰泰绘 · 公有领域档案",
+        "institutionEn": "Drawn by Ilantai (1786) · Public domain archive",
+        "note": "详尽记录蓄水楼坐西朝东的二层立面、对称双折登楼石阶、巴洛克山花及直檐屋顶轮廓。",
+        "noteEn": "Primary engraving documenting the two-story east elevation, symmetrical twin-flight stone staircase, Baroque crest, and straight-eave roof."
+      },
+      {
+        "type": "photo",
+        "title": "1873 年恩斯特·奥尔末（Ernst Ohlmer）蓄水楼遗址实景老照片",
+        "titleEn": "1873 Ernst Ohlmer historic photograph of Xushuilou ruins",
+        "institution": "1873 年北京海关摄影原版玻璃底片档案",
+        "institutionEn": "1873 Beijing Customs original glass-plate photography archive",
+        "note": "印证蓄水楼二层砖石承重壁体、窗券比例与东面登楼基础遗存尺度。",
+        "noteEn": "Verifies the surviving two-story masonry shell, arched window proportions, and east stairway foundations."
+      },
+      {
+        "type": "plan",
+        "title": "西洋楼景区平面总图",
+        "titleEn": "Xiyang Lou site plan (CC BY-SA 2.5)",
+        "institution": "Maximilian Dörrbecker · Wikimedia Commons",
+        "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_the_Xiyang_Lou",
+        "image": "/images/maps/xiyanglou-plan.webp",
+        "note": "明确蓄水楼紧邻谐奇趣西北侧及长春园西墙的平面方位与供水轴线。",
+        "noteEn": "Locates Xushuilou northwest of Xieqiqu along Changchun Yuan's western wall and hydraulic axis."
+      }
+    ],
+    "confirmedEn": [
+      "Dedicated elevated water tower at the western end of Xiyang Lou northwest of Xieqiqu (distinct from Haiyantang's rear water reservoir), depicted in Plate 3 (East Facade of Xushuilou).",
+      "East-facing two-story Sino-Western masonry building with symmetrical twin-flight east stone stairs leading to an upper terrace, housing an elevated tin-lined reservoir (\"Xihai\") and water-lifting gear feeding Xieqiqu's fountains."
+    ],
+    "inferredEn": [
+      "With timber roofs and hydraulic machinery destroyed in 1860, the 26.0 m 5-bay frontage, 15.5 m depth, ~15.8 m elevation, and peacock-blue/green/yellow straight-eave roof palette are inferred from Plate 3 and Xiyang Lou precedents.",
+      "Baroque east pediment crest carvings, octagonal forecourt test basin, stone conduit channel, and walled evergreen courtyard are landscape reconstructions."
+    ]
+  },
+  "xianfahua": {
+    "confirmed": [
+      "位于长春园西洋楼最东端、方河东岸，为乾隆年间运用西方焦点透视（「线法」）筑造的大型户外街景透视壁画建筑组群，见于 1786 年铜版画第二十图「湖东线法画」。",
+      "据样式雷图档及铜版画考证，方河东岸台上南北对称分布六对八字形渐收砖砌断墙（间距由西向东逐排加大、墙长递增），末端立通宽约 25.6 m 的大型封口壁画大墙。"
+    ],
+    "inferred": [
+      "1860 年毁损后地上断墙及画幅无存，各排断墙八字偏角、渐收石道宽度、二层欧式街屋拱窗壁画分格与赤陶瓦琉璃压顶配色依第二十图透视比例推演。",
+      "封口大墙中央穹顶钟楼与远山消点通景构图、巴洛克山花细部及方河东岸汉白玉栏杆环境属考据性三维推演。"
+    ],
+    "sources": [
+      {
+        "type": "engraving",
+        "title": "《西洋楼二十景》铜版画 · 第二十图「湖东线法画」（1786 年）",
+        "titleEn": "Twenty Views of Xiyang Lou: Perspective Paintings East of the Lake (1786)",
+        "institution": "清乾隆五十一年伊兰泰绘 · 公有领域档案",
+        "institutionEn": "Drawn by Ilantai (1786) · Public domain archive",
+        "note": "清晰记录隔方河东望所见的七排八字形透视壁画墙与欧式城镇纵深幻景。",
+        "noteEn": "Primary engraving showing the converging perspective wall array and European streetscape illusion viewed eastward across Fanghe."
+      },
+      {
+        "type": "archive",
+        "title": "样式雷图档与线法墙几何尺寸考证文献",
+        "titleEn": "Yangshi Lei archival records & perspective-wall geometric studies",
+        "institution": "国家图书馆藏样式雷档案及圆明园建筑研究",
+        "institutionEn": "National Library of China Yangshi Lei archives & Yuanmingyuan studies",
+        "note": "载明方河东岸八字形断墙排数、逐排增距递变及末端 25.6 m 封口大墙尺度。",
+        "noteEn": "Documents the wall tier count, eastwardly expanding intervals, and ~25.6 m rear closing screen wall width."
+      },
+      {
+        "type": "plan",
+        "title": "西洋楼景区平面总图",
+        "titleEn": "Xiyang Lou site plan (CC BY-SA 2.5)",
+        "institution": "Maximilian Dörrbecker · Wikimedia Commons",
+        "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_the_Xiyang_Lou",
+        "image": "/images/maps/xiyanglou-plan.webp",
+        "note": "定位线法画在方河东岸的扇形八字收口平面与东西轴线关系。",
+        "noteEn": "Plots the splayed fan-shaped footprint of the perspective walls along Fanghe's eastern shore."
+      }
+    ],
+    "confirmedEn": [
+      "Easternmost Xiyang Lou installation on Fanghe's east bank, an outdoor architectural trompe-l'oeil stage employing Western one-point perspective (\"Xianfa\") as depicted in Plate 20 (1786).",
+      "Yangshi Lei records and Plate 20 confirm six symmetrical pairs of splayed brick screen walls (widening and spacing outward toward the east) culminating in a ~25.6 m wide closing mural wall."
+    ],
+    "inferredEn": [
+      "With screen walls and oil/mural paintings lost after 1860, wall splay angles, tapered avenue widths, faux 2-story townhouse bays, and terracotta/glazed copings are inferred from Plate 20.",
+      "The central domed bell-tower vanishing vista, Baroque cresting, and Fanghe east-bank marble balustrades are reconstructed for full spatial context."
+    ]
+  },
+  "fanghe": {
+    "confirmed": [
+      "位于长春园东北隅、线法山东门（螺蛳牌楼）与湖东线法画之间，为规整长方形石砌人工水池，在《西洋楼二十景》铜版画第二十图及西洋楼总图中居于东西轴线枢纽。",
+      "兼具园区水系调节与光学水镜双重功用：西岸承接线法山来路设观景平台，东望方河镜面以拉深湖东线法画的纵深视错觉。"
+    ],
+    "inferred": [
+      "1860 年后石驳岸与附属亭台无存，矩形水面尺度（66 m × 40 m）、青石与汉白玉驳岸栏杆节律、西岸观画月台及南北水码头踏跺按总图与官式水池规制推演。",
+      "西南岸青石拱券水闸涵洞、东岸双座琉璃方亭与线法画前导屏墙、岸畔松柳配植属环境复原推演。"
+    ],
+    "sources": [
+      {
+        "type": "engraving",
+        "title": "《西洋楼二十景》铜版画 · 第十九图与第二十图水系视野（1786 年）",
+        "titleEn": "Twenty Views of Xiyang Lou: Plates 19 & 20 Basin Axis (1786)",
+        "institution": "清乾隆五十一年伊兰泰绘 · 公有领域档案",
+        "institutionEn": "Drawn by Ilantai (1786) · Public domain archive",
+        "note": "确立线法山东门以东至湖东线法画之间的宽阔人工水池、驳岸及东西对景轴线。",
+        "noteEn": "Establishes the formal rectangular basin, revetments, and axial alignment between Xianfashan East Gate and Xianfahua."
+      },
+      {
+        "type": "plan",
+        "title": "西洋楼景区平面总图",
+        "titleEn": "Xiyang Lou site plan (CC BY-SA 2.5)",
+        "institution": "Maximilian Dörrbecker · Wikimedia Commons",
+        "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_the_Xiyang_Lou",
+        "image": "/images/maps/xiyanglou-plan.webp",
+        "note": "清晰标绘方河长方形水池边界、东岸线法画衔接及西南水系涵洞走向。",
+        "noteEn": "Maps the rectangular Fanghe basin boundary, eastern transition to Xianfahua, and southwest canal linkage."
+      }
+    ],
+    "confirmedEn": [
+      "Formal rectangular masonry-lined basin in northeast Changchun Yuan between Xianfashan's East Gate and Xianfahua, serving as the axial hub of Plates 19-20 and the Xiyang Lou site plan.",
+      "Served both hydraulic water-regulation and optical mirror-lake functions, extending the visual depth of the eastern perspective streetscape when viewed from the western terrace."
+    ],
+    "inferredEn": [
+      "With masonry banks and lakeside kiosks ruined after 1860, the 66 m x 40 m water span, bluestone-and-marble balustrade rhythm, western viewing terrace, and north/south water landings are inferred from site plans.",
+      "The southwest arched sluice culvert, eastern twin glazed square pavilions with lead-in screen piers, and willow-pine plantings are environmental reconstructions."
+    ]
+  },
   "kuorandagong": {
     "confirmed": [
       "前身为胤禛潜邸旧址「深柳读书堂」，雍正四至五年增建题额「双鹤斋」，乾隆三年题「廓然大公」，十九年（1754）起大规模仿无锡寄畅园叠石环池形成八景。",
