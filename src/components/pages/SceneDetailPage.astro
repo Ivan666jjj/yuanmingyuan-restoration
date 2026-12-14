@@ -96,6 +96,10 @@ const T = en
       },
       srcCtaLead: 'Have additional historic photos, archival drawings, or records for this scene?',
       srcCtaLink: 'Submit reference evidence ↗',
+      quoteLabel: 'Primary Source Excerpt',
+      srcZoom: 'Inspect full image',
+      lbClose: 'Close preview',
+      lbOrig: 'Original archive ↗',
       tierCriteria: 'Criteria ↗',
       basisFallback: 'Reconstructed from the historical references and prompt constraints listed on this page; ornament and secondary proportions are inferred where drawings are lacking.',
       viewsHeading: '3D Orthographic & Reference Views',
@@ -174,6 +178,10 @@ const T = en
       },
       srcCtaLead: '有更多该景的历史照片、图档或文献线索？',
       srcCtaLink: '补充参考证据 ↗',
+      quoteLabel: '文献原文摘录',
+      srcZoom: '查看大图',
+      lbClose: '关闭大图',
+      lbOrig: '查看原始档案 ↗',
       tierCriteria: '分级标准 ↗',
       basisFallback: '依据本页所列历史文献与形制提示词约束复原；图纸未及之处按清代官式建筑规制推演。',
       viewsHeading: '三维多视角底稿',
@@ -394,12 +402,27 @@ const T = en
               {ev.sources.map((src) => {
                 const srcTitle = en ? (src.titleEn || src.title) : src.title;
                 const srcNote = en ? (src.noteEn || src.note) : src.note;
+                const srcInst = en ? (src.institutionEn || src.institution) : src.institution;
+                const srcQuote = en ? src.quoteEn : src.quote;
+                const srcCitation = en ? src.citationEn : src.citation;
                 const typeLabel = T.srcTypes[src.type] || src.type;
                 const isExternalImg = src.image && /^https?:\/\//.test(src.image);
+                const hasImage = Boolean(src.image);
+                const hasQuote = Boolean(srcQuote);
                 return (
-                  <article class="sd-src-card">
+                  <article class:list={['sd-src-card', { 'has-image': hasImage, 'has-quote': hasQuote }]}>
                     {src.image && (
-                      <a class="sd-src-thumb" href={src.url || (isExternalImg ? src.image : u(src.image))} target="_blank" rel="noopener">
+                      <button
+                        type="button"
+                        class:list={['sd-src-thumb', { 'is-local': !isExternalImg, loaded: !isExternalImg }]}
+                        data-lb-src={isExternalImg ? src.image : cdn(src.image)}
+                        data-lb-local={isExternalImg ? src.image : u(src.image)}
+                        data-lb-title={srcTitle}
+                        data-lb-inst={srcInst || ''}
+                        data-lb-note={srcNote || ''}
+                        data-lb-url={src.url || ''}
+                        aria-label={`${srcTitle} — ${T.srcZoom}`}
+                      >
                         {isExternalImg ? (
                           <img
                             src={src.image}
@@ -418,7 +441,8 @@ const T = en
                             onerror={`if(!this.dataset.fb){this.dataset.fb='1';this.src='${u(src.image)}';}else{this.closest('.sd-src-thumb')?.remove();}`}
                           />
                         )}
-                      </a>
+                        <span class="sd-src-zoom" aria-hidden="true">{T.srcZoom}</span>
+                      </button>
                     )}
                     <div class="sd-src-body">
                       <span class="sd-src-type">{typeLabel}</span>
@@ -429,10 +453,14 @@ const T = en
                           <span>{srcTitle}</span>
                         )}
                       </div>
-                      {(() => {
-                        const srcInst = en ? (src.institutionEn || src.institution) : src.institution;
-                        return srcInst ? <div class="sd-src-inst">{srcInst}</div> : null;
-                      })()}
+                      {srcInst && <div class="sd-src-inst">{srcInst}</div>}
+                      {srcQuote && (
+                        <figure class="sd-src-quote">
+                          <div class="sd-src-quote-label">{T.quoteLabel}</div>
+                          <blockquote>{srcQuote}</blockquote>
+                          {srcCitation && <figcaption>—— {srcCitation}</figcaption>}
+                        </figure>
+                      )}
                       {srcNote && <p class="sd-src-note">{srcNote}</p>}
                     </div>
                   </article>
@@ -443,6 +471,18 @@ const T = en
               <span>{T.srcCtaLead}</span>
               <a href={submitPhotoHref} target="_blank" rel="noopener">{T.srcCtaLink}</a>
             </div>
+            <dialog class="sd-lightbox" id="sd-lightbox" aria-labelledby="sd-lb-title">
+              <button type="button" class="sd-lb-close" id="sd-lb-close" aria-label={T.lbClose}>×</button>
+              <div class="sd-lb-stage">
+                <img id="sd-lb-img" alt="" />
+              </div>
+              <div class="sd-lb-meta">
+                <div class="sd-lb-title" id="sd-lb-title"></div>
+                <div class="sd-lb-inst" id="sd-lb-inst"></div>
+                <p class="sd-lb-note" id="sd-lb-note"></p>
+                <a class="sd-lb-orig" id="sd-lb-orig" target="_blank" rel="noopener" hidden>{T.lbOrig}</a>
+              </div>
+            </dialog>
           </div>
         ) : null}
 
@@ -575,6 +615,59 @@ const T = en
 
     document.querySelectorAll('.sd-src-thumb img').forEach((im) => {
       if (im.complete && im.naturalWidth > 0) im.parentElement?.classList.add('loaded');
+    });
+
+    const lightbox = document.getElementById('sd-lightbox');
+    const lbImg = document.getElementById('sd-lb-img');
+    const lbTitle = document.getElementById('sd-lb-title');
+    const lbInst = document.getElementById('sd-lb-inst');
+    const lbNote = document.getElementById('sd-lb-note');
+    const lbOrig = document.getElementById('sd-lb-orig');
+    const lbClose = document.getElementById('sd-lb-close');
+
+    document.querySelectorAll('.sd-src-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!lightbox || !lbImg) return;
+        const primary = btn.dataset.lbSrc || '';
+        const local = btn.dataset.lbLocal || primary;
+        const title = btn.dataset.lbTitle || '';
+        const inst = btn.dataset.lbInst || '';
+        const note = btn.dataset.lbNote || '';
+        const origUrl = btn.dataset.lbUrl || '';
+
+        lbImg.onerror = () => {
+          if (local && lbImg.getAttribute('src') !== local) {
+            lbImg.setAttribute('src', local);
+          } else {
+            lbImg.onerror = null;
+          }
+        };
+        lbImg.setAttribute('src', primary);
+        lbImg.setAttribute('alt', title);
+        if (lbTitle) lbTitle.textContent = title;
+        if (lbInst) {
+          lbInst.textContent = inst;
+          lbInst.hidden = !inst;
+        }
+        if (lbNote) {
+          lbNote.textContent = note;
+          lbNote.hidden = !note;
+        }
+        if (lbOrig) {
+          if (origUrl) {
+            lbOrig.setAttribute('href', origUrl);
+            lbOrig.hidden = false;
+          } else {
+            lbOrig.hidden = true;
+          }
+        }
+        lightbox.showModal();
+      });
+    });
+
+    lbClose?.addEventListener('click', () => lightbox?.close());
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
     });
 
     const backLink = document.getElementById('sd-back');
@@ -842,7 +935,7 @@ const T = en
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || lightbox?.open) return;
       const target = e.target;
       if (target instanceof HTMLElement) {
         const tag = target.tagName;

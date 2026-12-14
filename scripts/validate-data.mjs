@@ -494,6 +494,20 @@ async function validateSceneEvidence(scenes) {
           err(srcScope, `institutionEn 混入中文字符：${src.institutionEn}`);
         }
       }
+      if (src?.quote !== undefined || src?.quoteEn !== undefined) {
+        if (!isNonEmptyStr(src?.quote) || !isNonEmptyStr(src?.quoteEn)) {
+          err(srcScope, 'quote 与 quoteEn 须成对提供且均不可为空');
+        } else if (CJK_RE.test(src.quoteEn)) {
+          err(srcScope, `quoteEn 混入中文字符：${src.quoteEn}`);
+        }
+      }
+      if (src?.citation !== undefined || src?.citationEn !== undefined) {
+        if (!isNonEmptyStr(src?.citation) || !isNonEmptyStr(src?.citationEn)) {
+          err(srcScope, 'citation 与 citationEn 须成对提供且均不可为空');
+        } else if (CJK_RE.test(src.citationEn)) {
+          err(srcScope, `citationEn 混入中文字符：${src.citationEn}`);
+        }
+      }
       if (src?.url !== undefined && (!isNonEmptyStr(src.url) || !/^https?:\/\//.test(src.url))) {
         err(srcScope, `url 须为有效的 http/https 链接：${src?.url}`);
       }
@@ -501,7 +515,13 @@ async function validateSceneEvidence(scenes) {
         if (!isNonEmptyStr(src.image)) {
           err(srcScope, 'image 若配置则不可为空');
         } else if (src.image.startsWith('/')) {
-          await resolvePublicAsset(src.image, srcScope, 'image');
+          const imgPath = await resolvePublicAsset(src.image, srcScope, 'image');
+          if (imgPath) {
+            const dim = await readImageDimensions(imgPath);
+            if (!dim) {
+              err(srcScope, `image 无法解析为有效 WebP/PNG：${src.image}`);
+            }
+          }
         } else if (!/^https?:\/\//.test(src.image)) {
           err(srcScope, `image 须为站内路径（以 / 开头）或 http/https 链接：${src.image}`);
         }
@@ -522,7 +542,7 @@ async function validateOrphanAssets(referenced) {
     }
   }
 
-  for (const relDir of ['models', 'images/restorations', 'images/thumbs', 'images/3d']) {
+  for (const relDir of ['models', 'images/restorations', 'images/thumbs', 'images/3d', 'images/sources']) {
     const dirPath = path.join(PUBLIC_DIR, relDir);
     let entries;
     try {
