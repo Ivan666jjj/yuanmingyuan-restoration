@@ -1085,9 +1085,31 @@
       "category": "西洋楼",
       "x": 645,
       "y": 125,
-      "ref": "《西洋楼二十景》铜版画",
-      "status": "open",
-      "refEn": "Twenty Views of Xiyang Lou copperplate engravings (1786)"
+      "ref": "《西洋楼二十景》铜版画·蓄水楼东面",
+      "status": "done",
+      "refEn": "Twenty Views of Xiyang Lou · East Facade of Xushuilou (1786)",
+      "tier": "A",
+      "image": "/images/restorations/xushuilou.webp",
+      "thumb": "/images/thumbs/xushuilou.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 长春园蓄水楼全环境三维渲染为严格同视角底稿精绘：东偏东南高位三四分视角鸟瞰清乾隆盛期初夏晴午的西洋楼西端供水枢纽「蓄水楼」（位于谐奇趣西北、紧邻长春园西墙，区别于海晏堂东端后楼锡海）——坐西朝东二层中西合璧砖石楼阁，首层暖红赭灰泥抹面配自然旧化青砖、汉白玉壁柱与半圆券门窗，二层储水「锡海」水塔层为青灰砖墙配成对汉白玉壁柱与孔雀蓝琉璃嵌板；东立面正中耸立对称双折汉白玉巴洛克大石阶（下承半圆券门、上接望柱花瓶挑台），东檐正中饰巴洛克卷涡弧形山花与孔雀蓝黄琉璃嵌心，顶覆直檐不反翘的四坡庑殿式孔雀蓝琉璃瓦顶配翠绿檐边与明黄琉璃正戗脊；前庭几何青白石铺地右侧设十六边形汉白玉水法检验小池（水面明显低于池沿，池心立青铜喷头），旁衬修剪欧式常青柏篱与圆锥柏树、朱红赭石绿黄瓦帽围墙及苍翠古松，远景自然衔接京西皇家林木与淡黛西山远岫，北京初夏晴午暖金斜阳写实古建摄影质感。",
+      "model3d": {
+        "glb": "/models/xushuilou.glb",
+        "hero": "/images/3d/xushuilou-hero.webp",
+        "views": [
+          "/images/3d/xushuilou-front.webp",
+          "/images/3d/xushuilou-side.webp",
+          "/images/3d/xushuilou-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "文献、铜版画与遗址照片确证：位于长春园西洋楼西端、谐奇趣西北侧（区别于海晏堂东端后楼储水体系），为谐奇趣与花园等处水法提供重力水压的高位蓄水塔。据清乾隆五十一年（1786）《圆明园西洋楼二十景》铜版画第三图「蓄水楼东面」、1873 年恩斯特·奥尔末（Ernst Ohlmer）实景遗址照片及西洋楼总平面图：主体坐西朝东、二层建筑，东面设对称双折登楼大石阶与二层挑台，上层设「锡海」蓄水池与提水机械，覆直檐中西合璧琉璃屋顶。建筑与周边环境推断（非逐寸实测，均写入 1.08 MB 无压缩 GLB 与脚本）：因 1860 年焚毁后地上木构及楼体上部无存，南北通面阔（26.0 m、五开间）、东西进深（15.5 m）、二层总高（约 15.8 m）、孔雀蓝与翠绿黄琉璃直檐四坡屋顶配色、东立面巴洛克卷涡山花细节，以及 78 m × 74 m 有界西洋前庭基底（十六边形水法检验小池、暗渠石槽、柏篱、朱红围墙与古松）均据第三图透视比例与西洋楼规制综合推演。全程采用程序化 PBR，无任何外部贴图，脚本 scripts/3d/xushuilou.py 可完全复现。",
+        "basisEn": "Documented & depicted: Western Xiyang Lou reservoir northwest of Xieqiqu (distinct from Haiyantang's rear water tank), recorded in Plate 3 of Twenty Views of Xiyang Lou (1786), 1873 Ernst Ohlmer ruins photos, and Xiyang Lou site plans. East-facing 2-story Sino-Western masonry tower with symmetrical twin-flight east marble stairs leading to the upper tin-lined reservoir (\"Xihai\") under a straight-eave glazed hip roof. Inferred in this 1.08 MB uncompressed GLB: 26.0 m 5-bay frontage, 15.5 m depth, ~15.8 m height, peacock-blue/green/yellow roof glazes, Baroque scrolled east crest, and 78 m x 74 m walled forecourt with octagonal test basin, clipped hedges, and pines; reproducible via scripts/3d/xushuilou.py.",
+        "license": "CC BY-SA 4.0",
+        "camera": "51deg 74deg 68m",
+        "target": "2.0m 5.2m 0.0m"
+      }
     },
     {
       "id": "huayuanmen",
@@ -1165,9 +1187,31 @@
       "category": "西洋楼",
       "x": 930,
       "y": 145,
-      "ref": "《西洋楼二十景》铜版画",
-      "status": "open",
-      "refEn": "Twenty Views of Xiyang Lou copperplate engravings (1786)"
+      "ref": "《西洋楼二十景》铜版画·湖东线法画",
+      "status": "done",
+      "refEn": "Twenty Views of Xiyang Lou · Perspective Paintings East of Lake (1786)",
+      "tier": "A",
+      "image": "/images/restorations/xianfahua.webp",
+      "thumb": "/images/thumbs/xianfahua.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 长春园线法画全环境三维渲染为严格同视角底稿精绘：西偏西南高位三四分视角鸟瞰清乾隆盛期初夏晴午的西洋楼最东端光学透视景观「湖东线法画」——左下方前景为方河东岸碧绿如镜的水面（水面明显低于汉白玉石驳岸与望柱栏杆，映出建筑水平镜像倒影）及伸向水面的汉白玉观景月台；石铺高台之上由西向东渐收排列六对十二道八字形砖砌透视断墙（间距逐排增大、长度递增），朝西面均以汉白玉壁柱分格、抹暖奶油与暖赭灰泥并绘有二层欧式联排街屋拱窗透视立面，顶覆赤陶瓦与翠绿明黄琉璃压顶及石花瓶；最东端矗立 25.6 米宽的第七道巴洛克封口大墙，正中凹龛绘出向远方消失点延伸的欧洲城镇钟楼穹顶通景壁画与淡青远山，顶部饰巴洛克卷涡山花与孔雀蓝黄琉璃嵌饰；外侧配修剪欧式柏篱、圆锥柏树、太湖石与朱红赭石绿黄瓦帽围墙，远景无缝衔接初夏长春园松柳林荫与淡黛京西西山，北京初夏晴午暖金斜阳写实古建摄影质感。",
+      "model3d": {
+        "glb": "/models/xianfahua.glb",
+        "hero": "/images/3d/xianfahua-hero.webp",
+        "views": [
+          "/images/3d/xianfahua-front.webp",
+          "/images/3d/xianfahua-side.webp",
+          "/images/3d/xianfahua-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "文献、铜版画与图档确证：位于长春园西洋楼景区最东端、方河东岸，隔河与线法山东门遥对，为清代乾隆年间借鉴西方焦点透视（「线法」）营建的大型户外透视布景画。据清乾隆五十一年（1786）《圆明园西洋楼二十景》铜版画第二十图「湖东线法画」及样式雷图档研究：方河东岸台上南北对称排列六对八字形渐收透视断墙（间距由西向东逐排拉大、墙长由约 5.4 m 递增至约 8.4 m），末端立通宽约 25.6 m 的大型封口画面墙，使西岸隔水远望形成纵深宏阔的欧洲城镇街景视错觉。建筑与周边环境推断（非逐寸实测，均写入 0.76 MB 无压缩 GLB 与脚本）：因 1860 年毁损后地上断墙及画幅无存，六对透视断墙的斜向偏角、梯形石道收口宽度、二层欧式街屋壁画分格与赤陶瓦琉璃压顶配色、封口大墙中央穹顶钟楼通景构图与巴洛克山花细节，以及 92 m × 76 m 有界东岸驳岸基底与初夏柏篱树林均据第二十图铜版画焦点透视几何与样式雷研究综合推演。全程采用程序化 PBR，无任何外部贴图，脚本 scripts/3d/xianfahua.py 可完全复现。",
+        "basisEn": "Documented & depicted: Easternmost Xiyang Lou installation on the east bank of Fanghe facing Xianfashan, recorded in Plate 20 of Twenty Views of Xiyang Lou (1786) and Yangshi Lei scholarship. Six symmetrical pairs of splayed masonry wing screens (~5.4 m growing to ~8.4 m wide at increasing eastward intervals) converge toward a 25.6 m closing backdrop wall painted with a one-point perspective European townscape. Inferred in this 0.76 MB uncompressed GLB: wing-wall splay angles, tapered avenue widths, faux two-story facade bays, terracotta/glazed copings, central bell-tower vista relief, and 92 m x 76 m east-bank quay with clipped hedges and pines; reproducible via scripts/3d/xianfahua.py.",
+        "license": "CC BY-SA 4.0",
+        "camera": "292deg 77deg 78m",
+        "target": "8.0m 4.2m 0.0m"
+      }
     },
     {
       "id": "fanghe",
@@ -1177,9 +1221,31 @@
       "category": "西洋楼",
       "x": 920,
       "y": 138,
-      "ref": "《西洋楼二十景》铜版画",
-      "status": "open",
-      "refEn": "Twenty Views of Xiyang Lou copperplate engravings (1786)"
+      "ref": "《西洋楼二十景》铜版画·第二十图及总图",
+      "status": "done",
+      "refEn": "Twenty Views of Xiyang Lou · Plate 20 & Site Plan (1786)",
+      "tier": "A",
+      "image": "/images/restorations/fanghe.webp",
+      "thumb": "/images/thumbs/fanghe.webp",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 长春园方河全环境三维渲染为严格同视角底稿精绘：西偏西南高位三四分视角鸟瞰清乾隆盛期初夏晴午的西洋楼东端几何人工湖「方河」——画面主体为东西向规整长方形青石与汉白玉砌筑水池，碧绿清澄的镜面湖水明显低于四岸石驳岸与连续汉白玉望柱栏杆，水面上清晰倒映东岸双亭、西岸柱墩与岸边松柳；左下方西岸设宽阔汉白玉「观画月台」与对称孔雀蓝琉璃嵌板雕花石门柱（遥接线法山东门轴线），南北岸中段设下水青白石码头踏跺，西南岸设青石拱券引水/泄水涵洞与条石水渠；右上方东岸码头后立两座中西合璧翠绿孔雀蓝琉璃攒尖顶方形观景亭与两道奶油色汉白玉线法画首壁柱墙；南北朱红赭石绿黄琉璃瓦帽围墙外苍松翠柳掩映，远景自然衔接初夏长春园茂密林木与淡黛京西西山远岫，北京初夏晴午暖金斜阳写实古建摄影质感。",
+      "model3d": {
+        "glb": "/models/fanghe.glb",
+        "hero": "/images/3d/fanghe-hero.webp",
+        "views": [
+          "/images/3d/fanghe-front.webp",
+          "/images/3d/fanghe-side.webp",
+          "/images/3d/fanghe-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · 全环境参数化建模",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "文献、铜版画与遗址格局确证：位于长春园东北隅、线法山东门（螺蛳牌楼）与湖东线法画之间的规整长方形人工水池，为《圆明园西洋楼二十景》铜版画第二十图「湖东线法画」及西洋楼总平面图所共见的核心水景轴线；既承接西洋楼水系调节，又作为东向远眺线法画的光学水镜。建筑与周边环境推断（非逐寸实测，均写入 1.01 MB 无压缩 GLB 与脚本）：因 1860 年后石驳岸及附属亭台倾圮，矩形水池净水面尺度（66 m × 40 m）、青石与汉白玉驳岸栏杆节律、西岸「观画月台」与雕花石门柱、南北岸中段下水石码头踏跺、西南岸拱券水闸涵洞、东岸两座翠绿孔雀蓝琉璃方亭及线法画前导屏墙，以及 104 m × 78 m 有界水岸基底与初夏垂柳古松配植均据铜版画构图、西洋楼总图与清代皇家水池规制综合推演。全程采用程序化 PBR，无任何外部贴图，脚本 scripts/3d/fanghe.py 可完全复现。",
+        "basisEn": "Documented & depicted: Formal rectangular artificial basin in northeast Changchun Yuan linking Xianfashan's East Gate and the East-Bank Perspective Walls, shown across Plate 20 of Twenty Views of Xiyang Lou (1786) and site plans as both a hydraulic basin and optical mirror lake. Inferred in this 1.01 MB uncompressed GLB: 66 m x 40 m clear basin span, stepped bluestone-and-marble embankments, balustrade rhythm, western viewing terrace with Baroque piers, north/south water-landing steps, southwest arched sluice culvert, eastern twin glazed square pavilions and lead-in screen piers, and 104 m x 78 m lakeside grounds; reproducible via scripts/3d/fanghe.py.",
+        "license": "CC BY-SA 4.0",
+        "camera": "304deg 72deg 92m",
+        "target": "2.0m 1.8m 0.0m"
+      }
     },
     {
       "id": "haiyuekaijin",
