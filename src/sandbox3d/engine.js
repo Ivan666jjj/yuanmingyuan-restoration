@@ -711,6 +711,8 @@ export function createYuanmingyuanSandbox({
   const claimTitle = el('h4', 'sb-claim-title');
   const claimMeta = el('div', 'sb-claim-meta');
   const claimRef = el('p', 'sb-claim-ref');
+  const claimNote = el('p', 'sb-claim-note');
+  claimNote.hidden = true;
   const claimActions = el('div', 'sb-claim-actions');
   const claimLink = el('a', 'sb-claim-cta');
   claimLink.target = '_blank';
@@ -718,7 +720,7 @@ export function createYuanmingyuanSandbox({
   const claimDetailBtn = el('button', 'sb-claim-more', en ? 'View details →' : '查看详情 →');
   claimDetailBtn.type = 'button';
   claimActions.append(claimLink, claimDetailBtn);
-  claimCard.append(claimTop, claimTitle, claimMeta, claimRef, claimActions);
+  claimCard.append(claimTop, claimTitle, claimMeta, claimRef, claimNote, claimActions);
   hud.append(claimCard);
 
   function updateClaimCard(s) {
@@ -738,6 +740,9 @@ export function createYuanmingyuanSandbox({
     claimTitle.textContent = sceneTitle;
     claimMeta.textContent = `${gName} · ${cName}`;
     claimRef.textContent = (en ? s.refEn || s.ref : s.ref) || '';
+    const noteText = (en ? s.sameSiteNoteEn || s.sameSiteNote : s.sameSiteNote) || '';
+    claimNote.textContent = noteText;
+    claimNote.hidden = !noteText;
     if (claim) {
       claimLink.href = claim.url;
       claimLink.textContent = en ? `Claim Issue #${claim.issue} ↗` : `查看认领 Issue #${claim.issue} ↗`;

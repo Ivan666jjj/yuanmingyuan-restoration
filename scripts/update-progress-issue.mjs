@@ -55,6 +55,26 @@ const lines = [
   '',
 ];
 
+const byId = new Map(scenes.map((s) => [s.id, s]));
+const seenPairs = new Set();
+const pairNotes = [];
+for (const s of scenes) {
+  if (!s.sameSiteId || !byId.has(s.sameSiteId)) continue;
+  const paired = byId.get(s.sameSiteId);
+  const key = [s.id, paired.id].sort().join(':');
+  if (seenPairs.has(key)) continue;
+  seenPairs.add(key);
+  const first = s.status === 'done' ? s : paired;
+  const second = first === s ? paired : s;
+  const statusOf = (item) => (item.status === 'done' ? '已复原' : '待认领');
+  const note = second.sameSiteNote || first.sameSiteNote || '';
+  pairNotes.push(`> - **${first.name}**（${statusOf(first)}） ↔ **${second.name}**（${statusOf(second)}）：${note}`);
+}
+if (pairNotes.length > 0) {
+  lines.push(`> **同址分期说明**：清单保留 ${scenes.length} 景不合并，以下条目属同一建筑群不同历史时期，认领与浏览时可相互对照：`);
+  lines.push(...pairNotes, '');
+}
+
 for (const garden of gardens) {
   const list = scenes.filter((s) => s.garden === garden);
   const gardenDone = list.filter((s) => s.status === 'done').length;

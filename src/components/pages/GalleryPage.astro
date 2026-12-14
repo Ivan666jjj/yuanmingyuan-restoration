@@ -122,7 +122,7 @@ const T = en
               data-cat={s.category}
               data-has3d={s.model3d ? '1' : '0'}
               data-tier={s.tier}
-              data-search={[s.name, s.en, s.id, s.garden, gardenLabel, s.category, catLabel, s.ref, s.refEn || '', s.model, s.modelEn || ''].join(' ').toLowerCase()}
+              data-search={[s.name, s.en, s.id, s.garden, gardenLabel, s.category, catLabel, s.ref, s.refEn || '', s.model, s.modelEn || '', s.sameSiteNote || '', s.sameSiteNoteEn || ''].join(' ').toLowerCase()}
               aria-label={en ? `View ${s.en} detail page` : `查看${s.name}详情页`}
             >
               <figure class="g">
@@ -139,6 +139,7 @@ const T = en
                   <div class="side">
                     <div class="ref">{en ? (s.refEn || s.ref) : s.ref}</div>
                     <div class="model">{T.modelPrefix}{en ? (s.modelEn || s.model) : s.model}</div>
+                    {s.sameSiteNote && <div class="samesite-note">{en ? (s.sameSiteNoteEn || s.sameSiteNote) : s.sameSiteNote}</div>}
                   </div>
                 </figcaption>
               </figure>

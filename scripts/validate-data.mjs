@@ -193,6 +193,13 @@ async function validateScenes() {
       if (CJK_RE.test(s.refEn)) err(scope, `refEn 混入中文字符：${s.refEn}`);
       if (s.refEn.length > 140) err(scope, `refEn 长度 ${s.refEn.length} 超出 140 字符上限`);
     }
+    if (s?.sameSiteNote !== undefined || s?.sameSiteNoteEn !== undefined) {
+      if (!isNonEmptyStr(s?.sameSiteNote) || !isNonEmptyStr(s?.sameSiteNoteEn)) {
+        err(scope, 'sameSiteNote 与 sameSiteNoteEn 须成对提供且均不可为空');
+      } else if (CJK_RE.test(s.sameSiteNoteEn)) {
+        err(scope, `sameSiteNoteEn 混入中文字符：${s.sameSiteNoteEn}`);
+      }
+    }
     if (!VALID_GARDENS.has(s?.garden)) {
       err(scope, `garden 值非法（须为 圆明园/长春园/绮春园）：${JSON.stringify(s?.garden)}`);
     }
@@ -312,6 +319,18 @@ async function validateScenes() {
           }
         }
       }
+    }
+  }
+
+  for (const s of data.scenes) {
+    if (s?.sameSiteId === undefined) continue;
+    const scope = isNonEmptyStr(s?.id) ? s.id : 'scenes';
+    if (!isNonEmptyStr(s.sameSiteId)) {
+      err(scope, 'sameSiteId 若配置则不可为空');
+    } else if (s.sameSiteId === s.id) {
+      err(scope, `sameSiteId 不可指向自身：${s.sameSiteId}`);
+    } else if (!ids.has(s.sameSiteId)) {
+      err(scope, `sameSiteId 引用了未知景点 id：${s.sameSiteId}`);
     }
   }
 

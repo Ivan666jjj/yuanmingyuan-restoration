@@ -372,9 +372,12 @@
       "category": "祖庙",
       "x": 200,
       "y": 160,
-      "ref": "《圆明园四十景图咏》绢本彩绘",
+      "ref": "《圆明园四十景图咏》（1744 乾隆早期规制，与安佑宫同址）",
       "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "refEn": "Forty Views of the Yuanmingyuan (1744 early Qianlong phase; same site as Anyou Palace)",
+      "sameSiteId": "anyougong",
+      "sameSiteNote": "与已复原「安佑宫」同址：本条目指 1744 年《四十景图咏》所绘乾隆早期重檐歇山规制，认领时请勿重复制作成熟期重檐庑殿版。",
+      "sameSiteNoteEn": "Same site as restored Anyou Palace: this entry covers the early Qianlong double-eave hip-and-gable phase in the 1744 Forty Views — do not duplicate the mature double-eave hip-roof rebuild."
     },
     {
       "id": "huifangshuyuan",
@@ -965,7 +968,10 @@
         "target": "0m 6m 29m",
         "basisEn": "Archives & surviving columns: Highest-rank imperial ancestral shrine in northwest Yuanmingyuan (1740), modeled after Shouhuang Dian. Yangshi Lei citations describe a 9-bay main hall (44.32 m frontage) crowned in its mature phase with a double-eave yellow-glazed hip roof; Rixia Jiuwen Kao confirms the 2-tier Sumeru terrace, 5-bay side halls, stele/burner pavilions, three glazed gates, three moon-canal marble bridges, and four marble cloud columns (two at Peking University West Gate, one at National Library Wenjin branch, measured ~8 m tall, ~1 m diameter). Inferred in 2.89 MB uncompressed GLB: graduated bay widths, 21.60 m depth, 17.85 m ridge height, 96 m x 110 m precinct, and pines; reproducible via scripts/3d/anyougong.py."
       },
-      "refEn": "Surviving cloud columns + Yangshi Lei drawings"
+      "refEn": "Surviving cloud columns + Yangshi Lei drawings",
+      "sameSiteId": "hongciyonghu",
+      "sameSiteNote": "与待认领「鸿慈永祜」同址：本景复原重建成熟期重檐黄琉璃庑殿规制；乾隆早期《四十景图咏》（1744）重檐歇山形态另列于「鸿慈永祜」条目。",
+      "sameSiteNoteEn": "Same site as open entry Hongci Yonghu: this restoration depicts the rebuilt mature double-eave yellow hip-roof hall, while Hongci Yonghu covers the 1744 Forty Views early Qianlong phase."
     },
     {
       "id": "wenyuange",
