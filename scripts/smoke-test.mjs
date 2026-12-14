@@ -284,6 +284,19 @@ async function main() {
     process.exit(1);
   }
 
+  const scenesData = JSON.parse(fsSync.readFileSync(path.join(ROOT, 'src/data/scenes.json'), 'utf8'));
+  const claimsData = JSON.parse(fsSync.readFileSync(path.join(ROOT, 'src/data/claims.json'), 'utf8'));
+  const allScenes = scenesData.scenes || [];
+  const claimsMap = claimsData.claims || {};
+  const doneScenes = allScenes.filter((s) => s.status === 'done');
+  const openScenes = allScenes.filter((s) => s.status === 'open');
+  const availableOpenScenes = openScenes.filter((s) => !claimsMap[s.id]);
+  const changchunAvailableCount = availableOpenScenes.filter((s) => s.garden === '长春园').length;
+  const d3Scenes = allScenes.filter((s) => s.model3d);
+  const expectedDoneCount = doneScenes.length;
+  const expectedAvailableCount = availableOpenScenes.length;
+  const expectedD3Count = d3Scenes.length;
+
   const pw = await loadPlaywright();
   const executablePath = resolveChromeExecutable(pw);
   const { server, port } = await startDistServer();
@@ -371,10 +384,34 @@ async function main() {
     assert(tourPressed === 'true', 'P 键未切换到暂停巡游');
     await deskPage.keyboard.press('p');
 
-    await deskPage.locator('.sb-pin.open[data-id="qinzhengqinxian"]').click();
-    await deskPage.locator('.sb-claim-card').waitFor({ state: 'visible', timeout: 3000 });
-    await deskPage.keyboard.press('Escape');
-    assert(await deskPage.locator('.sb-claim-card').isHidden(), 'Esc 未能关闭认领卡');
+    if (openScenes.length > 0) {
+      const openPinId = await deskPage.evaluate(() => {
+        const pins = [...document.querySelectorAll('.sb-pin.open')].filter((el) => {
+          const cs = getComputedStyle(el);
+          const r = el.getBoundingClientRect();
+          return parseFloat(cs.opacity) > 0 && cs.pointerEvents !== 'none' && r.width > 0 && r.height > 0;
+        });
+        const inSafeBox = (r) =>
+          r.top > 80 && r.bottom < window.innerHeight - 120 && r.left > 80 && r.right < window.innerWidth - 80;
+        const isHit = (el, r) => {
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return Boolean(hit && (el === hit || el.contains(hit)));
+        };
+        const safeHit = pins.find((el) => {
+          const r = el.getBoundingClientRect();
+          return inSafeBox(r) && isHit(el, r);
+        });
+        if (safeHit) return safeHit.dataset?.id || null;
+        const safePin = pins.find((el) => inSafeBox(el.getBoundingClientRect()));
+        if (safePin) return safePin.dataset?.id || null;
+        return pins[0]?.dataset?.id || null;
+      });
+      assert(Boolean(openPinId), '桌面沙盘未找到可点击的开放基座标注');
+      await deskPage.locator(`.sb-pin.open[data-id="${openPinId}"]`).click();
+      await deskPage.locator('.sb-claim-card').waitFor({ state: 'visible', timeout: 3000 });
+      await deskPage.keyboard.press('Escape');
+      assert(await deskPage.locator('.sb-claim-card').isHidden(), 'Esc 未能关闭认领卡');
+    }
 
     const deskStats = JSON.parse((await deskPage.locator('.sb-canvas').getAttribute('data-stats')) || '{}');
     record(
@@ -386,7 +423,7 @@ async function main() {
     // 2b. Gallery composite filters (/gallery/)
     await deskPage.goto(`${origin}${BASE_PATH}/gallery/`, { waitUntil: 'load' });
     const totalCards = await deskPage.locator('#grid .g-card').count();
-    assert(totalCards === 34, `图册初始应有 34 张，实际 ${totalCards}`);
+    assert(totalCards === expectedDoneCount, `图册初始应有 ${expectedDoneCount} 张，实际 ${totalCards}`);
     await deskPage.locator('.filters .chip[data-garden="长春园"]').click();
     await deskPage.locator('#f-3d').click();
     await deskPage.locator('.filters .chip[data-ftier="A"]').click();
@@ -394,8 +431,15 @@ async function main() {
     const fCountText = (await deskPage.locator('#f-count').textContent())?.trim();
     assert(filteredCards > 0 && filteredCards < totalCards, `图册复合筛选后数量异常: ${filteredCards}`);
     await deskPage.locator('#f-reset').click();
-    assert((await deskPage.locator('#grid .g-card:visible').count()) === 34, '图册重置后未恢复 34 张');
-    record('复原图册复合筛选（/gallery/）', true, `34 景 → 长春园+3D+A级 ${filteredCards} 景（${fCountText}）→ 重置 34 景`);
+    assert(
+      (await deskPage.locator('#grid .g-card:visible').count()) === expectedDoneCount,
+      `图册重置后未恢复 ${expectedDoneCount} 张`,
+    );
+    record(
+      '复原图册复合筛选（/gallery/）',
+      true,
+      `${expectedDoneCount} 景 → 长春园+3D+A级 ${filteredCards} 景（${fCountText}）→ 重置 ${expectedDoneCount} 景`,
+    );
 
     // 2c. Scene detail page (/gallery/zhengdaguangming/)
     await deskPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
@@ -416,24 +460,43 @@ async function main() {
     // 2d. Contribute claim workbench (/contribute/)
     await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
     const openRows = await deskPage.locator('#claim-list .row').count();
-    assert(openRows === 43, `待认领工作台应有 43 行，实际 ${openRows}`);
+    assert(openRows === expectedAvailableCount, `待认领工作台应有 ${expectedAvailableCount} 行，实际 ${openRows}`);
     await deskPage.locator('.claim-chip[data-garden="长春园"]').click();
     const ccCount = await deskPage.locator('#claim-list .row:not([hidden])').count();
-    assert(ccCount === 8, `长春园待认领应为 8 景，实际 ${ccCount}`);
+    assert(ccCount === changchunAvailableCount, `长春园待认领应为 ${changchunAvailableCount} 景，实际 ${ccCount}`);
     await deskPage.locator('.claim-chip[data-garden="all"]').click();
-    await deskPage.locator('#claim-search').fill('书院');
+    const searchKeyword = availableOpenScenes.some((s) =>
+      `${s.name} ${s.en} ${s.garden} ${s.category} ${s.ref} ${s.refEn || ''}`.includes('书院'),
+    )
+      ? '书院'
+      : availableOpenScenes[0]?.name || '';
+    const expectedSearchCount = searchKeyword
+      ? availableOpenScenes.filter((s) =>
+          `${s.name} ${s.en} ${s.garden} ${s.category} ${s.ref} ${s.refEn || ''}`
+            .toLowerCase()
+            .includes(searchKeyword.toLowerCase()),
+        ).length
+      : 0;
+    await deskPage.locator('#claim-search').fill(searchKeyword);
     const studyCount = await deskPage.locator('#claim-list .row:not([hidden])').count();
-    assert(studyCount === 2, `搜索「书院」应匹配 2 景，实际 ${studyCount}`);
+    assert(
+      studyCount === expectedSearchCount,
+      `搜索「${searchKeyword}」应匹配 ${expectedSearchCount} 景，实际 ${studyCount}`,
+    );
     await deskPage.locator('#claim-search').fill('zzzz_nomatch');
     assert(await deskPage.locator('#claim-empty').isVisible(), '无匹配关键词时应显示空状态提示');
     const helperHref = await deskPage.locator('#claim-list .row .claim-helpers a').first().getAttribute('href');
     assert(Boolean(helperHref && helperHref.includes('#')), '待认领行缺少沙盘定位链接');
-    record('待认领工作台（/contribute/）', true, `43 景 · 长春园 ${ccCount} · 搜「书院」${studyCount} · 空状态正常`);
+    record(
+      '待认领工作台（/contribute/）',
+      true,
+      `${expectedAvailableCount} 景 · 长春园 ${ccCount} · 搜「${searchKeyword}」${studyCount} · 空状态正常`,
+    );
 
     // 2e. 3D massing page (/3d/)
     await deskPage.goto(`${origin}${BASE_PATH}/3d/`, { waitUntil: 'load' });
     const d3Count = await deskPage.locator('.d3-item').count();
-    assert(d3Count === 20, `/3d/ 应展示 20 景模型，实际 ${d3Count}`);
+    assert(d3Count === expectedD3Count, `/3d/ 应展示 ${expectedD3Count} 景模型，实际 ${d3Count}`);
     const tdCard = deskPage.locator('.d3-view[data-id="tiandiyijiachun"]');
     await tdCard.scrollIntoViewIfNeeded();
     await tdCard.locator('.d3-load').click();
