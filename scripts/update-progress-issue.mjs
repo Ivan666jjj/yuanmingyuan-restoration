@@ -71,7 +71,7 @@ for (const s of scenes) {
   pairNotes.push(`> - **${first.name}**（${statusOf(first)}） ↔ **${second.name}**（${statusOf(second)}）：${note}`);
 }
 if (pairNotes.length > 0) {
-  lines.push(`> **同址分期说明**：清单保留 ${scenes.length} 景不合并，以下条目属同一建筑群不同历史时期，认领与浏览时可相互对照：`);
+  lines.push(`> **同址对照说明**：清单保留 ${scenes.length} 景不合并，以下条目同址但依据不同史料分别收录，认领与浏览时可相互对照：`);
   lines.push(...pairNotes, '');
 }
 

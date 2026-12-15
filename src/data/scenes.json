@@ -372,12 +372,12 @@
       "category": "祖庙",
       "x": 200,
       "y": 160,
-      "ref": "《圆明园四十景图咏》（1744 乾隆早期规制，与安佑宫同址）",
+      "ref": "《圆明园四十景图咏》（1744 绢本，与安佑宫同址）",
       "status": "open",
-      "refEn": "Forty Views of the Yuanmingyuan (1744 early Qianlong phase; same site as Anyou Palace)",
+      "refEn": "Forty Views of the Yuanmingyuan (1744 silk album; same site as Anyou Palace)",
       "sameSiteId": "anyougong",
-      "sameSiteNote": "与已复原「安佑宫」同址：本条目指 1744 年《四十景图咏》所绘乾隆早期重檐歇山规制，认领时请勿重复制作成熟期重檐庑殿版。",
-      "sameSiteNoteEn": "Same site as restored Anyou Palace: this entry covers the early Qianlong double-eave hip-and-gable phase in the 1744 Forty Views — do not duplicate the mature double-eave hip-roof rebuild."
+      "sameSiteNote": "与已复原「安佑宫」同址，依据不同史料复原：本条目对应 1744 年《四十景图咏》所绘重檐歇山形态（认领时请勿重复制作样式雷重檐庑殿版）；屋顶差异是否源于实际改建，尚待考证。",
+      "sameSiteNoteEn": "Same site as restored Anyou Palace, reconstructed from different historical sources: this entry follows the double-eave hip-and-gable form in the 1744 Forty Views (do not duplicate the Yangshi Lei double-eave hip-roof version); whether the roof difference reflects an actual rebuild remains to be verified."
     },
     {
       "id": "huifangshuyuan",
@@ -970,8 +970,8 @@
       },
       "refEn": "Surviving cloud columns + Yangshi Lei drawings",
       "sameSiteId": "hongciyonghu",
-      "sameSiteNote": "与待认领「鸿慈永祜」同址：本景复原重建成熟期重檐黄琉璃庑殿规制；乾隆早期《四十景图咏》（1744）重檐歇山形态另列于「鸿慈永祜」条目。",
-      "sameSiteNoteEn": "Same site as open entry Hongci Yonghu: this restoration depicts the rebuilt mature double-eave yellow hip-roof hall, while Hongci Yonghu covers the 1744 Forty Views early Qianlong phase."
+      "sameSiteNote": "与待认领「鸿慈永祜」同址，依据不同史料复原：本景依样式雷图样复原重檐黄琉璃庑殿形态，1744 年《四十景图咏》所绘重檐歇山形态另列于「鸿慈永祜」条目；屋顶差异是否源于实际改建，尚待考证。",
+      "sameSiteNoteEn": "Same site as open entry Hongci Yonghu, reconstructed from different historical sources: this restoration follows Yangshi Lei drawings (double-eave yellow hip roof), while Hongci Yonghu follows the 1744 Forty Views (double-eave hip-and-gable roof); whether the roof difference reflects an actual rebuild remains to be verified."
     },
     {
       "id": "wenyuange",
