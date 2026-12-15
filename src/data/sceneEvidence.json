@@ -498,7 +498,7 @@
         "titleEn": "Ruins of Shewei City Gate in the Yuanmingyuan, John David Zumbrun (1920)",
         "institution": "John David Zumbrun 1920 年摄 · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Shewi_City_Gate_ruins_in_the_Yuanmingyuan.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shewi_City_Gate_ruins_in_the_Yuanmingyuan.jpg?width=720",
+        "image": "/images/sources/sheweicheng-gate-1920.webp",
         "note": "实景拍摄民国初年尚存的舍卫城砖砌城门门洞与墩台结构。",
         "noteEn": "1920 photograph capturing the surviving brick gate portal and battered masonry platform.",
         "institutionEn": "John David Zumbrun, 1920 · Wikimedia Commons"
@@ -509,7 +509,7 @@
         "titleEn": "Ruins of Shewei City in the Yuanmingyuan (c. 1920)",
         "institution": "公有领域历史影像（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Shewi_City_ruins_of_the_Yuanmingyuan.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shewi_City_ruins_of_the_Yuanmingyuan.jpg?width=720",
+        "image": "/images/sources/sheweicheng-ruins-1920.webp",
         "note": "直观呈现砖砌城垣的收分体量与城关残存状态。",
         "noteEn": "Shows the battered brick fortification walls prior to their early-20th-century demolition.",
         "institutionEn": "Public-domain historic photograph (Wikimedia Commons)"
@@ -577,6 +577,28 @@
         "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 81 (Imperial Gardens: Yuanmingyuan II)",
         "note": "逐项记载琉璃牌坊、汉白玉华表、月河三桥、五间安佑门、九间重檐安佑宫正殿及东西配殿、碑亭与燎亭规制。",
         "noteEn": "Enumerates the glazed archways, marble Huabiao columns, triple marble bridges, five-bay Anyou Gate, nine-bay double-eave main hall, side halls, stele pavilions, and braziers."
+      },
+      {
+        "type": "photo",
+        "title": "约 1882 年谢满禄《圆明园安佑宫前汉白玉华表》历史老照片",
+        "titleEn": "Ornamental marble Huabiao columns before Anyou Palace, Semallé (c. 1882)",
+        "institution": "公有领域历史影像（Wikimedia Commons）",
+        "institutionEn": "Public-domain historic photograph (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Historical_image_of_Anyougong_ruins_in_the_Yuanmingyuan.jpg",
+        "image": "/images/sources/anyougong-ruins-historic.webp",
+        "note": "实景拍摄安佑宫琉璃坊前成对矗立的盘龙汉白玉华表，可核对柱身云龙浅浮雕、云板与石狮比例。",
+        "noteEn": "Field photograph of the twin dragon-carved white marble Huabiao columns standing before Anyou Palace."
+      },
+      {
+        "type": "photo",
+        "title": "20 世纪初《圆明园安佑宫宫门废墟》历史照片",
+        "titleEn": "Ruins of Anyou Palace triple gates (early 20th century)",
+        "institution": "公有领域历史影像（Wikimedia Commons）",
+        "institutionEn": "Public-domain historic photograph (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Anyougong_gate_ruins_of_the_Yuanmingyuan.jpg",
+        "image": "/images/sources/anyougong-gate-historic.webp",
+        "note": "记录安佑宫前月河石桥台基与三座琉璃随墙门并列券洞遗址。",
+        "noteEn": "Documents the surviving crescent moat bridge approaches and three aligned glazed-brick gate arches."
       }
     ],
     "confirmedEn": [
@@ -770,7 +792,7 @@
         "titleEn": "Eastern Gate of Yangquelong ruins, Thomas Child photograph (1870s)",
         "institution": "Thomas Child 1870s 摄 · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Eastern_Gate_of_Yangquelong,_Thomas_Child,_1870's.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eastern_Gate_of_Yangquelong,_Thomas_Child,_1870's.jpg?width=720",
+        "image": "/images/sources/yangquelong-child-1870s.webp",
         "note": "实景留存养雀笼东门三座石券门洞及汉白玉墩台残构比例。",
         "noteEn": "1870s photograph documenting the surviving three stone arch portals and marble piers of Yangquelong's east facade.",
         "institutionEn": "Thomas Child, 1870s · Wikimedia Commons"
@@ -908,6 +930,17 @@
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
+        "type": "photo",
+        "title": "1902 年前《圆明园海晏堂废墟》历史老照片",
+        "titleEn": "Ruins of Haiyantang central reservoir building (pre-1902)",
+        "institution": "《Ein Tagebuch in Bildern》（1902 年前）· Wikimedia Commons",
+        "institutionEn": "Ein Tagebuch in Bildern (before 1902) · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Mittelgeb%C3%A4ude_im_europ%C3%A4ischen_Stil_f%C3%BCr_die_Wasseranlagen_von_Y%C3%BCanmingy%C3%BCan.jpg",
+        "image": "/images/sources/haiyantang-ruins-1902.webp",
+        "note": "清晰展示海晏堂西向大台阶遗构、砖石壁体与南侧翼楼券门比例。",
+        "noteEn": "Clearly depicts Haiyantang’s western grand stair slope, masonry shell, and south wing arched doorway."
+      },
+      {
         "type": "plan",
         "title": "西洋楼景区平面总图",
         "titleEn": "Xiyang Lou site plan (CC BY-SA 2.5)",
@@ -954,10 +987,21 @@
         "titleEn": "South Side of Yuanyingguan, Ernst Ohlmer photograph (1872–1873)",
         "institution": "公有领域历史照片（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:South_Side_of_Yuanyingguan,_Ernst_Ohlmer,_1870s.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Side_of_Yuanyingguan,_Ernst_Ohlmer,_1870s.jpg?width=720",
+        "image": "/images/sources/yuanyingguan-ohlmer-1873.webp",
         "note": "清晰印证汉白玉葡萄纹巨柱、石券与高台雕栏的真实比例与雕刻深度。",
         "noteEn": "Authentic 1872–1873 photograph verifying the carved grape-vine marble columns and stone archway proportions.",
         "institutionEn": "Public-domain historic photograph (Wikimedia Commons)"
+      },
+      {
+        "type": "photo",
+        "title": "1922–1927 年赫伯特·怀特《圆明园远瀛观遗址》历史照片",
+        "titleEn": "Yuanyingguan Ruins in “Peking the Beautiful”, Herbert C. White (1922–1927)",
+        "institution": "《燕京胜迹》（Peking the Beautiful）· Wikimedia Commons",
+        "institutionEn": "Peking the Beautiful (1922–1927) · Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%9C%93%E6%98%8E%E5%9C%92%E9%81%BA%E5%9D%80.jpg",
+        "image": "/images/sources/yuanyingguan-white-1922.webp",
+        "note": "近景呈现远瀛观南立面尚存汉白玉葡萄纹巨柱、石券与倒伏柱础残件细节。",
+        "noteEn": "Close-up showing the standing grape-vine carved marble columns, stone arch, and fallen column drums of Yuanyingguan."
       },
       {
         "type": "plan",
@@ -1000,6 +1044,17 @@
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
+        "type": "photo",
+        "title": "民国《亚东印画辑·圆明园大水法遗址》历史照片（约 1920–1930 年代）",
+        "titleEn": "Great Fountain (Dashuifa) ruins, Yadong Yinhuaji (c. 1920s–1930s)",
+        "institution": "《亚东印画辑》第 2 辑 · 公有领域（Wikimedia Commons）",
+        "institutionEn": "Yadong Yinhuaji Series 2 · Public Domain (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E6%9D%B1%E5%8D%B0%E7%94%BB%E8%BC%AF_02_163_%22%E5%9C%93%E6%98%8E%E5%9C%92%E3%81%AE%E5%BB%A2%E5%A2%9F%EF%BC%88%E5%8C%97%E4%BA%AC%E9%83%8A%E5%A4%96%EF%BC%89%22.jpg",
+        "image": "/images/sources/dashuifa-ruins-1920s.webp",
+        "note": "正面低角度记录大水法弧形连环纹石池台基、水法龛残墩及后方高台上远瀛观残柱。",
+        "noteEn": "Low frontal view recording Dashuifa’s carved marble basin rim, ruined cascade piers, and Yuanyingguan columns rising behind."
+      },
+      {
         "type": "plan",
         "title": "西洋楼景区平面总图",
         "titleEn": "Xiyang Lou site plan (CC BY-SA 2.5)",
@@ -1038,6 +1093,17 @@
         "note": "确证皇帝观水宝座台、五扇弧形军械浮雕石屏及东西双塔布局。",
         "noteEn": "Records the imperial throne platform, five-panel military-trophy marble screen, and flanking square towers.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
+      },
+      {
+        "type": "photo",
+        "title": "1875–1877 年托马斯·查尔德（Thomas Child）《观水法侧石门》历史照片",
+        "titleEn": "Side stone gate near Guanshuifa (“Princes Porch”), Thomas Child (1875–1877)",
+        "institution": "Thomas Child 1875–1877 年摄 · Loewentheil / Wikimedia Commons",
+        "institutionEn": "Thomas Child, 1875–1877 · Loewentheil Collection / Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Side_door_of_the_guanshuifa_in_Yuanmingyuan.jpg",
+        "image": "/images/sources/guanshuifa-door-historic.webp",
+        "note": "近摄记录观水法广场侧畔巴洛克花瓣垂檐石券门、石阶与浅浮雕柱身，反映中西合璧石作工艺细节。",
+        "noteEn": "Close-up of the Baroque scalloped-eave stone portal and carved piers flanking the Guanshuifa plaza."
       },
       {
         "type": "plan",
@@ -1086,7 +1152,7 @@
         "titleEn": "South side of the Garden Gate in Xiyang Lou, Ernst Ohlmer (1872–1873)",
         "institution": "Ernst Ohlmer 1872–1873 年摄 · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Foreigners_take_photos_in_front_of_the_garden_gate_in_xiyanglou.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Foreigners_take_photos_in_front_of_the_garden_gate_in_xiyanglou.jpg?width=720",
+        "image": "/images/sources/huayuanmen-ohlmer-1873.webp",
         "note": "提供晚清时期花园门残存门洞石券、侧墙比例与真人尺度参照。",
         "noteEn": "Late-Qing photograph providing human-scale reference against the surviving stone portal.",
         "institutionEn": "Ernst Ohlmer, 1872–1873 · Wikimedia Commons"
@@ -1372,6 +1438,17 @@
         "quoteEn": "In the tenth month of the 38th year of Qianlong (1773), a memorial petitioned to station lamas at the newly built Zhengjue Temple for devotional service. Imperial rescript: Dispatch one chief lama and forty junior lamas from Baodi Temple in the Fragrant Hills, appointing two deputy chief lamas among them to preside over chanting and attend nearby at Fanxiang Lou in Hanjing Tang five times each month. Respect this.",
         "citation": "清宫内务府档案 · 乾隆三十八年十月奏准",
         "citationEn": "Qing Imperial Household Department Archive (10th month, 1773)"
+      },
+      {
+        "type": "photo",
+        "title": "1918–1935 年《圆明园正觉寺大殿》历史照片",
+        "titleEn": "Surviving main hall of Zhengjue Temple (1918–1935)",
+        "institution": "公有领域 / CC0 历史影像（Wikimedia Commons）",
+        "institutionEn": "CC0 Public-domain historic photograph (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Zhengjue_Temple_in_Yuanmingyuan_Park_(Old_Summer_Palace).tif",
+        "image": "/images/sources/zhengjuesi-historic-1920s.webp",
+        "note": "记录圆明园唯一幸存地面古建群正觉寺三圣殿七开间庑殿与松林庭院原貌，为现存复建工程重要实景参照。",
+        "noteEn": "Records the surviving seven-bay Sansheng Hall and pine-shaded courtyard of Zhengjue Temple prior to modern park restoration."
       }
     ],
     "confirmedEn": [
@@ -1450,6 +1527,17 @@
         "institutionEn": "1873 Beijing Customs original glass-plate photography archive",
         "note": "印证蓄水楼二层砖石承重壁体、窗券比例与东面登楼基础遗存尺度。",
         "noteEn": "Verifies the surviving two-story masonry shell, arched window proportions, and east stairway foundations."
+      },
+      {
+        "type": "photo",
+        "title": "1922 年《圆明园西洋楼蓄水楼废墟》历史老照片",
+        "titleEn": "Historic photograph of Xushuilou reservoir building ruins (1922)",
+        "institution": "公有领域历史影像（Wikimedia Commons）",
+        "institutionEn": "Public-domain historic photograph (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Reservoir_building_Site_of_the_Xieqiqu.jpg",
+        "image": "/images/sources/xushuilou-ruins-1922.webp",
+        "note": "实景拍下两层西式蓄水楼主楼及东侧附属单层翼房残构，窗口券饰与檐口线脚清晰可辨。",
+        "noteEn": "Documents the surviving two-story reservoir building shell and single-story east wing with clear window architraves and cornice profiles."
       },
       {
         "type": "plan",
@@ -1876,6 +1964,28 @@
         "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 82 (Imperial Gardens: Yuanmingyuan III)",
         "note": "确证七间廓然大公正殿、双鹤斋、规月桥、启秀亭与影山楼的方位序列。",
         "noteEn": "Confirms the spatial sequence of the seven-bay main hall, Shuanghe Zhai, Guiyue Bridge, Qixiu Pavilion, and Yingshan Lou."
+      },
+      {
+        "type": "photo",
+        "title": "1900 年前《廓然大公（双鹤斋）》未毁前历史老照片",
+        "titleEn": "Kuoran Dagong / Shuanghe Zhai hall prior to 1900 demolition",
+        "institution": "公有领域历史影像（Wikimedia Commons）",
+        "institutionEn": "Public-domain historic photograph (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Historical_image_of_kuoran_dagong.jpg",
+        "image": "/images/sources/kuorandagong-hall-historic.webp",
+        "note": "留存 1860 年幸存、1900 年前尚未拆除时的双卷棚灰瓦硬山建筑、虎皮石镶嵌山墙、游廊与临水石栏。",
+        "noteEn": "Rare pre-1900 photograph of the surviving twin-roll grey-tile hall, decorative stone-inlay gable wall, covered veranda, and lakeside marble balustrade."
+      },
+      {
+        "type": "photo",
+        "title": "1900 年前《廓然大公·规月桥》未毁前历史老照片",
+        "titleEn": "Guiyue Bridge at Kuoran Dagong prior to 1900 demolition",
+        "institution": "公有领域历史影像（Wikimedia Commons）",
+        "institutionEn": "Public-domain historic photograph (Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Guiyue_Bridge_in_the_Yuanmingyuan.jpg",
+        "image": "/images/sources/kuorandagong-guiyue-historic.webp",
+        "note": "直观印证规月桥半圆石拱券、弧形弯月屋脊廊架与两侧连接白墙形制。",
+        "noteEn": "Directly corroborates Guiyue Bridge’s semicircular stone arch, crescent-curved roofed corridor, and flanking whitewashed walls."
       }
     ],
     "confirmedEn": [
