@@ -216,6 +216,7 @@ function auditEnglishHtml(distDir) {
     const metaList = html.match(/<dl class="sd-meta-list"[\s\S]*?<\/dl>/)?.[0] || '';
     const srcInsts = [...html.matchAll(/<div class="sd-src-inst"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
     const srcQuotes = [...html.matchAll(/<figure class="sd-src-quote"[^>]*>([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+    const sameSites = [...html.matchAll(/<div class="sd-samesite-box"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
     if (!metaDesc || CJK.test(metaDesc)) failures.push(`${d.name} meta[name=description]`);
     if (!ogDesc || CJK.test(ogDesc)) failures.push(`${d.name} meta[property=og:description]`);
     if (!metaList || CJK.test(metaList)) failures.push(`${d.name} .sd-meta-list`);
@@ -225,17 +226,24 @@ function auditEnglishHtml(distDir) {
     srcQuotes.forEach((v, i) => {
       if (CJK.test(v)) failures.push(`${d.name} .sd-src-quote[${i}]`);
     });
+    sameSites.forEach((v, i) => {
+      if (CJK.test(v)) failures.push(`${d.name} .sd-samesite-box[${i}]`);
+    });
   }
 
   const galleryHtml = fsSync.readFileSync(path.join(distDir, 'en', 'gallery', 'index.html'), 'utf8');
   const galleryRefs = [...galleryHtml.matchAll(/<div class="ref"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
   const galleryModels = [...galleryHtml.matchAll(/<div class="model"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  const gallerySameNotes = [...galleryHtml.matchAll(/<div class="samesite-note"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
   assert(galleryModels.length > 0, 'dist/en/gallery/index.html 缺少 .model 节点');
   galleryRefs.forEach((v, i) => {
     if (CJK.test(v)) failures.push(`/en/gallery/ .ref[${i}]`);
   });
   galleryModels.forEach((v, i) => {
     if (CJK.test(v)) failures.push(`/en/gallery/ .model[${i}]`);
+  });
+  gallerySameNotes.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/gallery/ .samesite-note[${i}]`);
   });
 
   const d3Html = fsSync.readFileSync(path.join(distDir, 'en', '3d', 'index.html'), 'utf8');
@@ -251,9 +259,13 @@ function auditEnglishHtml(distDir) {
 
   const contribHtml = fsSync.readFileSync(path.join(distDir, 'en', 'contribute', 'index.html'), 'utf8');
   const contribRoles = [...contribHtml.matchAll(/<span class="r"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => m[1]);
+  const contribSameSites = [...contribHtml.matchAll(/<div class="claim-samesite"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
   assert(contribRoles.length > 0, 'dist/en/contribute/index.html 缺少 .r 节点');
   contribRoles.forEach((v, i) => {
     if (CJK.test(v)) failures.push(`/en/contribute/ .r[${i}]`);
+  });
+  contribSameSites.forEach((v, i) => {
+    if (CJK.test(v)) failures.push(`/en/contribute/ .claim-samesite[${i}]`);
   });
 
   assert(failures.length === 0, `英文产物混入中文字符: ${failures.slice(0, 8).join(', ')}`);

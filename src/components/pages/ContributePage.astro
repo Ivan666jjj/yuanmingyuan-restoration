@@ -10,6 +10,7 @@ const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const claims = claimsData.claims || {};
+const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
 const indexById = Object.fromEntries(scenes.scenes.map((s, idx) => [s.id, String(idx + 1).padStart(2, '0')]));
 const done = scenes.scenes.filter((s) => s.status === 'done');
 const open = scenes.scenes.filter((s) => s.status === 'open');
@@ -74,6 +75,8 @@ const T = en
       countFmt: (shown, total) => (shown === total ? `${total} scenes open` : `${shown} of ${total} matching`),
       locateMap: 'Map & 3D site',
       refNearby: 'Nearby restored:',
+      sameSiteTag: 'Same-site note',
+      viewPaired: (name) => `View restored ${name} ↗`,
       noMatch: 'No open scenes match this filter — try another garden or keyword.',
       claimBtn: 'Claim',
       claimedHeading: `In progress (${claimed.length})`,
@@ -123,6 +126,8 @@ const T = en
       countFmt: (shown, total) => (shown === total ? `共 ${total} 景待认领` : `当前匹配 ${shown} / ${total} 景`),
       locateMap: '沙盘/地图定位',
       refNearby: '参考相邻已复原：',
+      sameSiteTag: '同址对照提示',
+      viewPaired: (name) => `查看已复原「${name}」↗`,
       noMatch: '没有符合条件的待认领景点，试试切换园区或更换关键词。',
       claimBtn: '认领',
       claimedHeading: `认领中（${claimed.length}）`,
@@ -277,14 +282,24 @@ const T = en
       <div class="claim-list" id="claim-list">
         {available.map((s) => {
           const code = indexById[s.id] || '00';
+          const paired = s.sameSiteId ? byId[s.sameSiteId] : null;
           const refs = nearbyRestored(s);
-          const queryText = `${code} ${s.name} ${s.en} ${s.garden} ${tGarden(s.garden, 'en')} ${s.category} ${tCategory(s.category, 'en')} ${s.ref} ${s.refEn || ''}`.toLowerCase();
+          const queryText = `${code} ${s.name} ${s.en} ${s.garden} ${tGarden(s.garden, 'en')} ${s.category} ${tCategory(s.category, 'en')} ${s.ref} ${s.refEn || ''} ${s.sameSiteNote || ''} ${s.sameSiteNoteEn || ''}`.toLowerCase();
           return (
             <div class="row" data-garden={s.garden} data-q={queryText}>
               <span class="idx">#{code}</span>
               <h3>{en ? s.en : s.name}</h3>
               <div class="r">
                 <div>{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {en ? (s.refEn || s.ref) : s.ref}</div>
+                {s.sameSiteNote && (
+                  <div class="claim-samesite">
+                    <span class="claim-samesite-tag">{T.sameSiteTag}</span>
+                    <span>{en ? (s.sameSiteNoteEn || s.sameSiteNote) : s.sameSiteNote}</span>
+                    {paired && paired.status === 'done' && (
+                      <a href={u((en ? 'en/' : '') + `gallery/${paired.id}/`)}>{T.viewPaired(en ? paired.en : paired.name)}</a>
+                    )}
+                  </div>
+                )}
                 <div class="claim-helpers">
                   <a href={u((en ? 'en/' : '') + '#' + s.id)}>{T.locateMap}</a>
                   {refs.length > 0 && (

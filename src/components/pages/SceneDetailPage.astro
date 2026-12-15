@@ -4,6 +4,7 @@ import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import modelHotspots from '../../data/modelHotspots.json';
 import sceneEvidence from '../../data/sceneEvidence.json';
+import scenesData from '../../data/scenes.json';
 import { tGarden, tCategory, tTier } from '../../data/i18n.js';
 
 const {
@@ -44,6 +45,7 @@ const catLabel = tCategory(scene.category, lang);
 const tierInfo = tTier(scene.tier, lang);
 const ev = sceneEvidence[scene.id] || null;
 const hsList = modelHotspots[scene.id] || [];
+const pairedScene = scene.sameSiteId ? scenesData.scenes.find((x) => x.id === scene.sameSiteId) : null;
 const sUrl = scriptUrl(scene.id);
 const dlPrefix = en ? `Yuanmingyuan-${scene.en}` : `圆明园-${scene.name}`;
 const m3d = scene.model3d || null;
@@ -100,6 +102,9 @@ const T = en
       srcZoom: 'Inspect full image',
       lbClose: 'Close preview',
       lbOrig: 'Original archive ↗',
+      sameSiteTag: 'Same-site note',
+      sameSiteOpenLink: (name) => `Locate open entry “${name}” on map →`,
+      sameSiteDoneLink: (name) => `View restored “${name}” →`,
       tierCriteria: 'Criteria ↗',
       basisFallback: 'Reconstructed from the historical references and prompt constraints listed on this page; ornament and secondary proportions are inferred where drawings are lacking.',
       viewsHeading: '3D Orthographic & Reference Views',
@@ -182,6 +187,9 @@ const T = en
       srcZoom: '查看大图',
       lbClose: '关闭大图',
       lbOrig: '查看原始档案 ↗',
+      sameSiteTag: '同址对照备注',
+      sameSiteOpenLink: (name) => `在地图查看同址待认领「${name}」→`,
+      sameSiteDoneLink: (name) => `查看同址已复原「${name}」→`,
       tierCriteria: '分级标准 ↗',
       basisFallback: '依据本页所列历史文献与形制提示词约束复原；图纸未及之处按清代官式建筑规制推演。',
       viewsHeading: '三维多视角底稿',
@@ -365,6 +373,19 @@ const T = en
               <span class:list={['tier-pill', `tier-${scene.tier.toLowerCase()}`]}>{tierInfo.short}</span>
               <p>{tierInfo.desc}</p>
               <a href={u(en ? 'en/method/#evidence' : 'method/#evidence')}>{T.tierCriteria}</a>
+            </div>
+          )}
+          {scene.sameSiteNote && (
+            <div class="sd-samesite-box">
+              <span class="sd-samesite-tag">{T.sameSiteTag}</span>
+              <p>{en ? (scene.sameSiteNoteEn || scene.sameSiteNote) : scene.sameSiteNote}</p>
+              {pairedScene && (
+                <a href={pairedScene.status === 'done' ? sceneHref(pairedScene.id) : u((en ? 'en/' : '') + '#' + encodeURIComponent(pairedScene.id))}>
+                  {pairedScene.status === 'done'
+                    ? T.sameSiteDoneLink(en ? pairedScene.en : pairedScene.name)
+                    : T.sameSiteOpenLink(en ? pairedScene.en : pairedScene.name)}
+                </a>
+              )}
             </div>
           )}
           {ev ? (() => {

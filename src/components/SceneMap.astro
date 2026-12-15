@@ -39,6 +39,8 @@ const L = en ? {
   claim: 'Claim this scene', claimIssue: 'Claim issue', claimedNote: 'Already claimed — follow the issue for progress.',
   attrib: 'Plan © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5',
   toClaim: 'To claim',
+  sameSiteTag: 'Same-site note',
+  viewPaired: 'View paired scene →',
   promptLabel: 'View original Chinese prompt',
 } : {
   restored: '已复原', open: '待认领', claimed: '认领中', hint: '点击查看依据',
@@ -57,6 +59,8 @@ const L = en ? {
   claim: '认领这个景点', claimIssue: '认领 Issue', claimedNote: '这一景已有认领，进度见 Issue。',
   attrib: '平面图 © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5 · 编号与景点对应',
   toClaim: '待认领',
+  sameSiteTag: '同址对照提示',
+  viewPaired: '查看同址对照 →',
   promptLabel: '查看完整生成提示词',
 };
 ---
@@ -170,6 +174,11 @@ const L = en ? {
     const tierBadge = ti
       ? ` <a class="tier-pill tier-${esc(s.tier.toLowerCase())}" href="${esc(L.tierHref)}" title="${esc(ti.desc)}">${esc(ti.short)}</a>`
       : '';
+    const sameNote = EN ? (s.sameSiteNoteEn || s.sameSiteNote) : s.sameSiteNote;
+    const paired = s.sameSiteId ? byId[s.sameSiteId] : null;
+    const pairedHref = paired
+      ? (paired.status === 'done' ? asset(EN ? `/en/gallery/${paired.id}/` : `/gallery/${paired.id}/`) : `#${encodeURIComponent(paired.id)}`)
+      : '';
     panel.innerHTML = `
       <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${scenes.length} · ${pct}%</span></div>
       <div class="bar" style="margin:12px 0 18px"><i style="width:${pct}%"></i></div>
@@ -177,6 +186,7 @@ const L = en ? {
       <h3>${esc(name(s))}</h3>
       <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}${tierBadge}</div>
       <div class="kv"><b>${L.basis}</b>　${esc(EN ? (s.refEn || s.ref) : s.ref)}</div>
+      ${sameNote ? `<div class="panel-samesite"><strong>${esc(L.sameSiteTag)}</strong><span>${esc(sameNote)}</span>${paired ? `<a href="${pairedHref}">${esc(L.viewPaired)} (${esc(name(paired))})</a>` : ''}</div>` : ''}
       ${s.status === 'done' ? `
         <div class="kv"><b>${L.model}</b>　${esc(EN ? (s.modelEn || s.model) : s.model)}</div>
         ${s.prompt ? `<details class="panel-prompt"><summary>${L.promptLabel}</summary><p>${esc(s.prompt)}</p></details>` : ''}
