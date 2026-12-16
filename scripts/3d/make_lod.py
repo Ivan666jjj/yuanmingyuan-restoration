@@ -45,11 +45,18 @@ for i, sid in enumerate(ids):
 
     me = obj.data
     tris0 = sum(max(1, len(p.vertices) - 2) for p in me.polygons)
-    if tris0 > TARGET_TRIS:
+    for _ in range(3):
+        cur = sum(max(1, len(p.vertices) - 2) for p in obj.data.polygons)
+        if cur <= TARGET_TRIS * 1.1:
+            break
         mod = obj.modifiers.new('dec', 'DECIMATE')
-        mod.ratio = TARGET_TRIS / tris0
+        mod.ratio = TARGET_TRIS / cur
         bpy.ops.object.modifier_apply(modifier=mod.name)
     me = obj.data
+    for uv in list(me.uv_layers):
+        me.uv_layers.remove(uv)
+    for ca in list(me.color_attributes):
+        me.color_attributes.remove(ca)
     tris = sum(max(1, len(p.vertices) - 2) for p in me.polygons)
 
     # normalise: centre on xy bbox centre, base at z=0, max horizontal dim = 1.0
@@ -68,6 +75,7 @@ for i, sid in enumerate(ids):
     bpy.ops.export_scene.gltf(
         filepath=str(out), export_format='GLB', export_apply=True,
         export_image_format='NONE', export_materials='EXPORT',
+        export_normals=False, export_texcoords=False,
         export_yup=True, use_selection=True,
     )
     kb = out.stat().st_size / 1024
