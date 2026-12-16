@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BOAT_ROUTES, ISLANDS, mapXZ } from './constants.js';
+import { BOAT_ROUTES, ISLANDS, LAKES, mapXZ, pointInPoly } from './constants.js';
 import { terrainHeightAt } from './skyWater.js';
 
 function cleanGeo(geo) {
@@ -72,7 +72,9 @@ function makeGlowTexture() {
  * Builds all 77 Yuanmingyuan scenes (34 restored miniatures + 43 puzzle plinths),
  * warm night lanterns, animated boats, fountain sprays, and selection ring.
  */
-export function buildScenes3D(scene, scenes, claimMap) {
+export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
+  const useLod = Boolean(opts.lod);
+  const lodSlots = [];
   const root = new THREE.Group();
   root.name = 'ThreeGardens_Scenes';
 
@@ -80,7 +82,9 @@ export function buildScenes3D(scene, scenes, claimMap) {
   const openGroup = new THREE.Group();
   const lanternSpriteGroup = new THREE.Group();
   const boatsGroup = new THREE.Group();
-  root.add(doneGroup, openGroup, lanternSpriteGroup, boatsGroup);
+  const lodGroup = new THREE.Group();
+  lodGroup.name = 'ThreeGardens_LOD';
+  root.add(doneGroup, openGroup, lanternSpriteGroup, boatsGroup, lodGroup);
 
   const mats = {
     gold: new THREE.MeshStandardMaterial({ color: 0xd19422, roughness: 0.28, metalness: 0.28 }),
@@ -97,6 +101,7 @@ export function buildScenes3D(scene, scenes, claimMap) {
       emissiveIntensity: 0.1,
       roughness: 0.35,
     }),
+    paving: new THREE.MeshStandardMaterial({ color: 0xc6bba2, roughness: 0.86 }),
     openPlinth: new THREE.MeshStandardMaterial({ color: 0xc2b9a8, roughness: 0.76 }),
     openBorder: new THREE.MeshStandardMaterial({ color: 0x99907f, roughness: 0.72 }),
     claimedBorder: new THREE.MeshStandardMaterial({
@@ -181,6 +186,21 @@ export function buildScenes3D(scene, scenes, claimMap) {
       sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.32, wz);
       sceneHitBounds.push({ id: sid, x: wx, y: y0 + 0.2, z: wz, r: 1.3 });
       occupied.push({ x: wx, z: wz, r: 1.55 });
+      continue;
+    }
+
+    // LOD mode：已完成景不建程序化小模型，改由 engine 加载 models-lod/<id>.glb
+    if (useLod) {
+      const topY = y0 + 1.5;
+      const occR = 2.2;
+      sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.38, wz);
+      sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.9 });
+      occupied.push({ x: wx, z: wz, r: occR });
+      lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
+      if (sid === 'dashuifa' || sid === 'haiyantang') {
+        fountainPositions.push(new THREE.Vector3(wx, y0 + 0.45, wz + 0.9));
+      }
+      lodSlots.push({ id: sid, x: wx, y: y0, z: wz, r: occR });
       continue;
     }
 
@@ -343,6 +363,43 @@ export function buildScenes3D(scene, scenes, claimMap) {
     sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.9 });
     occupied.push({ x: wx, z: wz, r: occR });
     lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
+  }
+
+  // 园路 / 御道：把同园相邻（按 scenes.json 顺序）的已完成景连成铺装小径
+  if (opts.roads !== false) {
+    const byGarden = new Map();
+    for (const s of scenes) {
+      if (s.status !== 'done') continue;
+      if (!byGarden.has(s.garden)) byGarden.set(s.garden, []);
+      byGarden.get(s.garden).push(s);
+    }
+    for (const arr of byGarden.values()) {
+      for (let i = 0; i < arr.length - 1; i++) {
+        const a = mapXZ(arr[i].x, arr[i].y);
+        const b = mapXZ(arr[i + 1].x, arr[i + 1].y);
+        const dx = b.x - a.x;
+        const dz = b.z - a.z;
+        const len = Math.hypot(dx, dz);
+        if (len < 1.6 || len > 14) continue;
+        const ux = dx / len;
+        const uz = dz / len;
+        const ang = Math.atan2(ux, uz);
+        const t0 = 1.15;
+        const t1 = len - 1.15;
+        if (t1 - t0 < 0.5) continue;
+        const nSeg = Math.max(1, Math.ceil((t1 - t0) / 3.2));
+        for (let k = 0; k < nSeg; k++) {
+          const s0 = t0 + ((t1 - t0) * k) / nSeg;
+          const s1 = t0 + ((t1 - t0) * (k + 1)) / nSeg;
+          const sm = (s0 + s1) / 2;
+          const mx = a.x + ux * sm;
+          const mz = a.z + uz * sm;
+          if (LAKES.some((lk) => pointInPoly(mx, mz, lk.pts))) continue; // 水面段不铺路，交给桥
+          const y = baseYFor(mx, mz);
+          push('paving', makeBox(mx, y + 0.05, mz, 0.44, 0.06, s1 - s0 + 0.06, ang));
+        }
+      }
+    }
   }
 
   // Merge geometry buckets into draw-call efficient meshes
@@ -510,6 +567,8 @@ export function buildScenes3D(scene, scenes, claimMap) {
 
   return {
     group: root,
+    lodGroup,
+    lodSlots,
     sceneAnchors,
     sceneHitBounds,
     occupied,
