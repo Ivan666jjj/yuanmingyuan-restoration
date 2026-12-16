@@ -175,7 +175,7 @@ export function createYuanmingyuanSandbox({
         const loader = new GLTFLoader();
         const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
         const queue = arch.lodSlots.slice();
-        const MAX = 6;
+        const MAX = 12;
         const TARGET_SIZE = 3.2; // 归一化模型最大水平尺寸 1.0 → 世界单位
         let active = 0;
         const pump = () => {
