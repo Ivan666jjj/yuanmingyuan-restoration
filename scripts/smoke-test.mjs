@@ -365,6 +365,28 @@ async function main() {
     }
     record('核心页面路由（9 路）', true, `HTTP 200 · 0 横向溢出`);
 
+    // 1b. Theme toggle + ambient audio controls
+    await deskPage.evaluate(() => { try { localStorage.removeItem('ymy-theme'); } catch (e) {} });
+    await deskPage.goto(`${origin}${BASE_PATH}/?t=smoke`, { waitUntil: 'load' });
+    const themeBtn = deskPage.locator('.theme-toggle').first();
+    await themeBtn.click();
+    assert(
+      (await deskPage.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'dark',
+      '主题按钮未能切到深色',
+    );
+    await themeBtn.click();
+    assert(
+      (await deskPage.evaluate(() => document.documentElement.getAttribute('data-theme'))) !== 'dark',
+      '主题按钮未能切回浅色',
+    );
+    assert((await deskPage.locator('#bgm').count()) === 1, '缺少背景音 audio 元素');
+    assert((await deskPage.locator('.audio-toggle').count()) >= 1, '缺少背景音开关');
+    assert(
+      ((await deskPage.locator('#bgm').getAttribute('src')) || '').includes('audio/'),
+      '背景音 audio 的 src 不正确',
+    );
+    record('深浅色主题切换 + 背景音控件', true, 'data-theme 切换正常 · #bgm 与 .audio-toggle 存在');
+
     // 2. Desktop 3D sandbox smoke check (1440x900)
     await deskPage.goto(`${origin}${BASE_PATH}/#sandbox`, { waitUntil: 'networkidle' });
     const loadBtn = deskPage.locator('#sandbox-load');
@@ -399,6 +421,14 @@ async function main() {
     const tourPressed = await deskPage.locator('.sb-toggle', { hasText: '暂停巡游' }).getAttribute('aria-pressed');
     assert(tourPressed === 'true', 'P 键未切换到暂停巡游');
     await deskPage.keyboard.press('p');
+
+    // 三园穿越（garden-crossing tour）
+    await deskPage.locator('.sb-tour-btn[data-tour="all"]').click();
+    await deskPage.locator('.sb-tourbar:not([hidden])').waitFor({ state: 'visible', timeout: 4000 });
+    const tourText = (await deskPage.locator('.sb-tour-text').textContent()) || '';
+    assert(/\d+\s*\/\s*\d+/.test(tourText), `三园穿越进度文案异常：${tourText}`);
+    await deskPage.locator('.sb-tour-exit').click();
+    assert(await deskPage.locator('.sb-tourbar').isHidden(), '退出穿越后进度条应隐藏');
 
     if (openScenes.length > 0) {
       const openPinId = await deskPage.evaluate(() => {

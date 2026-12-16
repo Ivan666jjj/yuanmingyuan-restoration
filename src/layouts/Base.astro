@@ -17,6 +17,7 @@ const T = en ? {
   copy: '© 2026 Yan Yuhuan',
   disclaimer: 'Images are AI-assisted scholarly reconstructions, not an archaeological survey; not for restoration or academic citation.',
   switch: '中文',
+  theme: 'Theme', themeAria: 'Toggle dark / light theme', audio: 'Sound', audioAria: 'Toggle ambient music', audioVol: 'Ambient volume',
   menuOpen: 'Open navigation menu',
   menuClose: 'Close navigation menu',
   menuTitle: 'Exhibition Guide',
@@ -33,6 +34,7 @@ const T = en ? {
   copy: '© 2026 严毓焕 / Yan Yuhuan',
   disclaimer: '本站图像为 AI 考据级复原，非考古测绘，不可作为修复或论文依据。',
   switch: 'EN',
+  theme: '夜色', themeAria: '切换深色 / 浅色模式', audio: '背景音', audioAria: '开关背景音', audioVol: '背景音音量',
   menuOpen: '打开导航菜单',
   menuClose: '关闭导航菜单',
   menuTitle: '展厅导览',
@@ -69,6 +71,17 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('ymy-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
     <title>{title || T.defaultTitle}</title>
     <meta name="description" content={desc || T.defaultDesc} />
     <meta property="og:title" content={title || T.defaultTitle} />
@@ -140,8 +153,21 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
         <nav class="main" aria-label={T.navAria}>
           {T.nav.map(([href, label]) => <a href={u((en ? 'en/' : '') + href)} aria-current={isNavActive(href) ? 'page' : undefined}>{label}</a>)}
           <a class="gh" href={switchHref} data-lang-switch={targetLangOnSwitch}>{T.switch}</a>
+          <button type="button" class="gh hdr-ctl theme-toggle" aria-label={T.themeAria} title={T.themeAria}>
+            <span class="tt-moon" aria-hidden="true">☾</span><span class="tt-sun" aria-hidden="true">☀</span><span class="hdr-ctl-lbl">{T.theme}</span>
+          </button>
+          <button type="button" class="gh hdr-ctl audio-toggle" aria-pressed="false" aria-label={T.audioAria} title={T.audioAria}>
+            <span class="aud-dot" aria-hidden="true"></span><span class="hdr-ctl-lbl">{T.audio}</span>
+          </button>
+          <input type="range" class="audio-vol" id="audio-vol" min="0" max="100" step="1" value="52" aria-label={T.audioVol} />
         </nav>
         <div class="header-mob-actions">
+          <button type="button" class="gh hdr-ctl theme-toggle" aria-label={T.themeAria} title={T.themeAria}>
+            <span class="tt-moon" aria-hidden="true">☾</span><span class="tt-sun" aria-hidden="true">☀</span>
+          </button>
+          <button type="button" class="gh hdr-ctl audio-toggle" aria-pressed="false" aria-label={T.audioAria} title={T.audioAria}>
+            <span class="aud-dot" aria-hidden="true"></span>
+          </button>
           <a class="gh" href={switchHref} data-lang-switch={targetLangOnSwitch}>{T.switch}</a>
           <button
             type="button"
@@ -212,6 +238,8 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       </div>
     </footer>
 
+    <audio id="bgm" src={u('audio/garden-ambient.mp3')} loop preload="none"></audio>
+
     <script>
       const io = new IntersectionObserver((es) => {
         es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -222,6 +250,77 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
       onScroll();
       addEventListener('scroll', onScroll, { passive: true });
+
+      // ---- Theme (dark / light) ----
+      const rootEl = document.documentElement;
+      const themeBtns = document.querySelectorAll('.theme-toggle');
+      const syncThemeUI = () => {
+        const dark = rootEl.getAttribute('data-theme') === 'dark';
+        themeBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(dark));
+          const lbl = b.querySelector('.hdr-ctl-lbl');
+          if (lbl) lbl.textContent = dark ? (document.documentElement.lang === 'en' ? 'Light' : '白昼') : (document.documentElement.lang === 'en' ? 'Dark' : '夜色');
+        });
+      };
+      themeBtns.forEach((b) =>
+        b.addEventListener('click', () => {
+          const dark = rootEl.getAttribute('data-theme') === 'dark';
+          if (dark) rootEl.removeAttribute('data-theme');
+          else rootEl.setAttribute('data-theme', 'dark');
+          try {
+            localStorage.setItem('ymy-theme', dark ? 'light' : 'dark');
+          } catch (e) {}
+          syncThemeUI();
+        }),
+      );
+      syncThemeUI();
+
+      // ---- Ambient background music ----
+      const bgm = document.getElementById('bgm');
+      const audioBtns = document.querySelectorAll('.audio-toggle');
+      const volEl = document.getElementById('audio-vol');
+      let bgmOn = false;
+      const applyVol = () => {
+        if (!bgm || !volEl) return;
+        const v = Math.min(1, Math.max(0, Number(volEl.value) / 100));
+        bgm.volume = v;
+      };
+      try {
+        const saved = localStorage.getItem('ymy-audio-vol');
+        if (saved !== null && volEl) volEl.value = saved;
+      } catch (e) {}
+      applyVol();
+      volEl?.addEventListener('input', () => {
+        applyVol();
+        try {
+          localStorage.setItem('ymy-audio-vol', volEl.value);
+        } catch (e) {}
+      });
+      const syncAudioUI = () => {
+        audioBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(bgmOn));
+          b.classList.toggle('on', bgmOn);
+        });
+      };
+      audioBtns.forEach((b) =>
+        b.addEventListener('click', async () => {
+          if (!bgm) return;
+          if (bgmOn) {
+            bgm.pause();
+            bgmOn = false;
+          } else {
+            try {
+              applyVol();
+              await bgm.play();
+              bgmOn = true;
+            } catch (e) {
+              bgmOn = false;
+            }
+          }
+          syncAudioUI();
+        }),
+      );
+      syncAudioUI();
 
       const navToggle = document.getElementById('nav-toggle');
       const navClose = document.getElementById('nav-close');
