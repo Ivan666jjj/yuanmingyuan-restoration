@@ -10,7 +10,6 @@ const toc = en
       ['flow', '2 · Four steps'],
       ['spec', '3 · Delivery spec'],
       ['model3d', '4 · 3D restorations'],
-      ['pitfall', '5 · Pitfalls'],
       ['license', '6 · License & limits'],
     ]
   : [
@@ -18,7 +17,6 @@ const toc = en
       ['flow', '二、四步流程'],
       ['spec', '三、交付规格'],
       ['model3d', '四、三维复原'],
-      ['pitfall', '五、常见误区'],
       ['license', '六、许可与边界'],
     ];
 
@@ -45,6 +43,19 @@ const T = en
   </div>
 
   <div class="wrap article">
+    <div class="complete-banner" role="status">
+      {en ? (
+        <>
+          <b>Project complete — 77 / 77 scenes restored (December 2026).</b>
+          <span>This page is kept as the method &amp; submission standard; further corrections are reviewed under the same rules.</span>
+        </>
+      ) : (
+        <>
+          <b>项目已完成——77 / 77 景已复原（2026 年 12 月）。</b>
+          <span>本页作为方法与提交标准留档；后续修订仍按同一标准评审。</span>
+        </>
+      )}
+    </div>
     <nav class="toc" aria-label={T.tocAria}>
       {toc.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}
     </nav>
@@ -83,15 +94,8 @@ const T = en
           <li>A model is still a scholarly reconstruction, not a survey; never a basis for restoration works or citation.</li>
         </ul>
 
-        <h2 id="pitfall">5 · Pitfalls</h2>
-        <ul>
-          <li><b>Colorizing the engraving</b> keeps its line work and perspective — not a reconstruction.</li>
-          <li><b>Ignoring color rules</b>: Haiyantang is green-glazed and pink-plastered, not all white marble.</li>
-          <li><b>Stone “trees”</b>: the cone shapes in the plates are living topiary pines.</li>
-          <li><b>Sourceless fountains</b>: jets must issue from mouths, fish or tower tops.</li>
-        </ul>
-
-        <h2 id="license">6 · License &amp; limits</h2>
+        
+                <h2 id="license">6 · License &amp; limits</h2>
         <p>Code MIT; images <b>CC BY-SA 4.0</b> — share and adapt with attribution and share-alike. Historical references are public domain, cited per scene.</p>
         <div class="note">Limit: these are AI-assisted scholarly reconstructions, not an archaeological survey; not for construction or academic citation. Form and color are sourced; ornament and proportion are not guaranteed inch-by-inch.</div>
       </div>
@@ -130,15 +134,8 @@ const T = en
           <li>模型同样是考据级复原，不是测绘成果，不得作修复施工或论文依据。</li>
         </ul>
 
-        <h2 id="pitfall">五、常见误区</h2>
-        <ul>
-          <li><b>把铜版画直接上色</b>：会保留刻线与透视风格，不是复原。</li>
-          <li><b>忽略色彩制度</b>：海晏堂是孔雀绿瓦、粉红墙，不是一律汉白玉。</li>
-          <li><b>把修剪松树画成石头</b>：铜版画中的锥形树是活体“线法松”。</li>
-          <li><b>喷泉无源</b>：水柱必须从兽口、鱼口或塔顶喷出，不能悬空。</li>
-        </ul>
-
-        <h2 id="license">六、许可与边界</h2>
+        
+                <h2 id="license">六、许可与边界</h2>
         <p>代码以 MIT 发布；复原图以 <b>CC BY-SA 4.0</b> 发布，欢迎转载与二次创作，须署名并以相同方式共享。历史参考图均为公有领域，来源在每景详情标注。</p>
         <div class="note">边界声明：本站图像为 AI 考据级复原，不是考古测绘，不能作为论文插图或修复施工依据。形制与配色力求有据，纹样、比例与细节不保证逐寸对应。</div>
       </div>

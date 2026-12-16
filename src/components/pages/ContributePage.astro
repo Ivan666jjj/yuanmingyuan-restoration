@@ -43,7 +43,9 @@ const T = en
   ? {
       title: 'Contribute · Yuanmingyuan Restoration',
       heading: 'Contribute',
-      lead: 'No coding required. Any AI image tool will do: submit one image, one prompt, one source, and a scene returns to the map. Old photographs or on-site shots of the ruins are just as welcome — a photo is evidence in its own right.',
+      lead: complete
+        ? 'All 77 scenes are restored — nothing is left to claim. Corrections, new evidence, historic photographs and 3D refinements are always welcome.'
+        : 'No coding required. Any AI image tool will do: submit one image, one prompt, one source, and a scene returns to the map. Old photographs or on-site shots of the ruins are just as welcome — a photo is evidence in its own right.',
       tocAria: 'Contents',
       toc: [
         ['how', 'How'],
@@ -70,7 +72,11 @@ const T = en
       photoLinkNote: "Accepted photos are cited in the scene's evidence",
       listHeading: complete ? `Scenes to claim (0) — all ${done.length} restored` : `Scenes to claim (${available.length})`,
       doneTitle: `All ${done.length} scenes are restored`,
-      doneLead: 'Nothing is left unclaimed. Corrections, new evidence, photos and 3D refinements are always welcome — see the options above.',
+      doneLead: 'Nothing is left unclaimed. Corrections, new evidence, photos and 3D refinements are always welcome.',
+      fixLead: 'Pick the kind of fix you have in hand:',
+      fixRevise: 'Source-based correction →',
+      fixPhoto: 'Submit a photograph →',
+      fix3d: 'Improve a 3D model →',
       listLead: 'Filter by garden or keyword, locate the site on the map or 3D sandbox, or open nearby restored examples to study how prompts and citations are structured.',
       filterAria: 'Filter open scenes by garden',
       searchLabel: 'Search open scenes',
@@ -96,7 +102,9 @@ const T = en
   : {
       title: '参与共建 · 圆明园数字复原计划',
       heading: '参与共建',
-      lead: '不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。手上有老照片或遗址实拍也一样欢迎——照片本身就能成为复原的考据依据。',
+      lead: complete
+        ? '待认领清单已清零——77 景已全部复原完成。仍欢迎纠错、补充新证据与照片、修订三维模型。'
+        : '不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。手上有老照片或遗址实拍也一样欢迎——照片本身就能成为复原的考据依据。',
       tocAria: '本页目录',
       toc: [
         ['how', '怎么参与'],
@@ -123,7 +131,11 @@ const T = en
       photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
       listHeading: complete ? `待认领景点（0）· 已全部复原` : `待认领景点（${available.length}）`,
       doneTitle: `全部 ${done.length} 景已复原完成`,
-      doneLead: '没有待认领的景点了。欢迎纠错、补充新证据与照片，或修订三维模型——入口见上方。',
+      doneLead: '没有待认领的景点了。欢迎纠错、补充新证据与照片，或修订三维模型。',
+      fixLead: '按你手上的材料选择提交入口：',
+      fixRevise: '提出考据修订 →',
+      fixPhoto: '提交照片与影像 →',
+      fix3d: '提交三维改进 →',
       listLead: '按园区或关键词快速挑选，可先点击“沙盘/地图定位”查看点位与基座位置，或参考相邻已复原详情页的成图风格、提示词与考据格式后再认领。',
       filterAria: '按园区筛选待认领景点',
       searchLabel: '搜索待认领景点',
@@ -157,7 +169,7 @@ const T = en
 
   <div class="wrap article">
     <nav class="toc" aria-label={T.tocAria}>
-      {T.toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      {T.toc.filter(([id]) => !complete || (id !== 'list' && id !== 'claimed')).map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
     </nav>
     <div class="prose">
       <h2 id="how">{T.how}</h2>
@@ -256,99 +268,117 @@ const T = en
       )}
       <p class="small"><a href={`${repo}/issues/new?template=submit-photo.yml`} target="_blank" rel="noopener">{T.photoLink}</a>　{T.photoLinkNote}</p>
 
-      <h2 id="list">{T.listHeading}</h2>
-      <p class="small">{T.listLead}</p>
-      <div class="claim-toolbar">
-        <div class="claim-filters" role="group" aria-label={T.filterAria}>
-          {gardenTabs.map((t, idx) => (
-            <button
-              type="button"
-              class:list={['claim-chip', idx === 0 ? 'on' : null]}
-              data-garden={t.key}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-            >
-              {t.label} <span class="claim-chip-num">{t.count}</span>
-            </button>
-          ))}
-        </div>
-        <div class="claim-search-wrap">
-          <input
-            type="search"
-            id="claim-search"
-            class="claim-search"
-            placeholder={T.searchPlaceholder}
-            aria-label={T.searchLabel}
-          />
-          <span class="claim-count" id="claim-count" aria-live="polite" data-total={available.length}>
-            {T.countFmt(available.length, available.length)}
-          </span>
-        </div>
-      </div>
-      {complete && (
-        <div class="complete-banner" role="status">
-          <b>{T.doneTitle}</b>
-          <span>{T.doneLead}</span>
-        </div>
-      )}
-      <div class="claim-list" id="claim-list">
-        {available.map((s) => {
-          const code = indexById[s.id] || '00';
-          const paired = s.sameSiteId ? byId[s.sameSiteId] : null;
-          const refs = nearbyRestored(s);
-          const queryText = `${code} ${s.name} ${s.en} ${s.garden} ${tGarden(s.garden, 'en')} ${s.category} ${tCategory(s.category, 'en')} ${s.ref} ${s.refEn || ''} ${s.sameSiteNote || ''} ${s.sameSiteNoteEn || ''}`.toLowerCase();
-          return (
-            <div class="row" data-garden={s.garden} data-q={queryText}>
-              <span class="idx">#{code}</span>
-              <h3>{en ? s.en : s.name}</h3>
-              <div class="r">
-                <div>{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {en ? (s.refEn || s.ref) : s.ref}</div>
-                {s.sameSiteNote && (
-                  <div class="claim-samesite">
-                    <span class="claim-samesite-tag">{T.sameSiteTag}</span>
-                    <span>{en ? (s.sameSiteNoteEn || s.sameSiteNote) : s.sameSiteNote}</span>
-                    {paired && paired.status === 'done' && (
-                      <a href={u((en ? 'en/' : '') + `gallery/${paired.id}/`)}>{T.viewPaired(en ? paired.en : paired.name)}</a>
-                    )}
-                  </div>
-                )}
-                <div class="claim-helpers">
-                  <a href={u((en ? 'en/' : '') + '#' + s.id)}>{T.locateMap}</a>
-                  {refs.length > 0 && (
-                    <>
-                      <span class="claim-sep" aria-hidden="true">·</span>
-                      <span>{T.refNearby}</span>
-                      {refs.map((n, ni) => (
-                        <>
-                          {ni > 0 && <span aria-hidden="true"> / </span>}
-                          <a href={u((en ? 'en/' : '') + `gallery/${n.id}/`)}>{en ? n.en : n.name} ↗</a>
-                        </>
-                      ))}
-                    </>
-                  )}
-                </div>
-              </div>
-              <a href={`${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent(en ? 'Claim: ' + s.en : '认领：' + s.name)}`} target="_blank" rel="noopener">{T.claimBtn}</a>
-            </div>
-          );
-        })}
-      </div>
-      <p class="claim-empty small" id="claim-empty" hidden>{T.noMatch}</p>
-      {claimed.length > 0 && (
+      {!complete && (
         <>
-          <h3 id="claimed">{T.claimedHeading}</h3>
-          <div class="claim-list">
-            {claimedRows.map(({ scene: s, claim: c }, i) => (
-              <div class="row">
-                <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{en ? s.en : s.name}</h3>
-                <span class="r">{tGarden(s.garden, lang)} · @{c.user} · {T.claimedStatus}</span>
-                <a href={c.url} target="_blank" rel="noopener">{T.claimedLink}</a>
-              </div>
+        <h2 id="list">{T.listHeading}</h2>
+        <p class="small">{T.listLead}</p>
+        <div class="claim-toolbar">
+          <div class="claim-filters" role="group" aria-label={T.filterAria}>
+            {gardenTabs.map((t, idx) => (
+              <button
+                type="button"
+                class:list={['claim-chip', idx === 0 ? 'on' : null]}
+                data-garden={t.key}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {t.label} <span class="claim-chip-num">{t.count}</span>
+              </button>
             ))}
           </div>
+          <div class="claim-search-wrap">
+            <input
+              type="search"
+              id="claim-search"
+              class="claim-search"
+              placeholder={T.searchPlaceholder}
+              aria-label={T.searchLabel}
+            />
+            <span class="claim-count" id="claim-count" aria-live="polite" data-total={available.length}>
+              {T.countFmt(available.length, available.length)}
+            </span>
+          </div>
+        </div>
+        {complete && (
+          <div class="complete-banner" role="status">
+            <b>{T.doneTitle}</b>
+            <span>{T.doneLead}</span>
+          </div>
+        )}
+        <div class="claim-list" id="claim-list">
+          {available.map((s) => {
+            const code = indexById[s.id] || '00';
+            const paired = s.sameSiteId ? byId[s.sameSiteId] : null;
+            const refs = nearbyRestored(s);
+            const queryText = `${code} ${s.name} ${s.en} ${s.garden} ${tGarden(s.garden, 'en')} ${s.category} ${tCategory(s.category, 'en')} ${s.ref} ${s.refEn || ''} ${s.sameSiteNote || ''} ${s.sameSiteNoteEn || ''}`.toLowerCase();
+            return (
+              <div class="row" data-garden={s.garden} data-q={queryText}>
+                <span class="idx">#{code}</span>
+                <h3>{en ? s.en : s.name}</h3>
+                <div class="r">
+                  <div>{tGarden(s.garden, lang)} · {tCategory(s.category, lang)} · {en ? (s.refEn || s.ref) : s.ref}</div>
+                  {s.sameSiteNote && (
+                    <div class="claim-samesite">
+                      <span class="claim-samesite-tag">{T.sameSiteTag}</span>
+                      <span>{en ? (s.sameSiteNoteEn || s.sameSiteNote) : s.sameSiteNote}</span>
+                      {paired && paired.status === 'done' && (
+                        <a href={u((en ? 'en/' : '') + `gallery/${paired.id}/`)}>{T.viewPaired(en ? paired.en : paired.name)}</a>
+                      )}
+                    </div>
+                  )}
+                  <div class="claim-helpers">
+                    <a href={u((en ? 'en/' : '') + '#' + s.id)}>{T.locateMap}</a>
+                    {refs.length > 0 && (
+                      <>
+                        <span class="claim-sep" aria-hidden="true">·</span>
+                        <span>{T.refNearby}</span>
+                        {refs.map((n, ni) => (
+                          <>
+                            {ni > 0 && <span aria-hidden="true"> / </span>}
+                            <a href={u((en ? 'en/' : '') + `gallery/${n.id}/`)}>{en ? n.en : n.name} ↗</a>
+                          </>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </div>
+                <a href={`${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent(en ? 'Claim: ' + s.en : '认领：' + s.name)}`} target="_blank" rel="noopener">{T.claimBtn}</a>
+              </div>
+            );
+          })}
+        </div>
+        <p class="claim-empty small" id="claim-empty" hidden>{T.noMatch}</p>
+        {claimed.length > 0 && (
+          <>
+            <h3 id="claimed">{T.claimedHeading}</h3>
+            <div class="claim-list">
+              {claimedRows.map(({ scene: s, claim: c }, i) => (
+                <div class="row">
+                  <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{en ? s.en : s.name}</h3>
+                  <span class="r">{tGarden(s.garden, lang)} · @{c.user} · {T.claimedStatus}</span>
+                  <a href={c.url} target="_blank" rel="noopener">{T.claimedLink}</a>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
         </>
       )}
-
+      {complete && (
+        <>
+          <h2 id="list">{T.listHeading}</h2>
+          <div class="complete-banner" role="status">
+            <b>{T.doneTitle}</b>
+            <span>{T.doneLead}</span>
+          </div>
+          <p class="small">{T.fixLead}</p>
+          <p class="fix-links">
+            <a class="btn" href={`${repo}/issues/new?template=revise-scene.yml`} target="_blank" rel="noopener">{T.fixRevise}</a>
+            <a class="btn ghost" href={`${repo}/issues/new?template=submit-photo.yml`} target="_blank" rel="noopener">{T.fixPhoto}</a>
+            <a class="btn ghost" href={`${repo}/issues/new?template=submit-3d.yml`} target="_blank" rel="noopener">{T.fix3d}</a>
+          </p>
+        </>
+      )}
       <h2 id="wall">{T.wallHeading}</h2>
       <p class="small">{T.wallLead}</p>
       <div class="claim-list" style="border-top:1px solid var(--ink)">
@@ -364,7 +394,7 @@ const T = en
           <span class="idx">＋</span>
           <h3 style="color:var(--muted)">{T.placeholderName}</h3>
           <span class="r">{T.placeholderSub}</span>
-          <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">{T.joinLink}</a>
+          <a href={`${repo}/issues/new?template=${complete ? 'revise-scene' : 'claim-scene'}.yml`} target="_blank" rel="noopener">{T.joinLink}</a>
         </div>
       </div>
     </div>

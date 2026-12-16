@@ -230,6 +230,9 @@ const L = en ? {
   const vts = document.querySelectorAll('.vt');
   let sandboxCtrl = null;
   let sbLoaded = false;
+  // 预取三维引擎（切到“三维沙盘”页签或空闲时预热，点按钮时可秒开）
+  let enginePromise = null;
+  const loadEngine = () => (enginePromise || (enginePromise = import('../sandbox3d/engine.js')));
 
   function setView(v) {
     if (v !== 'sandbox' && root.classList.contains('is-max')) setMaximized(false);
@@ -237,6 +240,7 @@ const L = en ? {
     planview.hidden = v !== 'plan';
     overview.hidden = v !== 'overview';
     sandboxview.hidden = v !== 'sandbox';
+    if (v === 'sandbox' && !sbLoaded) loadEngine().catch(() => {});
     if (sandboxCtrl) {
       if (v === 'sandbox' && sbStage.classList.contains('loaded')) sandboxCtrl.resume();
       else sandboxCtrl.pause();
@@ -283,6 +287,13 @@ const L = en ? {
     sbHint.hidden = false;
   }
 
+  // 空闲时预取三维引擎模块（Three.js 约 600 KB）：弱设备/省流模式下不预取
+  if (!isWeakDevice) {
+    const warmEngine = () => { loadEngine().catch(() => {}); };
+    if ('requestIdleCallback' in window) requestIdleCallback(warmEngine, { timeout: 5000 });
+    else setTimeout(warmEngine, 3000);
+  }
+
   const setMaximized = (on) => {
     root.classList.toggle('is-max', on);
     document.body.classList.toggle('sb-noscroll', on);
@@ -320,7 +331,7 @@ const L = en ? {
     sbLoad.textContent = L.loading3d;
     const loadStartMs = performance.now();
     try {
-      const { createYuanmingyuanSandbox } = await import('../sandbox3d/engine.js');
+      const { createYuanmingyuanSandbox } = await loadEngine();
       sandboxCtrl = createYuanmingyuanSandbox({
         container: sbStage,
         scenes,

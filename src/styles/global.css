@@ -963,3 +963,19 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;padding-top:2
 @media (max-width:640px){.hero .stats .complete-tag{font-size:11px;padding:1px 8px}}
 
 #claim-list:empty{display:none}
+
+/* completion-first UI (round 2) */
+.milestone{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0}
+.milestone .milestone-in{display:grid;grid-template-columns:1.1fr .9fr;gap:10px 48px;padding:56px 0 44px}
+.milestone .mile-main p.lead{margin:10px 0 0}
+.milestone .mile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:6px 0 0;align-self:center}
+.milestone .mile-grid div{border-left:2px solid #a52a20;padding-left:12px}
+.milestone .mile-grid dt{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.milestone .mile-grid dd{margin:6px 0 0;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.milestone .mile-note{grid-column:1/-1;margin:22px 0 0;color:var(--muted)}
+.fix-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
+@media (max-width:760px){
+  .milestone .milestone-in{grid-template-columns:1fr;padding:36px 0 30px}
+  .milestone .mile-grid{gap:12px}
+  .milestone .mile-grid dt{font-size:32px}
+}

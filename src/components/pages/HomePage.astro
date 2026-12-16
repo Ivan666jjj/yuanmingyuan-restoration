@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import SceneMap from '../SceneMap.astro';
 import scenes from '../../data/scenes.json';
 import claimsData from '../../data/claims.json';
+import contributorsData from '../../data/contributors.json';
 import { tGarden, tCategory } from '../../data/i18n.js';
 
 const { lang = 'zh' } = Astro.props;
@@ -22,6 +23,7 @@ const openLeft = open.length - claimedScenes.length;
 const pct = Math.round((done.length / scenes.scenes.length) * 100);
 const done3d = done.filter((s) => s.model3d).length;
 const complete = open.length === 0;
+const contributorCount = (Array.isArray(contributorsData) ? contributorsData : contributorsData.contributors || []).length;
 const featured = scenes.scenes.find((s) => s.id === 'fanghu');
 const side = ['dashuifa', 'haiyantang', 'pengdao', 'wanfang'].map((id) =>
   scenes.scenes.find((s) => s.id === id),
@@ -32,7 +34,7 @@ const T = en
   ? {
       title: 'Yuanmingyuan Digital Restoration',
       heroAlt: 'Restored Great Fountain (Dashuifa)',
-      sub: 'Scene by scene, from the 1744 album paintings, the 1786 Xiyang Lou copperplate engravings, Yangshi Lei drawings, and historic photographs. Every piece is checkable, discussable, replaceable.',
+      sub: 'All 77 scenes across the three gardens — rebuilt from the 1744 album, the 1786 Xiyang Lou copperplates, Yangshi Lei drawings and historic photographs. Complete, and every piece stays checkable and revisable.',
       statDone: 'restored',
       statClaimed: 'in progress',
       statOpen: 'to claim',
@@ -40,14 +42,21 @@ const T = en
       completeTag: 'All restored',
       statSrc: 'public-domain sources',
       scroll: 'Scroll',
+      mileKicker: 'MILESTONE · 2026-12',
+      mileTitle: 'All 77 scenes, completed',
+      mileDesc: 'Every scene now carries its sources, prompt, model note and a rotatable 3D massing model. The map is whole — and corrections stay open.',
+      mileScenes: 'scenes restored',
+      mile3d: 'with 3D models',
+      milePeople: 'contributors',
+      mileNote: 'Yuanming · Changchun · Qichun: the 1744 album, the Xiyang Lou copperplates, Yangshi Lei drawings and the ruins. Sources are cited; inferences are labelled.',
       premiseLead:
-        "The Yuanmingyuan left no photographs from before its destruction. It left images: the 1744 silk album Forty Views of the Yuanmingyuan, the twenty copperplates of Xiyang Lou completed in 1786, and the imperial Yangshi Lei family's architectural drawings and scale models. Precise, yet scattered. This project translates those fragments back into visible space.",
+        "The Yuanmingyuan left no photographs from before its destruction — only images: the 1744 silk album, the 1786 Xiyang Lou copperplates, the Yangshi Lei drawings and scale models. Scattered, yet exact. This project assembled those fragments into 77 restored scenes.",
       premiseSub:
-        'Not imagining a garden, but fixing bays, materials, colors and orientation first, then letting image generation stay inside those constraints. Every scene cites its source; what is inference is labeled as inference.',
+        'Not imagining a garden: fix bays, materials, colours and orientation first, then keep the generation inside them. Every scene cites its sources; what is inference is labelled as inference.',
       quote:
         "“In the sea three isles were made, after the manner of Li Sixun's immortal mountains — towering, like five halls of gold and twelve towers of jade.”",
       quoteBy: '— Qianlong, preface to “Penglai Islet”, Forty Views of the Yuanmingyuan',
-      progressLabel: 'Restoration progress',
+      progressLabel: complete ? 'Restoration complete' : 'Restoration progress',
       progressTail: complete ? `${pct}% · all ${done.length} scenes restored` : `${pct}% · add the next piece`,
       puzzleTitle: 'A map you can keep completing',
       puzzleDesc: complete
@@ -89,13 +98,13 @@ const T = en
       featuredBadge: 'FEATURED PLATE',
       swipeHint: 'Swipe to browse →',
       ctaTitle: complete ? `All ${done.length} scenes restored — corrections stay open` : 'The next piece might be yours',
-      ctaStyle: 'max-width:22ch',
-      ctaBtn: 'Contribute →',
+      ctaStyle: complete ? 'max-width:30ch' : 'max-width:22ch',
+      ctaBtn: complete ? 'Corrections & contribution →' : 'Contribute →',
     }
   : {
       title: undefined,
       heroAlt: '大水法复原图',
-      sub: '以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片为据，逐景复原已毁的园林与建筑。每一块都可核验、可讨论、可替换。',
+      sub: '以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片为据，逐景复原已毁的园林与建筑。77 景已全部完成——每一块都可核验、可讨论、可替换。',
       statDone: '景已复原',
       statClaimed: '景认领中',
       statOpen: '景待认领',
@@ -103,14 +112,21 @@ const T = en
       completeTag: '已全部复原',
       statSrc: '依据公有领域图像',
       scroll: '向下浏览',
+      mileKicker: '竣工 · 2026-12',
+      mileTitle: '77 景，全部复原完成',
+      mileDesc: '每一景都有出处、提示词、生成模型与推断边界，并配可旋转的三维底模。地图整幅拼合，纠错与修订仍然敞开。',
+      mileScenes: '景已复原',
+      mile3d: '景带三维模型',
+      milePeople: '位贡献者',
+      mileNote: '圆明园 · 长春园 · 绮春园三园合璧：四十景图咏、西洋楼铜版画、样式雷图档与遗址实测；有据者标出处，无据者标推断。',
       premiseLead:
-        '1860 年焚毁前的圆明园没有留下照片。它留下的是一套图像：乾隆九年绘成的四十景绢本彩绘，乾隆五十一年刊刻完成的二十幅西洋楼铜版画，以及样式雷家族的图纸与烫样。它们足够精确，也足够零散。这个项目做的事，是把这些碎片重新翻译成可以看见的画面。',
+        '1860 年焚毁前的圆明园没有留下照片，只留下一套图像：1744 年四十景绢本彩绘、1786 年二十幅西洋楼铜版画、样式雷的图纸与烫样。零散却精确——这个项目把它们重新拼成 77 景可以看见的画面。',
       premiseSub:
-        '不是凭想象画一座园子，而是先确定开间、材料、色彩与朝向，再让图像生成回到这些约束里。每一景都标注参照文献；有据的写明出处，无据的标为推断。',
+        '不凭想象：先定开间、材料、色彩与朝向，再让图像生成回到这些约束里。每一景都标注参照文献，有据的写出出处，无据的标为推断。',
       quote:
         '“海中作大小三岛，仿李思训画意，为仙山楼阁之状。岧岧亭亭，望之若金堂五所、玉楼十二也。”',
       quoteBy: '—— 乾隆《圆明园四十景·蓬岛瑶台》诗序',
-      progressLabel: '复原进度',
+      progressLabel: complete ? '复原完成' : '复原进度',
       progressTail: complete ? `${pct}% · ${done.length} 景全部复原` : `${pct}% · 欢迎补上下一块`,
       puzzleTitle: '一张可以继续拼完的地图',
       puzzleDesc: complete
@@ -151,8 +167,8 @@ const T = en
       featuredBadge: '精选展品',
       swipeHint: '左右滑动浏览 →',
       ctaTitle: complete ? `${done.length} 景已全部复原 · 欢迎纠错与补充考据` : '下一块拼图，可能是你补的',
-      ctaStyle: 'max-width:18em',
-      ctaBtn: '参与共建 →',
+      ctaStyle: complete ? 'max-width:22em' : 'max-width:18em',
+      ctaBtn: complete ? '纠错与参与 →' : '参与共建 →',
     };
 ---
 <Base lang={lang} title={T.title}>
@@ -198,7 +214,7 @@ const T = en
   <section class="intro">
     <div class="wrap grid12">
       <div class="l" data-reveal>
-        <p class="kicker">THE PREMISE</p>
+        <p class="kicker">{complete ? T.mileKicker : 'THE PREMISE'}</p>
         <p class="lead dropcap">{T.premiseLead}</p>
         <p class="lead" style="font-size:16px">{T.premiseSub}</p>
       </div>
@@ -216,6 +232,24 @@ const T = en
       </div>
     </div>
   </section>
+
+  {complete && (
+    <section class="milestone" data-reveal>
+      <div class="wrap milestone-in">
+        <div class="mile-main">
+          <p class="kicker">{T.mileKicker}</p>
+          <h2 class="h2">{T.mileTitle}</h2>
+          <p class="lead" style="font-size:16px">{T.mileDesc}</p>
+        </div>
+        <dl class="mile-grid">
+          <div><dt>{done.length}</dt><dd>{T.mileScenes}</dd></div>
+          <div><dt>{done3d}</dt><dd>{T.mile3d}</dd></div>
+          <div><dt>{contributorCount}</dt><dd>{T.milePeople}</dd></div>
+        </dl>
+        <p class="small mile-note">{T.mileNote}</p>
+      </div>
+    </section>
+  )}
 
   <hr class="hair" />
 
