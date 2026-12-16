@@ -51,6 +51,7 @@ def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=
     span_w = bays * bay_w
     top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
     g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
     # 下层檐：只做一圈较矮的坡檐（ridge_h 小）
     g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.1, tile_mk=tile_mk,
                     trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
@@ -60,6 +61,7 @@ def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=
     up_z = top_z + col_h + 1.05
     up_h = col_h * 0.72
     g.add_column_grid(cx, cy, up_z, up_w, up_d, bays, col_h=up_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, up_z + up_h, up_w, up_d, bays, rot_z=rot_z)
     g.add_qing_roof(cx, cy, up_z + up_h, up_w, up_d, ridge_h=max(1.6, up_d * 0.28),
                     tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
     return top_z
@@ -71,14 +73,17 @@ def add_three_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3
     span_w = bays * bay_w
     top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
     g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
     g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
     z2 = top_z + col_h + 0.95
     w2, d2 = span_w * 0.86, depth * 0.86
     g.add_column_grid(cx, cy, z2, w2, d2, bays, col_h=col_h * 0.8, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, z2 + col_h * 0.8, w2, d2, bays, rot_z=rot_z)
     g.add_qing_roof(cx, cy, z2 + col_h * 0.8, w2, d2, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
     z3 = z2 + col_h * 0.8 + 0.9
     w3, d3 = span_w * 0.62, depth * 0.62
     g.add_column_grid(cx, cy, z3, w3, d3, max(3, bays - 2), col_h=col_h * 0.66, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, z3 + col_h * 0.66, w3, d3, max(3, bays - 2), rot_z=rot_z)
     g.add_qing_roof(cx, cy, z3 + col_h * 0.66, w3, d3, ridge_h=max(1.6, d3 * 0.34), tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
     return top_z
 
@@ -90,6 +95,7 @@ def add_pavilion(g, cx, cy, z0=0.0, size=5.0, col_h=3.2, tile_mk="roof_gray",
         g.add_xumizuo_platform(cx, cy, z0, size + 1.8, size + 1.8, h=raised, balustrades=False)
     base = z0 + raised
     g.add_column_grid(cx, cy, base, size, size, 1, col_h=col_h, col_r=0.14, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, base + col_h, size, size, 1, rot_z=rot_z)
     g.add_qing_roof(cx, cy, base + col_h, size, size, ridge_h=size * 0.42,
                     tile_mk=tile_mk, trim_mk=trim_mk, rolled=False, rot_z=rot_z)
     if double_eave:

@@ -178,7 +178,14 @@ class MeshGroup:
         def rot_pt(lx, ly, lz):
             return Vector((cx + lx * cos_r - ly * sin_r, cy + lx * sin_r + ly * cos_r, z_eave + lz))
 
-        # Front & rear concave Juzhe slopes
+        rib_mk = {
+            "glaze_yellow": "glaze_yellow_rib",
+            "glaze_green": "glaze_green_rib",
+            "glaze_blue": "glaze_blue_rib",
+            "roof_gray": "roof_gray_rib",
+        }.get(tile_mk, tile_mk)
+
+        # Front & rear concave Juzhe slopes (striped per 瓦垄 for tile-ridge relief)
         for side in (-1.0, 1.0):
             rows = []
             for iy in range(segs_y + 1):
@@ -199,16 +206,33 @@ class MeshGroup:
                     self.bm.verts.new(p_r),
                 ))
             for iy in range(segs_y):
-                mk_use = trim if iy == 0 else tile_mk
-                mi = self._mi(mk_use)
+                if iy == 0:
+                    # eave edge keeps a solid trim band
+                    mi = self._mi(trim)
+                    for col in (0, 1):
+                        v0 = rows[iy][col]
+                        v1 = rows[iy][col + 1]
+                        v2 = rows[iy + 1][col + 1]
+                        v3 = rows[iy + 1][col]
+                        quad = [v0, v1, v2, v3] if side < 0 else [v3, v2, v1, v0]
+                        f = self.bm.faces.new(quad)
+                        f.material_index = mi
+                    continue
                 for col in (0, 1):
-                    v0 = rows[iy][col]
-                    v1 = rows[iy][col + 1]
-                    v2 = rows[iy + 1][col + 1]
-                    v3 = rows[iy + 1][col]
-                    quad = [v0, v1, v2, v3] if side < 0 else [v3, v2, v1, v0]
-                    f = self.bm.faces.new(quad)
-                    f.material_index = mi
+                    v0 = rows[iy][col].co.copy()
+                    v1 = rows[iy][col + 1].co.copy()
+                    v3 = rows[iy + 1][col].co.copy()
+                    v2 = rows[iy + 1][col + 1].co.copy()
+                    seg_w = (v1 - v0).length
+                    ns = max(2, min(26, int(round(seg_w / 0.85))))
+                    for k in range(ns):
+                        t0 = k / ns
+                        t1 = (k + 1) / ns
+                        pts = (v0.lerp(v1, t0), v0.lerp(v1, t1), v3.lerp(v2, t1), v3.lerp(v2, t0))
+                        vs = [self.bm.verts.new(pt) for pt in pts]
+                        quad = vs if side < 0 else [vs[3], vs[2], vs[1], vs[0]]
+                        f = self.bm.faces.new(quad)
+                        f.material_index = self._mi(tile_mk if k % 2 == 0 else rib_mk)
 
         # Hip end triangles + trim ribs
         for sx in (-1.0, 1.0):
@@ -226,11 +250,36 @@ class MeshGroup:
                 wy = cy + sx * (ridge_half_x - 0.1) * sin_r
                 self.add_box((wx, wy, z_eave + ridge_h + 0.45), (0.34, 0.34, 0.55), trim, rot_z=rot_z)
 
+    def add_eave_bracket_band(self, cx, cy, z_eave, span_w, depth, bays, rot_z=0.0):
+        """Painted architrave band (额枋彩画带) plus a dougong bracket row under the eave."""
+        cos_r = math.cos(rot_z)
+        sin_r = math.sin(rot_z)
+
+        def W(lx, ly):
+            return (cx + lx * cos_r - ly * sin_r, cy + lx * sin_r + ly * cos_r)
+
+        self.add_box((cx, cy, z_eave - 0.32), (span_w + 1.25, depth + 1.25, 0.44), "eave_painted", rot_z=rot_z)
+        n = max(3, int(round((span_w + 0.9) / 1.35)))
+        for i in range(n):
+            t = (i + 0.5) / n - 0.5
+            lx = t * (span_w + 1.0)
+            for sy in (-1.0, 1.0):
+                wp = W(lx, sy * (depth * 0.5 + 0.62))
+                self.add_box((wp[0], wp[1], z_eave - 0.03), (0.34, 0.40, 0.32), "eave_painted", rot_z=rot_z)
+        m = max(2, int(round((depth + 0.9) / 1.35)))
+        for i in range(m):
+            t = (i + 0.5) / m - 0.5
+            ly = t * (depth + 1.0)
+            for sx in (-1.0, 1.0):
+                wp = W(sx * (span_w * 0.5 + 0.62), ly)
+                self.add_box((wp[0], wp[1], z_eave - 0.03), (0.40, 0.34, 0.32), "eave_painted", rot_z=rot_z)
+
     def add_courtyard_hall(self, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.5, col_h=3.8, tile_mk="glaze_yellow", trim_mk=None, rolled=False, rot_z=0.0):
-        """Compose a complete Qing hall: Sumeru plinth + columns + pitched roof."""
+        """Compose a complete Qing hall: Sumeru plinth + columns + eave band + pitched roof."""
         span_w = bays * bay_w
         top_z = self.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
         self.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
+        self.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
         self.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=depth * 0.34, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
         return top_z
 

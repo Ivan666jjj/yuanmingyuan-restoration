@@ -51,6 +51,7 @@ def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=
     span_w = bays * bay_w
     top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
     g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
     # 下层檐：只做一圈较矮的坡檐（ridge_h 小）
     g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.1, tile_mk=tile_mk,
                     trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
@@ -60,8 +61,30 @@ def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=
     up_z = top_z + col_h + 1.05
     up_h = col_h * 0.72
     g.add_column_grid(cx, cy, up_z, up_w, up_d, bays, col_h=up_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, up_z + up_h, up_w, up_d, bays, rot_z=rot_z)
     g.add_qing_roof(cx, cy, up_z + up_h, up_w, up_d, ridge_h=max(1.6, up_d * 0.28),
                     tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    return top_z
+
+
+def add_three_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3.4,
+                        tile_mk="roof_gray", trim_mk=None, rolled=False, rot_z=0.0):
+    """三层重檐楼阁（戏楼/楼阁通用）：下两层重檐 + 顶层小重檐。"""
+    span_w = bays * bay_w
+    top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
+    g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
+    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    z2 = top_z + col_h + 0.95
+    w2, d2 = span_w * 0.86, depth * 0.86
+    g.add_column_grid(cx, cy, z2, w2, d2, bays, col_h=col_h * 0.8, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, z2 + col_h * 0.8, w2, d2, bays, rot_z=rot_z)
+    g.add_qing_roof(cx, cy, z2 + col_h * 0.8, w2, d2, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    z3 = z2 + col_h * 0.8 + 0.9
+    w3, d3 = span_w * 0.62, depth * 0.62
+    g.add_column_grid(cx, cy, z3, w3, d3, max(3, bays - 2), col_h=col_h * 0.66, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, z3 + col_h * 0.66, w3, d3, max(3, bays - 2), rot_z=rot_z)
+    g.add_qing_roof(cx, cy, z3 + col_h * 0.66, w3, d3, ridge_h=max(1.6, d3 * 0.34), tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
     return top_z
 
 
@@ -72,6 +95,7 @@ def add_pavilion(g, cx, cy, z0=0.0, size=5.0, col_h=3.2, tile_mk="roof_gray",
         g.add_xumizuo_platform(cx, cy, z0, size + 1.8, size + 1.8, h=raised, balustrades=False)
     base = z0 + raised
     g.add_column_grid(cx, cy, base, size, size, 1, col_h=col_h, col_r=0.14, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, base + col_h, size, size, 1, rot_z=rot_z)
     g.add_qing_roof(cx, cy, base + col_h, size, size, ridge_h=size * 0.42,
                     tile_mk=tile_mk, trim_mk=trim_mk, rolled=False, rot_z=rot_z)
     if double_eave:
@@ -177,6 +201,12 @@ def build_scene(mats):
                                  col_h=h.get("col_h", 3.6), tile_mk=h.get("tile", "glaze_yellow"),
                                  trim_mk=h.get("trim"), rolled=h.get("rolled", False),
                                  rot_z=h.get("rot", 0.0), upper_scale=h.get("upper_scale", 0.62))
+        elif h.get("kind") == "triple":
+            add_three_eave_hall(g, h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
+                                bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.0),
+                                col_h=h.get("col_h", 3.4), tile_mk=h.get("tile", "glaze_yellow"),
+                                trim_mk=h.get("trim"), rolled=h.get("rolled", False),
+                                rot_z=h.get("rot", 0.0))
         elif h.get("kind") == "pavilion":
             add_pavilion(g, h["x"], h["y"], z0=h.get("z0", 0.0), size=h.get("size", 5.0),
                          col_h=h.get("col_h", 3.2), tile_mk=h.get("tile", "roof_gray"),
@@ -217,6 +247,16 @@ def build_scene(mats):
     for rk in spec.get("rockery", []):
         add_rockery(g, rk["x"], rk["y"], z0=rk.get("z0", 0.0), spread=rk.get("spread", 4.0),
                     height=rk.get("height", 3.2), seed=rk.get("seed", 11))
+    for b in spec.get("boxes", []):
+        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b["mat"], rot_z=b.get("rot", 0.0))
+    for cy in spec.get("cylinders", []):
+        g.add_cylinder((cy["x"], cy["y"], cy["z"]), cy["r"], cy["h"], cy["mat"],
+                       segments=cy.get("seg", 24), rot_x=cy.get("rot_x", 0.0))
+    for sp in spec.get("spheres", []):
+        g.add_sphere((sp["x"], sp["y"], sp["z"]), sp["r"], sp.get("scale", [1.0, 1.0, 1.0]),
+                     sp["mat"], seg=sp.get("seg", 12), ring=sp.get("ring", 8))
+    for cn in spec.get("cones", []):
+        g.add_cone((cn["x"], cn["y"], cn["z"]), cn["r1"], cn["r2"], cn["h"], cn["mat"], segments=cn.get("seg", 12))
     for fd in spec.get("fields", []):
         add_field_patch(g, fd["x"], fd["y"], fd["w"], fd["d"], z0=fd.get("z0", 0.0))
     g.finalize()

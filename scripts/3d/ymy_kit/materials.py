@@ -167,6 +167,18 @@ def build_standard_palette(plaque_path=None):
         "roof_gray": make_pbr_mat(
             "Roof_Gray_Tile", (0.17, 0.19, 0.21), roughness=0.48, noise_scale=6.0, noise_strength=0.16
         ),
+        "glaze_yellow_rib": make_pbr_mat(
+            "Glaze_Imperial_Yellow_Rib", (0.50, 0.34, 0.05), roughness=0.34
+        ),
+        "glaze_green_rib": make_pbr_mat(
+            "Glaze_Emerald_Green_Rib", (0.05, 0.22, 0.12), roughness=0.36
+        ),
+        "glaze_blue_rib": make_pbr_mat(
+            "Glaze_Peacock_Blue_Rib", (0.05, 0.18, 0.28), roughness=0.36
+        ),
+        "roof_gray_rib": make_pbr_mat(
+            "Roof_Gray_Tile_Rib", (0.09, 0.10, 0.12), roughness=0.54
+        ),
         "bronze_gold": make_pbr_mat("Gilded_Bronze", (0.76, 0.57, 0.20), roughness=0.28, metallic=0.86),
         "water_lake": make_pbr_mat(
             "Water_Lake", (0.10, 0.28, 0.27), roughness=0.06, coat_weight=0.92, coat_roughness=0.03
