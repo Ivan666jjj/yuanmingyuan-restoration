@@ -252,8 +252,8 @@
       "status": "done",
       "tier": "A",
       "ref": "《圆明园四十景图咏》绢本彩绘·上下天光",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "后湖之北两层楼阁伸入水面，楼下敞厅、楼上观景楼，周以回廊曲桥，倒影完整映于湖面；岸边垂柳湖石。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园上下天光全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期秋日午后的圆明园上下天光——后湖北岸一湾碧水之上，面阔五间两层木构敞厅楼阁临水而立，青灰筒瓦歇山顶、正脊宝顶，上下两层皆设朱红檐柱与步步锦棂花敞窗，二层平座围以朱栏；楼前挑出临水平台，左右各有折线木曲桥与水上回廊接岸，檐下悬乾隆御书右起「天光下上」匾。岸边垂柳长条拂水，点缀太湖湖石与古松，近岸荷叶残绿，水面倒映楼阁与柳影，远接后湖烟波与淡黛京西西山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "image": "/images/restorations/shangxia.webp",
       "thumb": "/images/thumbs/shangxia.webp",
       "refEn": "Forty Views of the Yuanmingyuan · Shangxia Tianguang plate",
@@ -271,7 +271,7 @@
         "basisEn": "One of the Forty Views on the northern shore of Hou Hu; its centerpiece is an open 2-story viewing pavilion projecting over the water. Exact 2-story column heights, window latticework, under-eave polychrome painting, and water reflections inferred visually from the Forty Views of the Yuanmingyuan album plate.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "xinghuachunguan",
@@ -316,8 +316,8 @@
       "status": "done",
       "tier": "A",
       "ref": "《圆明园四十景图咏》绢本彩绘·坦坦荡荡",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "基于参考图，保持建筑位置、桥、长廊、假山、光线、构图和两块匾额完全不变，只修改画面前景与南侧建筑周围的地面。南侧前排建筑群（包括素心堂）建在陆地上，周围是庭院铺地、树木和山石，不是大面积水域；画面下方前景改为陆地庭院与树石，不要大片湖水。只有画面中部的扁方形金鱼池是水面，池水明显低于石岸。整幅画面仍只保留两块有字匾额：中央高台大殿四字「光风霁月」，南侧正中建筑「素心堂」；其余建筑亭子一律无字。匾额深色木底、暗金色小字，按传统自右向左书写，画面左到右显示为月霽風光、堂心素。照片级写实，白天自然光，天空淡蓝，空气通透，色调中性，无人物、无水印。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园坦坦荡荡全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园坦坦荡荡——陆地庭院围合之中，中部为扁方形金鱼池，池水低于青石驳岸，朱红金鱼成群戏于清波；池北正中高台大殿坐北朝南，面阔五间，青灰筒瓦歇山顶，朱柱彩画，檐下悬御书右起「月霁风光」匾；池南正中为「素心堂」，面阔三间硬山青瓦，檐下悬右起「堂心素」匾；池畔东西设彩画游廊与石平桥，院中点缀太湖假山、古松碧槐与方砖墁地，短墙围合，院外古柳成行，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "image": "/images/restorations/tantandangdang.webp",
       "thumb": "/images/thumbs/tantandangdang.webp",
       "refEn": "Forty Views of the Yuanmingyuan · Tantan Dangdang plate",
@@ -335,7 +335,7 @@
         "basisEn": "One of the Forty Views inspired by \"royal path unobstructed\" and Zhou Dunyi's \"clear breeze and bright moon\", centered on a goldfish viewing pond. Southern courtyard paving textures, minor rockery shapes, and carpentry joinery inferred from the Forty Views of the Yuanmingyuan painting and Qing garden precedents.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "ruguhanjin",
@@ -416,8 +416,8 @@
       "image": "/images/restorations/wanfang.webp",
       "thumb": "/images/thumbs/wanfang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·万方安和",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "水中汉白玉基座上的卍字形殿堂，三十三间殿宇沿卍字轴线相连，四周通设外廊，四面临水。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园万方安和全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园万方安和——水池中央汉白玉石基之上，三十三间殿宇沿「卍」字四向折线相连，构成水中独一格的水殿，青灰筒瓦卷棚顶高低错落，四周通设朱红柱外廊与万字棂格窗，檐下悬御书右起「和安方万」匾；汉白玉台基环以雕栏望柱，石阶直入水中，四面皆水，水面清澈倒映殿影与廊柱；池岸环植垂柳古松，置太湖湖石，远接后湖岸线淡柳与京西淡黛远山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Forty Views of the Yuanmingyuan · Wanfang Anhe plate",
       "model3d": {
         "glb": "/models/wanfang.glb",
@@ -433,7 +433,7 @@
         "basisEn": "Unique swastika-shaped (\"Wan\"-character) pavilion of the Forty Views standing entirely on a white marble terrace at the center of a pond. Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "wulingchunse",
@@ -961,8 +961,8 @@
       "image": "/images/restorations/fanghu.webp",
       "thumb": "/images/thumbs/fanghu.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·方壶胜境",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "福海东北湾，三座重檐大亭呈山字形伸入湖中；九座楼阁以飞阁复道相连，黄绿紫琉璃并用。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园方壶胜境全环境三维渲染为严格同视角底稿精绘：南偏东南高位鸟瞰清乾隆九年（1744）盛期的福海东北湾方壶胜境——三座重檐大亭呈「山」字形伸入湖中，檐角飞翘，黄、绿、紫三色琉璃瓦屋面富丽相映，朱柱彩画，檐下悬御书右起「境胜壶方」匾；亭后九座楼阁依山就势、高低错落，以飞阁复道相连，重檐层叠，屋脊走兽与琉璃宝顶泛光；汉白玉台基与临水石栏探入福海，湖面开阔如镜，倒映层楼彩瓦，岸畔古松垂柳与太湖石点缀，远接福海烟波与淡黛京西西山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Forty Views of the Yuanmingyuan · Fanghu Shengjing plate",
       "model3d": {
         "glb": "/models/fanghu.glb",
@@ -978,7 +978,7 @@
         "basisEn": "Most sumptuous of the Forty Views on Fu Hai's northeast bay, evoking the Isle of Fanghu with three double-eave pavilions arranged in a \"Shan\"-character plan jutting into the lake. Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "zaoshenyude",
@@ -1057,8 +1057,8 @@
       "image": "/images/restorations/pengdao.webp",
       "thumb": "/images/thumbs/pengdao.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·蓬岛瑶台",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "福海中央一池三山，大岛正殿蓝瓦黄剪边，东岛六角亭悬「瀛海仙山」匾，红栏木曲桥相连，薄雾晨光。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园蓬岛瑶台全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的福海中央蓬岛瑶台——仿东海三神山「一池三山」格局，大小三座岛屿浮于浩渺福海之上，中央大岛太湖石叠岸，主殿坐北朝南面阔五间，蓝琉璃瓦黄琉璃剪边歇山顶，朱柱彩画，檐下悬右起「台瑶岛蓬」匾；东侧小岛建六角亭，悬右起「山仙海瀛」匾；岛屿之间以朱红栏杆木曲桥曲折相连；岛上草木葱茏、古松垂柳掩映，山石错落，湖上水鸟低飞，晨雾薄笼水面，远岛淡黛、水天一色，北京秋日清晨 8.0° 柔和晨光薄雾写实古建纪实摄影质感。",
       "refEn": "Forty Views of the Yuanmingyuan · Penglai Islet (Pengdao Yaotai) plate",
       "model3d": {
         "glb": "/models/pengdao.glb",
@@ -1074,7 +1074,7 @@
         "basisEn": "Set in the center of Fu Hai, recreating the \"One Pool, Three Immortal Isles\" triad; the main hall on the large central island features blue glazed tiles trimmed in yellow. Detailed timber joinery ratios, islet rock contours, and misty dawn atmosphere inferred directly from the Forty Views of the Yuanmingyuan album plate.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "jiexiushanfang",
@@ -1353,8 +1353,8 @@
       "image": "/images/restorations/tongleyuan.webp",
       "thumb": "/images/thumbs/tongleyuan.webp",
       "ref": "国博藏样式雷同乐园烫样",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "清代第一座三层大戏楼清音阁，重檐三层，朱红柱绿彩画；后台扮戏楼、对面两层看戏殿，东西游廊围合。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园同乐园全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园同乐园——完整观戏院落之中，坐南朝北的三层大戏楼「清音阁」巍然耸立，重檐三层规制，青灰筒瓦歇山顶配琉璃剪边，朱红柱廊、青绿彩画、菱花格扇，檐下悬御书右起「阁音清」匾，底层敞口戏台设朱栏台板宽阔；戏楼北接后台扮戏楼，东西两侧游廊围合，南面为两层看戏殿，廊庑相连；院中青砖十字墁地，青砖短墙围合，点缀数株古槐松柏与湖石，门前古柳成行，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "National Museum of China Yangshi Lei scale model (Tangyang) of Tongleyuan",
       "model3d": {
         "glb": "/models/tongleyuan.glb",
@@ -1370,7 +1370,7 @@
         "basisEn": "Home to Qingyin Ge, the earliest 3-story grand opera stage built in Qing imperial gardens, featuring three superimposed eaves with vermilion columns and blue-green polychrome painting. Interior woodwork carvings, stage backdrops, and spatial lighting inferred from photos of the National Museum Yangshi Lei Tangyang model and archival descriptions.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "sheweicheng",
@@ -1490,9 +1490,9 @@
       "image": "/images/restorations/xieqiqu.webp",
       "thumb": "/images/thumbs/xieqiqu.webp",
       "ref": "《西洋楼二十景》铜版画·谐奇趣南面",
-      "model": "qwen-image-3.0-pro",
-      "modelEn": "qwen-image-3.0-pro",
-      "prompt": "三层巴洛克楼阁，红色圆光琉璃瓦庑殿顶、粉红灰墙、汉白玉卷草柱；九间弧形游廊连两座两层八角乐亭；海棠形水池、翻尾石鱼、铜雁铜羊吐水。",
+      "model": "Blender 4.5 LTS 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "modelEn": "Blender 4.5 LTS full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "prompt": "以 Blender 4.5 LTS 圆明园谐奇趣全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的长春园西洋楼谐奇趣——巴洛克宫殿坐北朝南，主楼三层七开间，顶层收进为五开间，覆中式灰黄琉璃瓦庑殿顶，粉红灰石墙身，汉白玉卷草雕饰柱与券脸窗套精致，檐下嵌御书右起「趣奇谐」石额；东西两侧各以九间弧形游廊连接一座两层八角乐亭，亭顶攒尖；楼前汉白玉石阶分列，汉白玉石栏围合海棠形喷水池，池中翻尾石鱼喷水，水柱晶莹，池畔列吐水铜雁铜羊，青石墁地，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/xieqiqu.glb",
         "hero": "/images/3d/xieqiqu-hero.webp",
@@ -1523,8 +1523,8 @@
       "image": "/images/restorations/wanhuazhen.webp",
       "thumb": "/images/thumbs/wanhuazhen.webp",
       "ref": "《西洋楼二十景》铜版画·花园正面",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "长方形欧式迷宫，砖墙高约 1.2 米镶卍字雕花，南北 89 米、东西 59 米；中心八方西式石亭，石狮驮宝瓶喷水。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园万花阵（黄花阵）全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的长春园西洋楼黄花阵——南北约八十九米、东西约五十九米的长方形欧式砖砌迷宫，粉灰砖墙高约一点二米，墙顶压青石，墙面镶嵌汉白玉卍字雕花与砖雕线脚，迷宫通道宽约一米、折线清晰；迷宫正中筑八方西式石亭，汉白玉柱栏，穹顶攒尖；亭北小池中立石狮驮宝瓶喷水；南面设西洋式石券门楼，四周环植常青柏树与修剪齐整的绿篱，青石铺地，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Maze front view",
       "model3d": {
         "glb": "/models/wanhuazhen.glb",
@@ -1540,7 +1540,7 @@
         "basisEn": "Rectangular European brick hedge maze (\"Huanghua Zhen\") in Xiyang Lou with ~1.2 m walls carved with swastika fretwork over an ~89 m x 59 m footprint. Monochrome engravings omit color; pink-grey brick plaster, white marble fretwork, and flanking cypress foliage inferred from Xiyang Lou palette and later photos.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "yangquelong",
@@ -1555,8 +1555,8 @@
       "image": "/images/restorations/yangquelong.webp",
       "thumb": "/images/thumbs/yangquelong.webp",
       "ref": "《西洋楼二十景》铜版画·养雀笼西面",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "中式五楼牌坊，五间三卷，二十四根方石柱墩落地；次间铜丝网笼养孔雀；石刻海蜇形山子；绿琉璃瓦与五色琉璃构件。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园养雀笼全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期圆明园西洋楼东段养雀笼——画面中央横列中式五楼牌坊一座，明间与两次间开三座半圆石券门洞，通体以二十四根汉白玉方石柱墩前后两列落地承托，柱墩方正起线、墩间砌券；五座屋顶中高两低层层错落，覆孔雀绿琉璃瓦，檐口镶黄琉璃剪边，额枋嵌五色琉璃花板与琉璃博风；两次间券洞内原设铜丝编网鸟笼，笼中孔雀栖木、尾屏垂曳；牌楼前右一方海蜇形石刻山子盘卷如伞，后连五间青灰筒瓦绿剪边卷棚顶院落正殿，左右各出弧形游廊接东西配院；四角垂柳掩映，青砖墁地，远处接蓄水楼与方外观方向场院及北山绿带。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Aviary west facade",
       "model3d": {
         "glb": "/models/yangquelong.glb",
@@ -1572,7 +1572,7 @@
         "basisEn": "Sited between the Reservoir (Xushuilou) and Fangwaiguan: a 5-bay Chinese ceremonial archway with three portals, 24 square stone piers, and green-and-polychrome glazed tile roofs. No colors or material notes appear in the monochrome engravings; 5-color glazed tile hues and stone textures inferred from Xiyang Lou shards and texts.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "wuzhuting",
@@ -1587,8 +1587,8 @@
       "image": "/images/restorations/wuzhuting.webp",
       "thumb": "/images/thumbs/wuzhuting.webp",
       "ref": "《西洋楼二十景》铜版画·竹亭北面",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "五座西洋式重檐敞亭与四座游廊共十八间，木构雕作竹节、斑竹彩画，嵌彩色玻璃与螺钿；圆形喷水池与荷花池。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园五竹亭全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼五竹亭——五座西洋式重檐攒尖敞亭环列成五瓣梅花之势，前一亭、左右各二亭，亭身四柱开敞，上下两重檐皆覆孔雀绿琉璃瓦配黄琉璃剪边，翼角起翘、宝顶铜色；亭柱、额枋、挂落与栏杆通体雕作竹节，施斑竹彩画，竹青底上紫褐斑纹，隔扇心嵌红蓝黄绿彩色玻璃与螺钿片，日光辉映珠光流动；五亭以四段弧形游廊环接，共十八间，廊柱同作竹节雕；环心为圆形汉白玉须弥座喷水池，池心立白石座承铜质水法宝珠，水线自宝顶散落成帘，池周环以汉白玉矮栏，水面如镜倒映五亭绿瓦；池畔条石墁地，四隅垂柳，亭后通荷花池与养雀笼、方外观场院。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Bamboo Pavilions north",
       "model3d": {
         "glb": "/models/wuzhuting.glb",
@@ -1604,7 +1604,7 @@
         "basisEn": "Set between Yangquelong and Fangwaiguan, composed of five Western-style double-eave open pavilions connected by four winding galleries totaling 18 bays. Mottled-bamboo pigments, glass/nacre sheen, and joinery details inferred from monochrome copperplate views and Qing court archival descriptions.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "fangwaiguan",
@@ -1619,8 +1619,8 @@
       "image": "/images/restorations/fangwaiguan.webp",
       "thumb": "/images/thumbs/fangwaiguan.webp",
       "ref": "《西洋楼二十景》铜版画·方外观正面",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "南向两层三间西式小楼，四根汉白玉方柱承重檐庑殿顶，孔雀绿琉璃瓦；两侧半环形石阶贴墙而上；楼前五孔石桥。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园方外观全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼方外观——画面中央坐北朝南两层三间西式小楼，下层三开间，四根汉白玉方柱通高承托重檐庑殿顶，柱身浅刻西洋卷草与花环，柱头饰科林斯叶饰；上下两重檐皆覆孔雀绿琉璃瓦，正脊平直、戗脊列兽，檐下白石线脚与齿饰；墙面粉红灰泥抹面，券窗拱门镶白石套框，窗心木格嵌彩色玻璃；正立面两侧贴墙各起一半环形汉白玉石阶，弧形石栏顺墙盘旋登二层，阶端设石平台；楼前中轴跨五孔汉白玉石拱桥，长十六米、宽五米，五孔圆券中孔最高、向两端渐低，桥面铺条石、望柱栏板绵连，桥下碧水映影；桥北甬道接楼前月台，左右弧形游廊通五竹亭，四角垂柳、楼后松柏成列。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Fangwaiguan front facade",
       "model3d": {
         "glb": "/models/fangwaiguan.glb",
@@ -1636,7 +1636,7 @@
         "basisEn": "South-facing 2-story 3-bay Western kiosk mid-Xiyang Lou, featuring a double-eave hip roof in peacock-green glazed tiles supported on four square marble piers. Marble pier carvings, peacock-green glaze tones, and pink stucco accents reconstructed from copperplates and excavated Xiyang Lou ceramic fragments.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "haiyantang",
@@ -1651,9 +1651,9 @@
       "image": "/images/restorations/haiyantang.webp",
       "thumb": "/images/thumbs/haiyantang.webp",
       "ref": "《西洋楼二十景》铜版画·海晏堂西面",
-      "model": "qwen-image-3.0-pro",
-      "modelEn": "qwen-image-3.0-pro",
-      "prompt": "朝西十一开间，孔雀绿琉璃瓦、粉红灰墙、汉白玉番花柱；池心石蛤蜊与转轮水法；八字形十二座石台，兽首人身铜像手持玉笏。",
+      "model": "Blender 4.5 LTS 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "modelEn": "Blender 4.5 LTS full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "prompt": "以 Blender 4.5 LTS 圆明园海晏堂全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼最大建筑海晏堂西立面——上下两层、正立面居中五开间：明间巴洛克雕花门套，双柱夹峙，券门内嵌木格玻璃门，门楣上弧形山花满雕卷草，两端蹲坐小石狮；四次间设半圆拱券窗，白石券脸浮雕卷草、彩画拱窗；墙面为粉红灰泥抹面；上部孔雀绿琉璃瓦重檐庑殿顶，筒瓦逐垄分明，正脊两端鸱吻、戗脊列走兽，翼角起翘；下层通设汉白玉须弥座台基、卷草浮雕栏板与丹陛大台阶直落池岸；台前弧形喷水池，前缘三弯，池沿石栏连环，池心石蟾驮蛤蜊承转轮水法，两角石狮喷水；沿池两侧八字形十二座汉白玉石台上，十二生肖兽首人身坐姿铜像双手持玉笏，按十二时辰次第喷水，铜色黝润；池外线法松修剪成锥、红墙绿瓦围墙，四隅古松。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/haiyantang.glb",
         "hero": "/images/3d/haiyantang-hero.webp",
@@ -1685,8 +1685,8 @@
       "image": "/images/restorations/yuanyingguan.webp",
       "thumb": "/images/thumbs/yuanyingguan.webp",
       "ref": "《西洋楼二十景》铜版画·远瀛观正面",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "高台钟楼式大殿，汉白玉巨柱刻下垂葡萄纹；门窗玻璃一千二百余块；檐口山花密布石雕。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园远瀛观全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼中轴北端主殿远瀛观南立面——整组殿宇坐落于一人余高的青白石须弥座高台之上，台缘汉白玉雕栏望柱环绕，南向正中阔大青白石丹陛台阶分级而下，阶前接大水法水景广场；台上一座钟楼式大殿，面阔五间：六根汉白玉巨柱立地通檐，柱身满雕下垂葡萄串、藤叶与卷草深浮雕，柱头饰西洋叶饰；檐部上下两层山花叠起，三角山花与弧形山花内满布石雕贝壳、涡卷、花环与军旗，层层收进；墙身白石砌筑，上下两层门窗满嵌西洋平板玻璃，白石窗套、方券窗配圆券头；屋顶覆孔雀绿琉璃瓦绿剪边，正脊平直、脊端鸱吻、戗脊列兽，翼角起翘；殿侧松柏四株环护，台前石屏与喷塔隐约，远处西山淡影。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Yuanyingguan south facade",
       "model3d": {
         "glb": "/models/yuanyingguan.glb",
@@ -1702,7 +1702,7 @@
         "basisEn": "Grand bell-tower palace at the northern end of the central Xiyang Lou axis on a tall marble terrace, featuring colossal marble columns carved with hanging grapevines and richly sculpted pediments. After losing its roof and glazing in 1860, only marble piers remained; roof geometry, tile palette, and full window mullions are inferred by pairing 1786 plates with 1870s photos.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "dashuifa",
@@ -1717,8 +1717,8 @@
       "image": "/images/restorations/dashuifa.webp",
       "thumb": "/images/thumbs/dashuifa.webp",
       "ref": "《西洋楼二十景》铜版画·大水法正面",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "巴洛克石龛式水法，贝壳纹山花与涡卷雕饰；菊花式大水池中猎狗逐鹿喷泉；两侧各一座十三级喷水塔。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园大水法全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼大水法喷泉广场——画面后方巍然矗立巴洛克石龛式大拱门，通高约八米、宽二十六米，中为深凹圆券大龛，两侧附小券柱墩，龛顶叠起贝壳纹山花与涡卷雕饰，白石砌筑、檐线层叠，后倚远瀛观高台；龛前为东西横长「菊花式」大水池，池沿砌汉白玉条石栏板，池心立石座承铜铸「猎狗逐鹿」——十只猎犬环追逐一头梅花鹿，口喷水柱交织成幕；池东西两侧各矗立一座十三级汉白玉喷水方塔，层层收分、塔顶喷水如塔；池外青石墁地广场，四周列植锥形修剪线法松与球状灌木，广场北接远瀛观丹陛、南连观水法，中轴一线贯通。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Dashuifa front view",
       "model3d": {
         "glb": "/models/dashuifa.glb",
@@ -1734,7 +1734,7 @@
         "basisEn": "Yuanmingyuan's most iconic Western fountain ruin just south of Yuanyingguan, backed by a grand Baroque stone niche arch crowned with shell and volute carvings. With bronze sculptures lost, metallic patina, jet arc density, and flanking clipped conical pines (\"Xianfa pines\") are inferred from copperplates and standing stonework.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "guanshuifa",
@@ -1749,8 +1749,8 @@
       "image": "/images/restorations/guanshuifa.webp",
       "thumb": "/images/thumbs/guanshuifa.webp",
       "ref": "《西洋楼二十景》铜版画·观水法正面",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "皇帝宝座与五扇石雕屏风，屏上浮雕西洋军旗、甲胄、刀剑、枪炮；东西各立汉白玉方塔，北望大水法水幕。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园观水法全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼观水法皇帝观瀑宝座台——坐南朝北，与北面大水法隔池相对：画面后方一道弧形石屏由五扇汉白玉石雕屏风并列而成，左右对称、微弧环抱，屏高四米六、每扇宽五米二，两面满雕西洋军旗、甲胄、刀剑、枪炮与卷草花环高浮雕，顶带石檐宝顶；屏前高台中央设皇帝宝座，座后木雕屏座、座前设脚踏，上覆黄琉璃瓦绿剪边攒尖小亭、彩绘伞盖；台东西两端各立一座汉白玉方塔，塔身方柱高八米、顶承石盘；台基周围汉白玉栏板望柱环绕，青石铺地，四角古松挺立，左右石阶上下，北向望大水法水幕喷雪、远瀛观高台浮于水气之上。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Guanshuifa front view",
       "model3d": {
         "glb": "/models/guanshuifa.glb",
@@ -1766,7 +1766,7 @@
         "basisEn": "Imperial fountain-viewing dais directly south of Dashuifa, centering a throne in front of a curved 5-panel carved white marble screen. Wooden throne furnishings, embroidered canopy, and surrounding parterres inferred from the 1786 engraving and surviving stone screen reliefs.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "xushuilou",
@@ -1949,8 +1949,8 @@
       "status": "done",
       "tier": "B",
       "ref": "1882 年谢满禄照片 + 圆形台基遗址",
-      "model": "qwen-image-3.0-pro",
-      "prompt": "长春园西湖中央直径约90米圆形汉白玉台基，双层石栏；四出轩式三层楼阁、24翼角；四面牌楼方亭、圆廊配殿对称，荷花满湖。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园海岳开襟全环境三维渲染为严格同视角底稿精绘：西南高位鸟瞰清乾隆盛期长春园西湖中央海岳开襟——阔大湖面中心一座直径约九十米的圆形汉白玉岛台，双层石栏环列、望柱如林，台壁层层收分入水，倒影成环；台心矗立四出轩式三层楼阁，面阔五间、逐层收进，十字四出抱厦，共二十四翼角，覆黄琉璃瓦绿剪边三重檐，翼角高翘、宝顶铜色，朱红柱枋配青绿彩画，四面开敞槛窗；岛台四面正中对称各立一座重檐绿剪边黄琉璃攒尖方亭，以弧形圆廊环接、连以配殿，绕岛成圈；南岸一座单孔汉白玉石拱桥跨水接岛，桥栏望柱绵延；岛缘叠太湖石，四隅垂柳，满湖碧叶粉荷直达岸际，远岸垂柳长堤，远处西山淡影。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "image": "/images/restorations/haiyue.webp",
       "thumb": "/images/thumbs/haiyue.webp",
       "refEn": "1882 Semallé photograph + circular terrace ruins",
@@ -1968,7 +1968,7 @@
         "basisEn": "Centered in Changchun Yuan's West Lake atop a ~90 m-diameter double-tier white marble balustraded circular terrace whose round island foundation still survives. With partial deterioration visible by 1882, roof glaze colors, painted timberwork, and surrounding summer lotus lake are inferred per Qing lake-island pavilion norms.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "qwen-image-3.0-pro"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
     },
     {
       "id": "hanjingtang",
