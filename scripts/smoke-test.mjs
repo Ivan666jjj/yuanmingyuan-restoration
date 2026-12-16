@@ -516,8 +516,10 @@ async function main() {
     );
     await deskPage.locator('#claim-search').fill('zzzz_nomatch');
     assert(await deskPage.locator('#claim-empty').isVisible(), '无匹配关键词时应显示空状态提示');
-    const helperHref = await deskPage.locator('#claim-list .row .claim-helpers a').first().getAttribute('href');
-    assert(Boolean(helperHref && helperHref.includes('#')), '待认领行缺少沙盘定位链接');
+    if (expectedAvailableCount > 0) {
+      const helperHref = await deskPage.locator('#claim-list .row .claim-helpers a').first().getAttribute('href');
+      assert(Boolean(helperHref && helperHref.includes('#')), '待认领行缺少沙盘定位链接');
+    }
     record(
       '待认领工作台（/contribute/）',
       true,
