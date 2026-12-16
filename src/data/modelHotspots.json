@@ -2160,5 +2160,1025 @@
       "note": "坐落西南半岛岸线，二层三间青灰卷棚楼阁登临兼收南湾静水与北侧浩渺福海烟波。",
       "noteEn": "Two-story three-bay lakeside belvedere on the southwest peninsula overlooking both the quiet cove and expansive Fu Hai."
     }
+  ],
+  "tianrantuhua": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "天然图画主殿",
+      "labelEn": "Tianran Tuhua main hall",
+      "note": "天然图画主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Tianran Tuhua, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "bitongshuyuan": [
+    {
+      "pos": [
+        0.0,
+        2.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "碧桐书院主殿",
+      "labelEn": "Bitong Shuyuan main hall",
+      "note": "碧桐书院主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Bitong Shuyuan, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        2.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "ciyunpuhu": [
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "慈云普护主殿",
+      "labelEn": "Ciyun Puhu main hall",
+      "note": "慈云普护主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Ciyun Puhu, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "xinghuachunguan": [
+    {
+      "pos": [
+        -8.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "杏花春馆主殿",
+      "labelEn": "Xinghua Chunguan main hall",
+      "note": "杏花春馆主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Xinghua Chunguan, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        -8.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "ruguhanjin": [
+    {
+      "pos": [
+        0.0,
+        2.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "茹古涵今主殿",
+      "labelEn": "Rugu Hanjin main hall",
+      "note": "茹古涵今主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Rugu Hanjin, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        2.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "wulingchunse": [
+    {
+      "pos": [
+        10.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "武陵春色主殿",
+      "labelEn": "Wuling Chunse main hall",
+      "note": "武陵春色主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Wuling Chunse, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        10.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "yuediyunju": [
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "月地云居主殿",
+      "labelEn": "Yuedi Yunju main hall",
+      "note": "月地云居主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Yuedi Yunju, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "hongciyonghu": [
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "鸿慈永祜主殿",
+      "labelEn": "Hongci Yonghu main hall",
+      "note": "鸿慈永祜主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Hongci Yonghu, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "ritianlinyu": [
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "日天琳宇主殿",
+      "labelEn": "Ritian Linyu main hall",
+      "note": "日天琳宇主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Ritian Linyu, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "yingshuilanxiang": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "映水兰香主殿",
+      "labelEn": "Yingshui Lanxiang main hall",
+      "note": "映水兰香主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Yingshui Lanxiang, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "duojiaruyun": [
+    {
+      "pos": [
+        -8.0,
+        2.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "多稼如云主殿",
+      "labelEn": "Duojia Ruyun main hall",
+      "note": "多稼如云主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Duojia Ruyun, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        -8.0,
+        2.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "xifengxiuse": [
+    {
+      "pos": [
+        10.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西峰秀色主殿",
+      "labelEn": "Xifeng Xiuse main hall",
+      "note": "西峰秀色主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Xifeng Xiuse, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        10.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "siyishuwu": [
+    {
+      "pos": [
+        0.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "四宜书屋主殿",
+      "labelEn": "Siyi Shuwu main hall",
+      "note": "四宜书屋主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Siyi Shuwu, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "zaoshenyude": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "澡身浴德主殿",
+      "labelEn": "Zaoshen Yude main hall",
+      "note": "澡身浴德主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Zaoshen Yude, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "pinghuqiuyue": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "平湖秋月主殿",
+      "labelEn": "Pinghu Qiuyue main hall",
+      "note": "平湖秋月主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Pinghu Qiuyue, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "jiexiushanfang": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "接秀山房主殿",
+      "labelEn": "Jiexiu Shanfang main hall",
+      "note": "接秀山房主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Jiexiu Shanfang, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "bieyoudongtian": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "别有洞天主殿",
+      "labelEn": "Bieyou Dongtian main hall",
+      "note": "别有洞天主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Bieyou Dongtian, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "hanxulangjian": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "涵虚朗鉴主殿",
+      "labelEn": "Hanxu Langjian main hall",
+      "note": "涵虚朗鉴主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Hanxu Langjian, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "dongtianshenchu": [
+    {
+      "pos": [
+        0.0,
+        2.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "洞天深处主殿",
+      "labelEn": "Dongtian Shenchu main hall",
+      "note": "洞天深处主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Dongtian Shenchu, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        2.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "yulinglongguan": [
+    {
+      "pos": [
+        10.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "玉玲珑馆主殿",
+      "labelEn": "Yulinglong Guan main hall",
+      "note": "玉玲珑馆主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Yulinglong Guan, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        10.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "zelantang": [
+    {
+      "pos": [
+        0.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "泽兰堂主殿",
+      "labelEn": "Zelan Tang main hall",
+      "note": "泽兰堂主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Zelan Tang, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "qianyuan": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "蒨园主殿",
+      "labelEn": "Qian Garden main hall",
+      "note": "蒨园主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Qian Garden, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "baoxiangsi": [
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "宝相寺主殿",
+      "labelEn": "Baoxiang Temple main hall",
+      "note": "宝相寺主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Baoxiang Temple, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        -16.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "fuchuntang": [
+    {
+      "pos": [
+        0.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "敷春堂主殿",
+      "labelEn": "Fuchun Tang main hall",
+      "note": "敷春堂主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Fuchun Tang, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "qingxiazhai": [
+    {
+      "pos": [
+        0.0,
+        2.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "清夏斋主殿",
+      "labelEn": "Qingxia Zhai main hall",
+      "note": "清夏斋主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Qingxia Zhai, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        2.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "chengxintang": [
+    {
+      "pos": [
+        0.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "澄心堂主殿",
+      "labelEn": "Chengxin Tang main hall",
+      "note": "澄心堂主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Chengxin Tang, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "yinghuidian": [
+    {
+      "pos": [
+        0.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "迎晖殿主殿",
+      "labelEn": "Yinghui Hall main hall",
+      "note": "迎晖殿主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Yinghui Hall, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "hanqiuguan": [
+    {
+      "pos": [
+        0.0,
+        4.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "涵秋馆主殿",
+      "labelEn": "Hanqiu Guan main hall",
+      "note": "涵秋馆主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Hanqiu Guan, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "fenglinzhou": [
+    {
+      "pos": [
+        0.0,
+        6.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "凤麟洲主殿",
+      "labelEn": "Fenglin Islet main hall",
+      "note": "凤麟洲主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
+      "noteEn": "Main hall roof and eaves of Fenglin Islet, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        0.0,
+        6.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
+  ],
+  "lingxuge": [
+    {
+      "pos": [
+        12.0,
+        0.0,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "凌虚阁主殿",
+      "labelEn": "Lingxu Pavilion main hall",
+      "note": "凌虚阁主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
+      "noteEn": "Main hall roof and eaves of Lingxu Pavilion, the primary building of the 3D massing model."
+    },
+    {
+      "pos": [
+        12.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与踏跺",
+      "labelEn": "Terrace and steps",
+      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
+      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+    }
   ]
 }
