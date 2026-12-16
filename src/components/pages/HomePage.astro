@@ -58,7 +58,7 @@ const T = en
       quoteBy: '— Qianlong, preface to “Penglai Islet”, Forty Views of the Yuanmingyuan',
       progressLabel: complete ? 'Restoration complete' : 'Restoration progress',
       progressTail: complete ? `${pct}% · all ${done.length} scenes restored` : `${pct}% · add the next piece`,
-      puzzleTitle: 'A map you can keep completing',
+      puzzleTitle: complete ? 'The completed map of the Three Gardens' : 'A map you can keep completing',
       puzzleDesc: complete
         ? `Three gardens: Yuanming, Changchun, Qichun. All ${done.length} scenes are restored — solid marks a restored scene; select any for its sources and 3D model.`
         : 'Three gardens: Yuanming, Changchun, Qichun. Solid = restored, translucent = in progress, hollow = to claim. Select any scene for its sources.',
@@ -128,7 +128,7 @@ const T = en
       quoteBy: '—— 乾隆《圆明园四十景·蓬岛瑶台》诗序',
       progressLabel: complete ? '复原完成' : '复原进度',
       progressTail: complete ? `${pct}% · ${done.length} 景全部复原` : `${pct}% · 欢迎补上下一块`,
-      puzzleTitle: '一张可以继续拼完的地图',
+      puzzleTitle: complete ? '一幅完整拼合的圆明三园地图' : '一张可以继续拼完的地图',
       puzzleDesc: complete
         ? `按圆明园、长春园、绮春园分区。${done.length} 景已全部复原——实心为已完成，点选任意景点，查看依据、三维模型与复原说明。`
         : '按圆明园、长春园、绮春园分区。实心为已完成，半透明为认领中，空心为待认领。点选任意景点，查看依据与复原说明。',
