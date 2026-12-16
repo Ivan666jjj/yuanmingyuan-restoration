@@ -173,7 +173,7 @@ export function createYuanmingyuanSandbox({
     // jsDelivr（testingcf 国内节点）与 Pages 同时取，谁先到用谁；都失败才记 failed
     // 注意：jsDelivr 对 @main 分支有 12h 缓存（purge 也不一定立刻生效），所以这里钉死 commit sha；
     // 重新生成 public/models-lod 后要把 LOD_SHA 改成新的 main commit sha
-    const LOD_SHA = '594216f42efd4f5478240cd2df102c8d4a7278d1';
+    const LOD_SHA = '18a28b40845416bf45e651c634c65b2b1583d0f5';
     const CDN_BASE = `https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@${LOD_SHA}/public/models-lod/`;
     import('three/addons/loaders/GLTFLoader.js')
       .then(({ GLTFLoader }) => {
