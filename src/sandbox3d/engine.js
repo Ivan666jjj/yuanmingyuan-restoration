@@ -18,6 +18,7 @@ import {
   createWaterSystem,
 } from './skyWater.js';
 import { buildScenes3D } from './architecture.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildFoliage } from './foliage.js';
 import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
 
@@ -126,8 +127,89 @@ export function createYuanmingyuanSandbox({
   scene.add(skyDome);
   const landscape = createLandscape(scene, SEASONS[seasonIdx]);
   const water = createWaterSystem(scene);
-  const arch = buildScenes3D(scene, scenes, claimMap);
+  const useLod = qualityMode === 'high';
+  const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
   const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx]);
+
+  // ---- LOD 模型（Blender 底稿的轻量化版本）：已完成景按需渐进加载 ----
+  const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
+  const lodFlatMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0.05 });
+  // 把 GLTF 的各材质 primitive 压成「顶点色 + 单材质」的一个 mesh（77 个模型 ~2000 draw call → 77）
+  function buildLodMesh(root) {
+    root.updateMatrixWorld(true);
+    const geos = [];
+    const col = new THREE.Color();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      for (const name of Object.keys(g.attributes)) {
+        if (name !== 'position' && name !== 'normal') g.deleteAttribute(name);
+      }
+      if (!g.attributes.normal) g.computeVertexNormals();
+      g.applyMatrix4(o.matrixWorld);
+      const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (mat && mat.color) col.copy(mat.color);
+      else col.setHex(0x9a9a9a);
+      const count = g.attributes.position.count;
+      const colors = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        colors[i * 3] = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geos.push(g);
+    });
+    if (!geos.length) return null;
+    const merged = mergeGeometries(geos, false);
+    if (!merged) return null;
+    const mesh = new THREE.Mesh(merged, lodFlatMat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+  function startLodLoading() {
+    if (!useLod || !arch.lodSlots || !arch.lodSlots.length) return;
+    import('three/addons/loaders/GLTFLoader.js')
+      .then(({ GLTFLoader }) => {
+        const loader = new GLTFLoader();
+        const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
+        const queue = arch.lodSlots.slice();
+        const MAX = 6;
+        const TARGET_SIZE = 3.2; // 归一化模型最大水平尺寸 1.0 → 世界单位
+        let active = 0;
+        const pump = () => {
+          while (active < MAX && queue.length) {
+            const slot = queue.shift();
+            active += 1;
+            loader.load(
+              `${base}models-lod/${slot.id}.glb`,
+              (gltf) => {
+                active -= 1;
+                const mesh = buildLodMesh(gltf.scene);
+                if (mesh) {
+                  mesh.name = `lod_${slot.id}`;
+                  mesh.position.set(slot.x, slot.y + 0.02, slot.z);
+                  mesh.scale.setScalar(TARGET_SIZE);
+                  arch.lodGroup.add(mesh);
+                }
+                lodState.loaded += 1;
+                pump();
+              },
+              undefined,
+              () => {
+                active -= 1;
+                lodState.failed += 1;
+                pump();
+              },
+            );
+          }
+        };
+        pump();
+      })
+      .catch(() => {});
+  }
+  startLodLoading();
   const introClouds = createIntroClouds(scene);
 
   // Quality application
@@ -1205,6 +1287,7 @@ export function createYuanmingyuanSandbox({
     viewportH: stageH,
     tour: gardenTour ? gardenTour.kind : null,
     tourStep: gardenTour ? gardenTour.idx : null,
+    lod: lodState.on ? `${lodState.loaded}/${lodState.total}` : 'off',
     drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     heapMB: performance.memory
