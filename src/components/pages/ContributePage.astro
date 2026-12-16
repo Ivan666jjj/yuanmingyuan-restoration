@@ -174,11 +174,27 @@ const T = en
     <div class="prose">
       <h2 id="how">{T.how}</h2>
       {en ? (
+        complete ? (
+          <ol>
+            <li><b>Spot &amp; verify</b>: open a <a href={`${repo}/issues/new?template=revise-scene.yml`} target="_blank" rel="noopener">revision issue</a> if you find form, color, plaque, or scale discrepancies.</li>
+            <li><b>Research</b>: gather primary references (copperplates, album leaves, historic photos, Yangshi Lei drawings, or site measurements).</li>
+            <li><b>Refine</b>: submit updated renders, Blender 3D improvements, or documented archival photos with clear evidence notes.</li>
+            <li><b>Submit</b>: attach materials to the issue or open a PR; we review against the same evidence standard and credit every contributor.</li>
+          </ol>
+        ) : (
+          <ol>
+            <li><b>Claim</b>: open a <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">claim issue</a>, or click a hollow dot on the map.</li>
+            <li><b>Research</b>: find references (copperplates, album, old photos, Lei drawings) per the scene's listed basis.</li>
+            <li><b>Make</b>: write parameter-rich prompts, generate with references, self-check the physics list.</li>
+            <li><b>Submit</b>: attach image + metadata to the issue; Git users open a PR, others we merge for you.</li>
+          </ol>
+        )
+      ) : complete ? (
         <ol>
-          <li><b>Claim</b>: open a <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">claim issue</a>, or click a hollow dot on the map.</li>
-          <li><b>Research</b>: find references (copperplates, album, old photos, Lei drawings) per the scene's listed basis.</li>
-          <li><b>Make</b>: write parameter-rich prompts, generate with references, self-check the physics list.</li>
-          <li><b>Submit</b>: attach image + metadata to the issue; Git users open a PR, others we merge for you.</li>
+          <li><b>纠偏与核验</b>：发现形制、配色、匾额或尺度问题时，可开一个 <a href={`${repo}/issues/new?template=revise-scene.yml`} target="_blank" rel="noopener">考据修订 Issue</a>。</li>
+          <li><b>补充依据</b>：整理铜版画、彩绘本、历史老照片、样式雷图档或遗址实拍作为考据线索。</li>
+          <li><b>迭代改进</b>：提交修订后的复原图、Blender 三维改进或经核验的老照片，并写明依据与推断边界。</li>
+          <li><b>提交收录</b>：在 Issue 附材料或直接提 PR，按统一标准评审合入并署名。</li>
         </ol>
       ) : (
         <ol>

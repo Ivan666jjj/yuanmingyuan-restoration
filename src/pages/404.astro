@@ -58,9 +58,14 @@ const openLeft = open.length - claimed;
           if (href) el.setAttribute('href', href);
         };
         set('e404-h1', 'Page not found');
-        set('e404-lead', `The address may be mistyped, or this scene has not been restored yet. ${done} restored scenes are in the gallery, with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`);
+        set(
+          'e404-lead',
+          openLeft > 0
+            ? `The address may be mistyped, or this scene has not been restored yet. ${done} restored scenes are in the gallery, with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`
+            : `The address may be mistyped. All ${done} scenes are restored and available in the gallery.`,
+        );
         set('e404-btn-gallery', 'Browse Gallery', enGallery);
-        set('e404-btn-contrib', 'Claim a scene', enContrib);
+        set('e404-btn-contrib', openLeft > 0 ? 'Claim a scene' : 'Contribute', enContrib);
         set('e404-btn-en', '中文版首页', zhHome);
         set('e404-h2', 'Where you might want to go');
         set('e404-l-home', 'Home', enHome);
@@ -69,7 +74,7 @@ const openLeft = open.length - claimed;
         set('e404-l-method', 'Method', enMethod);
         set('e404-d-method', 'Evidence tiers, four steps, delivery spec');
         set('e404-l-contrib', 'Contribute', enContrib);
-        set('e404-d-contrib', `${openLeft} scenes open to claim`);
+        set('e404-d-contrib', openLeft > 0 ? `${openLeft} scenes open to claim` : 'All restored · corrections welcome');
         set('e404-l-issues', 'Claims & discussion ↗');
       } catch {}
     })();

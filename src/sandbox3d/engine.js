@@ -397,6 +397,7 @@ export function createYuanmingyuanSandbox({
   compassBtn.setAttribute('aria-label', compassBtn.title);
   compassBtn.innerHTML = `<span class="sb-compass-ring"><i class="sb-compass-needle"></i><span class="sb-compass-n">${en ? 'N' : '北'}</span></span>`;
   compassBtn.addEventListener('click', () => {
+    if (gardenTour) stopGardenTour();
     const dist = camera.position.distanceTo(controls.target);
     const dir = camera.position.clone().sub(controls.target);
     const polar = Math.acos(THREE.MathUtils.clamp(dir.y / Math.max(0.01, dist), -1, 1));
@@ -432,6 +433,7 @@ export function createYuanmingyuanSandbox({
       btn.type = 'button';
       btn.dataset.preset = p.id;
       btn.addEventListener('click', () => {
+        if (gardenTour) stopGardenTour();
         activePresetId = p.id;
         if (autoTour) {
           autoTour = false;
@@ -1097,6 +1099,7 @@ export function createYuanmingyuanSandbox({
 
   function selectSceneInternal(id, { fly = true, notify = true } = {}) {
     if (!byId[id]) return;
+    if ((fly || notify) && gardenTour) stopGardenTour();
     selectedSceneId = id;
     if (autoTour) {
       autoTour = false;
@@ -1407,11 +1410,13 @@ export function createYuanmingyuanSandbox({
     startTour: startGardenTour,
     stopTour: stopGardenTour,
     resetView() {
+      if (gardenTour) stopGardenTour();
       activePresetId = 'overview';
       syncPresetUI();
       flyTo([2, 62, 86], [0, 0.5, -2], 950);
     },
     dispose() {
+      stopGardenTour();
       disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
