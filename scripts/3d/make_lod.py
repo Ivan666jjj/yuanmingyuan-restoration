@@ -16,6 +16,113 @@ if only:
     ids = only
 print('LOD batch:', len(ids), flush=True)
 
+EN_COLORS = {
+    'Marble_White': (0.78, 0.76, 0.70), 'Marble_Aged': (0.66, 0.62, 0.55), 'Marble_Carved': (0.72, 0.69, 0.62),
+    'Paving_Courtyard_Brick': (0.34, 0.32, 0.29), 'Paving_Dark_Border': (0.16, 0.15, 0.14),
+    'Paving_Light_Stone': (0.55, 0.52, 0.46), 'Paving_Qing_Brick': (0.25, 0.27, 0.26),
+    'Paving_Imperial_Path': (0.42, 0.39, 0.33), 'Wall_Palace_Red': (0.36, 0.07, 0.05),
+    'Grass_Ground': (0.12, 0.18, 0.07), 'Grass_Early_Summer': (0.16, 0.24, 0.08), 'Grass_Midsummer': (0.10, 0.20, 0.06),
+    'Grass_Midspring': (0.17, 0.26, 0.09), 'Grass_Hill_Slope': (0.14, 0.20, 0.08),
+    'Roof_Gray_Tile': (0.16, 0.18, 0.21), 'Roof_Gray_Cylindrical_Tile': (0.15, 0.17, 0.20),
+    'Pine_Canopy': (0.05, 0.12, 0.05), 'Pine_Canopy_Dark': (0.03, 0.08, 0.04),
+    'Willow_Foliage': (0.16, 0.24, 0.08), 'Willow_Canopy_Summer': (0.14, 0.24, 0.07),
+    'Ginkgo_Autumn': (0.55, 0.42, 0.06), 'Summer_Tree_Fresh': (0.10, 0.22, 0.06),
+    'Spring_Crabapple_Pink': (0.72, 0.42, 0.45), 'Spring_Magnolia_White': (0.86, 0.82, 0.78),
+    'Spring_Willow_Green': (0.20, 0.30, 0.10), 'Rock_Taihu': (0.28, 0.27, 0.26),
+    'Stone_Revetment': (0.42, 0.40, 0.36), 'Bluestone_Revetment': (0.24, 0.27, 0.28),
+    'Brick_Warm_Stucco': (0.55, 0.33, 0.24), 'Brick_Gray': (0.30, 0.29, 0.28),
+    'Wall_Plaster_Warm': (0.66, 0.58, 0.47), 'Wall_Jiangnan_Plaster': (0.74, 0.72, 0.66),
+    'Clipped_Cypress_Hedge': (0.07, 0.14, 0.06), 'Lotus_Leaf_Pad': (0.10, 0.22, 0.08),
+    'Timber_Door_Dark': (0.14, 0.04, 0.03), 'Mural_Euro_Cream': (0.66, 0.60, 0.48),
+    'Mural_Euro_Roof_Red': (0.40, 0.12, 0.08), 'Mural_Euro_Ochre': (0.55, 0.38, 0.20),
+    'Mural_Vista_Sky': (0.55, 0.62, 0.72), 'Mural_Vista_Hill': (0.25, 0.32, 0.30),
+    'Ramp_Compacted_Stone': (0.48, 0.44, 0.37), 'Pine_Canopy_Dark': (0.03, 0.08, 0.04),
+    'pbr_paving': (0.35, 0.33, 0.30), 'pbr_plaster': (0.60, 0.45, 0.36), 'pbr_marble_white': (0.76, 0.74, 0.68),
+    'pbr_marble': (0.76, 0.74, 0.68), 'pbr_carve': (0.70, 0.68, 0.62), 'pbr_lattice': (0.20, 0.05, 0.04),
+    'pbr_fanlight': (0.56, 0.48, 0.34), 'pbr_roof_green': (0.08, 0.24, 0.14), 'pbr_roof_red': (0.36, 0.10, 0.07),
+    'pbr_roof_yellow': (0.62, 0.45, 0.08), 'pbr_bronze_dark': (0.12, 0.10, 0.07), 'pbr_wood': (0.24, 0.10, 0.07),
+}
+
+CN_RULES = [
+    ('匾', (0.05, 0.08, 0.20)),
+    ('黑琉璃', (0.04, 0.05, 0.06)),
+    ('翠绿', (0.06, 0.26, 0.12)), ('翡翠', (0.06, 0.26, 0.12)),
+    ('琉璃', (0.60, 0.44, 0.08)),
+    ('瓦', (0.16, 0.18, 0.21)), ('屋面', (0.16, 0.18, 0.21)),
+    ('汉白玉', (0.76, 0.72, 0.65)), ('白石', (0.76, 0.72, 0.65)),
+    ('青砖', (0.24, 0.25, 0.24)), ('墁地', (0.24, 0.25, 0.24)),
+    ('磨砖', (0.44, 0.44, 0.42)), ('灰墙', (0.44, 0.44, 0.42)), ('砖墙', (0.36, 0.34, 0.31)), ('山墙', (0.46, 0.45, 0.42)),
+    ('深枣红', (0.14, 0.02, 0.02)),
+    ('朱红', (0.30, 0.06, 0.04)), ('红漆', (0.30, 0.06, 0.04)), ('隔扇', (0.24, 0.05, 0.04)),
+    ('木', (0.20, 0.08, 0.05)),
+    ('贴金', (0.55, 0.38, 0.10)), ('金', (0.55, 0.38, 0.10)),
+    ('糊窗', (0.62, 0.56, 0.44)), ('素纸', (0.62, 0.56, 0.44)),
+    ('彩', (0.07, 0.22, 0.20)), ('斗栱', (0.07, 0.22, 0.20)), ('椽', (0.10, 0.24, 0.20)),
+    ('水', (0.06, 0.20, 0.20)),
+    ('稻', (0.35, 0.40, 0.15)), ('草', (0.12, 0.20, 0.07)),
+    ('松', (0.05, 0.12, 0.05)), ('柳', (0.16, 0.24, 0.08)),
+]
+
+
+def avg_image_color(img):
+    try:
+        px = img.pixels[:]
+        n = len(px) // 4
+        if n <= 0:
+            return None
+        step = max(1, n // 3000)
+        r = g = b = 0.0
+        cnt = 0
+        for i in range(0, n, step):
+            r += px[i * 4]; g += px[i * 4 + 1]; b += px[i * 4 + 2]; cnt += 1
+        if cnt == 0:
+            return None
+        return (r / cnt, g / cnt, b / cnt)
+    except Exception:
+        return None
+
+
+def flatten_material_colors():
+    """把程序化节点材质/贴图材质的基色压成常量 baseColorFactor，否则导出 GLB 后变白模。"""
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or mat.node_tree is None:
+            continue
+        nt = mat.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not bsdf:
+            continue
+        inp = bsdf.inputs.get('Base Color')
+        if inp is None:
+            continue
+        col = None
+        if inp.is_linked:
+            src = inp.links[0].from_node
+            if src.type == 'TEX_IMAGE' and src.image:
+                col = avg_image_color(src.image)
+            elif src.type == 'MIX' and getattr(src, 'data_type', '') == 'RGBA':
+                col = tuple(src.inputs[6].default_value[:3])
+            elif src.type == 'RGB':
+                col = tuple(src.outputs[0].default_value[:3])
+            for l in list(inp.links):
+                nt.links.remove(l)
+        if col is None:
+            col = tuple(inp.default_value[:3])
+        # 近白 / 0.8 默认灰才算「缺色」，按名字补
+        mx, mn = max(col), min(col)
+        if mn > 0.72 and (mx - mn) < 0.08:
+            name = mat.name
+            base_name = name.split('.')[0]
+            override = EN_COLORS.get(name) or EN_COLORS.get(base_name)
+            if override is None:
+                for kw, c in CN_RULES:
+                    if kw in name:
+                        override = c
+                        break
+            if override is not None:
+                col = override
+        inp.default_value = (col[0], col[1], col[2], 1.0)
+
+
 report = {}
 t_all = time.time()
 for i, sid in enumerate(ids):
@@ -26,6 +133,10 @@ for i, sid in enumerate(ids):
     except Exception as e:
         print('IMPORT FAIL', sid, e, flush=True)
         continue
+    try:
+        flatten_material_colors()
+    except Exception as e:
+        print('COLOR FLATTEN FAIL', sid, e, flush=True)
     # drop far-environment ground disc (ours names Scene_Far_Env)
     for ob in list(bpy.data.objects):
         if 'Far_Env' in ob.name:
