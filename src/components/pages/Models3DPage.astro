@@ -207,6 +207,11 @@ const T = en
       document.head.appendChild(el);
     }));
 
+    // 空闲预取 model-viewer（约 980 KB）：首次点击加载按钮时不再等脚本下载
+    const warmMV = () => { loadMV().catch(() => {}); };
+    if ('requestIdleCallback' in window) requestIdleCallback(warmMV, { timeout: 5000 });
+    else setTimeout(warmMV, 3000);
+
     document.querySelectorAll('.d3-view').forEach((view) => {
       const btn = view.querySelector('.d3-load');
       btn.addEventListener('click', async () => {
