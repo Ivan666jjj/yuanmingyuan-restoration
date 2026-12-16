@@ -1011,11 +1011,11 @@ html[data-theme="dark"] .tt-sun{display:inline}
 .tt-sun{display:none}
 .auido-vol{}
 .audio-vol{width:64px;accent-color:var(--red);cursor:pointer}
-.aud-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block;transition:background .2s,box-shadow .2s}
-.audio-toggle.on .aud-dot{background:var(--red);box-shadow:0 0 0 3px var(--red-tint)}
+.aud-ico{font-size:15px;line-height:1;opacity:.55;display:inline-block;transition:color .2s,opacity .2s}
+.audio-toggle.on .aud-ico{color:var(--red);opacity:1}
 @media (max-width:1080px){
   .hdr-ctl-lbl{display:none}
-  .audio-vol{display:none}
+  nav.main .audio-vol{display:none}
 }
 
 /* sandbox: 三园穿越 tour row + progress bar */
@@ -1035,3 +1035,36 @@ html[data-theme="dark"] .tt-sun{display:inline}
   .sb-tour-row{bottom:64px;max-width:80%}
   .sb-tour-btn{font-size:10px}
 }
+
+
+/* ---- mobile drawer settings (theme / ambient / volume) ---- */
+.mob-drawer-settings{display:flex;flex-direction:column;gap:2px;margin:6px 0 10px;padding:10px 0 2px;border-top:1px solid var(--line)}
+.mob-set{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 2px;background:none;border:0;color:var(--ink);
+  font-family:var(--serif);font-size:14.5px;letter-spacing:.08em;text-align:left;cursor:pointer}
+.mob-set .mob-set-lbl{flex:0 0 96px}
+.mob-set input[type=range]{flex:1;accent-color:var(--red);height:32px}
+.mob-set .tt-moon,.mob-set .tt-sun,.mob-set .aud-ico{flex:0 0 18px;text-align:center}
+
+/* ---- mobile: cinematic tour mode (declutter HUD while crossing gardens) ---- */
+@media (max-width:720px){
+  .sb-hud.is-touring .sb-presets,
+  .sb-hud.is-touring .sb-controls,
+  .sb-hud.is-touring .sb-sunarc,
+  .sb-hud.is-touring .sb-labels,
+  .sb-hud.is-touring .sb-seal-box,
+  .sb-hud.is-touring .sb-topright{display:none}
+  .sb-hud.is-touring .sb-tourbar{top:8px;max-width:calc(100% - 16px)}
+  .sb-hud.is-touring .sb-tour-row{bottom:0;left:0;right:0;max-width:none;justify-content:space-between;gap:2px 6px;
+    padding:22px 12px 10px;background:linear-gradient(180deg,rgba(8,7,5,0),rgba(8,7,5,.62))}
+  .sb-tour-exit{padding:7px 10px;font-size:12px}
+  .sb-tour-btn{padding:8px 2px;font-size:11px}
+  .sb-tour-btn.active{color:#fff;border-bottom-color:#ff7259;font-weight:600}
+  .sb-tourbar{font-size:12px;padding:6px 12px}
+}
+@media (max-width:420px){
+  .hdr-ctl{padding:6px 10px}
+  .mob-set{font-size:14px}
+}
+
+.mob-set[aria-pressed="true"] .mob-set-lbl{color:var(--red)}
+.mob-set.audio-toggle.on .mob-set-lbl{color:var(--red)}

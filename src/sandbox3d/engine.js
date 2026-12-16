@@ -516,6 +516,8 @@ export function createYuanmingyuanSandbox({
     arch.setShowOpenPlinths(showOpen);
     syncToggleUI();
   });
+  // 77/77 全部完成后没有「待复原」基座：隐藏这个开关
+  if (!scenes.some((s) => s.status === 'open')) openBtn.hidden = true;
   const boatsBtn = mkToggle('画舫', 'Boats', showBoats, () => {
     showBoats = !showBoats;
     arch.setShowBoats(showBoats);
@@ -625,6 +627,7 @@ export function createYuanmingyuanSandbox({
     const st = gardenTour.stops[gardenTour.idx];
     const total = gardenTour.stops.length;
     tourBar.hidden = false;
+    hud.classList.add('is-touring');
     tourBarTag.textContent = gardenTour.title;
     tourBarText.textContent = `${gardenTour.idx + 1} / ${total} · ${en ? st.en : st.zh}`;
     flyTo(st.pos, st.target, reducedMotion ? 0 : 2500, null);
@@ -662,6 +665,7 @@ export function createYuanmingyuanSandbox({
     clearTimeout(gardenTour.timer);
     gardenTour = null;
     tourBar.hidden = true;
+    hud.classList.remove('is-touring');
     flight = null;
     syncTourUI();
   }
