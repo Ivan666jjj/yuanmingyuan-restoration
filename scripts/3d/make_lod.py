@@ -59,17 +59,27 @@ for i, sid in enumerate(ids):
         me.color_attributes.remove(ca)
     tris = sum(max(1, len(p.vertices) - 2) for p in me.polygons)
 
-    # normalise: centre on xy bbox centre, base at z=0, max horizontal dim = 1.0
-    xs = [v.co.x for v in me.vertices]
-    ys = [v.co.y for v in me.vertices]
+    # normalise: 用「结构带」xy 包围盒（高于最低点 12% 总高的顶点，2%–98% 分位去飞点），
+    # 不用整景包围盒（含地面/水面/散树）——否则建筑被缩成贴地薄片
     zs = [v.co.z for v in me.vertices]
-    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    minz = min(zs)
-    span = max(max(xs) - min(xs), max(ys) - min(ys), 1e-3)
+    minz, maxz = min(zs), max(zs)
+    hgt = max(maxz - minz, 1e-6)
+    band = [v.co for v in me.vertices if (v.co.z - minz) > 0.12 * hgt]
+    if len(band) < 12:
+        band = [v.co for v in me.vertices]
+    bx = sorted(c.x for c in band)
+    by = sorted(c.y for c in band)
+    lo = int(len(bx) * 0.02)
+    hi = max(lo + 1, int(len(bx) * 0.98) - 1)
+    x0, x1 = bx[lo], bx[hi]
+    y0, y1 = by[min(lo, len(by) - 1)], by[min(hi, len(by) - 1)]
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    span = max(x1 - x0, y1 - y0, 1e-6)
     s = 1.0 / span
     for v in me.vertices:
         v.co = Vector(((v.co.x - cx) * s, (v.co.y - cy) * s, (v.co.z - minz) * s))
     me.update()
+    norm_h = hgt * s
 
     out = DST / f'{sid}.glb'
     bpy.ops.export_scene.gltf(
@@ -79,8 +89,8 @@ for i, sid in enumerate(ids):
         export_yup=True, use_selection=True,
     )
     kb = out.stat().st_size / 1024
-    report[sid] = {'tris': tris, 'tris0': tris0, 'kb': round(kb, 1)}
-    print(f'[{i+1}/{len(ids)}] {sid} tris {tris0}->{tris} {kb:.0f}KB {time.time()-t0:.1f}s', flush=True)
+    report[sid] = {'tris': tris, 'tris0': tris0, 'kb': round(kb, 1), 'h': round(norm_h, 3)}
+    print(f'[{i+1}/{len(ids)}] {sid} tris {tris0}->{tris} {kb:.0f}KB h={norm_h:.3f} {time.time()-t0:.1f}s', flush=True)
 
 (ROOT / 'scripts' / '3d' / 'lod_report.json').write_text(json.dumps(report, ensure_ascii=False))
 print('DONE', len(report), f'{time.time()-t_all:.0f}s', flush=True)

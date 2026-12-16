@@ -170,39 +170,58 @@ export function createYuanmingyuanSandbox({
   }
   function startLodLoading() {
     if (!useLod || !arch.lodSlots || !arch.lodSlots.length) return;
+    // jsDelivr（testingcf 国内节点）与 Pages 同时取，谁先到用谁；都失败才记 failed
+    const CDN_BASE = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/models-lod/';
     import('three/addons/loaders/GLTFLoader.js')
       .then(({ GLTFLoader }) => {
         const loader = new GLTFLoader();
         const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
         const queue = arch.lodSlots.slice();
         const MAX = 12;
-        const TARGET_SIZE = 3.2; // 归一化模型最大水平尺寸 1.0 → 世界单位
+        const TARGET_SIZE = 3.0; // 归一化后「结构带」水平最大边 = 1.0 的世界尺寸
         let active = 0;
         const pump = () => {
           while (active < MAX && queue.length) {
             const slot = queue.shift();
             active += 1;
-            loader.load(
-              `${base}models-lod/${slot.id}.glb`,
-              (gltf) => {
-                active -= 1;
-                const mesh = buildLodMesh(gltf.scene);
-                if (mesh) {
-                  mesh.name = `lod_${slot.id}`;
-                  mesh.position.set(slot.x, slot.y + 0.02, slot.z);
-                  mesh.scale.setScalar(TARGET_SIZE);
-                  arch.lodGroup.add(mesh);
-                }
-                lodState.loaded += 1;
-                pump();
-              },
-              undefined,
-              () => {
+            Promise.any([
+              fetch(CDN_BASE + slot.id + '.glb').then((r) => {
+                if (!r.ok) throw new Error('cdn ' + r.status);
+                return r.arrayBuffer();
+              }),
+              fetch(base + 'models-lod/' + slot.id + '.glb').then((r) => {
+                if (!r.ok) throw new Error('pages ' + r.status);
+                return r.arrayBuffer();
+              }),
+            ])
+              .then((buf) => {
+                loader.parse(
+                  buf,
+                  '',
+                  (gltf) => {
+                    active -= 1;
+                    const mesh = buildLodMesh(gltf.scene);
+                    if (mesh) {
+                      mesh.name = `lod_${slot.id}`;
+                      mesh.position.set(slot.x, slot.y + 0.02, slot.z);
+                      mesh.scale.setScalar(TARGET_SIZE);
+                      arch.lodGroup.add(mesh);
+                    }
+                    lodState.loaded += 1;
+                    pump();
+                  },
+                  () => {
+                    active -= 1;
+                    lodState.failed += 1;
+                    pump();
+                  },
+                );
+              })
+              .catch(() => {
                 active -= 1;
                 lodState.failed += 1;
                 pump();
-              },
-            );
+              });
           }
         };
         pump();
