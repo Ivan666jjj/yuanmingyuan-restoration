@@ -16,6 +16,7 @@ const done = scenes.scenes.filter((s) => s.status === 'done');
 const open = scenes.scenes.filter((s) => s.status === 'open');
 const claimed = open.filter((s) => claims[s.id]);
 const available = open.filter((s) => !claims[s.id]);
+const complete = available.length === 0;
 const claimedRows = claimed.map((s) => ({ scene: s, claim: claims[s.id][0] }));
 const gardenTabs = [
   { key: 'all', label: en ? 'All gardens' : '全部园区', count: available.length },
@@ -67,12 +68,14 @@ const T = en
       photoLeadPost: ' matter just as much: they calibrate form, ornament and scale, moving a restoration one step from “inferred” toward “documented”. A single 1870s photograph can outdo ten paragraphs of description.',
       photoLink: 'Submit photos →',
       photoLinkNote: "Accepted photos are cited in the scene's evidence",
-      listHeading: `Scenes to claim (${available.length})`,
+      listHeading: complete ? `Scenes to claim (0) — all ${done.length} restored` : `Scenes to claim (${available.length})`,
+      doneTitle: `All ${done.length} scenes are restored`,
+      doneLead: 'Nothing is left unclaimed. Corrections, new evidence, photos and 3D refinements are always welcome — see the options above.',
       listLead: 'Filter by garden or keyword, locate the site on the map or 3D sandbox, or open nearby restored examples to study how prompts and citations are structured.',
       filterAria: 'Filter open scenes by garden',
       searchLabel: 'Search open scenes',
       searchPlaceholder: 'Search scene, category, #code, or source…',
-      countFmt: (shown, total) => (shown === total ? `${total} scenes open` : `${shown} of ${total} matching`),
+      countFmt: (shown, total) => (total === 0 ? 'All restored' : shown === total ? `${total} scenes open` : `${shown} of ${total} matching`),
       locateMap: 'Map & 3D site',
       refNearby: 'Nearby restored:',
       sameSiteTag: 'Same-site note',
@@ -87,7 +90,7 @@ const T = en
       scenesUnit: 'scenes',
       profileLink: 'Profile',
       placeholderName: 'Your name here',
-      placeholderSub: 'The next piece might be yours',
+      placeholderSub: complete ? 'Corrections, sources and photos welcome' : 'The next piece might be yours',
       joinLink: 'Join',
     }
   : {
@@ -118,12 +121,14 @@ const T = en
       photoLeadPost: '都是同等重要的贡献：它们能校准形制、纹样和尺度，让复原从“推断”多走一步到“有据”。一张 1870 年代的老照片，可能胜过十段文字描述。',
       photoLink: '提交照片与影像 →',
       photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
-      listHeading: `待认领景点（${available.length}）`,
+      listHeading: complete ? `待认领景点（0）· 已全部复原` : `待认领景点（${available.length}）`,
+      doneTitle: `全部 ${done.length} 景已复原完成`,
+      doneLead: '没有待认领的景点了。欢迎纠错、补充新证据与照片，或修订三维模型——入口见上方。',
       listLead: '按园区或关键词快速挑选，可先点击“沙盘/地图定位”查看点位与基座位置，或参考相邻已复原详情页的成图风格、提示词与考据格式后再认领。',
       filterAria: '按园区筛选待认领景点',
       searchLabel: '搜索待认领景点',
       searchPlaceholder: '搜景名、分类、#编号或文献出处…',
-      countFmt: (shown, total) => (shown === total ? `共 ${total} 景待认领` : `当前匹配 ${shown} / ${total} 景`),
+      countFmt: (shown, total) => (total === 0 ? '全部已复原' : shown === total ? `共 ${total} 景待认领` : `当前匹配 ${shown} / ${total} 景`),
       locateMap: '沙盘/地图定位',
       refNearby: '参考相邻已复原：',
       sameSiteTag: '同址对照提示',
@@ -138,7 +143,7 @@ const T = en
       scenesUnit: '景',
       profileLink: '主页',
       placeholderName: '虚位以待',
-      placeholderSub: '下一块拼图，可能是你补的',
+      placeholderSub: complete ? '欢迎纠错、补充考据与照片' : '下一块拼图，可能是你补的',
       joinLink: '加入',
     };
 ---
@@ -279,6 +284,12 @@ const T = en
           </span>
         </div>
       </div>
+      {complete && (
+        <div class="complete-banner" role="status">
+          <b>{T.doneTitle}</b>
+          <span>{T.doneLead}</span>
+        </div>
+      )}
       <div class="claim-list" id="claim-list">
         {available.map((s) => {
           const code = indexById[s.id] || '00';
@@ -383,12 +394,16 @@ const T = en
         if (show) shown++;
       }
       countEl.textContent = en
-        ? shown === total
-          ? `${total} scenes open`
-          : `${shown} of ${total} matching`
-        : shown === total
-          ? `共 ${total} 景待认领`
-          : `当前匹配 ${shown} / ${total} 景`;
+        ? total === 0
+          ? 'All restored'
+          : shown === total
+            ? `${total} scenes open`
+            : `${shown} of ${total} matching`
+        : total === 0
+          ? '全部已复原'
+          : shown === total
+            ? `共 ${total} 景待认领`
+            : `当前匹配 ${shown} / ${total} 景`;
       if (emptyEl) emptyEl.hidden = shown > 0;
     };
 

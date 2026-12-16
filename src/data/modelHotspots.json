@@ -3180,5 +3180,481 @@
       "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
       "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
     }
+  ],
+  "shangxiatiantian": [
+    {
+      "pos": [
+        0.0,
+        12.0,
+        6.26
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "上下天光主体建筑",
+      "labelEn": "Shangxia Tianguang main structure",
+      "note": "上下天光三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Shangxia Tianguang 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        12.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "tantandangdang": [
+    {
+      "pos": [
+        0.0,
+        10.0,
+        6.26
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "坦坦荡荡主体建筑",
+      "labelEn": "Tantan Dangdang main structure",
+      "note": "坦坦荡荡三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Tantan Dangdang 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        10.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "wanfang": [
+    {
+      "pos": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "万方安和主体建筑",
+      "labelEn": "Wanfang Anhe main structure",
+      "note": "万方安和三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Wanfang Anhe 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "fanghu": [
+    {
+      "pos": [
+        2.0,
+        6.0,
+        6.36
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "方壶胜境主体建筑",
+      "labelEn": "Fanghu Shengjing main structure",
+      "note": "方壶胜境三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Fanghu Shengjing 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        2.0,
+        6.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "pengdao": [
+    {
+      "pos": [
+        0.0,
+        10.0,
+        6.06
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "蓬岛瑶台主体建筑",
+      "labelEn": "Penglai Islet main structure",
+      "note": "蓬岛瑶台三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Penglai Islet 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        10.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "tongleyuan": [
+    {
+      "pos": [
+        0.0,
+        14.0,
+        6.26
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "同乐园·清音阁主体建筑",
+      "labelEn": "Tongleyuan Theatre main structure",
+      "note": "同乐园·清音阁三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Tongleyuan Theatre 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        14.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "wanhuazhen": [
+    {
+      "pos": [
+        0.0,
+        0.0,
+        6.3
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "万花阵主体建筑",
+      "labelEn": "Maze (Wanhuazhen) main structure",
+      "note": "万花阵三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Maze (Wanhuazhen) 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "yangquelong": [
+    {
+      "pos": [
+        0.0,
+        6.0,
+        7.26
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "养雀笼主体建筑",
+      "labelEn": "Aviary Gate main structure",
+      "note": "养雀笼三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Aviary Gate 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        6.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "wuzhuting": [
+    {
+      "pos": [
+        0.0,
+        -15.0,
+        5.86
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五竹亭主体建筑",
+      "labelEn": "Five Bamboo Pavilions main structure",
+      "note": "五竹亭三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Five Bamboo Pavilions 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        -15.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "fangwaiguan": [
+    {
+      "pos": [
+        0.0,
+        10.0,
+        6.46
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "方外观主体建筑",
+      "labelEn": "Fangwaiguan main structure",
+      "note": "方外观三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Fangwaiguan 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        10.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "yuanyingguan": [
+    {
+      "pos": [
+        0.0,
+        12.0,
+        8.65
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "远瀛观主体建筑",
+      "labelEn": "Yuanyingguan main structure",
+      "note": "远瀛观三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Yuanyingguan 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        12.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "dashuifa": [
+    {
+      "pos": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "大水法主体建筑",
+      "labelEn": "Great Fountain main structure",
+      "note": "大水法三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Great Fountain 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "guanshuifa": [
+    {
+      "pos": [
+        0.0,
+        4.0,
+        6.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "观水法主体建筑",
+      "labelEn": "Throne of Viewing Water main structure",
+      "note": "观水法三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Throne of Viewing Water 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
+  ],
+  "haiyuekaijin": [
+    {
+      "pos": [
+        0.0,
+        0.0,
+        6.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "海岳开襟主体建筑",
+      "labelEn": "Haiyue Kaijin main structure",
+      "note": "海岳开襟三维底稿主体建筑（参数化体块，非测绘）。",
+      "noteEn": "Principal structure of the Haiyue Kaijin 3D massing (parametric massing, not a survey)."
+    },
+    {
+      "pos": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "台基与地面",
+      "labelEn": "Terrace and ground",
+      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
+      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+    }
   ]
 }
