@@ -51,6 +51,7 @@ def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=
     span_w = bays * bay_w
     top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
     g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
     # 下层檐：只做一圈较矮的坡檐（ridge_h 小）
     g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.1, tile_mk=tile_mk,
                     trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
@@ -60,8 +61,30 @@ def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=
     up_z = top_z + col_h + 1.05
     up_h = col_h * 0.72
     g.add_column_grid(cx, cy, up_z, up_w, up_d, bays, col_h=up_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, up_z + up_h, up_w, up_d, bays, rot_z=rot_z)
     g.add_qing_roof(cx, cy, up_z + up_h, up_w, up_d, ridge_h=max(1.6, up_d * 0.28),
                     tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    return top_z
+
+
+def add_three_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3.4,
+                        tile_mk="roof_gray", trim_mk=None, rolled=False, rot_z=0.0):
+    """三层重檐楼阁（戏楼/楼阁通用）：下两层重檐 + 顶层小重檐。"""
+    span_w = bays * bay_w
+    top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
+    g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
+    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    z2 = top_z + col_h + 0.95
+    w2, d2 = span_w * 0.86, depth * 0.86
+    g.add_column_grid(cx, cy, z2, w2, d2, bays, col_h=col_h * 0.8, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, z2 + col_h * 0.8, w2, d2, bays, rot_z=rot_z)
+    g.add_qing_roof(cx, cy, z2 + col_h * 0.8, w2, d2, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    z3 = z2 + col_h * 0.8 + 0.9
+    w3, d3 = span_w * 0.62, depth * 0.62
+    g.add_column_grid(cx, cy, z3, w3, d3, max(3, bays - 2), col_h=col_h * 0.66, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, z3 + col_h * 0.66, w3, d3, max(3, bays - 2), rot_z=rot_z)
+    g.add_qing_roof(cx, cy, z3 + col_h * 0.66, w3, d3, ridge_h=max(1.6, d3 * 0.34), tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
     return top_z
 
 
@@ -72,6 +95,7 @@ def add_pavilion(g, cx, cy, z0=0.0, size=5.0, col_h=3.2, tile_mk="roof_gray",
         g.add_xumizuo_platform(cx, cy, z0, size + 1.8, size + 1.8, h=raised, balustrades=False)
     base = z0 + raised
     g.add_column_grid(cx, cy, base, size, size, 1, col_h=col_h, col_r=0.14, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, base + col_h, size, size, 1, rot_z=rot_z)
     g.add_qing_roof(cx, cy, base + col_h, size, size, ridge_h=size * 0.42,
                     tile_mk=tile_mk, trim_mk=trim_mk, rolled=False, rot_z=rot_z)
     if double_eave:
@@ -154,7 +178,7 @@ def add_ground_and_sky_env(g, cx, cy, radius=260.0, z=-0.6):
     g.add_box((cx, cy, z), (radius * 2.2, radius * 2.2, 0.5), "grass")
 
 
-SCENE_SPEC = json.loads('{"id": "tianrantuhua", "name": "天然图画", "water": [{"x": -55, "y": 0, "z": -0.35, "w": 110, "d": 124, "h": 0.6}], "land": [{"x": 40, "y": 0, "z": -0.12, "w": 78, "d": 124, "h": 0.5, "mat": "grass"}, {"x": 14, "y": 4, "z": 0.14, "w": 44, "d": 58, "h": 0.06, "mat": "paving_court"}], "bank": [{"x": 1.0, "y": 0, "z": -0.05, "w": 1.6, "d": 124, "h": 0.62}], "paving": [], "halls": [{"kind": "double", "x": 11.0, "y": 0.0, "bays": 5, "bay_w": 3.6, "depth": 9.0, "col_h": 3.5, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": -1.5708, "z0": 0.16}, {"kind": "double", "x": 24.0, "y": -2.0, "bays": 3, "bay_w": 3.9, "depth": 9.0, "col_h": 3.4, "tile": "roof_gray", "trim": "glaze_green", "rolled": false, "rot": 0.0, "z0": 0.16}, {"kind": "double", "x": 17.0, "y": 26.0, "bays": 3, "bay_w": 3.8, "depth": 8.4, "col_h": 3.4, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": 30.0, "y": 27.0, "bays": 5, "bay_w": 3.4, "depth": 8.0, "col_h": 3.3, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": 11.0, "y": -27.0, "bays": 3, "bay_w": 3.6, "depth": 7.6, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": -1.5708, "z0": 0.16}, {"kind": "pavilion", "x": 3.2, "y": -20.0, "size": 4.6, "col_h": 3.0, "tile": "roof_gray", "trim": "glaze_green", "rot": 0.0, "z0": 0.16}], "corridors": [{"p0": [16.0, 6.0], "p1": [17.0, 18.5], "z0": 0.16}, {"p0": [21.0, 26.0], "p1": [26.0, 27.0], "z0": 0.16}, {"p0": [19.0, 4.0], "p1": [23.0, 3.0], "z0": 0.16}, {"p0": [12.0, -7.0], "p1": [11.0, -20.0], "z0": 0.16}], "wall_lines": [[4.5, 40.0, 34.0, 40.0, 0.16, 2.6], [34.0, 40.0, 34.0, -34.0, 0.16, 2.6], [34.0, -34.0, 4.5, -34.0, 0.16, 2.6]], "bridges": [], "trees": [{"spots": [[4.0, 12.0, 0.16], [3.5, 20.0, 0.16], [6.0, -8.0, 0.16], [5.0, -16.0, 0.16]], "style": "willow", "seed": 1744}, {"spots": [[28.0, 10.0, 0.16], [30.0, 18.0, 0.16], [26.0, -14.0, 0.16], [30.0, -24.0, 0.16], [20.0, 36.0, 0.16]], "style": "pine", "seed": 1745}, {"spots": [[24.0, -28.0, 0.16], [30.0, -8.0, 0.16]], "style": "ginkgo", "seed": 1746}], "bamboo": [{"spots": [[16.0, 12.0], [20.0, 16.0], [18.0, -14.0], [26.0, -8.0], [24.0, 20.0], [30.0, 4.0], [14.0, 34.0]], "z0": 0.16, "seed": 1747, "height": 7.0}], "rockery": [{"x": 4.0, "y": 6.0, "z0": 0.16, "spread": 2.6, "height": 2.6, "seed": 1748}, {"x": 21.0, "y": -22.0, "z0": 0.16, "spread": 2.4, "height": 2.4, "seed": 1749}], "fields": [], "env": [{"x": 30, "y": 0, "z": -0.62, "w": 520, "d": 520, "h": 0.5, "mat": "grass"}, {"x": 30, "y": 190, "z": -0.45, "w": 520, "d": 120, "h": 22.0, "mat": "pine_leaf"}], "camera": {"hero": [[-62.0, -56.0, 31.0], [14.0, 4.0, 4.0]], "lens": 35.0, "front": [[14.0, -75.0, 5.5], [14.0, 0.0, 5.0]], "front_ortho": 74.0, "side": [[-65.0, 0.0, 6.0], [14.0, 0.0, 5.0]], "side_ortho": 84.0, "oblique": [[-48.0, -52.0, 62.0], [14.0, 2.0, 3.0]], "oblique_ortho": 92.0}}')
+SCENE_SPEC = json.loads('{"water": [{"x": -56.0, "y": 0, "z": -0.35, "w": 110, "d": 130, "h": 0.6}], "land": [{"x": 42, "y": 0, "z": -0.12, "w": 82, "d": 130, "h": 0.5, "mat": "grass"}, {"x": 14, "y": 2, "z": 0.14, "w": 46, "d": 70, "h": 0.06, "mat": "paving_court"}], "bank": [{"x": 0.2, "y": 0, "z": -0.05, "w": 1.8, "d": 130, "h": 0.62}], "paving": [], "halls": [{"kind": "double", "x": 12.0, "y": 0.0, "bays": 5, "bay_w": 3.6, "depth": 9.0, "col_h": 3.5, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": -1.5707963267948966, "z0": 0.16}, {"kind": "double", "x": 24.0, "y": -2.0, "bays": 3, "bay_w": 3.9, "depth": 9.0, "col_h": 3.4, "tile": "roof_gray", "trim": "glaze_green", "rolled": false, "rot": 0.0, "z0": 0.16}, {"kind": "double", "x": 17.0, "y": 26.0, "bays": 3, "bay_w": 3.8, "depth": 8.4, "col_h": 3.4, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": 30.0, "y": 27.0, "bays": 5, "bay_w": 3.4, "depth": 8.0, "col_h": 3.3, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": 11.0, "y": -27.0, "bays": 3, "bay_w": 3.6, "depth": 7.6, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": -1.5707963267948966, "z0": 0.16}, {"kind": "pavilion", "x": 3.2, "y": -20.0, "size": 4.6, "col_h": 3.0, "tile": "roof_gray", "trim": "glaze_green", "rot": 0.0, "z0": 0.16}], "corridors": [{"p0": [17.0, 6.0], "p1": [17.0, 20.0], "z0": 0.16}, {"p0": [18.0, 19.0], "p1": [24.0, 20.0], "z0": 0.16}, {"p0": [18.0, -6.0], "p1": [18.0, -20.0], "z0": 0.16}], "wall_lines": [[4.5, 44.0, 36.0, 44.0, 0.16, 2.6], [36.0, 44.0, 36.0, -40.0, 0.16, 2.6], [36.0, -40.0, 4.5, -40.0, 0.16, 2.6]], "bridges": [], "trees": [{"spots": [[3.8, 14.0, 0.16], [3.6, 24.0, 0.16], [4.4, -12.0, 0.16], [4.0, -26.0, 0.16]], "style": "willow", "seed": 1744}, {"spots": [[28.0, 14.0, 0.16], [30.0, 26.0, 0.16], [26.0, -16.0, 0.16], [30.0, -26.0, 0.16], [20.0, 38.0, 0.16]], "style": "pine", "seed": 1745}, {"spots": [[22.0, -32.0, 0.16], [30.0, -4.0, 0.16]], "style": "ginkgo", "seed": 1746}], "bamboo": [{"spots": [[16.0, 12.0], [20.0, 16.0], [18.0, -14.0], [26.0, -8.0], [24.0, 20.0], [30.0, 4.0], [14.0, 34.0]], "z0": 0.16, "seed": 1747, "height": 7.0}], "rockery": [{"x": 4.0, "y": 6.0, "z0": 0.16, "spread": 2.6, "height": 2.6, "seed": 1748}], "fields": [], "env": [{"x": 30, "y": 0, "z": -0.62, "w": 520, "d": 520, "h": 0.5, "mat": "grass"}, {"x": 70, "y": 190, "z": -0.45, "w": 520, "d": 120, "h": 20.0, "mat": "pine_leaf"}], "camera": {"hero": [[-62.0, -56.0, 31.0], [14.0, 4.0, 4.0]], "lens": 35.0, "front": [[14.0, -75.0, 5.5], [14.0, 0.0, 5.0]], "front_ortho": 76.0, "side": [[-65.0, 0.0, 6.0], [14.0, 0.0, 5.0]], "side_ortho": 90.0, "oblique": [[-48.0, -52.0, 62.0], [14.0, 2.0, 3.0]], "oblique_ortho": 94.0}, "id": "tianrantuhua", "name": "天然图画"}')
 
 
 def build_scene(mats):
@@ -177,6 +201,12 @@ def build_scene(mats):
                                  col_h=h.get("col_h", 3.6), tile_mk=h.get("tile", "glaze_yellow"),
                                  trim_mk=h.get("trim"), rolled=h.get("rolled", False),
                                  rot_z=h.get("rot", 0.0), upper_scale=h.get("upper_scale", 0.62))
+        elif h.get("kind") == "triple":
+            add_three_eave_hall(g, h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
+                                bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.0),
+                                col_h=h.get("col_h", 3.4), tile_mk=h.get("tile", "glaze_yellow"),
+                                trim_mk=h.get("trim"), rolled=h.get("rolled", False),
+                                rot_z=h.get("rot", 0.0))
         elif h.get("kind") == "pavilion":
             add_pavilion(g, h["x"], h["y"], z0=h.get("z0", 0.0), size=h.get("size", 5.0),
                          col_h=h.get("col_h", 3.2), tile_mk=h.get("tile", "roof_gray"),
@@ -217,6 +247,16 @@ def build_scene(mats):
     for rk in spec.get("rockery", []):
         add_rockery(g, rk["x"], rk["y"], z0=rk.get("z0", 0.0), spread=rk.get("spread", 4.0),
                     height=rk.get("height", 3.2), seed=rk.get("seed", 11))
+    for b in spec.get("boxes", []):
+        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b["mat"], rot_z=b.get("rot", 0.0))
+    for cy in spec.get("cylinders", []):
+        g.add_cylinder((cy["x"], cy["y"], cy["z"]), cy["r"], cy["h"], cy["mat"],
+                       segments=cy.get("seg", 24), rot_x=cy.get("rot_x", 0.0))
+    for sp in spec.get("spheres", []):
+        g.add_sphere((sp["x"], sp["y"], sp["z"]), sp["r"], sp.get("scale", [1.0, 1.0, 1.0]),
+                     sp["mat"], seg=sp.get("seg", 12), ring=sp.get("ring", 8))
+    for cn in spec.get("cones", []):
+        g.add_cone((cn["x"], cn["y"], cn["z"]), cn["r1"], cn["r2"], cn["h"], cn["mat"], segments=cn.get("seg", 12))
     for fd in spec.get("fields", []):
         add_field_patch(g, fd["x"], fd["y"], fd["w"], fd["d"], z0=fd.get("z0", 0.0))
     g.finalize()
