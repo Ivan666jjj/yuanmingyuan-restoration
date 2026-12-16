@@ -18,6 +18,7 @@ import {
   createWaterSystem,
 } from './skyWater.js';
 import { buildScenes3D } from './architecture.js';
+import lodManifest from '../data/lodManifest.json';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildFoliage } from './foliage.js';
 import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
@@ -132,7 +133,7 @@ export function createYuanmingyuanSandbox({
   const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx]);
 
   // ---- LOD 模型（Blender 底稿的轻量化版本）：已完成景按需渐进加载 ----
-  const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
+  const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod, hero: null };
   const lodFlatMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0.05 });
   // 把 GLTF 的各材质 primitive 压成「顶点色 + 单材质」的一个 mesh（77 个模型 ~2000 draw call → 77）
   function buildLodMesh(root) {
@@ -168,17 +169,100 @@ export function createYuanmingyuanSandbox({
     mesh.receiveShadow = true;
     return mesh;
   }
+  // ---- 共享的 CDN / 本地根路径 ----
+  // jsDelivr 对 @main 分支缓存 12h（purge 也不一定立刻生效），钉死 commit sha；
+  // 重新生成 public/models-lod 或 public/models 后要把 LOD_SHA 改成新的 main sha
+  const LOD_SHA = 'd9a405decddb914917debbb757a55aadf8fc65ee';
+  const CDN_ROOT = `https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@${LOD_SHA}/public/`;
+  const LOD_BASE = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
+  function fetchGlbBuf(path) {
+    return Promise.any([
+      fetch(CDN_ROOT + path).then((r) => {
+        if (!r.ok) throw new Error('cdn ' + r.status);
+        return r.arrayBuffer();
+      }),
+      fetch(LOD_BASE + path).then((r) => {
+        if (!r.ok) throw new Error('pages ' + r.status);
+        return r.arrayBuffer();
+      }),
+    ]);
+  }
+  let gltfLoaderPromise = null;
+  function getGltfLoader() {
+    if (!gltfLoaderPromise) {
+      gltfLoaderPromise = import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader());
+    }
+    return gltfLoaderPromise;
+  }
+
+  // ---- 近景精模：选中或穿越到某景时，用完整精度 GLB（models/<id>.glb：瓦垄/斗栱/匾额贴图）
+  //      替换该景的 LOD；离开时恢复 LOD。尺寸用 manifest 里与 LOD 同一套归一化参数换算 ----
+  const HERO_TARGET = 3.0;
+  const heroCache = new Map();
+  let heroActive = null;
+  function clearHeroModel() {
+    if (!heroActive) return;
+    heroActive.group.visible = false;
+    const prev = arch.lodGroup.getObjectByName(`lod_${heroActive.id}`);
+    if (prev) prev.visible = true;
+    heroActive = null;
+    lodState.hero = null;
+  }
+  function focusHeroModel(id) {
+    if (!useLod || !arch.lodSlots || !arch.lodSlots.length) return;
+    if (heroActive && heroActive.id === id) return;
+    clearHeroModel();
+    const m = lodManifest[id];
+    const slot = arch.lodSlots.find((s) => s.id === id);
+    if (!m || !slot) return;
+    const attach = (group) => {
+      const lodMesh = arch.lodGroup.getObjectByName(`lod_${id}`);
+      if (lodMesh) lodMesh.visible = false;
+      group.visible = true;
+      heroActive = { id, group };
+      lodState.hero = id;
+    };
+    if (heroCache.has(id)) {
+      attach(heroCache.get(id));
+      return;
+    }
+    const sc = HERO_TARGET / m.span;
+    Promise.all([getGltfLoader(), fetchGlbBuf(`models/${id}.glb`)])
+      .then(([loader, buf]) =>
+        loader.parse(
+          buf,
+          '',
+          (gltf) => {
+            const g = gltf.scene;
+            const far = g.getObjectByName('Scene_Far_Env');
+            if (far && far.parent) far.parent.remove(far);
+            g.scale.setScalar(sc);
+            g.position.set(slot.x - m.cx * sc, slot.y + 0.02 - m.minz * sc, slot.z + m.cy * sc);
+            g.traverse((o) => {
+              if (o.isMesh) {
+                o.castShadow = true;
+                o.receiveShadow = true;
+              }
+            });
+            const holder = new THREE.Group();
+            holder.name = `hero_${id}`;
+            holder.visible = false;
+            holder.add(g);
+            arch.lodGroup.add(holder);
+            heroCache.set(id, holder);
+            if (selectedSceneId === id) attach(holder);
+          },
+          () => {},
+        ),
+      )
+      .catch(() => {});
+  }
+
   function startLodLoading() {
     if (!useLod || !arch.lodSlots || !arch.lodSlots.length) return;
     // jsDelivr（testingcf 国内节点）与 Pages 同时取，谁先到用谁；都失败才记 failed
-    // 注意：jsDelivr 对 @main 分支有 12h 缓存（purge 也不一定立刻生效），所以这里钉死 commit sha；
-    // 重新生成 public/models-lod 后要把 LOD_SHA 改成新的 main commit sha
-    const LOD_SHA = 'd9a405decddb914917debbb757a55aadf8fc65ee';
-    const CDN_BASE = `https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@${LOD_SHA}/public/models-lod/`;
-    import('three/addons/loaders/GLTFLoader.js')
-      .then(({ GLTFLoader }) => {
-        const loader = new GLTFLoader();
-        const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
+    getGltfLoader()
+      .then((loader) => {
         const queue = arch.lodSlots.slice();
         const MAX = 12;
         const TARGET_SIZE = 3.0; // 归一化后「结构带」水平最大边 = 1.0 的世界尺寸
@@ -187,16 +271,7 @@ export function createYuanmingyuanSandbox({
           while (active < MAX && queue.length) {
             const slot = queue.shift();
             active += 1;
-            Promise.any([
-              fetch(CDN_BASE + slot.id + '.glb').then((r) => {
-                if (!r.ok) throw new Error('cdn ' + r.status);
-                return r.arrayBuffer();
-              }),
-              fetch(base + 'models-lod/' + slot.id + '.glb').then((r) => {
-                if (!r.ok) throw new Error('pages ' + r.status);
-                return r.arrayBuffer();
-              }),
-            ])
+            fetchGlbBuf(`models-lod/${slot.id}.glb`)
               .then((buf) => {
                 loader.parse(
                   buf,
@@ -737,6 +812,8 @@ export function createYuanmingyuanSandbox({
     tourBarTag.textContent = gardenTour.title;
     tourBarText.textContent = `${gardenTour.idx + 1} / ${total} · ${en ? st.en : st.zh}`;
     flyTo(st.pos, st.target, reducedMotion ? 0 : 2500, null);
+    if (st.kind === 'scene' && st.sid) focusHeroModel(st.sid);
+    else if (useLod) clearHeroModel();
     announce((en ? st.en : st.zh) + (en ? '' : ' · ') + `${gardenTour.idx + 1}/${total}`);
     gardenTour.timer = setTimeout(() => {
       if (!gardenTour) return;
@@ -1106,6 +1183,7 @@ export function createYuanmingyuanSandbox({
       syncToggleUI();
     }
     arch.setSelected(id);
+    if (useLod) focusHeroModel(id);
     for (const p of pinItems) {
       const active = p.id === id;
       p.el.classList.toggle('active', active);
@@ -1118,9 +1196,9 @@ export function createYuanmingyuanSandbox({
       // Keep current camera angle offset, gently bring closer to inspect
       const offset = camera.position.clone().sub(controls.target);
       const curDist = offset.length();
-      const targetDist = THREE.MathUtils.clamp(curDist, 22, 42);
+      const targetDist = THREE.MathUtils.clamp(curDist, 8, 15);
       offset.normalize().multiplyScalar(targetDist);
-      flyTo([a.x + offset.x, Math.max(8, a.y + offset.y), a.z + offset.z], [a.x, a.y * 0.6, a.z], 950);
+      flyTo([a.x + offset.x, Math.max(4.5, a.y + offset.y), a.z + offset.z], [a.x, a.y * 0.55, a.z], 950);
     }
     if (notify) {
       onSelectScene?.(byId[id]);
@@ -1313,6 +1391,8 @@ export function createYuanmingyuanSandbox({
     tour: gardenTour ? gardenTour.kind : null,
     tourStep: gardenTour ? gardenTour.idx : null,
     lod: lodState.on ? `${lodState.loaded}/${lodState.total}` : 'off',
+    hero: lodState.hero || '',
+    cam: camera.position.toArray().map((v) => Math.round(v * 10) / 10),
     drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     heapMB: performance.memory
