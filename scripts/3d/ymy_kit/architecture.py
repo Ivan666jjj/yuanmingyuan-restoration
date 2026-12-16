@@ -158,7 +158,7 @@ class MeshGroup:
         wx_f, wy_f = to_world(0.0, -depth * 0.5 + 0.35)
         self.add_box((wx_f, wy_f, z_base + col_h * 0.44), (span_w - 0.8, 0.16, col_h * 0.82), "timber_lattice", rot_z=rot_z)
 
-    def add_qing_roof(self, cx, cy, z_eave, w, d, ridge_h=3.2, tile_mk="glaze_yellow", trim_mk=None, rolled=False, rot_z=0.0):
+    def add_qing_roof(self, cx, cy, z_eave, w, d, ridge_h=3.2, tile_mk="glaze_yellow", trim_mk=None, rolled=False, rot_z=0.0, skip_ridge=False):
         """
         Build a Qing pitched roof with concave Juzhe curve, upturned corner eaves,
         ridge line, and optional green/yellow edge trim.
@@ -184,6 +184,8 @@ class MeshGroup:
             "glaze_blue": "glaze_blue_rib",
             "roof_gray": "roof_gray_rib",
         }.get(tile_mk, tile_mk)
+        # 瓦垄分带数按檐口（最宽处）固定，整坡贯通——逐行重算会在脊部变窄时错位成棋盘格
+        ns_fixed = max(2, min(26, int(round(half_w / 0.85))))
 
         # Front & rear concave Juzhe slopes (striped per 瓦垄 for tile-ridge relief)
         for side in (-1.0, 1.0):
@@ -223,8 +225,7 @@ class MeshGroup:
                     v1 = rows[iy][col + 1].co.copy()
                     v3 = rows[iy + 1][col].co.copy()
                     v2 = rows[iy + 1][col + 1].co.copy()
-                    seg_w = (v1 - v0).length
-                    ns = max(2, min(26, int(round(seg_w / 0.85))))
+                    ns = ns_fixed
                     for k in range(ns):
                         t0 = k / ns
                         t1 = (k + 1) / ns
@@ -242,13 +243,61 @@ class MeshGroup:
             f = self.bm.faces.new([v_f, v_b, v_r] if sx > 0 else [v_b, v_f, v_r])
             f.material_index = self._mi(tile_mk)
 
-        # Ridge beam + Chiwen dragon finials (omitted when rolled)
-        if not rolled:
+        # Ridge beam + Chiwen dragon finials (omitted when rolled / lower eaves of multi-eave roofs)
+        if not rolled and not skip_ridge:
             self.add_box((cx, cy, z_eave + ridge_h + 0.16), (ridge_half_x * 2.0, 0.30, 0.34), trim, rot_z=rot_z)
             for sx in (-1.0, 1.0):
                 wx = cx + sx * (ridge_half_x - 0.1) * cos_r
                 wy = cy + sx * (ridge_half_x - 0.1) * sin_r
                 self.add_box((wx, wy, z_eave + ridge_h + 0.45), (0.34, 0.34, 0.55), trim, rot_z=rot_z)
+
+    def add_pyramid_roof(self, cx, cy, z_eave, size, ridge_h=2.4, tile_mk="glaze_yellow", trim_mk=None, rot_z=0.0):
+        """四角攒尖顶：四面坡按瓦垄逐条分带汇于中央宝顶（方亭用，无正脊与吻兽）。"""
+        trim = trim_mk or tile_mk
+        ov = 0.95
+        half = size * 0.5 + ov
+        cos_r = math.cos(rot_z)
+        sin_r = math.sin(rot_z)
+
+        def W(lx, ly, lz):
+            return Vector((cx + lx * cos_r - ly * sin_r, cy + lx * sin_r + ly * cos_r, z_eave + lz))
+
+        rib_mk = {
+            "glaze_yellow": "glaze_yellow_rib",
+            "glaze_green": "glaze_green_rib",
+            "glaze_blue": "glaze_blue_rib",
+            "roof_gray": "roof_gray_rib",
+        }.get(tile_mk, tile_mk)
+        lift = 0.22
+        apex_pt = W(0.0, 0.0, ridge_h)
+        apex = self.bm.verts.new(apex_pt)
+        corners = [(-half, -half), (half, -half), (half, half), (-half, half)]
+        ns = max(2, min(22, int(round((2.0 * half) / 0.85))))
+        for i in range(4):
+            ax, ay = corners[i]
+            bx, by = corners[(i + 1) % 4]
+            pa = W(ax, ay, lift)
+            pb = W(bx, by, lift)
+            out = Vector((ax + bx, ay + by, 0.0))
+            for k in range(ns):
+                t0 = k / ns
+                t1 = (k + 1) / ns
+                p0 = pa.lerp(pb, t0)
+                p1 = pa.lerp(pb, t1)
+                v0 = self.bm.verts.new(p0)
+                v1 = self.bm.verts.new(p1)
+                # 保证朝外法线
+                nrm = (p1 - p0).cross(apex_pt - p0)
+                tri = [v0, v1, apex] if nrm.dot(out) >= 0 else [v1, v0, apex]
+                f = self.bm.faces.new(tri)
+                f.material_index = self._mi(tile_mk if k % 2 == 0 else rib_mk)
+        # 檐口一圈 trim 压边 + 宝顶
+        for sx, sy, w_, d_ in ((0, -half, 2 * half + 0.3, 0.28), (0, half, 2 * half + 0.3, 0.28),
+                               (-half, 0, 0.28, 2 * half + 0.3), (half, 0, 0.28, 2 * half + 0.3)):
+            wx, wy = cx + sx * cos_r - sy * sin_r, cy + sx * sin_r + sy * cos_r
+            self.add_box((wx, wy, z_eave + 0.06), (w_, d_, 0.16), trim, rot_z=rot_z)
+        self.add_cylinder((cx, cy, z_eave + ridge_h + 0.30), 0.17, 0.55, trim, segments=8)
+        self.add_sphere((cx, cy, z_eave + ridge_h + 0.66), 0.23, (1.0, 1.0, 1.0), trim, seg=10, ring=7)
 
     def add_eave_bracket_band(self, cx, cy, z_eave, span_w, depth, bays, rot_z=0.0):
         """Painted architrave band (额枋彩画带) plus a dougong bracket row under the eave."""

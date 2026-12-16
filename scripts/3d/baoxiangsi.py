@@ -52,9 +52,9 @@ def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=
     top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
     g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
     g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
-    # 下层檐：只做一圈较矮的坡檐（ridge_h 小）
+    # 下层檐：只做一圈较矮的坡檐（ridge_h 小；skip_ridge 去掉正脊与吻兽，避免穿进上层墙体）
     g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.1, tile_mk=tile_mk,
-                    trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+                    trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
     # 上层：收进一圈
     up_w = span_w * upper_scale
     up_d = depth * upper_scale
@@ -74,12 +74,12 @@ def add_three_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3
     top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
     g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
     g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
     z2 = top_z + col_h + 0.95
     w2, d2 = span_w * 0.86, depth * 0.86
     g.add_column_grid(cx, cy, z2, w2, d2, bays, col_h=col_h * 0.8, rot_z=rot_z)
     g.add_eave_bracket_band(cx, cy, z2 + col_h * 0.8, w2, d2, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, z2 + col_h * 0.8, w2, d2, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
+    g.add_qing_roof(cx, cy, z2 + col_h * 0.8, w2, d2, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
     z3 = z2 + col_h * 0.8 + 0.9
     w3, d3 = span_w * 0.62, depth * 0.62
     g.add_column_grid(cx, cy, z3, w3, d3, max(3, bays - 2), col_h=col_h * 0.66, rot_z=rot_z)
@@ -90,19 +90,19 @@ def add_three_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3
 
 def add_pavilion(g, cx, cy, z0=0.0, size=5.0, col_h=3.2, tile_mk="roof_gray",
                  trim_mk=None, rot_z=0.0, raised=0.55, double_eave=False):
-    """攒尖方亭：低台基 + 四柱 + 攒尖顶（用 add_qing_roof 小体量近似）。"""
+    """攒尖方亭：低台基 + 四柱 + 真四角攒尖顶（add_pyramid_roof，无正脊吻兽）。"""
     if raised > 0:
         g.add_xumizuo_platform(cx, cy, z0, size + 1.8, size + 1.8, h=raised, balustrades=False)
     base = z0 + raised
     g.add_column_grid(cx, cy, base, size, size, 1, col_h=col_h, col_r=0.14, rot_z=rot_z)
     g.add_eave_bracket_band(cx, cy, base + col_h, size, size, 1, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, base + col_h, size, size, ridge_h=size * 0.42,
-                    tile_mk=tile_mk, trim_mk=trim_mk, rolled=False, rot_z=rot_z)
+    g.add_pyramid_roof(cx, cy, base + col_h, size, ridge_h=size * 0.62,
+                       tile_mk=tile_mk, trim_mk=trim_mk, rot_z=rot_z)
     if double_eave:
         u = size * 0.62
         g.add_column_grid(cx, cy, base + col_h + 0.55, u, u, 1, col_h=col_h * 0.55, col_r=0.12, rot_z=rot_z)
-        g.add_qing_roof(cx, cy, base + col_h + 0.55 + col_h * 0.55, u, u, ridge_h=size * 0.34,
-                        tile_mk=tile_mk, trim_mk=trim_mk, rolled=False, rot_z=rot_z)
+        g.add_pyramid_roof(cx, cy, base + col_h + 0.55 + col_h * 0.55, u, ridge_h=size * 0.42,
+                           tile_mk=tile_mk, trim_mk=trim_mk, rot_z=rot_z)
     return base
 
 
@@ -178,7 +178,7 @@ def add_ground_and_sky_env(g, cx, cy, radius=260.0, z=-0.6):
     g.add_box((cx, cy, z), (radius * 2.2, radius * 2.2, 0.5), "grass")
 
 
-SCENE_SPEC = json.loads('{"water": [{"x": 0, "y": -42, "z": -0.35, "w": 120, "d": 46, "h": 0.6}], "land": [{"x": 0, "y": 6, "z": -0.12, "w": 120, "d": 120, "h": 0.5, "mat": "grass"}, {"x": 0, "y": 4, "z": 0.14, "w": 44, "d": 56, "h": 0.06, "mat": "paving_court"}], "bank": [{"x": 0, "y": -19.4, "z": -0.05, "w": 120, "d": 1.8, "h": 0.62}], "paving": [], "halls": [{"kind": "hall", "x": 0.0, "y": -16.0, "bays": 3, "bay_w": 3.6, "depth": 6.5, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "double", "x": 0.0, "y": 6.0, "bays": 5, "bay_w": 3.7, "depth": 9.0, "col_h": 3.6, "tile": "glaze_yellow", "trim": "glaze_green", "rolled": false, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": 0.0, "y": 24.0, "bays": 5, "bay_w": 3.4, "depth": 8.0, "col_h": 3.4, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": -15.5, "y": -6.0, "bays": 3, "bay_w": 3.2, "depth": 7.0, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.16}, {"kind": "hall", "x": 15.5, "y": -6.0, "bays": 3, "bay_w": 3.2, "depth": 7.0, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": -1.5707963267948966, "z0": 0.16}, {"kind": "pavilion", "x": -14.0, "y": -14.0, "size": 4.2, "col_h": 3.0, "tile": "roof_gray", "trim": "glaze_green", "rot": 0.0, "z0": 0.16, "double_eave": false}, {"kind": "pavilion", "x": 14.0, "y": -14.0, "size": 4.2, "col_h": 3.0, "tile": "roof_gray", "trim": "glaze_green", "rot": 0.0, "z0": 0.16, "double_eave": false}, {"kind": "pavilion", "x": 0.0, "y": 36.0, "size": 5.4, "col_h": 3.4, "tile": "glaze_yellow", "trim": "glaze_green", "rot": 0.0, "z0": 0.16, "double_eave": true}], "corridors": [{"p0": [-12.0, -8.0], "p1": [-16.0, -2.0], "z0": 0.16}, {"p0": [12.0, -8.0], "p1": [16.0, -2.0], "z0": 0.16}, {"p0": [-12.0, 16.0], "p1": [-14.0, 22.0], "z0": 0.16}, {"p0": [12.0, 16.0], "p1": [14.0, 22.0], "z0": 0.16}], "wall_lines": [[-22.0, -19.0, -3.0, -19.0, 0.16, 2.8], [3.0, -19.0, 22.0, -19.0, 0.16, 2.8], [-22.0, -19.0, -22.0, 34.0, 0.16, 2.8], [22.0, -19.0, 22.0, 34.0, 0.16, 2.8], [-22.0, 34.0, 22.0, 34.0, 0.16, 2.8]], "bridges": [{"x": 0.0, "y": -25.0, "z_water": -0.08, "span": 11.0, "width": 3.4, "arch_rise": 1.5, "rot": 0.0}], "trees": [{"spots": [[-18.0, -14.0, 0.16], [18.0, -14.0, 0.16], [-18.0, 30.0, 0.16], [18.0, 30.0, 0.16]], "style": "pine", "seed": 1764}, {"spots": [[-9.0, -8.0, 0.16], [9.0, -8.0, 0.16]], "style": "ginkgo", "seed": 1765}, {"spots": [[-20.0, 14.0, 0.16], [20.0, 14.0, 0.16]], "style": "willow", "seed": 1766}], "bamboo": [], "rockery": [{"x": 11.0, "y": 2.0, "z0": 0.16, "spread": 2.2, "height": 2.4, "seed": 1768}], "fields": [], "env": [{"x": 0, "y": 0, "z": -0.62, "w": 520, "d": 520, "h": 0.5, "mat": "grass"}, {"x": 40, "y": 190, "z": -0.45, "w": 520, "d": 120, "h": 20.0, "mat": "pine_leaf"}], "camera": {"hero": [[-48.0, -56.0, 36.0], [0.0, 4.0, 4.0]], "lens": 35.0, "front": [[0.0, -72.0, 6.0], [0.0, 6.0, 5.0]], "front_ortho": 86.0, "side": [[-70.0, 6.0, 6.0], [0.0, 6.0, 5.0]], "side_ortho": 96.0, "oblique": [[-44.0, -48.0, 64.0], [0.0, 6.0, 3.0]], "oblique_ortho": 100.0}, "id": "baoxiangsi", "name": "宝相寺"}')
+SCENE_SPEC = json.loads('{"water": [{"x": 0, "y": -42, "z": -0.35, "w": 120, "d": 46, "h": 0.6}], "land": [{"x": 0, "y": 23.5, "z": -0.12, "w": 120, "d": 85.0, "h": 0.5, "mat": "grass"}, {"x": 0, "y": 4, "z": 0.14, "w": 44, "d": 56, "h": 0.06, "mat": "paving_court"}], "bank": [{"x": 0, "y": -19.4, "z": -0.05, "w": 120, "d": 1.8, "h": 0.62}], "paving": [], "halls": [{"kind": "hall", "x": 0.0, "y": -16.0, "bays": 3, "bay_w": 3.6, "depth": 6.5, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "double", "x": 0.0, "y": 6.0, "bays": 5, "bay_w": 3.7, "depth": 9.0, "col_h": 3.6, "tile": "glaze_yellow", "trim": "glaze_green", "rolled": false, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": 0.0, "y": 24.0, "bays": 5, "bay_w": 3.4, "depth": 8.0, "col_h": 3.4, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.16}, {"kind": "hall", "x": -15.5, "y": -6.0, "bays": 3, "bay_w": 3.2, "depth": 7.0, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.16}, {"kind": "hall", "x": 15.5, "y": -6.0, "bays": 3, "bay_w": 3.2, "depth": 7.0, "col_h": 3.2, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": -1.5707963267948966, "z0": 0.16}, {"kind": "pavilion", "x": -14.0, "y": -14.0, "size": 4.2, "col_h": 3.0, "tile": "roof_gray", "trim": "glaze_green", "rot": 0.0, "z0": 0.16, "double_eave": false}, {"kind": "pavilion", "x": 14.0, "y": -14.0, "size": 4.2, "col_h": 3.0, "tile": "roof_gray", "trim": "glaze_green", "rot": 0.0, "z0": 0.16, "double_eave": false}, {"kind": "pavilion", "x": 0.0, "y": 36.0, "size": 5.4, "col_h": 3.4, "tile": "glaze_yellow", "trim": "glaze_green", "rot": 0.0, "z0": 0.16, "double_eave": true}], "corridors": [{"p0": [-12.0, -8.0], "p1": [-16.0, -2.0], "z0": 0.16}, {"p0": [12.0, -8.0], "p1": [16.0, -2.0], "z0": 0.16}, {"p0": [-12.0, 16.0], "p1": [-14.0, 22.0], "z0": 0.16}, {"p0": [12.0, 16.0], "p1": [14.0, 22.0], "z0": 0.16}], "wall_lines": [[-22.0, -19.0, -3.0, -19.0, 0.16, 2.8], [3.0, -19.0, 22.0, -19.0, 0.16, 2.8], [-22.0, -19.0, -22.0, 34.0, 0.16, 2.8], [22.0, -19.0, 22.0, 34.0, 0.16, 2.8], [-22.0, 34.0, 22.0, 34.0, 0.16, 2.8]], "bridges": [{"x": 0.0, "y": -25.0, "z_water": -0.08, "span": 11.0, "width": 3.4, "arch_rise": 1.5, "rot": 0.0}], "trees": [{"spots": [[-18.0, -14.0, 0.16], [18.0, -14.0, 0.16], [-18.0, 30.0, 0.16], [18.0, 30.0, 0.16]], "style": "pine", "seed": 1764}, {"spots": [[-9.0, -8.0, 0.16], [9.0, -8.0, 0.16]], "style": "ginkgo", "seed": 1765}, {"spots": [[-20.0, 14.0, 0.16], [20.0, 14.0, 0.16]], "style": "willow", "seed": 1766}], "bamboo": [], "rockery": [{"x": 11.0, "y": 2.0, "z0": 0.16, "spread": 2.2, "height": 2.4, "seed": 1768}], "fields": [], "env": [{"x": 0, "y": 0, "z": -0.62, "w": 520, "d": 520, "h": 0.5, "mat": "grass"}, {"x": 40, "y": 190, "z": -0.45, "w": 520, "d": 120, "h": 20.0, "mat": "pine_leaf"}], "camera": {"hero": [[-48.0, -56.0, 36.0], [0.0, 4.0, 4.0]], "lens": 35.0, "front": [[0.0, -72.0, 6.0], [0.0, 6.0, 5.0]], "front_ortho": 86.0, "side": [[-70.0, 6.0, 6.0], [0.0, 6.0, 5.0]], "side_ortho": 96.0, "oblique": [[-44.0, -48.0, 64.0], [0.0, 6.0, 3.0]], "oblique_ortho": 100.0}, "id": "baoxiangsi", "name": "宝相寺"}')
 
 
 def build_scene(mats):
