@@ -20,6 +20,8 @@ const claims = claimsData.claims || {};
 const claimedScenes = open.filter((s) => claims[s.id]);
 const openLeft = open.length - claimedScenes.length;
 const pct = Math.round((done.length / scenes.scenes.length) * 100);
+const done3d = done.filter((s) => s.model3d).length;
+const complete = open.length === 0;
 const featured = scenes.scenes.find((s) => s.id === 'fanghu');
 const side = ['dashuifa', 'haiyantang', 'pengdao', 'wanfang'].map((id) =>
   scenes.scenes.find((s) => s.id === id),
@@ -34,6 +36,8 @@ const T = en
       statDone: 'restored',
       statClaimed: 'in progress',
       statOpen: 'to claim',
+      stat3d: 'with 3D',
+      completeTag: 'All restored',
       statSrc: 'public-domain sources',
       scroll: 'Scroll',
       premiseLead:
@@ -44,10 +48,11 @@ const T = en
         "“In the sea three isles were made, after the manner of Li Sixun's immortal mountains — towering, like five halls of gold and twelve towers of jade.”",
       quoteBy: '— Qianlong, preface to “Penglai Islet”, Forty Views of the Yuanmingyuan',
       progressLabel: 'Restoration progress',
-      progressTail: `${pct}% · add the next piece`,
+      progressTail: complete ? `${pct}% · all ${done.length} scenes restored` : `${pct}% · add the next piece`,
       puzzleTitle: 'A map you can keep completing',
-      puzzleDesc:
-        'Three gardens: Yuanming, Changchun, Qichun. Solid = restored, translucent = in progress, hollow = to claim. Select any scene for its sources.',
+      puzzleDesc: complete
+        ? `Three gardens: Yuanming, Changchun, Qichun. All ${done.length} scenes are restored — solid marks a restored scene; select any for its sources and 3D model.`
+        : 'Three gardens: Yuanming, Changchun, Qichun. Solid = restored, translucent = in progress, hollow = to claim. Select any scene for its sources.',
       ruinBig: 'After three days of fire, only the stone outlines remained.',
       ruinNote:
         'In October 1860 Anglo-French forces burned the Yuanmingyuan. Timber was lost; carved stone survived. The “Great Fountain” visitors know today is only the backdrop of a much larger waterwork.',
@@ -83,7 +88,7 @@ const T = en
       heroCtaMap: 'Map & 3D Sandbox',
       featuredBadge: 'FEATURED PLATE',
       swipeHint: 'Swipe to browse →',
-      ctaTitle: 'The next piece might be yours',
+      ctaTitle: complete ? `All ${done.length} scenes restored — corrections stay open` : 'The next piece might be yours',
       ctaStyle: 'max-width:22ch',
       ctaBtn: 'Contribute →',
     }
@@ -94,6 +99,8 @@ const T = en
       statDone: '景已复原',
       statClaimed: '景认领中',
       statOpen: '景待认领',
+      stat3d: '景带三维',
+      completeTag: '已全部复原',
       statSrc: '依据公有领域图像',
       scroll: '向下浏览',
       premiseLead:
@@ -104,10 +111,11 @@ const T = en
         '“海中作大小三岛，仿李思训画意，为仙山楼阁之状。岧岧亭亭，望之若金堂五所、玉楼十二也。”',
       quoteBy: '—— 乾隆《圆明园四十景·蓬岛瑶台》诗序',
       progressLabel: '复原进度',
-      progressTail: `${pct}% · 欢迎补上下一块`,
+      progressTail: complete ? `${pct}% · ${done.length} 景全部复原` : `${pct}% · 欢迎补上下一块`,
       puzzleTitle: '一张可以继续拼完的地图',
-      puzzleDesc:
-        '按圆明园、长春园、绮春园分区。实心为已完成，半透明为认领中，空心为待认领。点选任意景点，查看依据与复原说明。',
+      puzzleDesc: complete
+        ? `按圆明园、长春园、绮春园分区。${done.length} 景已全部复原——实心为已完成，点选任意景点，查看依据、三维模型与复原说明。`
+        : '按圆明园、长春园、绮春园分区。实心为已完成，半透明为认领中，空心为待认领。点选任意景点，查看依据与复原说明。',
       ruinNote:
         '1860 年 10 月，英法联军焚烧圆明园。木构尽毁，石雕残存。今天人们熟悉的大水法，其实只是当年一座喷泉的背景墙。',
       ruinCols: [
@@ -142,7 +150,7 @@ const T = en
       heroCtaMap: '三园地图与沙盘',
       featuredBadge: '精选展品',
       swipeHint: '左右滑动浏览 →',
-      ctaTitle: '下一块拼图，可能是你补的',
+      ctaTitle: complete ? `${done.length} 景已全部复原 · 欢迎纠错与补充考据` : '下一块拼图，可能是你补的',
       ctaStyle: 'max-width:18em',
       ctaBtn: '参与共建 →',
     };
@@ -169,8 +177,17 @@ const T = en
       <div class="foot">
         <div class="stats">
           <span><b>{done.length}</b> {T.statDone}</span>
-          <span><b>{claimedScenes.length}</b> {T.statClaimed}</span>
-          <span><b>{openLeft}</b> {T.statOpen}</span>
+          {complete ? (
+            <>
+              <span><b>{done3d}</b> {T.stat3d}</span>
+              <span class="complete-tag">{T.completeTag}</span>
+            </>
+          ) : (
+            <>
+              <span><b>{claimedScenes.length}</b> {T.statClaimed}</span>
+              <span><b>{openLeft}</b> {T.statOpen}</span>
+            </>
+          )}
           <span class="src">{T.statSrc}</span>
         </div>
         <span class="scroll"><i></i>{T.scroll}</span>

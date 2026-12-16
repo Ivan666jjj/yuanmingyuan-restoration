@@ -955,3 +955,11 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;padding-top:2
   .brand > span:last-child span{display:none}
   .hero .top span:last-child{display:none}
 }
+/* completion state (77/77 restored, 2026-12-16) */
+.hero .stats .complete-tag{display:inline-flex;align-items:center;padding:1px 10px;border-radius:999px;background:rgba(165,42,32,.88);color:#f7f1e6;font-size:12px;letter-spacing:.06em}
+.complete-banner{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:14px 0 18px;padding:14px 18px;border:1px solid var(--ink);border-left:4px solid #a52a20;background:rgba(165,42,32,.05)}
+.complete-banner b{font-size:15px}
+.complete-banner span{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.hero .stats .complete-tag{font-size:11px;padding:1px 8px}}
+
+#claim-list:empty{display:none}
