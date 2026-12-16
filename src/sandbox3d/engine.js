@@ -171,7 +171,10 @@ export function createYuanmingyuanSandbox({
   function startLodLoading() {
     if (!useLod || !arch.lodSlots || !arch.lodSlots.length) return;
     // jsDelivr（testingcf 国内节点）与 Pages 同时取，谁先到用谁；都失败才记 failed
-    const CDN_BASE = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/models-lod/';
+    // 注意：jsDelivr 对 @main 分支有 12h 缓存（purge 也不一定立刻生效），所以这里钉死 commit sha；
+    // 重新生成 public/models-lod 后要把 LOD_SHA 改成新的 main commit sha
+    const LOD_SHA = 'd9a405decddb914917debbb757a55aadf8fc65ee';
+    const CDN_BASE = `https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@${LOD_SHA}/public/models-lod/`;
     import('three/addons/loaders/GLTFLoader.js')
       .then(({ GLTFLoader }) => {
         const loader = new GLTFLoader();
