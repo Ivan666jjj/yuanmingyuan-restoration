@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORY_EN, GARDEN_EN, STANDARD_AUTHORS } from '../src/data/i18n.js';
+import { GARDEN_POLYS, LAKES, CANALS, ISLANDS, mapXZ, pointInPoly } from '../src/sandbox3d/constants.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC_DIR = await fs.realpath(path.join(ROOT, 'public'));
@@ -600,8 +601,25 @@ async function validate3dScripts() {
   }
 }
 
+
+function validateSceneGeometry(scenes) {
+  const inPark = (x, z) => GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly));
+  const inWater = (x, z) => LAKES.some((l) => pointInPoly(x, z, l.pts)) || CANALS.some((c) => pointInPoly(x, z, c));
+  const onIsland = (x, z) => ISLANDS.some((i) => pointInPoly(x, z, i.pts));
+  for (const s of scenes) {
+    if (!Number.isFinite(s?.x) || !Number.isFinite(s?.y)) continue;
+    const { x, z } = mapXZ(s.x, s.y);
+    if (!inPark(x, z)) {
+      err(s.id, `坐标 (${s.x}, ${s.y}) → 世界 (${x.toFixed(1)}, ${z.toFixed(1)}) 落在三园边界之外`);
+    } else if (inWater(x, z) && !onIsland(x, z)) {
+      err(s.id, `坐标落在水面内（应在陆地或岛上）：世界 (${x.toFixed(1)}, ${z.toFixed(1)})`);
+    }
+  }
+}
+
 async function main() {
   const { scenes, doneCount } = await validateScenes();
+  validateSceneGeometry(scenes);
   await validateContributors(doneCount);
   validateI18nParity(scenes);
   await validateModelHotspots(scenes);

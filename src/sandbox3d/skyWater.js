@@ -216,6 +216,92 @@ export function createSkyDome() {
 }
 
 /** Smooth heightfield evaluation for continuous terrain + Haidian plain + distant West Hills (西山) */
+
+// ---- OSM 水系几何工具：多边形外偏 / 岸线环 / 快速水域判定 ----
+function polyBBox(pts) {
+  let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const x = pts[i][0], z = pts[i][1];
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (z < minZ) minZ = z;
+    if (z > maxZ) maxZ = z;
+  }
+  return [minX, minZ, maxX, maxZ];
+}
+
+export function offsetPolygon(pts, d) {
+  const n = pts.length;
+  if (n < 3) return pts.map((p) => [p[0], p[1]]);
+  let A = 0;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i], b = pts[(i + 1) % n];
+    A += a[0] * b[1] - b[0] * a[1];
+  }
+  const sgn = A >= 0 ? 1 : -1;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+    const e1x = p1[0] - p0[0], e1z = p1[1] - p0[1];
+    const e2x = p2[0] - p1[0], e2z = p2[1] - p1[1];
+    const l1 = Math.hypot(e1x, e1z) || 1e-6, l2 = Math.hypot(e2x, e2z) || 1e-6;
+    const n1x = (e1z / l1) * sgn, n1z = (-e1x / l1) * sgn;
+    const n2x = (e2z / l2) * sgn, n2z = (-e2x / l2) * sgn;
+    let nx = n1x + n2x, nz = n1z + n2z;
+    let nl = Math.hypot(nx, nz);
+    if (nl < 1e-6) { nx = n1x; nz = n1z; nl = 1; }
+    nx /= nl; nz /= nl;
+    const cosHalf = n1x * nx + n1z * nz;
+    const miter = Math.min(2.4, 1 / Math.max(0.42, cosHalf));
+    out.push([p1[0] + nx * d * miter, p1[1] + nz * d * miter]);
+  }
+  return out;
+}
+
+function makeRingMesh(outer, inner, y0, y1, material) {
+  const shape = new THREE.Shape();
+  shape.moveTo(outer[0][0], -outer[0][1]);
+  for (let i = 1; i < outer.length; i++) shape.lineTo(outer[i][0], -outer[i][1]);
+  shape.closePath();
+  const hole = new THREE.Path();
+  hole.moveTo(inner[0][0], -inner[0][1]);
+  for (let i = 1; i < inner.length; i++) hole.lineTo(inner[i][0], -inner[i][1]);
+  hole.closePath();
+  shape.holes.push(hole);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false, curveSegments: 1 });
+  geo.rotateX(-Math.PI / 2);
+  geo.translate(0, y0, 0);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.castShadow = false;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+const LAKE_BOX = LAKES.map((l) => polyBBox(l.pts));
+const CANAL_BOX = CANALS.map((c) => polyBBox(c));
+const ISLAND_BOX = ISLANDS.map((i) => polyBBox(i.pts));
+
+function boxHas(b, x, z) {
+  return x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3];
+}
+
+export function isWaterPoint(x, z) {
+  for (let i = 0; i < LAKES.length; i++) {
+    if (boxHas(LAKE_BOX[i], x, z) && pointInPoly(x, z, LAKES[i].pts)) return true;
+  }
+  for (let i = 0; i < CANALS.length; i++) {
+    if (boxHas(CANAL_BOX[i], x, z) && pointInPoly(x, z, CANALS[i])) return true;
+  }
+  return false;
+}
+
+export function isIslandPoint(x, z) {
+  for (let i = 0; i < ISLANDS.length; i++) {
+    if (boxHas(ISLAND_BOX[i], x, z) && pointInPoly(x, z, ISLANDS[i].pts)) return true;
+  }
+  return false;
+}
+
 export function terrainHeightAt(x, z) {
   let h = 0.0;
 
@@ -223,6 +309,8 @@ export function terrainHeightAt(x, z) {
   const inGarden = GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly));
   if (inGarden) {
     h = 0.46;
+    // 湖盆下挖：水面 0.505 之下到 0.30（岛面由岛网格覆盖）
+    if (!isIslandPoint(x, z) && isWaterPoint(x, z)) h = 0.30;
   } else {
     // Gentle Haidian plain rolling earth outside walls
     h = 0.26 + Math.sin(x * 0.035) * Math.cos(z * 0.04) * 0.12;
@@ -512,23 +600,16 @@ export function createLandscape(scene, season, worldUniforms = null) {
   );
 
   for (const isl of ISLANDS) {
-    // Stone bank ring slightly wider than island (sits just above 0.505 water)
-    const rimPts = isl.pts.map(([px, pz]) => [
-      isl.cx + (px - isl.cx) * 1.07,
-      isl.cz + (pz - isl.cz) * 1.07,
-    ]);
-    group.add(makeShapeMesh(rimPts, 0.44, 0.55, rimMat, false, true, false));
+    // 岛缘石岸：沿多边形外偏移，顶面 0.545 高于水面 0.505
+    const rimPts = offsetPolygon(isl.pts, 0.22);
+    group.add(makeShapeMesh(rimPts, 0.40, 0.545, rimMat, false, true, false));
     group.add(makeShapeMesh(isl.pts, 0.46, isl.y, islandMat, true, true, true));
   }
 
   for (const lake of LAKES) {
-    const cx = lake.pts.reduce((a, p) => a + p[0], 0) / lake.pts.length;
-    const cz = lake.pts.reduce((a, p) => a + p[1], 0) / lake.pts.length;
-    const rimPts = lake.pts.map(([px, pz]) => [
-      cx + (px - cx) * 1.032,
-      cz + (pz - cz) * 1.032,
-    ]);
-    group.add(makeShapeMesh(rimPts, 0.40, 0.488, rimMat, false, true, false));
+    // 湖岸石驳岸环：外偏 0.30，顶 0.545 高于水面，内缘即水线
+    const outerRim = offsetPolygon(lake.pts, 0.30);
+    group.add(makeRingMesh(outerRim, lake.pts, 0.32, 0.545, rimMat));
   }
 
   // 3. Detailed perimeter imperial walls + arched marble bridges + winding stone paths + Taihu rockeries
@@ -609,18 +690,13 @@ export function createLandscape(scene, season, worldUniforms = null) {
   // Sculpted Taihu Garden Rockeries (~360 clustered along lakeshores, islands & hills)
   const rockPlacements = [];
   for (const lake of LAKES) {
-    if (lake.id === 'xy_canal') continue;
-    const cx = lake.pts.reduce((a, p) => a + p[0], 0) / lake.pts.length;
-    const cz = lake.pts.reduce((a, p) => a + p[1], 0) / lake.pts.length;
+    if (lake.pts.length < 8) continue;
+    const offPts = offsetPolygon(lake.pts, 0.52);
     for (let i = 0; i < lake.pts.length; i += 2) {
       if (rand() < 0.32) continue;
-      const [px, pz] = lake.pts[i];
-      const dx = px - cx;
-      const dz = pz - cz;
-      const dLen = Math.max(Math.hypot(dx, dz), 0.1);
-      const rx = px + (dx / dLen) * (0.28 + rand() * 0.45);
-      const rz = pz + (dz / dLen) * (0.28 + rand() * 0.45);
-      if (LAKES.some((lk) => pointInPoly(rx, rz, lk.pts))) continue;
+      const rx = offPts[i][0] + (rand() - 0.5) * 0.4;
+      const rz = offPts[i][1] + (rand() - 0.5) * 0.4;
+      if (isWaterPoint(rx, rz) || !GARDEN_POLYS.some((poly) => pointInPoly(rx, rz, poly))) continue;
       rockPlacements.push({
         x: rx,
         y: Math.max(0.49, terrainHeightAt(rx, rz)) - 0.04,
@@ -734,55 +810,7 @@ export function createLandscape(scene, season, worldUniforms = null) {
     for (const slot of lodSlots || []) {
       seedBase += 13;
       const onBuiltinIsl = ISLANDS.some((isl) => pointInPoly(slot.x, slot.z, isl.pts));
-      if (slot.overWater && slot.id !== 'dashuifa' && !onBuiltinIsl) {
-        let rx = slot.targetSize * 0.84;
-        let rz = slot.targetSize * 0.80;
-        const padHalf = slot.targetSize * 0.55;
-        const corners = [
-          [slot.x - padHalf, slot.z - padHalf],
-          [slot.x + padHalf, slot.z - padHalf],
-          [slot.x - padHalf, slot.z + padHalf],
-          [slot.x + padHalf, slot.z + padHalf],
-        ];
-        let isletPts = makeOrganicClosedPoly(
-          ellipsePts(slot.x, slot.z, rx, rz, 16, 0.06, seedBase),
-          2,
-          0.05,
-          seedBase,
-        );
-        for (let expand = 0; expand < 6; expand++) {
-          if (corners.every(([cx, cz]) => pointInPoly(cx, cz, isletPts))) break;
-          rx *= 1.04;
-          rz *= 1.04;
-          isletPts = makeOrganicClosedPoly(
-            ellipsePts(slot.x, slot.z, rx, rz, 16, 0.06, seedBase),
-            2,
-            0.05,
-            seedBase,
-          );
-        }
-        const rimPts = isletPts.map(([px, pz]) => [
-          slot.x + (px - slot.x) * 1.06,
-          slot.z + (pz - slot.z) * 1.06,
-        ]);
-        const topY = slot.y - 0.006;
-        group.add(makeShapeMesh(rimPts, 0.42, 0.55, rimMat, false, true, false));
-        group.add(makeShapeMesh(isletPts, 0.46, topY, islandMat, true, true, true));
-        extraIslets.push({ pts: isletPts, y: topY, cx: slot.x, cz: slot.z, r: rx, sceneId: slot.id });
-
-        for (let i = 0; i < isletPts.length && edgeRocks.length < 220; i += 4) {
-          const [px, pz] = isletPts[i];
-          edgeRocks.push({
-            x: slot.x + (px - slot.x) * 0.96,
-            y: Math.max(0.49, topY - 0.06),
-            z: slot.z + (pz - slot.z) * 0.96,
-            sx: 0.45 + rand() * 0.55,
-            sy: 0.42 + rand() * 0.50,
-            sz: 0.45 + rand() * 0.55,
-            ry: rand() * Math.PI * 2,
-          });
-        }
-      } else if (!slot.overWater && slot.slopeDrop > 0.38) {
+      if (!slot.overWater && slot.slopeDrop > 0.38) {
         for (let k = 0; k < 4 && edgeRocks.length < 220; k++) {
           const ang = (k / 4) * Math.PI * 2 + rand() * 0.6;
           const bx = slot.x + Math.cos(ang) * slot.targetSize * 0.52;
