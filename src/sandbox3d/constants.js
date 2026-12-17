@@ -172,11 +172,11 @@ export const HILL_SPECS = [
   { x: -39.2, z: 14.2, rx: 4.4, rz: 3.4, h: 1.65 },
   { x: -6.0, z: -27.2, rx: 5.4, rz: 2.4, h: 1.65 },
   { x: 8.5, z: -27.4, rx: 4.6, rz: 2.2, h: 1.55 },
-  // 线法山 (Xianfashan spiral hill in NE Changchun Yuan)
-  { x: 38.4, z: -27.4, rx: 3.2, rz: 2.3, h: 2.2 },
+  // 线法山 (Xianfashan spiral hill in NE Changchun Yuan; mound already in GLB so soften terrain cone)
+  { x: 38.4, z: -27.4, rx: 4.2, rz: 3.1, h: 0.78 },
   { x: 37.2, z: 26.5, rx: 4.2, rz: 3.0, h: 1.55 },
   { x: 13.0, z: 27.2, rx: 3.8, rz: 2.6, h: 1.45 },
-  { x: 12.2, z: 3.5, rx: 2.8, rz: 2.9, h: 1.35 },
+  { x: 12.2, z: 3.5, rx: 3.5, rz: 3.5, h: 0.62 },
 ];
 
 /** Boat routes (closed loops on major lakes) */

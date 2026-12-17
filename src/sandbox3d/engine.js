@@ -138,6 +138,8 @@ export function createYuanmingyuanSandbox({
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
   const lodMatteMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.80, metalness: 0.02 });
   const lodGlazeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28, metalness: 0.22 });
+  const lodTerraceTopMat = new THREE.MeshStandardMaterial({ color: 0xa89b79, roughness: 0.90, metalness: 0.02 });
+  const lodTerraceSkirtMat = new THREE.MeshStandardMaterial({ color: 0xa69c88, roughness: 0.82, metalness: 0.02 });
   const slotById = Object.fromEntries((arch.lodSlots || []).map((s) => [s.id, s]));
   const lodMeshesById = {};
   const detailCache = new Map();
@@ -145,6 +147,67 @@ export function createYuanmingyuanSandbox({
   let sharedGltfLoader = null;
   let activeDetailId = null;
   let activeDetailTargetId = null;
+
+  function syncLodSeasonMaterials(season) {
+    const land = new THREE.Color(season.landGarden);
+    const warmStone = new THREE.Color(season.id === 'winter' ? 0xcfd5dc : 0xb8ae96);
+    lodTerraceTopMat.color.copy(land).lerp(warmStone, 0.42);
+    lodTerraceSkirtMat.color.setHex(season.id === 'winter' ? 0xc8cfd6 : 0xa69c88);
+    lodMatteMat.color.setHex(
+      season.id === 'autumn' ? 0xfff7ea : season.id === 'winter' ? 0xf2f6fa : 0xfdfbf4,
+    );
+  }
+  syncLodSeasonMaterials(SEASONS[seasonIdx]);
+
+  const ENV_DROP_RE =
+    /water|lake|pond|river|stream|canal|bed|grass|ground|lawn|turf|meadow|soil|earth|dirt|terrain|slope|shore|bank|revetment|far_env|水|湖|河|溪|池|草|地基|基底|坡地|草坡|土坡|河床|驳岸|墁地|泥|沙|稻田|农田/i;
+  const KEEP_ARCH_RE =
+    /wall|roof|tile|glaze|marble|timber|wood|column|pillar|door|window|eave|ridge|bracket|dougong|lantern|bronze|gold|plaster|pagoda|tower|pavilion|bridge|gate|plinth|statue|rock|taihu|cliff|pine|willow|tree|canopy|foliage|bark|leaf|flower|lotus|bamboo|墙|瓦|琉璃|汉白玉|木|柱|门|窗|檐|脊|斗栱|枋|须弥座|台基|桥|亭|楼|阁|殿|塔|叠石|假山|太湖石|峰|松|柳|树|叶|竹|荷/i;
+  const PAVING_DROP_RE = /paving|brick.*court|pathstone|road|石板|园路|铺装|广场|砖地/i;
+
+  function isEnvGroundSlab(matName, spanX, spanZ, spanY, minY, maxY, globalMinY, globalH) {
+    const maxSpan = Math.max(spanX, spanZ);
+    const keepArch = KEEP_ARCH_RE.test(matName);
+    const isEnvNamed =
+      ENV_DROP_RE.test(matName) && !keepArch && maxSpan > 0.62 && spanY < Math.max(0.09, globalH * 0.38);
+    const isLowPaving =
+      PAVING_DROP_RE.test(matName) &&
+      !keepArch &&
+      maxSpan > 0.70 &&
+      spanY < Math.max(0.042, globalH * 0.16) &&
+      minY - globalMinY < globalH * 0.45;
+    const isFlatBottomSlab =
+      spanY < Math.max(0.036, globalH * 0.15) && maxSpan > 0.78 && minY - globalMinY < globalH * 0.45;
+    const isOversizedLowSlab =
+      maxSpan > 1.32 && spanY < Math.max(0.085, globalH * 0.28) && maxY - globalMinY < globalH * 0.55;
+    return isEnvNamed || isLowPaving || isFlatBottomSlab || isOversizedLowSlab;
+  }
+
+  function buildGroundingTerrace(bounds, slot) {
+    const cx = (bounds.minX + bounds.maxX) * 0.5;
+    const cz = (bounds.minZ + bounds.maxZ) * 0.5;
+    const w = THREE.MathUtils.clamp(bounds.maxX - bounds.minX + 0.08, 0.38, 1.24);
+    const d = THREE.MathUtils.clamp(bounds.maxZ - bounds.minZ + 0.08, 0.38, 1.24);
+    const targetSize = (slot && slot.targetSize) || 2.5;
+    const slopeDrop = (slot && slot.slopeDrop) || 0.42;
+    const localSkirtH = Math.max(0.08, slopeDrop / (targetSize * Y_BOOST));
+
+    const terrace = new THREE.Group();
+    const topGeo = new THREE.BoxGeometry(w, 0.014, d);
+    const topMesh = new THREE.Mesh(topGeo, lodTerraceTopMat);
+    topMesh.position.set(cx, -0.004, cz);
+    topMesh.receiveShadow = true;
+    topMesh.castShadow = false;
+
+    const skirtGeo = new THREE.BoxGeometry(w + 0.03, localSkirtH, d + 0.03);
+    const skirtMesh = new THREE.Mesh(skirtGeo, lodTerraceSkirtMat);
+    skirtMesh.position.set(cx, -0.011 - localSkirtH * 0.5, cz);
+    skirtMesh.receiveShadow = true;
+    skirtMesh.castShadow = true;
+
+    terrace.add(topMesh, skirtMesh);
+    return terrace;
+  }
 
   function isGlazeMaterial(mat, col) {
     if (mat && ((typeof mat.roughness === 'number' && mat.roughness < 0.36) || (typeof mat.metalness === 'number' && mat.metalness > 0.15))) {
@@ -156,12 +219,12 @@ export function createYuanmingyuanSandbox({
     return isYellowGold || isEmeraldGreen || isPeacockBlue;
   }
 
-  // 把 GLTF 的各材质 primitive 拆为哑光/琉璃两组并烘焙高度与法向 AO（77 景共约 140 draw calls）
-  function buildLodMesh(root) {
+  // 把 GLTF 的各材质 primitive 拆为哑光/琉璃两组、剥离外围生硬地块、贴地并添加台基裙边
+  function buildLodMesh(root, slot) {
     root.updateMatrixWorld(true);
     const items = [];
-    let minY = Infinity;
-    let maxY = -Infinity;
+    let globalMinY = Infinity;
+    let globalMaxY = -Infinity;
     const col = new THREE.Color();
     root.traverse((o) => {
       if (!o.isMesh) return;
@@ -172,22 +235,107 @@ export function createYuanmingyuanSandbox({
       if (!g.attributes.normal) g.computeVertexNormals();
       g.applyMatrix4(o.matrixWorld);
       const pos = g.attributes.position;
+      let pMinX = Infinity;
+      let pMaxX = -Infinity;
+      let pMinY = Infinity;
+      let pMaxY = -Infinity;
+      let pMinZ = Infinity;
+      let pMaxZ = -Infinity;
       for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
         const y = pos.getY(i);
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
+        const z = pos.getZ(i);
+        if (x < pMinX) pMinX = x;
+        if (x > pMaxX) pMaxX = x;
+        if (y < pMinY) pMinY = y;
+        if (y > pMaxY) pMaxY = y;
+        if (z < pMinZ) pMinZ = z;
+        if (z > pMaxZ) pMaxZ = z;
+        if (y < globalMinY) globalMinY = y;
+        if (y > globalMaxY) globalMaxY = y;
       }
       const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+      const matName = mat && mat.name ? mat.name : '';
       if (mat && mat.color) col.copy(mat.color);
       else col.setHex(0x9a9a9a);
-      items.push({ geo: g, col: col.clone(), glaze: isGlazeMaterial(mat, col) });
+      items.push({
+        geo: g,
+        matName,
+        col: col.clone(),
+        glaze: isGlazeMaterial(mat, col),
+        pMinX,
+        pMaxX,
+        pMinY,
+        pMaxY,
+        pMinZ,
+        pMaxZ,
+      });
     });
     if (!items.length) return null;
-    const hSpan = Math.max(maxY - minY, 0.01);
+
+    const globalH = Math.max(globalMaxY - globalMinY, 1e-4);
+    let kept = items.filter(
+      (it) =>
+        !isEnvGroundSlab(
+          it.matName,
+          it.pMaxX - it.pMinX,
+          it.pMaxZ - it.pMinZ,
+          it.pMaxY - it.pMinY,
+          it.pMinY,
+          it.pMaxY,
+          globalMinY,
+          globalH,
+        ),
+    );
+    if (!kept.length) {
+      kept = items;
+    } else {
+      for (const it of items) {
+        if (!kept.includes(it)) it.geo.dispose();
+      }
+    }
+
+    let totalVerts = 0;
+    for (const it of kept) totalVerts += it.geo.attributes.position.count;
+    const stride = Math.max(1, Math.floor(totalVerts / 8000));
+    const ys = [];
+    const xs = [];
+    const zs = [];
+    let maxKeptY = -Infinity;
+    for (const it of kept) {
+      if (it.pMaxY > maxKeptY) maxKeptY = it.pMaxY;
+      const pos = it.geo.attributes.position;
+      for (let i = 0; i < pos.count; i += stride) {
+        xs.push(pos.getX(i));
+        ys.push(pos.getY(i));
+        zs.push(pos.getZ(i));
+      }
+    }
+    ys.sort((a, b) => a - b);
+    xs.sort((a, b) => a - b);
+    zs.sort((a, b) => a - b);
+    const baseLocalY = ys.length ? ys[Math.floor(ys.length * 0.03)] : globalMinY;
+    const loIdx = Math.floor(xs.length * 0.02);
+    const hiIdx = Math.max(loIdx, Math.floor(xs.length * 0.98) - 1);
+    const bounds = xs.length
+      ? { minX: xs[loIdx], maxX: xs[hiIdx], minZ: zs[loIdx], maxZ: zs[hiIdx] }
+      : { minX: -0.4, maxX: 0.4, minZ: -0.4, maxZ: 0.4 };
+    const topLocalY = Math.max(0.12, maxKeptY - baseLocalY);
+    const hSpan = Math.max(topLocalY, 0.01);
+
+    const warmLime = new THREE.Color(0x9e9581);
+    const hsl = { h: 0, s: 0, l: 0 };
     const matteGeos = [];
     const glazeGeos = [];
-    for (const item of items) {
-      const { geo, col: c, glaze } = item;
+    for (const item of kept) {
+      const { geo, col: c, glaze, pMaxY } = item;
+      geo.translate(0, -baseLocalY, 0);
+      if (pMaxY - baseLocalY < 0.055) {
+        c.getHSL(hsl);
+        if (hsl.s < 0.14 && hsl.l < 0.52) {
+          c.lerp(warmLime, 0.42);
+        }
+      }
       const pos = geo.attributes.position;
       const nrm = geo.attributes.normal;
       const count = pos.count;
@@ -195,7 +343,7 @@ export function createYuanmingyuanSandbox({
       const luma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
       const lift = luma > 0.55 ? 1.08 : 1.18;
       for (let i = 0; i < count; i++) {
-        const hy = THREE.MathUtils.clamp((pos.getY(i) - minY) / hSpan, 0, 1);
+        const hy = THREE.MathUtils.clamp(pos.getY(i) / hSpan, 0, 1);
         const t = THREE.MathUtils.clamp(hy / 0.35, 0, 1);
         const smooth = t * t * (3 - 2 * t);
         const ao = 0.84 + 0.16 * smooth;
@@ -229,7 +377,8 @@ export function createYuanmingyuanSandbox({
       }
     }
     if (!group.children.length) return null;
-    return group;
+    group.add(buildGroundingTerrace(bounds, slot));
+    return { group, topLocalY };
   }
 
   function disposeObject3D(obj) {
@@ -239,6 +388,7 @@ export function createYuanmingyuanSandbox({
       if (o.material) {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         for (const m of mats) {
+          if (m === lodMatteMat || m === lodGlazeMat || m === lodTerraceTopMat || m === lodTerraceSkirtMat) continue;
           for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) {
             if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
           }
@@ -248,8 +398,8 @@ export function createYuanmingyuanSandbox({
     });
   }
 
-  // 与 make_lod.py 保持完全一致的「结构带」2%–98% 包围盒归一化，确保近景精模原点/尺度无缝对齐 LOD
-  function normalizeFullGltfToLodSpace(gltfScene) {
+  // 与 make_lod.py 保持完全一致的「结构带」2%–98% 包围盒归一化，同时剥离外围地块并贴地对齐 LOD
+  function normalizeFullGltfToLodSpace(gltfScene, slot) {
     gltfScene.traverse((o) => {
       if (o.name && o.name.includes('Far_Env')) o.visible = false;
     });
@@ -321,10 +471,84 @@ export function createYuanmingyuanSandbox({
     const span = Math.max(x1 - x0, z1 - z0, 1e-6);
     const s = 1.0 / span;
 
+    const globalHNorm = Math.max((maxY - minY) * s, 1e-4);
+    const keptMeshes = [];
+    const droppedMeshes = [];
+    for (const m of meshes) {
+      const pos = m.geometry.attributes.position;
+      const mStride = Math.max(1, Math.floor(pos.count / 2000));
+      let mMinX = Infinity;
+      let mMaxX = -Infinity;
+      let mMinY = Infinity;
+      let mMaxY = -Infinity;
+      let mMinZ = Infinity;
+      let mMaxZ = -Infinity;
+      for (let i = 0; i < pos.count; i += mStride) {
+        tmp.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+        const nx = (tmp.x - cx) * s;
+        const ny = (tmp.y - minY) * s;
+        const nz = (tmp.z - cz) * s;
+        if (nx < mMinX) mMinX = nx;
+        if (nx > mMaxX) mMaxX = nx;
+        if (ny < mMinY) mMinY = ny;
+        if (ny > mMaxY) mMaxY = ny;
+        if (nz < mMinZ) mMinZ = nz;
+        if (nz > mMaxZ) mMaxZ = nz;
+      }
+      const mat = Array.isArray(m.material) ? m.material[0] : m.material;
+      const matName = mat && mat.name ? mat.name : '';
+      if (
+        isEnvGroundSlab(
+          matName,
+          mMaxX - mMinX,
+          mMaxZ - mMinZ,
+          mMaxY - mMinY,
+          mMinY,
+          mMaxY,
+          0,
+          globalHNorm,
+        )
+      ) {
+        droppedMeshes.push(m);
+      } else {
+        keptMeshes.push(m);
+      }
+    }
+    if (keptMeshes.length > 0) {
+      for (const dm of droppedMeshes) dm.visible = false;
+    }
+
+    const activeMeshes = keptMeshes.length > 0 ? keptMeshes : meshes;
+    let activeVerts = 0;
+    for (const m of activeMeshes) activeVerts += m.geometry.attributes.position.count;
+    const kStride = Math.max(1, Math.floor(activeVerts / 8000));
+    const kXs = [];
+    const kYs = [];
+    const kZs = [];
+    for (const m of activeMeshes) {
+      const pos = m.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += kStride) {
+        tmp.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+        kXs.push((tmp.x - cx) * s);
+        kYs.push((tmp.y - minY) * s);
+        kZs.push((tmp.z - cz) * s);
+      }
+    }
+    kXs.sort((a, b) => a - b);
+    kYs.sort((a, b) => a - b);
+    kZs.sort((a, b) => a - b);
+    const baseLocalY = kYs.length ? kYs[Math.floor(kYs.length * 0.03)] : 0;
+    const kLo = Math.floor(kXs.length * 0.02);
+    const kHi = Math.max(kLo, Math.floor(kXs.length * 0.98) - 1);
+    const keptBounds = kXs.length
+      ? { minX: kXs[kLo], maxX: kXs[kHi], minZ: kZs[kLo], maxZ: kZs[kHi] }
+      : { minX: -0.4, maxX: 0.4, minZ: -0.4, maxZ: 0.4 };
+
     const detailRoot = new THREE.Group();
-    gltfScene.position.set(-cx * s, -minY * s, -cz * s);
+    gltfScene.position.set(-cx * s, -(minY * s + baseLocalY), -cz * s);
     gltfScene.scale.setScalar(s);
     detailRoot.add(gltfScene);
+    detailRoot.add(buildGroundingTerrace(keptBounds, slot));
     return detailRoot;
   }
 
@@ -410,13 +634,13 @@ export function createYuanmingyuanSandbox({
                   resolve(null);
                   return;
                 }
-                const detailRoot = normalizeFullGltfToLodSpace(gltf.scene);
+                const detailRoot = normalizeFullGltfToLodSpace(gltf.scene, slot);
                 if (!detailRoot) {
                   resolve(null);
                   return;
                 }
                 detailRoot.name = `detail_${id}`;
-                detailRoot.position.set(slot.x, slot.y + 0.02, slot.z);
+                detailRoot.position.set(slot.x, slot.y - 0.008, slot.z);
                 detailRoot.scale.set(slot.targetSize, slot.targetSize * Y_BOOST, slot.targetSize);
                 detailRoot.visible = false;
                 arch.lodGroup.add(detailRoot);
@@ -476,14 +700,21 @@ export function createYuanmingyuanSandbox({
                   '',
                   (gltf) => {
                     active -= 1;
-                    const mesh = buildLodMesh(gltf.scene);
-                    if (mesh) {
-                      mesh.name = `lod_${slot.id}`;
-                      mesh.position.set(slot.x, slot.y + 0.02, slot.z);
-                      mesh.scale.set(slot.targetSize, slot.targetSize * Y_BOOST, slot.targetSize);
-                      if (activeDetailId === slot.id) mesh.visible = false;
-                      lodMeshesById[slot.id] = mesh;
-                      arch.lodGroup.add(mesh);
+                    const built = buildLodMesh(gltf.scene, slot);
+                    if (built) {
+                      built.group.name = `lod_${slot.id}`;
+                      built.group.position.set(slot.x, slot.y - 0.008, slot.z);
+                      built.group.scale.set(slot.targetSize, slot.targetSize * Y_BOOST, slot.targetSize);
+                      if (activeDetailId === slot.id) built.group.visible = false;
+                      lodMeshesById[slot.id] = built.group;
+                      arch.lodGroup.add(built.group);
+                      if (arch.sceneAnchors[slot.id]) {
+                        arch.sceneAnchors[slot.id].set(
+                          slot.x,
+                          slot.y + built.topLocalY * slot.targetSize * Y_BOOST + 0.34,
+                          slot.z,
+                        );
+                      }
                     }
                     lodState.loaded += 1;
                     pump();
@@ -921,6 +1152,7 @@ export function createYuanmingyuanSandbox({
     const next = SEASONS[seasonIdx];
     landscape.updateSeason(next);
     foliage.setSeason(next);
+    syncLodSeasonMaterials(next);
     applyAtmosphere(currentHour);
     syncToggleUI();
   });
@@ -992,7 +1224,8 @@ export function createYuanmingyuanSandbox({
       g.scenes.forEach((sid, i) => {
         const s = byId[sid];
         if (!s) return;
-        const { x, z } = mapXZ(s.x, s.y);
+        const slot = slotById[sid];
+        const { x, z } = slot ? slot : mapXZ(s.x, s.y);
         const ang = 0.55 + i * 1.17 + g.poly * 0.69;
         const dist = 11.0 + (i % 3) * 1.8;
         const h = 5.8 + (i % 3) * 1.1;

@@ -145,13 +145,120 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
   const lanternPoints = [];
   const fountainPositions = [];
 
-  function baseYFor(wx, wz) {
+  function baseYFor(wx, wz, footprintR = 0) {
     for (const isl of ISLANDS) {
-      if (Math.hypot(wx - isl.cx, wz - isl.cz) < isl.r) {
-        return isl.y;
+      if (pointInPoly(wx, wz, isl.pts) || Math.hypot(wx - isl.cx, wz - isl.cz) < isl.r * 0.92) {
+        return { y: isl.y, slopeDrop: 0.35, overWater: false };
       }
     }
-    return Math.max(0.52, terrainHeightAt(wx, wz));
+    const overWater = LAKES.some((lk) => pointInPoly(wx, wz, lk.pts));
+    const centerH = terrainHeightAt(wx, wz);
+    let minEdgeH = overWater ? 0.505 : centerH;
+    let sumEdgeH = 0;
+    if (footprintR > 0) {
+      const sr = footprintR * 0.52;
+      const dirs = [[sr, 0], [-sr, 0], [0, sr], [0, -sr]];
+      for (const [dx, dz] of dirs) {
+        const ex = wx + dx;
+        const ez = wz + dz;
+        let eh = terrainHeightAt(ex, ez);
+        const eInIsl = ISLANDS.some((isl) => pointInPoly(ex, ez, isl.pts));
+        if (!eInIsl && LAKES.some((lk) => pointInPoly(ex, ez, lk.pts))) {
+          eh = Math.min(eh, 0.505);
+        }
+        minEdgeH = Math.min(minEdgeH, eh);
+        sumEdgeH += eh;
+      }
+    }
+    const avgEdgeH = footprintR > 0 ? sumEdgeH * 0.25 : centerH;
+    const y = overWater ? 0.57 : Math.max(0.52, Math.min(centerH, avgEdgeH + 0.08));
+    const slopeDrop = Math.max(0.32, y - Math.min(minEdgeH, overWater ? 0.35 : minEdgeH) + 0.22);
+    return { y, slopeDrop, overWater };
+  }
+
+  function baseYSimple(wx, wz) {
+    return baseYFor(wx, wz, 0).y;
+  }
+
+  // Pre-compute non-overlapping LOD layout for all done scenes
+  const lodLayoutById = new Map();
+  if (useLod) {
+    const lodLayout = [];
+    for (const s of scenes) {
+      if (s.status !== 'done') continue;
+      const { x: x0, z: z0 } = mapXZ(s.x, s.y);
+      lodLayout.push({
+        id: s.id,
+        x0,
+        z0,
+        x: x0,
+        z: z0,
+        isLandmark: LANDMARK_IDS.has(s.id),
+        onIsland: ISLANDS.some((isl) => pointInPoly(x0, z0, isl.pts)),
+      });
+    }
+    const MIN_SEP = 2.15;
+    for (let iter = 0; iter < 18; iter++) {
+      for (let i = 0; i < lodLayout.length; i++) {
+        const a = lodLayout[i];
+        for (let j = i + 1; j < lodLayout.length; j++) {
+          const b = lodLayout[j];
+          let dx = b.x - a.x;
+          let dz = b.z - a.z;
+          let dist = Math.hypot(dx, dz);
+          if (dist < MIN_SEP) {
+            if (dist < 1e-4) {
+              const ang = (i * 2.39996 + j * 1.1) % (Math.PI * 2);
+              dx = Math.cos(ang);
+              dz = Math.sin(ang);
+              dist = 1;
+            } else {
+              dx /= dist;
+              dz /= dist;
+            }
+            const pushDist = (MIN_SEP - dist) * 0.28;
+            a.x -= dx * pushDist;
+            a.z -= dz * pushDist;
+            b.x += dx * pushDist;
+            b.z += dz * pushDist;
+          }
+        }
+      }
+      for (const item of lodLayout) {
+        const maxShift = item.onIsland ? 0.35 : 0.85;
+        const ox = item.x - item.x0;
+        const oz = item.z - item.z0;
+        const oDist = Math.hypot(ox, oz);
+        if (oDist > maxShift) {
+          const sc = maxShift / oDist;
+          item.x = item.x0 + ox * sc;
+          item.z = item.z0 + oz * sc;
+        }
+      }
+    }
+    for (let i = 0; i < lodLayout.length; i++) {
+      const item = lodLayout[i];
+      let minNeighborDist = Infinity;
+      for (let j = 0; j < lodLayout.length; j++) {
+        if (i === j) continue;
+        const d = Math.hypot(lodLayout[j].x - item.x, lodLayout[j].z - item.z);
+        if (d < minNeighborDist) minNeighborDist = d;
+      }
+      const baseSize = item.isLandmark ? 3.45 : 2.80;
+      const targetSize = THREE.MathUtils.clamp(Math.min(baseSize, minNeighborDist * 0.74), 1.45, baseSize);
+      const occR = Math.max(1.10, targetSize * 0.60);
+      const grounded = baseYFor(item.x, item.z, occR);
+      lodLayoutById.set(item.id, {
+        x: item.x,
+        z: item.z,
+        y0: grounded.y,
+        slopeDrop: grounded.slopeDrop,
+        overWater: grounded.overWater,
+        targetSize,
+        occR,
+        isLandmark: item.isLandmark,
+      });
+    }
   }
 
   function addCourtyard(wx, wz, y0, w, d, hWall, roofKey, wallKey = 'redWall', doubleEave = false, sideHalls = true) {
@@ -187,10 +294,39 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
 
   for (const s of scenes) {
     const sid = s.id;
-    const { x: wx, z: wz } = mapXZ(s.x, s.y);
-    const y0 = baseYFor(wx, wz);
     const isDone = s.status === 'done';
     const isClaimed = Boolean(claimMap[sid]);
+
+    if (isDone && useLod) {
+      const layout = lodLayoutById.get(sid);
+      const wx = layout.x;
+      const wz = layout.z;
+      const y0 = layout.y0;
+      const targetSize = layout.targetSize;
+      const occR = layout.occR;
+      const topY = y0 + (layout.isLandmark ? 1.55 : 1.25);
+      sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.35, wz);
+      sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.92 });
+      occupied.push({ x: wx, z: wz, r: occR });
+      lanternPoints.push(new THREE.Vector3(wx, y0 + 0.62, wz));
+      if (sid === 'dashuifa' || sid === 'haiyantang') {
+        fountainPositions.push(new THREE.Vector3(wx, y0 + 0.38, wz + 0.9));
+      }
+      lodSlots.push({
+        id: sid,
+        x: wx,
+        y: y0,
+        z: wz,
+        r: occR,
+        targetSize,
+        slopeDrop: layout.slopeDrop,
+        overWater: layout.overWater,
+      });
+      continue;
+    }
+
+    const { x: wx, z: wz } = mapXZ(s.x, s.y);
+    const y0 = baseYSimple(wx, wz);
 
     if (!isDone) {
       const pw = s.category === '西洋楼' ? 1.44 : 1.74;
@@ -210,23 +346,6 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
       sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.32, wz);
       sceneHitBounds.push({ id: sid, x: wx, y: y0 + 0.2, z: wz, r: 1.3 });
       occupied.push({ x: wx, z: wz, r: 1.55 });
-      continue;
-    }
-
-    // LOD mode：已完成景不建程序化小模型，改由 engine 加载 models-lod/<id>.glb
-    if (useLod) {
-      const isLandmark = LANDMARK_IDS.has(sid);
-      const targetSize = isLandmark ? 4.6 : 3.8;
-      const occR = isLandmark ? 3.05 : 2.55;
-      const topY = y0 + (isLandmark ? 2.05 : 1.65);
-      sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.35, wz);
-      sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.92 });
-      occupied.push({ x: wx, z: wz, r: occR });
-      lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
-      if (sid === 'dashuifa' || sid === 'haiyantang') {
-        fountainPositions.push(new THREE.Vector3(wx, y0 + 0.45, wz + 1.1));
-      }
-      lodSlots.push({ id: sid, x: wx, y: y0, z: wz, r: occR, targetSize });
       continue;
     }
 
@@ -391,8 +510,8 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
     lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
   }
 
-  // 园路 / 御道：把同园相邻（按 scenes.json 顺序）的已完成景连成铺装小径
-  if (opts.roads !== false) {
+  // 园路 / 御道：仅在平滑程序化模式使用直连方砖路径，LOD 精细模式交由地形与台基衔接
+  if (opts.roads !== false && !useLod) {
     const byGarden = new Map();
     for (const s of scenes) {
       if (s.status !== 'done') continue;
@@ -421,7 +540,7 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
           const mx = a.x + ux * sm;
           const mz = a.z + uz * sm;
           if (LAKES.some((lk) => pointInPoly(mx, mz, lk.pts))) continue; // 水面段不铺路，交给桥
-          const y = baseYFor(mx, mz);
+          const y = baseYSimple(mx, mz);
           push('paving', makeBox(mx, y + 0.05, mz, 0.44, 0.06, s1 - s0 + 0.06, ang));
         }
       }
@@ -535,8 +654,9 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
       return;
     }
     const hit = sceneHitBounds.find((h) => h.id === id);
+    const slot = lodSlots.find((sl) => sl.id === id);
     const { x, z } = sceneAnchors[id];
-    const baseY = baseYFor(x, z);
+    const baseY = slot ? slot.y : baseYSimple(x, z);
     selectionRing.position.set(x, baseY + 0.07, z);
     const sc = hit ? Math.max(0.85, hit.r * 0.78) : 1.0;
     selectionRing.scale.set(sc, 1, sc);

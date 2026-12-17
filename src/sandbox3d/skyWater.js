@@ -431,7 +431,9 @@ export function createLandscape(scene, season) {
 
       if (inGardenFlag[i]) {
         const hillT = smoothstep(0.55, 2.1, y);
+        const micro = 0.5 + 0.5 * Math.sin(x * 0.19 + Math.cos(z * 0.17) * 1.4) * Math.cos(z * 0.21 - x * 0.08);
         tmp.copy(cGarden).lerp(cHill, hillT);
+        tmp.offsetHSL((micro - 0.5) * 0.018, (micro - 0.5) * 0.05, (micro - 0.5) * 0.055);
       } else if (x < -72 || z < -135) {
         const mtnT = smoothstep(1.2, 22.0, y);
         const fIdx = Math.min(fieldCols.length - 1, Math.floor(fieldPatch[i] * fieldCols.length));
