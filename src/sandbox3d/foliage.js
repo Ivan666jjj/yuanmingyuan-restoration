@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CANALS, GARDEN_POLYS, ISLANDS, LAKES, mulberry32, pointInPoly } from './constants.js';
-import { terrainHeightAt } from './skyWater.js';
+import { terrainHeightAt, offsetPolygon } from './skyWater.js';
 import { makeSoftShadowTexture } from './materials.js';
 import { makeLeafCardTextures } from './textures.js';
 
@@ -168,33 +168,31 @@ export function buildFoliage(scene, occupied, season, extraIslets = [], worldUni
 
   // 3. Lakeside & island weeping willows (~380 trees) + shallow reed clumps (~300 tufts)
   for (const lake of LAKES) {
-    if (lake.id === 'xy_canal') continue;
-    const lcx = lake.pts.reduce((a, p) => a + p[0], 0) / lake.pts.length;
-    const lcz = lake.pts.reduce((a, p) => a + p[1], 0) / lake.pts.length;
-    for (let i = 0; i < lake.pts.length; i++) {
+    if (lake.pts.length < 8) continue;
+    const n = lake.pts.length;
+    const offW = offsetPolygon(lake.pts, 0.58);
+    const offIn = offsetPolygon(lake.pts, -0.18);
+    for (let i = 0; i < n; i++) {
       const p0 = lake.pts[i];
-      const p1 = lake.pts[(i + 1) % lake.pts.length];
+      const p1 = lake.pts[(i + 1) % n];
       const edgeLen = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
       const steps = Math.max(1, Math.min(4, Math.floor(edgeLen * 0.75)));
       for (let s = 0; s < steps; s++) {
         const t = (s + 0.15 + rand() * 0.7) / steps;
-        const ex = p0[0] + (p1[0] - p0[0]) * t;
-        const ez = p0[1] + (p1[1] - p0[1]) * t;
-        const dx = ex - lcx;
-        const dz = ez - lcz;
-        const dLen = Math.max(Math.hypot(dx, dz), 0.1);
+        const rx0 = offIn[i], rx1 = offIn[(i + 1) % n];
+        const w0 = offW[i], w1 = offW[(i + 1) % n];
 
         // Shallow water reeds tucked right inside edge
         if (reedData.length < 320 && rand() < 0.55) {
-          const rrx = ex - (dx / dLen) * (0.12 + rand() * 0.25);
-          const rrz = ez - (dz / dLen) * (0.12 + rand() * 0.25);
+          const rrx = rx0[0] + (rx1[0] - rx0[0]) * t;
+          const rrz = rx0[1] + (rx1[1] - rx0[1]) * t;
           reedData.push({ x: rrx, y: 0.495, z: rrz, scale: 0.34 + rand() * 0.22, seedIdx: Math.floor(rand() * 1000) });
         }
 
         if (willowData.length >= 390 || rand() < 0.22) continue;
-        const out = 0.28 + rand() * 0.62;
-        const wx = ex + (dx / dLen) * out;
-        const wz = ez + (dz / dLen) * out;
+        const jit = (rand() - 0.5) * 0.35;
+        const wx = w0[0] + (w1[0] - w0[0]) * t + jit;
+        const wz = w0[1] + (w1[1] - w0[1]) * t + jit;
         if (!GARDEN_POLYS.some((poly) => pointInPoly(wx, wz, poly))) continue;
         if (!isValidTree(wx, wz, 0.80)) continue;
         let closeW = false;

@@ -1583,12 +1583,19 @@ export function createYuanmingyuanSandbox({
       out.push({ kind: 'overview', zh: '三园全景', en: 'Three Gardens overview', pos: [2, 62, 86], target: [0, 0.5, -2], dwell: 2000 });
     }
     for (const g of groups) {
-      const poly = GARDEN_POLYS[g.poly] || [];
-      const xs = poly.map((p) => p[0]);
-      const zs = poly.map((p) => p[1]);
+      const pts = [];
+      for (const sid of g.scenes) {
+        const s = byId[sid];
+        if (!s) continue;
+        const slot = slotById[sid];
+        pts.push(slot ? { x: slot.x, z: slot.z } : mapXZ(s.x, s.y));
+      }
+      if (!pts.length) continue;
+      const xs = pts.map((p) => p.x);
+      const zs = pts.map((p) => p.z);
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
       const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
-      const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs));
+      const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), 24);
       out.push({
         kind: 'garden', zh: g.zh, en: g.en,
         pos: [cx, Math.max(28, span * 1.02), cz + span * 0.86],
@@ -2396,3 +2403,4 @@ export function createYuanmingyuanSandbox({
     },
   };
 }
+
