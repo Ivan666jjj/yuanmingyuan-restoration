@@ -277,7 +277,7 @@ export function createYuanmingyuanSandbox({
   // ---- LOD 模型（Blender 底稿的轻量化版本）+ 近景多处完整 GLB 按需替换 ----
   const Y_BOOST = 1.12;
   const DETAIL_CACHE_LIMIT = 8;
-  const LOD_SHA = '18a28b40845416bf45e651c634c65b2b1583d0f5';
+  const LOD_SHA = 'e6897db626e2bc8724fe46aed4eb885bb1976572';
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
   const lodMatteMat = enhanceArchitectureMaterial(
     new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.80, metalness: 0.02 }),
