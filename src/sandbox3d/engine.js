@@ -364,8 +364,8 @@ export function createYuanmingyuanSandbox({
   function buildGroundingTerrace(bounds, slot) {
     const cx = (bounds.minX + bounds.maxX) * 0.5;
     const cz = (bounds.minZ + bounds.maxZ) * 0.5;
-    const w = THREE.MathUtils.clamp(bounds.maxX - bounds.minX + 0.02, 0.34, 1.18);
-    const d = THREE.MathUtils.clamp(bounds.maxZ - bounds.minZ + 0.02, 0.34, 1.18);
+    const w = THREE.MathUtils.clamp(bounds.maxX - bounds.minX + 0.02, 0.34, 1.04);
+    const d = THREE.MathUtils.clamp(bounds.maxZ - bounds.minZ + 0.02, 0.34, 1.04);
     const targetSize = (slot && slot.targetSize) || 2.5;
     const slopeDrop = (slot && slot.slopeDrop) || 0.42;
     const localSkirtH = Math.max(0.08, slopeDrop / (targetSize * Y_BOOST));
@@ -390,8 +390,8 @@ export function createYuanmingyuanSandbox({
       terrace.add(topMesh, skirtMesh);
     } else {
       // Smooth 12-sided sloped organic earth berm with continuous world-space terrain UVs
-      const bermGeo = new THREE.CylinderGeometry(0.96, 1.24, localSkirtH, 12);
-      bermGeo.scale(w * 0.56, 1, d * 0.56);
+      const bermGeo = new THREE.CylinderGeometry(0.96, 1.08, localSkirtH, 12);
+      bermGeo.scale(w * 0.53, 1, d * 0.53);
       bermGeo.computeVertexNormals();
       const bPos = bermGeo.attributes.position;
       const bUv = bermGeo.attributes.uv;
@@ -412,7 +412,7 @@ export function createYuanmingyuanSandbox({
       terrace.add(bermMesh);
     }
 
-    const aoGeo = new THREE.PlaneGeometry(w * 1.48, d * 1.48);
+    const aoGeo = new THREE.PlaneGeometry(w * 1.26, d * 1.26);
     aoGeo.rotateX(-Math.PI / 2);
     const aoMesh = new THREE.Mesh(aoGeo, lodContactAoMat);
     aoMesh.position.set(cx, 0.004, cz);
@@ -511,7 +511,22 @@ export function createYuanmingyuanSandbox({
     }
 
     let totalVerts = 0;
-    for (const it of kept) totalVerts += it.geo.attributes.position.count;
+    let absMinX = Infinity;
+    let absMaxX = -Infinity;
+    let absMinZ = Infinity;
+    let absMaxZ = -Infinity;
+    for (const it of kept) {
+      totalVerts += it.geo.attributes.position.count;
+      if (it.pMinX < absMinX) absMinX = it.pMinX;
+      if (it.pMaxX > absMaxX) absMaxX = it.pMaxX;
+      if (it.pMinZ < absMinZ) absMinZ = it.pMinZ;
+      if (it.pMaxZ > absMaxZ) absMaxZ = it.pMaxZ;
+    }
+    const fitCx = Number.isFinite(absMinX) ? (absMinX + absMaxX) * 0.5 : 0;
+    const fitCz = Number.isFinite(absMinZ) ? (absMinZ + absMaxZ) * 0.5 : 0;
+    const absSpan = Number.isFinite(absMinX) ? Math.max(absMaxX - absMinX, absMaxZ - absMinZ, 1e-4) : 1.0;
+    const fitScale = Math.min(1.0, 1.0 / absSpan);
+
     const stride = Math.max(1, Math.floor(totalVerts / 8000));
     const ys = [];
     const xs = [];
@@ -532,11 +547,18 @@ export function createYuanmingyuanSandbox({
     const baseLocalY = ys.length ? ys[Math.floor(ys.length * 0.03)] : globalMinY;
     const loIdx = Math.floor(xs.length * 0.02);
     const hiIdx = Math.max(loIdx, Math.floor(xs.length * 0.98) - 1);
-    const bounds = xs.length
+    const rawBounds = xs.length
       ? { minX: xs[loIdx], maxX: xs[hiIdx], minZ: zs[loIdx], maxZ: zs[hiIdx] }
       : { minX: -0.4, maxX: 0.4, minZ: -0.4, maxZ: 0.4 };
-    const topLocalY = Math.max(0.12, maxKeptY - baseLocalY);
-    const hSpan = Math.max(topLocalY, 0.01);
+    const bounds = {
+      minX: (rawBounds.minX - fitCx) * fitScale,
+      maxX: (rawBounds.maxX - fitCx) * fitScale,
+      minZ: (rawBounds.minZ - fitCz) * fitScale,
+      maxZ: (rawBounds.maxZ - fitCz) * fitScale,
+    };
+    const rawTopLocalY = Math.max(0.12, maxKeptY - baseLocalY);
+    const topLocalY = rawTopLocalY * fitScale;
+    const hSpan = Math.max(rawTopLocalY, 0.01);
 
     const warmLime = new THREE.Color(0x9e9581);
     const hsl = { h: 0, s: 0, l: 0 };
@@ -544,7 +566,7 @@ export function createYuanmingyuanSandbox({
     const glazeGeos = [];
     for (const item of kept) {
       const { geo, col: c, glaze, pMaxY } = item;
-      geo.translate(0, -baseLocalY, 0);
+      geo.translate(-fitCx, -baseLocalY, -fitCz);
       c.getHSL(hsl);
       const preLuma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
       if (pMaxY - baseLocalY < 0.055 && hsl.s < 0.14 && hsl.l < 0.52) {
@@ -574,6 +596,7 @@ export function createYuanmingyuanSandbox({
         colors[i * 3 + 2] = Math.min(0.96, c.b * factor);
       }
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      if (fitScale < 0.9999) geo.scale(fitScale, fitScale, fitScale);
       (glaze ? glazeGeos : matteGeos).push(geo);
     }
     const group = new THREE.Group();
@@ -752,14 +775,24 @@ export function createYuanmingyuanSandbox({
     const kXs = [];
     const kYs = [];
     const kZs = [];
+    let absMinX = Infinity;
+    let absMaxX = -Infinity;
+    let absMinZ = Infinity;
+    let absMaxZ = -Infinity;
     const matBounds = new Map();
     for (const m of activeMeshes) {
       const pos = m.geometry.attributes.position;
       let mMaxY = -Infinity;
-      const mStride = Math.max(1, Math.floor(pos.count / 1200));
+      const mStride = Math.max(1, Math.floor(pos.count / 4000));
       for (let i = 0; i < pos.count; i += mStride) {
         tmp.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+        const nx = (tmp.x - cx) * s;
         const ny = (tmp.y - minY) * s;
+        const nz = (tmp.z - cz) * s;
+        if (nx < absMinX) absMinX = nx;
+        if (nx > absMaxX) absMaxX = nx;
+        if (nz < absMinZ) absMinZ = nz;
+        if (nz > absMaxZ) absMaxZ = nz;
         if (ny > mMaxY) mMaxY = ny;
       }
       const mats = Array.isArray(m.material) ? m.material : [m.material];
@@ -777,12 +810,22 @@ export function createYuanmingyuanSandbox({
     kXs.sort((a, b) => a - b);
     kYs.sort((a, b) => a - b);
     kZs.sort((a, b) => a - b);
+    const fitCx = Number.isFinite(absMinX) ? (absMinX + absMaxX) * 0.5 : 0;
+    const fitCz = Number.isFinite(absMinZ) ? (absMinZ + absMaxZ) * 0.5 : 0;
+    const absSpan = Number.isFinite(absMinX) ? Math.max(absMaxX - absMinX, absMaxZ - absMinZ, 1e-4) : 1.0;
+    const fitScale = Math.min(1.0, 1.0 / absSpan);
     const baseLocalY = kYs.length ? kYs[Math.floor(kYs.length * 0.03)] : 0;
     const kLo = Math.floor(kXs.length * 0.02);
     const kHi = Math.max(kLo, Math.floor(kXs.length * 0.98) - 1);
-    const keptBounds = kXs.length
+    const rawKeptBounds = kXs.length
       ? { minX: kXs[kLo], maxX: kXs[kHi], minZ: kZs[kLo], maxZ: kZs[kHi] }
       : { minX: -0.4, maxX: 0.4, minZ: -0.4, maxZ: 0.4 };
+    const keptBounds = {
+      minX: (rawKeptBounds.minX - fitCx) * fitScale,
+      maxX: (rawKeptBounds.maxX - fitCx) * fitScale,
+      minZ: (rawKeptBounds.minZ - fitCz) * fitScale,
+      maxZ: (rawKeptBounds.maxZ - fitCz) * fitScale,
+    };
 
     const plinthHsl = { h: 0, s: 0, l: 0 };
     const clonedMats = new Map();
@@ -805,8 +848,13 @@ export function createYuanmingyuanSandbox({
     }
 
     const detailRoot = new THREE.Group();
-    gltfScene.position.set(-cx * s, -(minY * s + baseLocalY), -cz * s);
-    gltfScene.scale.setScalar(s);
+    const sFit = s * fitScale;
+    gltfScene.position.set(
+      (-cx * s - fitCx) * fitScale,
+      -(minY * s + baseLocalY) * fitScale,
+      (-cz * s - fitCz) * fitScale,
+    );
+    gltfScene.scale.setScalar(sFit);
     detailRoot.add(gltfScene);
     detailRoot.add(buildGroundingTerrace(keptBounds, slot));
     return detailRoot;

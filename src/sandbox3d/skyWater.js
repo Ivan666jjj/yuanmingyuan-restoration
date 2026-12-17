@@ -406,7 +406,7 @@ function makeWindingPathGeos() {
     // Fu Hai East -> Changchun West Lake -> East Lake
     [[11.8, -4.5], [12.4, -11.5], [13.8, -16.8], [16.8, -20.2], [22.8, -19.8], [26.8, -21.8]],
     // Xiyang Lou southern lakeside promenade
-    [[13.4, -24.5], [18.2, -24.8], [24.2, -24.6], [30.2, -24.8], [36.4, -24.4], [40.2, -23.5]],
+    [[13.4, -24.1], [18.2, -24.1], [24.2, -24.1], [30.2, -24.1], [36.4, -24.1], [40.2, -23.5]],
     // Fu Hai South -> Qichun West & East Lakes
     [[1.5, -0.4], [8.5, 2.2], [12.2, 7.2], [12.0, 15.5], [15.5, 20.8], [24.2, 20.5], [30.5, 18.2]],
     // Qichun East -> Zhengjuesi South
@@ -735,17 +735,35 @@ export function createLandscape(scene, season, worldUniforms = null) {
       seedBase += 13;
       const onBuiltinIsl = ISLANDS.some((isl) => pointInPoly(slot.x, slot.z, isl.pts));
       if (slot.overWater && slot.id !== 'dashuifa' && !onBuiltinIsl) {
-        const rx = slot.targetSize * 0.62;
-        const rz = slot.targetSize * 0.54;
-        const isletPts = makeOrganicClosedPoly(
-          ellipsePts(slot.x, slot.z, rx, rz, 14, 0.10, seedBase),
+        let rx = slot.targetSize * 0.84;
+        let rz = slot.targetSize * 0.80;
+        const padHalf = slot.targetSize * 0.55;
+        const corners = [
+          [slot.x - padHalf, slot.z - padHalf],
+          [slot.x + padHalf, slot.z - padHalf],
+          [slot.x - padHalf, slot.z + padHalf],
+          [slot.x + padHalf, slot.z + padHalf],
+        ];
+        let isletPts = makeOrganicClosedPoly(
+          ellipsePts(slot.x, slot.z, rx, rz, 16, 0.06, seedBase),
           2,
-          0.08,
+          0.05,
           seedBase,
         );
+        for (let expand = 0; expand < 6; expand++) {
+          if (corners.every(([cx, cz]) => pointInPoly(cx, cz, isletPts))) break;
+          rx *= 1.04;
+          rz *= 1.04;
+          isletPts = makeOrganicClosedPoly(
+            ellipsePts(slot.x, slot.z, rx, rz, 16, 0.06, seedBase),
+            2,
+            0.05,
+            seedBase,
+          );
+        }
         const rimPts = isletPts.map(([px, pz]) => [
-          slot.x + (px - slot.x) * 1.07,
-          slot.z + (pz - slot.z) * 1.07,
+          slot.x + (px - slot.x) * 1.06,
+          slot.z + (pz - slot.z) * 1.06,
         ]);
         const topY = slot.y - 0.006;
         group.add(makeShapeMesh(rimPts, 0.42, 0.55, rimMat, false, true, false));
