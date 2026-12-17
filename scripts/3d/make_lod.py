@@ -1,5 +1,5 @@
 """Batch-decimate the 77 scene GLBs into sandbox LOD models (normalized unit size, no textures)."""
-import sys, time, json
+import sys, time, json, math
 from pathlib import Path
 import bpy
 from mathutils import Vector
@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'public/models'
 DST = ROOT / 'public' / 'models-lod'
 DST.mkdir(parents=True, exist_ok=True)
-TARGET_TRIS = 2600
+TARGET_TRIS = 3200
 ids = sorted(p.stem for p in SRC.glob('*.glb'))
 only = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 if only:
@@ -170,6 +170,17 @@ for i, sid in enumerate(ids):
         me.color_attributes.remove(ca)
     tris = sum(max(1, len(p.vertices) - 2) for p in me.polygons)
 
+    # 平滑法线：减面后按 40° 角平滑（大于 40° 的折线保留硬边），否则沙盘里只能逐面计算硬边法线
+    try:
+        bpy.ops.object.select_all(action='DESELECT')
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        if me.has_custom_normals:
+            bpy.ops.mesh.customdata_custom_splitnormals_clear()
+        bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40))
+    except Exception as e:
+        print('SMOOTH FAIL', sid, e, flush=True)
+
     # normalise: 用「结构带」xy 包围盒（高于最低点 12% 总高的顶点，2%–98% 分位去飞点），
     # 不用整景包围盒（含地面/水面/散树）——否则建筑被缩成贴地薄片
     zs = [v.co.z for v in me.vertices]
@@ -196,7 +207,7 @@ for i, sid in enumerate(ids):
     bpy.ops.export_scene.gltf(
         filepath=str(out), export_format='GLB', export_apply=True,
         export_image_format='NONE', export_materials='EXPORT',
-        export_normals=False, export_texcoords=False,
+        export_normals=True, export_texcoords=False,
         export_yup=True, use_selection=True,
     )
     kb = out.stat().st_size / 1024
