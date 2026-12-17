@@ -1,4 +1,12 @@
 import * as THREE from 'three';
+import { pointInPoly } from './constants.js';
+
+export const SHORE_MAP_BOUNDS = {
+  minX: -58,
+  maxX: 50,
+  minZ: -36,
+  maxZ: 40,
+};
 
 function hash2(ix, iy, period) {
   const x = ((ix % period) + period) % period;
@@ -370,5 +378,91 @@ export function makeFoundationBlendTexture() {
     }
     ctx.putImageData(img, 0, 0);
   });
+  return tex;
+}
+
+/**
+ * Bakes a 256x256 shoreline distance map across lakes, canals, and islands
+ * using a fast 2-pass Chamfer transform (0 = shoreline, 1 = deep water).
+ */
+export function makeShoreDistanceTexture(lakes, canals, islands = [], extraIslets = []) {
+  const N = 256;
+  const { minX, maxX, minZ, maxZ } = SHORE_MAP_BOUNDS;
+  const spanX = maxX - minX;
+  const spanZ = maxZ - minZ;
+  const waterPolys = [...lakes.map((l) => l.pts), ...canals];
+  const islandPolys = [...islands.map((i) => i.pts), ...extraIslets.map((i) => i.pts)];
+
+  const dist = new Float32Array(N * N);
+  const INF = 1e6;
+  for (let y = 0; y < N; y++) {
+    const z = minZ + ((y + 0.5) / N) * spanZ;
+    for (let x = 0; x < N; x++) {
+      const px = minX + ((x + 0.5) / N) * spanX;
+      let inW = false;
+      for (let i = 0; i < waterPolys.length; i++) {
+        if (pointInPoly(px, z, waterPolys[i])) {
+          inW = true;
+          break;
+        }
+      }
+      if (inW) {
+        for (let i = 0; i < islandPolys.length; i++) {
+          if (pointInPoly(px, z, islandPolys[i])) {
+            inW = false;
+            break;
+          }
+        }
+      }
+      dist[y * N + x] = inW ? INF : 0;
+    }
+  }
+
+  // Forward Chamfer sweep
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const idx = y * N + x;
+      let d = dist[idx];
+      if (d === 0) continue;
+      if (x > 0) d = Math.min(d, dist[idx - 1] + 1.0);
+      if (y > 0) d = Math.min(d, dist[idx - N] + 1.0);
+      if (x > 0 && y > 0) d = Math.min(d, dist[idx - N - 1] + 1.4142);
+      if (x < N - 1 && y > 0) d = Math.min(d, dist[idx - N + 1] + 1.4142);
+      dist[idx] = d;
+    }
+  }
+
+  // Backward Chamfer sweep
+  for (let y = N - 1; y >= 0; y--) {
+    for (let x = N - 1; x >= 0; x--) {
+      const idx = y * N + x;
+      let d = dist[idx];
+      if (d === 0) continue;
+      if (x < N - 1) d = Math.min(d, dist[idx + 1] + 1.0);
+      if (y < N - 1) d = Math.min(d, dist[idx + N] + 1.0);
+      if (x < N - 1 && y < N - 1) d = Math.min(d, dist[idx + N + 1] + 1.4142);
+      if (x > 0 && y < N - 1) d = Math.min(d, dist[idx + N - 1] + 1.4142);
+      dist[idx] = d;
+    }
+  }
+
+  const stepWorld = 0.5 * (spanX / N + spanZ / N);
+  const data = new Uint8Array(N * N * 4);
+  for (let i = 0; i < N * N; i++) {
+    const worldD = dist[i] * stepWorld;
+    const t = Math.max(0, Math.min(1, worldD / 3.4));
+    const v = Math.round(t * 255);
+    const o = i * 4;
+    data[o] = v;
+    data[o + 1] = v;
+    data[o + 2] = v;
+    data[o + 3] = 255;
+  }
+  const tex = new THREE.DataTexture(data, N, N, THREE.RGBAFormat);
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
   return tex;
 }

@@ -14,7 +14,7 @@ import {
   pointInPoly,
 } from './constants.js';
 import { enhanceArchitectureMaterial, enhanceTerrainMaterial } from './materials.js';
-import { makeTerrainPBRTextures, makeWaterNormalTexture } from './textures.js';
+import { SHORE_MAP_BOUNDS, makeShoreDistanceTexture, makeTerrainPBRTextures, makeWaterNormalTexture } from './textures.js';
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
@@ -64,14 +64,14 @@ export function computeAtmosphere(hour, season) {
 
   // Keyframe palette stops by hour
   const stops = [
-    { h: 4.5, skyZ: 0x0b101d, skyM: 0x162038, skyH: 0x2a334e, sunC: 0x8ea8d6, sunI: 0.25, hemiS: 0x3b4d74, hemiG: 0x1a1e28, hemiI: 0.48, fogC: 0x1a2236, fogD: 0.0022, night: 0.92, exp: 1.05, wDeep: 0x0d1726, wShal: 0x17283c },
-    { h: 6.3, skyZ: 0x456b96, skyM: 0x8fa9be, skyH: 0xe7b68a, sunC: 0xffb778, sunI: 2.35, hemiS: 0xaac4de, hemiG: 0x5c4f3d, hemiI: 0.78, fogC: 0xd8b290, fogD: 0.0020, night: 0.08, exp: 1.08, wDeep: 0x1a4452, wShal: 0x2d6673 },
-    { h: 12.2, skyZ: 0x3f71a6, skyM: 0x87b1d6, skyH: 0xd9e6ef, sunC: 0xfff8eb, sunI: 3.1, hemiS: 0xcfe4f7, hemiG: 0x6f6853, hemiI: 0.95, fogC: 0xd5e2ec, fogD: 0.0011, night: 0.0, exp: 1.02, wDeep: 0x174d5c, wShal: 0x2e7b88 },
-    { h: 16.55, skyZ: 0x3d5c84, skyM: 0x8fa1b2, skyH: 0xe6be8a, sunC: 0xffc67c, sunI: 3.05, hemiS: 0xb7c6d8, hemiG: 0x61503c, hemiI: 0.82, fogC: 0xcda97d, fogD: 0.00175, night: 0.0, exp: 1.12, wDeep: 0x194754, wShal: 0x2f6874 },
-    { h: 17.15, skyZ: 0x344468, skyM: 0x8c7a7c, skyH: 0xf1a262, sunC: 0xff9f52, sunI: 2.65, hemiS: 0xa28b8c, hemiG: 0x4a3b2e, hemiI: 0.72, fogC: 0xd99b6a, fogD: 0.00215, night: 0.10, exp: 1.14, wDeep: 0x1a3b48, wShal: 0x365963 },
-    { h: 18.35, skyZ: 0x121d36, skyM: 0x27395c, skyH: 0x5c5c7a, sunC: 0x7b98cf, sunI: 0.72, hemiS: 0x5671a3, hemiG: 0x222633, hemiI: 0.72, fogC: 0x293652, fogD: 0.0020, night: 0.72, exp: 1.08, wDeep: 0x10273d, wShal: 0x1e3d57 },
-    { h: 19.85, skyZ: 0x0a101e, skyM: 0x141d30, skyH: 0x232e46, sunC: 0x86a3d6, sunI: 0.58, hemiS: 0x455a82, hemiG: 0x191d28, hemiI: 0.68, fogC: 0x182133, fogD: 0.0019, night: 1.0, exp: 1.08, wDeep: 0x0d1b2c, wShal: 0x182f48 },
-    { h: 22.0, skyZ: 0x090e1b, skyM: 0x121a2b, skyH: 0x202a40, sunC: 0x849fd1, sunI: 0.55, hemiS: 0x42567d, hemiG: 0x171b24, hemiI: 0.65, fogC: 0x161f30, fogD: 0.0019, night: 1.0, exp: 1.08, wDeep: 0x0d1b2c, wShal: 0x182f48 },
+    { h: 4.5, skyZ: 0x0b101d, skyM: 0x162038, skyH: 0x2a334e, sunC: 0x8ea8d6, sunI: 0.25, hemiS: 0x3b4d74, hemiG: 0x1a1e28, hemiI: 0.48, fogC: 0x1a2236, fogD: 0.0022, night: 0.92, exp: 1.02, wDeep: 0x0d1726, wShal: 0x17283c },
+    { h: 6.3, skyZ: 0x456b96, skyM: 0x8fa9be, skyH: 0xe7b68a, sunC: 0xffb778, sunI: 2.35, hemiS: 0xaac4de, hemiG: 0x564938, hemiI: 0.78, fogC: 0xd8b290, fogD: 0.0020, night: 0.08, exp: 1.05, wDeep: 0x1a4452, wShal: 0x2d6673 },
+    { h: 12.2, skyZ: 0x3f71a6, skyM: 0x87b1d6, skyH: 0xd9e6ef, sunC: 0xfff8eb, sunI: 3.1, hemiS: 0xcfe4f7, hemiG: 0x655f4c, hemiI: 0.95, fogC: 0xd5e2ec, fogD: 0.0011, night: 0.0, exp: 1.00, wDeep: 0x174d5c, wShal: 0x2e7b88 },
+    { h: 16.55, skyZ: 0x3d5c84, skyM: 0x8fa1b2, skyH: 0xe6be8a, sunC: 0xffc67c, sunI: 3.05, hemiS: 0xb7c6d8, hemiG: 0x4f4334, hemiI: 0.82, fogC: 0xcda97d, fogD: 0.00175, night: 0.0, exp: 1.06, wDeep: 0x194754, wShal: 0x2f6874 },
+    { h: 17.15, skyZ: 0x344468, skyM: 0x8c7a7c, skyH: 0xf1a262, sunC: 0xff9f52, sunI: 2.65, hemiS: 0xa28b8c, hemiG: 0x46382b, hemiI: 0.72, fogC: 0xd99b6a, fogD: 0.00215, night: 0.10, exp: 1.08, wDeep: 0x1a3b48, wShal: 0x365963 },
+    { h: 18.35, skyZ: 0x121d36, skyM: 0x27395c, skyH: 0x5c5c7a, sunC: 0x7b98cf, sunI: 0.72, hemiS: 0x526b9a, hemiG: 0x202430, hemiI: 0.72, fogC: 0x293652, fogD: 0.0020, night: 0.72, exp: 1.05, wDeep: 0x10273d, wShal: 0x1e3d57 },
+    { h: 19.85, skyZ: 0x0a101e, skyM: 0x141d30, skyH: 0x232e46, sunC: 0x86a3d6, sunI: 0.58, hemiS: 0x3b5078, hemiG: 0x171b26, hemiI: 0.66, fogC: 0x182133, fogD: 0.0019, night: 1.0, exp: 1.04, wDeep: 0x0d1b2c, wShal: 0x182f48 },
+    { h: 22.0, skyZ: 0x090e1b, skyM: 0x121a2b, skyH: 0x202a40, sunC: 0x849fd1, sunI: 0.55, hemiS: 0x394d72, hemiG: 0x151922, hemiI: 0.64, fogC: 0x161f30, fogD: 0.0019, night: 1.0, exp: 1.04, wDeep: 0x0d1b2c, wShal: 0x182f48 },
   ];
 
   let s0 = stops[0];
@@ -100,8 +100,13 @@ export function computeAtmosphere(hour, season) {
     waterDeep.lerp(wt, 0.25);
     waterShallow.lerp(wt, 0.2);
   }
+  const nightVal = THREE.MathUtils.lerp(s0.night, s1.night, t);
   if (season?.id === 'winter') {
-    fogColor.lerp(new THREE.Color(0xc8d2dc), 0.16 * (1 - THREE.MathUtils.lerp(s0.night, s1.night, t)));
+    fogColor.lerp(new THREE.Color(0xc8d2dc), 0.16 * (1 - nightVal));
+  }
+  const mistColor = skyHorizon.clone().lerp(skyMid, 0.28 + nightVal * 0.22);
+  if (season?.id === 'winter') {
+    mistColor.lerp(new THREE.Color(0xd2dbe3), 0.20 * (1 - nightVal));
   }
 
   return {
@@ -113,13 +118,14 @@ export function computeAtmosphere(hour, season) {
     hemiGround,
     hemiIntensity: THREE.MathUtils.lerp(s0.hemiI, s1.hemiI, t),
     fogColor,
+    mistColor,
     fogDensity: THREE.MathUtils.lerp(s0.fogD, s1.fogD, t),
     skyZenith,
     skyMid,
     skyHorizon,
     waterDeep,
     waterShallow,
-    nightFactor: THREE.MathUtils.lerp(s0.night, s1.night, t),
+    nightFactor: nightVal,
     exposure: THREE.MathUtils.lerp(s0.exp, s1.exp, t),
   };
 }
@@ -433,7 +439,7 @@ function makeWindingPathGeos() {
 /**
  * Creates continuous terrain + West Hills + islands + stone embankments + palace walls + arched bridges + rockeries + paths.
  */
-export function createLandscape(scene, season) {
+export function createLandscape(scene, season, worldUniforms = null) {
   const group = new THREE.Group();
   group.name = 'ThreeGardens_Landscape';
 
@@ -482,7 +488,7 @@ export function createLandscape(scene, season) {
       roughness: 0.94,
       metalness: 0.02,
     }),
-    { waterLevel: 0.505, snowUniform, isStoneBank: false },
+    { waterLevel: 0.505, snowUniform, isStoneBank: false, worldUniforms },
   );
   const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
   terrainMesh.receiveShadow = true;
@@ -498,11 +504,11 @@ export function createLandscape(scene, season) {
       roughnessMap: terrainPBR.roughnessMap,
       roughness: 0.90,
     }),
-    { waterLevel: 0.505, snowUniform, isStoneBank: false },
+    { waterLevel: 0.505, snowUniform, isStoneBank: false, worldUniforms },
   );
   const rimMat = enhanceTerrainMaterial(
     new THREE.MeshStandardMaterial({ color: 0xb9b09f, roughness: 0.78 }),
-    { waterLevel: 0.505, snowUniform, isStoneBank: true },
+    { waterLevel: 0.505, snowUniform, isStoneBank: true, worldUniforms },
   );
 
   for (const isl of ISLANDS) {
@@ -560,19 +566,19 @@ export function createLandscape(scene, season) {
 
   const wallMat = enhanceArchitectureMaterial(
     new THREE.MeshStandardMaterial({ color: 0x7c2a21, roughness: 0.74 }),
-    { isGlaze: false },
+    { isGlaze: false, worldUniforms },
   );
   const capMat = enhanceArchitectureMaterial(
     new THREE.MeshStandardMaterial({ color: 0x34383d, roughness: 0.65 }),
-    { isGlaze: false },
+    { isGlaze: false, worldUniforms },
   );
   const marbleMat = enhanceArchitectureMaterial(
     new THREE.MeshStandardMaterial({ color: 0xe3ddd1, roughness: 0.54 }),
-    { isGlaze: false },
+    { isGlaze: false, worldUniforms },
   );
   const pathMat = enhanceTerrainMaterial(
     new THREE.MeshStandardMaterial({ color: 0x9c927d, roughness: 0.88 }),
-    { waterLevel: 0.505, snowUniform, isStoneBank: true },
+    { waterLevel: 0.505, snowUniform, isStoneBank: true, worldUniforms },
   );
 
   const wallBaseMesh = new THREE.Mesh(mergeGeometries(wallBaseGeos), rimMat);
@@ -662,7 +668,7 @@ export function createLandscape(scene, season) {
   const rockGeo = makeRockeryGeo();
   const rockMat = enhanceTerrainMaterial(
     new THREE.MeshStandardMaterial({ color: 0x8e877a, vertexColors: true, roughness: 0.88 }),
-    { waterLevel: 0.505, snowUniform, isStoneBank: true },
+    { waterLevel: 0.505, snowUniform, isStoneBank: true, worldUniforms },
   );
   const rockInst = new THREE.InstancedMesh(rockGeo, rockMat, rockPlacements.length);
   rockInst.castShadow = true;
@@ -813,7 +819,7 @@ export function createLandscape(scene, season) {
 /**
  * Animated custom GLSL water across all 8 lakes, connecting canals, and outer Haidian river moat.
  */
-export function createWaterSystem(scene) {
+export function createWaterSystem(scene, extraIslets = [], worldUniforms = null) {
   const parts = [];
   for (const lake of LAKES) {
     parts.push(makeFlatShapeGeo(lake.pts));
@@ -824,11 +830,24 @@ export function createWaterSystem(scene) {
   const mergedWaterGeo = mergeGeometries(parts);
 
   const waterNormalTex = makeWaterNormalTexture();
+  const shoreTex = makeShoreDistanceTexture(LAKES, CANALS, ISLANDS, extraIslets);
   const waterMat = new THREE.ShaderMaterial({
     transparent: false,
     uniforms: {
       uTime: { value: 0 },
       uNormalMap: { value: waterNormalTex },
+      uShoreMap: { value: shoreTex },
+      uShoreBounds: {
+        value: new THREE.Vector4(
+          SHORE_MAP_BOUNDS.minX,
+          SHORE_MAP_BOUNDS.minZ,
+          SHORE_MAP_BOUNDS.maxX - SHORE_MAP_BOUNDS.minX,
+          SHORE_MAP_BOUNDS.maxZ - SHORE_MAP_BOUNDS.minZ,
+        ),
+      },
+      uCloudStrength: worldUniforms ? worldUniforms.uCloudStrength : { value: 0.14 },
+      uMistColor: worldUniforms ? worldUniforms.uMistColor : { value: new THREE.Color(0xdcc7a4) },
+      uMistDensity: worldUniforms ? worldUniforms.uMistDensity : { value: 0.22 },
       uSunDir: { value: new THREE.Vector3(-0.85, 0.25, -0.45).normalize() },
       uSunColor: { value: new THREE.Color(0xffc67c) },
       uDeepColor: { value: new THREE.Color(0x144656) },
@@ -850,6 +869,11 @@ export function createWaterSystem(scene) {
     fragmentShader: /* glsl */ `
       uniform float uTime;
       uniform sampler2D uNormalMap;
+      uniform sampler2D uShoreMap;
+      uniform vec4 uShoreBounds;
+      uniform float uCloudStrength;
+      uniform vec3 uMistColor;
+      uniform float uMistDensity;
       uniform vec3 uSunDir;
       uniform vec3 uSunColor;
       uniform vec3 uDeepColor;
@@ -860,6 +884,28 @@ export function createWaterSystem(scene) {
       uniform float uFogDensity;
       uniform float uNightFactor;
       varying vec3 vWorldPos;
+
+      float wHash(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      float wNoise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(wHash(i), wHash(i + vec2(1.0, 0.0)), u.x), mix(wHash(i + vec2(0.0, 1.0)), wHash(i + vec2(1.0, 1.0)), u.x), u.y);
+      }
+      float wFbm(vec2 p) {
+        float s = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 3; i++) {
+          s += a * wNoise(p);
+          p = p * 2.03 + vec2(17.1, 31.7);
+          a *= 0.5;
+        }
+        return s;
+      }
 
       void main() {
         vec2 p = vWorldPos.xz;
@@ -879,14 +925,29 @@ export function createWaterSystem(scene) {
         float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.0);
         fresnel = clamp(fresnel * 0.52 + 0.06, 0.0, 0.58);
 
-        // Subtle lake-bed depth variation & warm shallow coastal jade tint
+        // Baked shoreline distance: shallow jade shore -> deep lake center + bank reflection darkening
+        bool inShoreBox = p.x > uShoreBounds.x && p.x < (uShoreBounds.x + uShoreBounds.z)
+          && p.y > uShoreBounds.y && p.y < (uShoreBounds.y + uShoreBounds.w);
+        vec2 sUv = (p - uShoreBounds.xy) / uShoreBounds.zw;
+        float shoreT = inShoreBox ? texture2D(uShoreMap, clamp(sUv, 0.0, 1.0)).r : 1.0;
+
         float depthNoise = 0.5 + 0.5 * sin(p.x * 0.18 + cos(p.y * 0.21));
-        float fineDepth = 0.5 + 0.5 * cos(p.x * 0.55 - sin(p.y * 0.48));
-        vec3 baseCol = mix(uDeepColor, uShallowColor, clamp(depthNoise * 0.48 + fineDepth * 0.22, 0.0, 1.0));
+        vec3 shallowHue = uShallowColor * vec3(1.10, 1.24, 1.08);
+        vec3 baseCol = mix(shallowHue, uDeepColor, smoothstep(0.0, 0.72, shoreT) * (0.76 + 0.24 * depthNoise));
+        baseCol *= mix(0.66, 1.0, smoothstep(0.0, 0.30, shoreT));
 
         // Reflected sky & warm horizon reflection
         vec3 reflCol = mix(uSkyMid, uSkyHorizon, 0.34);
         vec3 col = mix(baseCol, reflCol, fresnel);
+
+        // Animated shoreline meniscus ripple
+        float lap = 0.5 + 0.5 * sin(shoreT * 28.0 - uTime * 2.2);
+        float edgeMask = 1.0 - smoothstep(0.0, 0.14, shoreT);
+        col = mix(col, mix(uSkyHorizon, vec3(0.92, 0.94, 0.92), 0.42), edgeMask * (0.12 + 0.12 * lap) * (1.0 - uNightFactor * 0.68));
+
+        // Moving overhead cloud shadow
+        float cloud = wFbm(p * 0.016 + vec2(uTime * 0.014, uTime * 0.008));
+        col *= (1.0 - smoothstep(0.46, 0.78, cloud) * uCloudStrength);
 
         // Golden sun / moon specular glitter
         vec3 L = normalize(uSunDir);
@@ -905,8 +966,10 @@ export function createWaterSystem(scene) {
           col += vec3(0.24, 0.14, 0.05) * centerGlow * uNightFactor * (0.4 + 0.6 * fresnel);
         }
 
-        // Exponential squared fog + aerial perspective mist
+        // Height-layered low lake mist + exponential squared fog
         float dist = length(cameraPosition - vWorldPos);
+        float hMist = smoothstep(78.0, 185.0, dist) * uMistDensity * 0.78;
+        col = mix(col, uMistColor, clamp(hMist, 0.0, 0.55));
         float fogFactor = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
         float aerialMist = smoothstep(85.0, 260.0, dist) * 0.18;
         col = mix(col, uFogColor, clamp(fogFactor + aerialMist, 0.0, 1.0));
@@ -940,6 +1003,7 @@ export function createWaterSystem(scene) {
     update,
     dispose() {
       waterNormalTex.dispose();
+      shoreTex.dispose();
     },
   };
 }

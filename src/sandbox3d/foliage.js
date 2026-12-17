@@ -65,7 +65,7 @@ function makeBranchSegment(x0, y0, z0, x1, y1, z1, rBot, rTop) {
  * Dense alpha-tested leaf-card Chinese woodland (~5,500 trees, lakeside willows,
  * courtyard-framing shrubs, and shallow-cove reeds) in 7 GPU draw calls.
  */
-export function buildFoliage(scene, occupied, season, extraIslets = []) {
+export function buildFoliage(scene, occupied, season, extraIslets = [], worldUniforms = null) {
   const rand = mulberry32(202608);
   const lakePolys = [...LAKES.map((l) => l.pts), ...CANALS];
 
@@ -361,7 +361,39 @@ export function buildFoliage(scene, occupied, season, extraIslets = []) {
     [0, 0.16, 0],
   );
 
-  function mkCardInst(geo, tex, count) {
+  function attachWindShader(mat, amp, freq, key) {
+    if (!worldUniforms || !worldUniforms.uTime) return;
+    mat.customProgramCacheKey = () => key;
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uYmyTime = worldUniforms.uTime;
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          '#include <common>',
+          /* glsl */ `
+          #include <common>
+          uniform float uYmyTime;
+          `,
+        )
+        .replace(
+          '#include <begin_vertex>',
+          /* glsl */ `
+          #include <begin_vertex>
+          vec3 ymyInstPos = vec3(0.0);
+          #ifdef USE_INSTANCING
+            ymyInstPos = vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
+          #endif
+          float ymyWPhase = ymyInstPos.x * 0.22 + ymyInstPos.z * 0.19 + position.y * 2.4;
+          float ymySway = smoothstep(0.08, 0.72, position.y);
+          float ymyGust = 0.72 + 0.28 * sin(uYmyTime * 0.45 + ymyInstPos.x * 0.06 - ymyInstPos.z * 0.05);
+          transformed.x += sin(uYmyTime * ${freq.toFixed(2)} + ymyWPhase) * ${amp.toFixed(4)} * ymySway * ymyGust;
+          transformed.z += cos(uYmyTime * ${(freq * 0.83).toFixed(2)} + ymyWPhase * 1.15) * ${(amp * 0.75).toFixed(4)} * ymySway * ymyGust;
+          `,
+        );
+    };
+    mat.needsUpdate = true;
+  }
+
+  function mkCardInst(geo, tex, count, windSpec) {
     const mat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       map: tex,
@@ -372,6 +404,7 @@ export function buildFoliage(scene, occupied, season, extraIslets = []) {
       metalness: 0.0,
       envMapIntensity: 0.72,
     });
+    if (windSpec) attachWindShader(mat, windSpec.amp, windSpec.freq, windSpec.key);
     const depthMat = new THREE.MeshDepthMaterial({
       depthPacking: THREE.RGBADepthPacking,
       map: tex,
@@ -385,11 +418,11 @@ export function buildFoliage(scene, occupied, season, extraIslets = []) {
     return { inst, mat, depthMat };
   }
 
-  const dec = mkCardInst(decGeo, leafTex.broadleafTex, deciduousData.length);
-  const pine = mkCardInst(pineGeo, leafTex.pineTex, pineData.length);
-  const willow = mkCardInst(willowGeo, leafTex.willowTex, willowData.length);
-  const shrub = mkCardInst(shrubGeo, leafTex.broadleafTex, shrubData.length);
-  const reed = mkCardInst(reedGeo, leafTex.reedTex, reedData.length);
+  const dec = mkCardInst(decGeo, leafTex.broadleafTex, deciduousData.length, { amp: 0.032, freq: 1.65, key: 'ymy-wind-dec' });
+  const pine = mkCardInst(pineGeo, leafTex.pineTex, pineData.length, { amp: 0.016, freq: 1.25, key: 'ymy-wind-pine' });
+  const willow = mkCardInst(willowGeo, leafTex.willowTex, willowData.length, { amp: 0.055, freq: 1.95, key: 'ymy-wind-willow' });
+  const shrub = mkCardInst(shrubGeo, leafTex.broadleafTex, shrubData.length, { amp: 0.014, freq: 1.85, key: 'ymy-wind-shrub' });
+  const reed = mkCardInst(reedGeo, leafTex.reedTex, reedData.length, { amp: 0.048, freq: 2.45, key: 'ymy-wind-reed' });
 
   // Soft ground contact-AO discs under all trees & willows
   const shadowTex = makeSoftShadowTexture();

@@ -20,7 +20,7 @@ import {
 import { buildScenes3D } from './architecture.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildFoliage } from './foliage.js';
-import { enhanceArchitectureMaterial, enhanceTerrainMaterial } from './materials.js';
+import { createWorldUniforms, enhanceArchitectureMaterial, enhanceTerrainMaterial } from './materials.js';
 import { makeFoundationBlendTexture } from './textures.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -129,16 +129,17 @@ export function createYuanmingyuanSandbox({
   scene.add(sunLight);
   scene.add(sunLight.target);
 
-  // World Systems
+  // World Systems & shared zero-cost animation/atmosphere uniforms
+  const worldUniforms = createWorldUniforms();
   const skyDome = createSkyDome();
   skyDome.userData.noGtao = true;
   scene.add(skyDome);
-  const landscape = createLandscape(scene, SEASONS[seasonIdx]);
-  const water = createWaterSystem(scene);
+  const landscape = createLandscape(scene, SEASONS[seasonIdx], worldUniforms);
   const useLod = qualityMode === 'high';
   const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
   const extraIslets = landscape.addLakesideIslets(arch.lodSlots || []);
-  const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx], extraIslets);
+  const water = createWaterSystem(scene, extraIslets, worldUniforms);
+  const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx], extraIslets, worldUniforms);
 
   // Post-processing pipeline (half-res GTAO + subtle Bloom + ACES OutputPass for high mode)
   const initW = container.clientWidth || 960;
@@ -280,11 +281,11 @@ export function createYuanmingyuanSandbox({
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
   const lodMatteMat = enhanceArchitectureMaterial(
     new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.80, metalness: 0.02 }),
-    { isGlaze: false },
+    { isGlaze: false, worldUniforms },
   );
   const lodGlazeMat = enhanceArchitectureMaterial(
     new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.24, metalness: 0.16, envMapIntensity: 1.25 }),
-    { isGlaze: true },
+    { isGlaze: true, worldUniforms },
   );
   const lodTerraceTopMat = enhanceTerrainMaterial(
     new THREE.MeshStandardMaterial({
@@ -296,11 +297,11 @@ export function createYuanmingyuanSandbox({
       roughness: 0.92,
       metalness: 0.02,
     }),
-    { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: false },
+    { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: false, worldUniforms },
   );
   const lodTerraceSkirtMat = enhanceTerrainMaterial(
     new THREE.MeshStandardMaterial({ color: 0xa69c88, roughness: 0.82, metalness: 0.02 }),
-    { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: true },
+    { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: true, worldUniforms },
   );
   const foundationBlendTex = makeFoundationBlendTexture();
   const lodContactAoMat = new THREE.MeshBasicMaterial({
@@ -1112,8 +1113,12 @@ export function createYuanmingyuanSandbox({
     skyDome.material.uniforms.uNightFactor.value = atmo.nightFactor;
 
     updateEnvironment(atmo, false);
-    bloomPass.strength = THREE.MathUtils.lerp(0.18, 0.40, atmo.nightFactor);
-    bloomPass.threshold = THREE.MathUtils.lerp(0.92, 0.72, atmo.nightFactor);
+    worldUniforms.uCloudStrength.value = THREE.MathUtils.lerp(0.15, 0.0, atmo.nightFactor);
+    worldUniforms.uMistColor.value.copy(atmo.mistColor);
+    worldUniforms.uMistDensity.value = THREE.MathUtils.lerp(0.24, 0.14, atmo.nightFactor);
+    worldUniforms.uNightFactor.value = atmo.nightFactor;
+    bloomPass.strength = THREE.MathUtils.lerp(0.14, 0.30, atmo.nightFactor);
+    bloomPass.threshold = THREE.MathUtils.lerp(0.90, 0.74, atmo.nightFactor);
     arch.setNightFactor(atmo.nightFactor);
     updateSunArcUI();
   }
@@ -2230,6 +2235,7 @@ export function createYuanmingyuanSandbox({
       controls.update();
       updateDynamicShadow();
       if (!gardenTour) syncProximityDetails(false);
+      worldUniforms.uTime.value = elapsed;
       skyDome.material.uniforms.uTime.value = elapsed;
       water.update(elapsed, currentAtmo);
       arch.update(elapsed, dt);

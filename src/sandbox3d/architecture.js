@@ -59,10 +59,12 @@ function makeGlowTexture() {
   c.width = 64;
   c.height = 64;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
-  g.addColorStop(0, 'rgba(255, 226, 152, 1.0)');
-  g.addColorStop(0.32, 'rgba(255, 178, 72, 0.55)');
-  g.addColorStop(1, 'rgba(255, 140, 40, 0.0)');
+  const g = ctx.createRadialGradient(32, 32, 1, 32, 32, 28);
+  g.addColorStop(0.0, 'rgba(255, 238, 178, 1.0)');
+  g.addColorStop(0.16, 'rgba(255, 198, 92, 0.72)');
+  g.addColorStop(0.38, 'rgba(255, 152, 52, 0.18)');
+  g.addColorStop(0.9, 'rgba(255, 120, 30, 0.0)');
+  g.addColorStop(1.0, 'rgba(255, 120, 30, 0.0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(c);
@@ -308,7 +310,7 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
       sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.35, wz);
       sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.92 });
       occupied.push({ x: wx, z: wz, r: occR });
-      lanternPoints.push(new THREE.Vector3(wx, y0 + 0.62, wz));
+      lanternPoints.push(new THREE.Vector3(wx, y0 + 0.46, wz));
       if (sid === 'dashuifa' || sid === 'haiyantang') {
         fountainPositions.push(new THREE.Vector3(wx, y0 + 0.38, wz + 0.9));
       }
@@ -568,10 +570,12 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
+  lanternSpriteGroup.userData.noGtao = true;
   for (const pt of lanternPoints) {
     const sp = new THREE.Sprite(spriteMat);
     sp.position.copy(pt);
-    sp.scale.set(2.8, 2.8, 1);
+    sp.scale.set(1.15, 1.15, 1);
+    sp.userData.noGtao = true;
     lanternSpriteGroup.add(sp);
   }
   lanternSpriteGroup.visible = false;
@@ -594,7 +598,8 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
       canopy.position.y = 0.10;
       const lantern = new THREE.Sprite(spriteMat);
       lantern.position.set(0, 0.24, 0.28);
-      lantern.scale.set(0.95, 0.95, 1);
+      lantern.scale.set(0.52, 0.52, 1);
+      lantern.userData.noGtao = true;
       bGroup.add(hull, canopy, lantern);
       boatsGroup.add(bGroup);
       boats.push({
@@ -642,7 +647,7 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
     const n = Math.max(0, Math.min(1, nightFactor));
     mats.lantern.emissiveIntensity = 0.08 + n * 2.85;
     mats.claimedBorder.emissiveIntensity = 0.12 + n * 0.8;
-    spriteMat.opacity = Math.max(0, (n - 0.18) / 0.82) * 0.58;
+    spriteMat.opacity = Math.max(0, (n - 0.18) / 0.82) * 0.48;
     lanternSpriteGroup.visible = n > 0.18;
     sprayMat.opacity = 0.75 - n * 0.35;
   }

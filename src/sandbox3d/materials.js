@@ -31,13 +31,30 @@ float ymyFbm2(vec2 p) {
 `;
 
 /**
+ * Shared dynamic world uniforms for synchronized cloud shadows, height mist, wind, and nightfall.
+ */
+export function createWorldUniforms() {
+  return {
+    uTime: { value: 0 },
+    uCloudStrength: { value: 0.14 },
+    uMistColor: { value: new THREE.Color(0xdcc7a4) },
+    uMistDensity: { value: 0.22 },
+    uNightFactor: { value: 0.0 },
+  };
+}
+
+/**
  * Injects world-space Qing architectural surface micro-detail (tubular roof tile flutes,
- * overlap courses, masonry/plaster patina, under-eave depth darkening, and roughness patina)
+ * overlap courses, masonry/plaster patina, under-eave depth darkening, cloud shadows, and roughness patina)
  * into a MeshStandardMaterial without altering any GLB geometry.
  */
-export function enhanceArchitectureMaterial(mat, { isGlaze = false } = {}) {
-  mat.customProgramCacheKey = () => (isGlaze ? 'ymy-arch-glaze-v1' : 'ymy-arch-matte-v1');
+export function enhanceArchitectureMaterial(mat, { isGlaze = false, worldUniforms = null } = {}) {
+  mat.customProgramCacheKey = () => (isGlaze ? 'ymy-arch-glaze-v2' : 'ymy-arch-matte-v2');
+  const uTimeRef = worldUniforms ? worldUniforms.uTime : { value: 0 };
+  const uCloudRef = worldUniforms ? worldUniforms.uCloudStrength : { value: 0 };
   mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uYmyTime = uTimeRef;
+    shader.uniforms.uYmyCloudStrength = uCloudRef;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
@@ -76,6 +93,8 @@ export function enhanceArchitectureMaterial(mat, { isGlaze = false } = {}) {
         '#include <common>',
         /* glsl */ `
         #include <common>
+        uniform float uYmyTime;
+        uniform float uYmyCloudStrength;
         varying vec3 vYmyWPos;
         varying vec3 vYmyWNrm;
         varying vec3 vYmyHorizView;
@@ -126,6 +145,10 @@ export function enhanceArchitectureMaterial(mat, { isGlaze = false } = {}) {
         // Low ground-contact earth/moss patina where plinths & walls meet soil
         float ymyBaseMoss = (1.0 - smoothstep(0.50, 0.84, vYmyWPos.y)) * smoothstep(0.38, 0.72, ymyCoarse);
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.88, 0.78), ymyBaseMoss * 0.45);
+
+        // Moving overhead cloud shadows
+        float ymyCloud = ymyFbm2(vYmyWPos.xz * 0.016 + vec2(uYmyTime * 0.014, uYmyTime * 0.008));
+        diffuseColor.rgb *= (1.0 - smoothstep(0.46, 0.78, ymyCloud) * uYmyCloudStrength);
         `,
       )
       .replace(
@@ -154,11 +177,19 @@ export function enhanceArchitectureMaterial(mat, { isGlaze = false } = {}) {
  */
 export function enhanceTerrainMaterial(
   mat,
-  { waterLevel = 0.505, snowUniform = { value: 0.0 }, isStoneBank = false } = {},
+  { waterLevel = 0.505, snowUniform = { value: 0.0 }, isStoneBank = false, worldUniforms = null } = {},
 ) {
-  mat.customProgramCacheKey = () => (isStoneBank ? 'ymy-stone-bank-v1' : 'ymy-terrain-v1');
+  mat.customProgramCacheKey = () => (isStoneBank ? 'ymy-stone-bank-v2' : 'ymy-terrain-v2');
+  const uTimeRef = worldUniforms ? worldUniforms.uTime : { value: 0 };
+  const uCloudRef = worldUniforms ? worldUniforms.uCloudStrength : { value: 0 };
+  const uMistColRef = worldUniforms ? worldUniforms.uMistColor : { value: new THREE.Color(0xdcc7a4) };
+  const uMistDensRef = worldUniforms ? worldUniforms.uMistDensity : { value: 0 };
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uSnow = snowUniform;
+    shader.uniforms.uYmyTime = uTimeRef;
+    shader.uniforms.uYmyCloudStrength = uCloudRef;
+    shader.uniforms.uYmyMistColor = uMistColRef;
+    shader.uniforms.uYmyMistDensity = uMistDensRef;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
@@ -232,6 +263,10 @@ export function enhanceTerrainMaterial(
         /* glsl */ `
         #include <common>
         uniform float uSnow;
+        uniform float uYmyTime;
+        uniform float uYmyCloudStrength;
+        uniform vec3 uYmyMistColor;
+        uniform float uYmyMistDensity;
         varying vec3 vYmyWPos;
         varying vec3 vYmyWNrm;
         ${NOISE_GLSL}
@@ -242,6 +277,8 @@ export function enhanceTerrainMaterial(
         /* glsl */ `
         #include <color_fragment>
         ${bodyPatch}
+        float ymyTerrainCloud = ymyFbm2(vYmyWPos.xz * 0.016 + vec2(uYmyTime * 0.014, uYmyTime * 0.008));
+        diffuseColor.rgb *= (1.0 - smoothstep(0.46, 0.78, ymyTerrainCloud) * uYmyCloudStrength);
         `,
       )
       .replace(
@@ -249,6 +286,16 @@ export function enhanceTerrainMaterial(
         /* glsl */ `
         #include <roughnessmap_fragment>
         roughnessFactor = clamp(ymyWetRough, 0.35, 0.98);
+        `,
+      )
+      .replace(
+        '#include <fog_fragment>',
+        /* glsl */ `
+        #include <fog_fragment>
+        float ymyCamDist = length(cameraPosition - vYmyWPos);
+        float ymyLowMist = exp(-max(0.0, vYmyWPos.y - 0.50) * 0.52) * smoothstep(78.0, 185.0, ymyCamDist) * uYmyMistDensity;
+        float ymyMtnHaze = smoothstep(95.0, 245.0, ymyCamDist) * smoothstep(2.0, 15.0, vYmyWPos.y) * 0.42;
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, uYmyMistColor, clamp(ymyLowMist + ymyMtnHaze, 0.0, 0.72));
         `,
       );
   };
