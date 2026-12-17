@@ -8,7 +8,7 @@ const en = lang === 'en';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
-const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('images/') || p.startsWith('/images/')) ? '?v=20261217' : '');
 const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
