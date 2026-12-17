@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BOAT_ROUTES, ISLANDS, LAKES, mapXZ, pointInPoly } from './constants.js';
+import { BOAT_ROUTES, CANALS, GARDEN_POLYS, ISLANDS, LAKES, mapXZ, pointInPoly } from './constants.js';
 import { terrainHeightAt } from './skyWater.js';
 
 function cleanGeo(geo) {
@@ -59,17 +59,43 @@ function makeGlowTexture() {
   c.width = 64;
   c.height = 64;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
-  g.addColorStop(0, 'rgba(255, 226, 152, 1.0)');
-  g.addColorStop(0.32, 'rgba(255, 178, 72, 0.55)');
-  g.addColorStop(1, 'rgba(255, 140, 40, 0.0)');
+  const g = ctx.createRadialGradient(32, 32, 1, 32, 32, 28);
+  g.addColorStop(0.0, 'rgba(255, 238, 178, 1.0)');
+  g.addColorStop(0.16, 'rgba(255, 198, 92, 0.72)');
+  g.addColorStop(0.38, 'rgba(255, 152, 52, 0.18)');
+  g.addColorStop(0.9, 'rgba(255, 120, 30, 0.0)');
+  g.addColorStop(1.0, 'rgba(255, 120, 30, 0.0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(c);
 }
 
+const LANDMARK_IDS = new Set([
+  'zhengdaguangming',
+  'jiuzhou',
+  'anyougong',
+  'hongciyonghu',
+  'shangaoshuichang',
+  'danbohingjing',
+  'haiyantang',
+  'xieqiqu',
+  'dashuifa',
+  'yuanyingguan',
+  'fanghu',
+  'pengdao',
+  'wanfang',
+  'hanjingtang',
+  'fuchuntang',
+  'tiandiyijiachun',
+  'zhengjuesi',
+  'wenyuange',
+  'fahuisi',
+  'sheweicheng',
+  'shizilin',
+]);
+
 /**
- * Builds all 77 Yuanmingyuan scenes (34 restored miniatures + 43 puzzle plinths),
+ * Builds all 77 Yuanmingyuan scenes (restored miniatures / LOD anchors + open plinths),
  * warm night lanterns, animated boats, fountain sprays, and selection ring.
  */
 export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
@@ -121,13 +147,251 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
   const lanternPoints = [];
   const fountainPositions = [];
 
-  function baseYFor(wx, wz) {
+  function isInWater(wx, wz) {
+    return LAKES.some((lk) => pointInPoly(wx, wz, lk.pts)) || CANALS.some((c) => pointInPoly(wx, wz, c));
+  }
+
+  function isInGarden(wx, wz) {
+    return GARDEN_POLYS.some((poly) => pointInPoly(wx, wz, poly));
+  }
+
+  function footprintSampleOffsets(half) {
+    return [
+      [0, 0],
+      [half, 0],
+      [-half, 0],
+      [0, half],
+      [0, -half],
+      [half, half],
+      [-half, half],
+      [half, -half],
+      [-half, -half],
+    ];
+  }
+
+  function baseYFor(wx, wz, footprintR = 0) {
     for (const isl of ISLANDS) {
-      if (Math.hypot(wx - isl.cx, wz - isl.cz) < isl.r) {
-        return isl.y;
+      if (pointInPoly(wx, wz, isl.pts) || Math.hypot(wx - isl.cx, wz - isl.cz) < isl.r * 0.92) {
+        return { y: isl.y, slopeDrop: 0.35, overWater: false };
       }
     }
-    return Math.max(0.52, terrainHeightAt(wx, wz));
+    const overWater = isInWater(wx, wz);
+    const centerH = terrainHeightAt(wx, wz);
+    let minEdgeH = overWater ? 0.505 : centerH;
+    let sumEdgeH = 0;
+    if (footprintR > 0) {
+      const sr = footprintR * 0.52;
+      const dirs = [[sr, 0], [-sr, 0], [0, sr], [0, -sr]];
+      for (const [dx, dz] of dirs) {
+        const ex = wx + dx;
+        const ez = wz + dz;
+        let eh = terrainHeightAt(ex, ez);
+        const eInIsl = ISLANDS.some((isl) => pointInPoly(ex, ez, isl.pts));
+        if (!eInIsl && isInWater(ex, ez)) {
+          eh = Math.min(eh, 0.505);
+        }
+        minEdgeH = Math.min(minEdgeH, eh);
+        sumEdgeH += eh;
+      }
+    }
+    const avgEdgeH = footprintR > 0 ? sumEdgeH * 0.25 : centerH;
+    const y = overWater ? 0.57 : Math.max(0.52, Math.min(centerH, avgEdgeH + 0.08));
+    const slopeDrop = Math.max(0.32, y - Math.min(minEdgeH, overWater ? 0.35 : minEdgeH) + 0.22);
+    return { y, slopeDrop, overWater };
+  }
+
+  function baseYSimple(wx, wz) {
+    return baseYFor(wx, wz, 0).y;
+  }
+
+  // Pre-compute non-overlapping, water-aware LOD layout for all done scenes
+  const lodLayoutById = new Map();
+  if (useLod) {
+    const lodLayout = [];
+    for (const s of scenes) {
+      if (s.status !== 'done') continue;
+      const { x: x0, z: z0 } = mapXZ(s.x, s.y);
+      const builtinIsl = ISLANDS.find((isl) => pointInPoly(x0, z0, isl.pts)) || null;
+      const startsOverWater = !builtinIsl && isInWater(x0, z0);
+      lodLayout.push({
+        id: s.id,
+        x0,
+        z0,
+        x: x0,
+        z: z0,
+        isLandmark: LANDMARK_IDS.has(s.id),
+        builtinIsl,
+        startsOverWater,
+      });
+    }
+
+    function clampShiftFor(item, maxShift) {
+      const ox = item.x - item.x0;
+      const oz = item.z - item.z0;
+      const oDist = Math.hypot(ox, oz);
+      if (oDist > maxShift) {
+        const sc = maxShift / oDist;
+        item.x = item.x0 + ox * sc;
+        item.z = item.z0 + oz * sc;
+      }
+    }
+
+    function applyPairwiseSeparation(iters, keepDryOutOfWater) {
+      const MIN_SEP = 2.15;
+      for (let iter = 0; iter < iters; iter++) {
+        for (let i = 0; i < lodLayout.length; i++) {
+          const a = lodLayout[i];
+          for (let j = i + 1; j < lodLayout.length; j++) {
+            const b = lodLayout[j];
+            let dx = b.x - a.x;
+            let dz = b.z - a.z;
+            let dist = Math.hypot(dx, dz);
+            if (dist < MIN_SEP) {
+              if (dist < 1e-4) {
+                const ang = (i * 2.39996 + j * 1.1) % (Math.PI * 2);
+                dx = Math.cos(ang);
+                dz = Math.sin(ang);
+                dist = 1;
+              } else {
+                dx /= dist;
+                dz /= dist;
+              }
+              const pushDist = (MIN_SEP - dist) * 0.28;
+              const prevAx = a.x;
+              const prevAz = a.z;
+              const prevBx = b.x;
+              const prevBz = b.z;
+              a.x -= dx * pushDist;
+              a.z -= dz * pushDist;
+              b.x += dx * pushDist;
+              b.z += dz * pushDist;
+
+              for (const [item, px, pz] of [[a, prevAx, prevAz], [b, prevBx, prevBz]]) {
+                if (item.builtinIsl) {
+                  clampShiftFor(item, 0.25);
+                  if (!pointInPoly(item.x, item.z, item.builtinIsl.pts)) {
+                    item.x = px;
+                    item.z = pz;
+                  }
+                } else if (item.startsOverWater) {
+                  clampShiftFor(item, 0.65);
+                  if (!isInWater(item.x, item.z) || ISLANDS.some((isl) => pointInPoly(item.x, item.z, isl.pts))) {
+                    item.x = px;
+                    item.z = pz;
+                  }
+                } else {
+                  clampShiftFor(item, keepDryOutOfWater ? 1.85 : 1.05);
+                  if (isInWater(item.x, item.z) || !isInGarden(item.x, item.z)) {
+                    item.x = px;
+                    item.z = pz;
+                  } else if (keepDryOutOfWater) {
+                    const anyBad = footprintSampleOffsets(0.68).some(
+                      ([fx, fz]) => isInWater(item.x + fx, item.z + fz) || !isInGarden(item.x + fx, item.z + fz),
+                    );
+                    if (anyBad) {
+                      item.x = px;
+                      item.z = pz;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    function nearestNeighborDist(idx) {
+      let minDist = Infinity;
+      const item = lodLayout[idx];
+      for (let j = 0; j < lodLayout.length; j++) {
+        if (idx === j) continue;
+        const d = Math.hypot(lodLayout[j].x - item.x, lodLayout[j].z - item.z);
+        if (d < minDist) minDist = d;
+      }
+      return minDist;
+    }
+
+    applyPairwiseSeparation(18, false);
+
+    // Dry-land shoreline & perimeter wall push-back pass
+    for (let i = 0; i < lodLayout.length; i++) {
+      const item = lodLayout[i];
+      if (item.builtinIsl || item.startsOverWater) continue;
+      const baseSize = item.isLandmark ? 3.45 : 2.80;
+      const initSize = THREE.MathUtils.clamp(Math.min(baseSize, nearestNeighborDist(i) * 0.74), 1.45, baseSize);
+      const padHalf = initSize * 0.55;
+      const samples = footprintSampleOffsets(padHalf);
+      for (let step = 0; step < 16; step++) {
+        let vx = 0;
+        let vz = 0;
+        let hits = 0;
+        for (const [fx, fz] of samples) {
+          const sx = item.x + fx;
+          const sz = item.z + fz;
+          if (isInWater(sx, sz) || !isInGarden(sx, sz)) {
+            vx -= fx;
+            vz -= fz;
+            hits++;
+          }
+        }
+        if (hits === 0) break;
+        const vLen = Math.hypot(vx, vz);
+        if (vLen < 1e-4) break;
+        const prevX = item.x;
+        const prevZ = item.z;
+        item.x += (vx / vLen) * 0.14;
+        item.z += (vz / vLen) * 0.14;
+        clampShiftFor(item, 1.85);
+        if (isInWater(item.x, item.z) || !isInGarden(item.x, item.z)) {
+          item.x = prevX;
+          item.z = prevZ;
+          break;
+        }
+      }
+    }
+
+    applyPairwiseSeparation(4, true);
+
+    for (let i = 0; i < lodLayout.length; i++) {
+      const item = lodLayout[i];
+      const minNeighborDist = nearestNeighborDist(i);
+      let targetSize;
+      if (item.startsOverWater) {
+        const baseMax = item.isLandmark ? 2.75 : 2.25;
+        targetSize = THREE.MathUtils.clamp(Math.min(baseMax, minNeighborDist * 0.70), 1.35, baseMax);
+      } else if (item.builtinIsl) {
+        const baseSize = item.isLandmark ? 3.45 : 2.80;
+        targetSize = THREE.MathUtils.clamp(Math.min(baseSize, minNeighborDist * 0.74), 1.45, baseSize);
+        while (targetSize > 1.45) {
+          const samples = footprintSampleOffsets(targetSize * 0.56);
+          if (samples.every(([fx, fz]) => pointInPoly(item.x + fx, item.z + fz, item.builtinIsl.pts))) break;
+          targetSize = Math.max(1.45, targetSize - 0.04);
+        }
+      } else {
+        const baseSize = item.isLandmark ? 3.45 : 2.80;
+        targetSize = THREE.MathUtils.clamp(Math.min(baseSize, minNeighborDist * 0.74), 1.40, baseSize);
+        while (targetSize > 1.40) {
+          const samples = footprintSampleOffsets(targetSize * 0.55);
+          if (samples.every(([fx, fz]) => !isInWater(item.x + fx, item.z + fz) && isInGarden(item.x + fx, item.z + fz))) {
+            break;
+          }
+          targetSize = Math.max(1.40, targetSize - 0.04);
+        }
+      }
+      const occR = Math.max(1.05, targetSize * 0.58);
+      const grounded = baseYFor(item.x, item.z, occR);
+      lodLayoutById.set(item.id, {
+        x: item.x,
+        z: item.z,
+        y0: grounded.y,
+        slopeDrop: grounded.slopeDrop,
+        overWater: item.startsOverWater,
+        targetSize,
+        occR,
+        isLandmark: item.isLandmark,
+      });
+    }
   }
 
   function addCourtyard(wx, wz, y0, w, d, hWall, roofKey, wallKey = 'redWall', doubleEave = false, sideHalls = true) {
@@ -163,10 +427,39 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
 
   for (const s of scenes) {
     const sid = s.id;
-    const { x: wx, z: wz } = mapXZ(s.x, s.y);
-    const y0 = baseYFor(wx, wz);
     const isDone = s.status === 'done';
     const isClaimed = Boolean(claimMap[sid]);
+
+    if (isDone && useLod) {
+      const layout = lodLayoutById.get(sid);
+      const wx = layout.x;
+      const wz = layout.z;
+      const y0 = layout.y0;
+      const targetSize = layout.targetSize;
+      const occR = layout.occR;
+      const topY = y0 + (layout.isLandmark ? 1.55 : 1.25);
+      sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.35, wz);
+      sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.92 });
+      occupied.push({ x: wx, z: wz, r: occR });
+      lanternPoints.push(new THREE.Vector3(wx, y0 + 0.46, wz));
+      if (sid === 'dashuifa' || sid === 'haiyantang') {
+        fountainPositions.push(new THREE.Vector3(wx, y0 + 0.38, wz + 0.9));
+      }
+      lodSlots.push({
+        id: sid,
+        x: wx,
+        y: y0,
+        z: wz,
+        r: occR,
+        targetSize,
+        slopeDrop: layout.slopeDrop,
+        overWater: layout.overWater,
+      });
+      continue;
+    }
+
+    const { x: wx, z: wz } = mapXZ(s.x, s.y);
+    const y0 = baseYSimple(wx, wz);
 
     if (!isDone) {
       const pw = s.category === '西洋楼' ? 1.44 : 1.74;
@@ -186,21 +479,6 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
       sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.32, wz);
       sceneHitBounds.push({ id: sid, x: wx, y: y0 + 0.2, z: wz, r: 1.3 });
       occupied.push({ x: wx, z: wz, r: 1.55 });
-      continue;
-    }
-
-    // LOD mode：已完成景不建程序化小模型，改由 engine 加载 models-lod/<id>.glb
-    if (useLod) {
-      const topY = y0 + 1.5;
-      const occR = 2.2;
-      sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.38, wz);
-      sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.9 });
-      occupied.push({ x: wx, z: wz, r: occR });
-      lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
-      if (sid === 'dashuifa' || sid === 'haiyantang') {
-        fountainPositions.push(new THREE.Vector3(wx, y0 + 0.45, wz + 0.9));
-      }
-      lodSlots.push({ id: sid, x: wx, y: y0, z: wz, r: occR });
       continue;
     }
 
@@ -365,8 +643,8 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
     lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
   }
 
-  // 园路 / 御道：把同园相邻（按 scenes.json 顺序）的已完成景连成铺装小径
-  if (opts.roads !== false) {
+  // 园路 / 御道：仅在平滑程序化模式使用直连方砖路径，LOD 精细模式交由地形与台基衔接
+  if (opts.roads !== false && !useLod) {
     const byGarden = new Map();
     for (const s of scenes) {
       if (s.status !== 'done') continue;
@@ -395,7 +673,7 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
           const mx = a.x + ux * sm;
           const mz = a.z + uz * sm;
           if (LAKES.some((lk) => pointInPoly(mx, mz, lk.pts))) continue; // 水面段不铺路，交给桥
-          const y = baseYFor(mx, mz);
+          const y = baseYSimple(mx, mz);
           push('paving', makeBox(mx, y + 0.05, mz, 0.44, 0.06, s1 - s0 + 0.06, ang));
         }
       }
@@ -423,10 +701,12 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
+  lanternSpriteGroup.userData.noGtao = true;
   for (const pt of lanternPoints) {
     const sp = new THREE.Sprite(spriteMat);
     sp.position.copy(pt);
-    sp.scale.set(2.8, 2.8, 1);
+    sp.scale.set(1.15, 1.15, 1);
+    sp.userData.noGtao = true;
     lanternSpriteGroup.add(sp);
   }
   lanternSpriteGroup.visible = false;
@@ -449,7 +729,8 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
       canopy.position.y = 0.10;
       const lantern = new THREE.Sprite(spriteMat);
       lantern.position.set(0, 0.24, 0.28);
-      lantern.scale.set(0.95, 0.95, 1);
+      lantern.scale.set(0.52, 0.52, 1);
+      lantern.userData.noGtao = true;
       bGroup.add(hull, canopy, lantern);
       boatsGroup.add(bGroup);
       boats.push({
@@ -497,7 +778,7 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
     const n = Math.max(0, Math.min(1, nightFactor));
     mats.lantern.emissiveIntensity = 0.08 + n * 2.85;
     mats.claimedBorder.emissiveIntensity = 0.12 + n * 0.8;
-    spriteMat.opacity = Math.max(0, (n - 0.18) / 0.82) * 0.58;
+    spriteMat.opacity = Math.max(0, (n - 0.18) / 0.82) * 0.48;
     lanternSpriteGroup.visible = n > 0.18;
     sprayMat.opacity = 0.75 - n * 0.35;
   }
@@ -509,8 +790,9 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
       return;
     }
     const hit = sceneHitBounds.find((h) => h.id === id);
+    const slot = lodSlots.find((sl) => sl.id === id);
     const { x, z } = sceneAnchors[id];
-    const baseY = baseYFor(x, z);
+    const baseY = slot ? slot.y : baseYSimple(x, z);
     selectionRing.position.set(x, baseY + 0.07, z);
     const sc = hit ? Math.max(0.85, hit.r * 0.78) : 1.0;
     selectionRing.scale.set(sc, 1, sc);

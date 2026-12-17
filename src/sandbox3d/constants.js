@@ -21,6 +21,50 @@ export function mulberry32(seed) {
   };
 }
 
+export function makeOrganicClosedPoly(pts, subSegs = 3, wobble = 0.22, seed = 1) {
+  const n = pts.length;
+  if (n < 3) return pts;
+  const out = [];
+  const total = n * subSegs;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % n];
+    const p3 = pts[(i + 2) % n];
+    for (let s = 0; s < subSegs; s++) {
+      const t = s / subSegs;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const x =
+        0.5 *
+        (2 * p1[0] +
+          (-p0[0] + p2[0]) * t +
+          (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 +
+          (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+      const z =
+        0.5 *
+        (2 * p1[1] +
+          (-p0[1] + p2[1]) * t +
+          (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
+          (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+      const idx = i * subSegs + s;
+      const ang = (idx / total) * Math.PI * 2;
+      const tx = p2[0] - p1[0];
+      const tz = p2[1] - p1[1];
+      const tLen = Math.max(Math.hypot(tx, tz), 1e-4);
+      const nx = -tz / tLen;
+      const nz = tx / tLen;
+      const amp =
+        wobble *
+        (0.55 * Math.sin(ang * 5 + seed * 1.7) +
+          0.30 * Math.cos(ang * 11 - seed * 2.3) +
+          0.15 * Math.sin(ang * 17 + seed * 0.9));
+      out.push([x + nx * amp, z + nz * amp]);
+    }
+  }
+  return out;
+}
+
 export function ellipsePts(cx, cz, rx, rz, n = 20, wobble = 0.0, seed = 1) {
   const rand = mulberry32(seed);
   const pts = [];
@@ -86,55 +130,65 @@ export const WALL_SEGS = [
 export const LAKES = [
   {
     id: 'fuhai',
-    pts: [
-      [-6.8, -1.5],
-      [10.2, -1.2],
-      [11.2, -6.5],
-      [10.8, -16.5],
-      [8.8, -20.4],
-      [-4.5, -20.6],
-      [-7.4, -17.5],
-      [-7.6, -6.0],
-    ],
+    pts: makeOrganicClosedPoly(
+      [
+        [-6.8, -1.5],
+        [10.2, -1.2],
+        [11.2, -6.5],
+        [10.8, -16.5],
+        [8.8, -20.4],
+        [-4.5, -20.6],
+        [-7.4, -17.5],
+        [-7.6, -6.0],
+      ],
+      4,
+      0.26,
+      10,
+    ),
   },
-  { id: 'houhu', pts: ellipsePts(-17.4, -9.8, 8.2, 5.4, 24, 0.07, 11) },
-  { id: 'qianhu', pts: ellipsePts(-18.2, 5.8, 7.2, 2.35, 20, 0.06, 12) },
-  { id: 'cc_west', pts: ellipsePts(18.7, -14.7, 4.4, 4.2, 20, 0.05, 13) },
+  { id: 'houhu', pts: makeOrganicClosedPoly(ellipsePts(-17.4, -9.8, 8.2, 5.4, 24, 0.08, 11), 2, 0.16, 11) },
+  { id: 'qianhu', pts: makeOrganicClosedPoly(ellipsePts(-18.2, 5.8, 7.2, 2.35, 20, 0.07, 12), 2, 0.12, 12) },
+  { id: 'cc_west', pts: makeOrganicClosedPoly(ellipsePts(18.7, -14.7, 4.05, 4.15, 20, 0.06, 13), 2, 0.14, 13) },
   {
     id: 'cc_east',
-    pts: [
-      [25.2, -11.2],
-      [28.0, -11.2],
-      [28.4, -3.2],
-      [40.5, -3.4],
-      [41.2, -12.5],
-      [40.4, -19.6],
-      [31.5, -20.2],
-      [24.8, -19.4],
-    ],
+    pts: makeOrganicClosedPoly(
+      [
+        [25.8, -11.2],
+        [28.0, -11.2],
+        [28.4, -3.2],
+        [40.5, -3.4],
+        [41.2, -12.5],
+        [40.4, -19.6],
+        [31.5, -20.2],
+        [25.8, -19.4],
+      ],
+      4,
+      0.22,
+      14,
+    ),
   },
   {
     id: 'xy_canal',
     pts: [
-      [15.2, -26.2],
-      [39.5, -26.2],
-      [39.5, -27.6],
-      [15.2, -27.6],
+      [15.2, -22.4],
+      [38.6, -22.4],
+      [38.6, -23.4],
+      [15.2, -23.4],
     ],
   },
-  { id: 'qc_west', pts: ellipsePts(19.0, 14.5, 7.4, 5.2, 24, 0.09, 15) },
-  { id: 'qc_east', pts: ellipsePts(30.4, 9.4, 6.2, 4.6, 22, 0.09, 16) },
+  { id: 'qc_west', pts: makeOrganicClosedPoly(ellipsePts(19.0, 14.5, 7.4, 5.2, 24, 0.09, 15), 2, 0.18, 15) },
+  { id: 'qc_east', pts: makeOrganicClosedPoly(ellipsePts(30.4, 9.4, 6.2, 4.6, 22, 0.09, 16), 2, 0.16, 16) },
 ];
 
 /** Connecting waterways + outer Haidian river belt */
 export const CANALS = [
   [[-10.0, -10.2], [-6.8, -10.2], [-6.8, -11.6], [-10.0, -11.6]],
   [[10.4, -13.8], [15.0, -13.8], [15.0, -15.2], [10.4, -15.2]],
-  [[22.2, -14.0], [26.0, -14.0], [26.0, -15.2], [22.2, -15.2]],
+  [[22.0, -17.1], [26.0, -17.1], [26.0, -18.0], [22.0, -18.0]],
   [[24.8, 12.2], [27.6, 10.8], [28.2, 12.0], [25.4, 13.4]],
-  [[5.0, 12.5], [12.8, 12.5], [12.8, 11.3], [5.0, 11.3]],
-  [[-19.2, 6.2], [-17.8, 6.2], [-17.8, -5.2], [-19.2, -5.2]],
-  [[-16.0, -14.5], [-14.6, -14.5], [-14.6, -23.0], [-16.0, -23.0]],
+  [[5.0, 13.0], [12.8, 13.0], [12.8, 12.1], [5.0, 12.1]],
+  [[-17.2, 6.2], [-16.3, 6.2], [-16.3, -5.2], [-17.2, -5.2]],
+  [[-15.7, -14.5], [-14.9, -14.5], [-14.9, -23.0], [-15.7, -23.0]],
   // Outer Wanquan river / Haidian moat ribbons
   [[-56.0, 22.0], [-45.5, 22.0], [-45.5, -33.0], [-56.0, -33.0], [-54.2, -33.0], [-47.2, -31.2], [-47.2, 20.4], [-56.0, 20.4]],
   [[-47.2, 20.4], [8.0, 25.0], [8.0, 38.0], [9.8, 38.0], [9.8, 23.4], [-45.5, 19.0]],
@@ -143,24 +197,24 @@ export const CANALS = [
 
 /** 9 Lake Islands with elevation */
 export const ISLANDS = [
-  { pts: ellipsePts(1.9, -10.8, 2.35, 1.75, 18, 0.08, 31), y: 0.78, cx: 1.9, cz: -10.8, r: 2.6 },
-  { pts: ellipsePts(-1.5, -11.4, 1.15, 0.95, 14, 0.06, 32), y: 0.70, cx: -1.5, cz: -11.4, r: 1.3 },
-  { pts: ellipsePts(5.0, -10.1, 1.10, 0.90, 14, 0.06, 33), y: 0.70, cx: 5.0, cz: -10.1, r: 1.2 },
-  { pts: ellipsePts(18.7, -14.7, 2.05, 1.85, 18, 0.04, 34), y: 0.76, cx: 18.7, cz: -14.7, r: 2.3 },
-  { pts: ellipsePts(-19.7, -9.8, 2.25, 1.95, 16, 0.05, 35), y: 0.74, cx: -19.7, cz: -9.8, r: 2.5 },
-  { pts: ellipsePts(18.7, 12.7, 2.65, 2.05, 18, 0.08, 36), y: 0.72, cx: 18.7, cz: 12.7, r: 2.8 },
-  { pts: ellipsePts(30.2, 12.7, 2.65, 2.05, 18, 0.08, 37), y: 0.74, cx: 30.2, cz: 12.7, r: 2.8 },
-  { pts: ellipsePts(30.2, 6.9, 2.10, 1.55, 16, 0.08, 38), y: 0.70, cx: 30.2, cz: 6.9, r: 2.3 },
-  { pts: ellipsePts(31.2, -17.6, 2.95, 2.15, 18, 0.09, 39), y: 0.74, cx: 31.2, cz: -17.6, r: 3.1 },
+  { pts: makeOrganicClosedPoly(ellipsePts(1.9, -10.8, 2.55, 1.95, 18, 0.08, 31), 2, 0.08, 31), y: 0.78, cx: 1.9, cz: -10.8, r: 2.75 },
+  { pts: makeOrganicClosedPoly(ellipsePts(-1.5, -11.4, 1.15, 0.95, 14, 0.06, 32), 2, 0.05, 32), y: 0.70, cx: -1.5, cz: -11.4, r: 1.3 },
+  { pts: makeOrganicClosedPoly(ellipsePts(5.0, -10.1, 1.10, 0.90, 14, 0.06, 33), 2, 0.05, 33), y: 0.70, cx: 5.0, cz: -10.1, r: 1.2 },
+  { pts: makeOrganicClosedPoly(ellipsePts(18.7, -14.7, 2.45, 2.25, 18, 0.04, 34), 2, 0.07, 34), y: 0.76, cx: 18.7, cz: -14.7, r: 2.6 },
+  { pts: makeOrganicClosedPoly(ellipsePts(-19.7, -9.8, 2.60, 2.30, 16, 0.05, 35), 2, 0.07, 35), y: 0.74, cx: -19.7, cz: -9.8, r: 2.75 },
+  { pts: makeOrganicClosedPoly(ellipsePts(18.7, 12.7, 2.80, 2.40, 18, 0.08, 36), 2, 0.08, 36), y: 0.72, cx: 18.7, cz: 12.7, r: 2.95 },
+  { pts: makeOrganicClosedPoly(ellipsePts(30.2, 12.7, 2.75, 2.25, 18, 0.08, 37), 2, 0.08, 37), y: 0.74, cx: 30.2, cz: 12.7, r: 2.9 },
+  { pts: makeOrganicClosedPoly(ellipsePts(30.2, 6.9, 2.30, 1.80, 16, 0.08, 38), 2, 0.06, 38), y: 0.70, cx: 30.2, cz: 6.9, r: 2.45 },
+  { pts: makeOrganicClosedPoly(ellipsePts(31.2, -17.6, 3.05, 2.45, 18, 0.09, 39), 2, 0.08, 39), y: 0.74, cx: 31.2, cz: -17.6, r: 3.2 },
 ];
 
 /** Stone marble bridges spanning lakes and islands */
 export const BRIDGES = [
   { x: -0.2, z: -11.1, len: 1.8, w: 0.45, rotY: 0.0 },
   { x: 3.6, z: -10.4, len: 1.8, w: 0.45, rotY: 0.2 },
-  { x: 16.1, z: -14.7, len: 2.2, w: 0.42, rotY: 0.0 },
+  { x: 15.5, z: -14.7, len: 2.3, w: 0.42, rotY: 0.0 },
   { x: 26.2, z: 11.4, len: 2.5, w: 0.45, rotY: -0.35 },
-  { x: -17.4, z: -5.2, len: 2.4, w: 0.44, rotY: Math.PI * 0.5 },
+  { x: -16.75, z: -1.8, len: 1.9, w: 0.44, rotY: 0.0 },
   // 如意桥 (Ruyi Bridge across Qian Hu)
   { x: -14.2, z: 5.5, len: 2.1, w: 0.42, rotY: Math.PI * 0.42 },
 ];
@@ -172,30 +226,30 @@ export const HILL_SPECS = [
   { x: -39.2, z: 14.2, rx: 4.4, rz: 3.4, h: 1.65 },
   { x: -6.0, z: -27.2, rx: 5.4, rz: 2.4, h: 1.65 },
   { x: 8.5, z: -27.4, rx: 4.6, rz: 2.2, h: 1.55 },
-  // 线法山 (Xianfashan spiral hill in NE Changchun Yuan)
-  { x: 38.4, z: -27.4, rx: 3.2, rz: 2.3, h: 2.2 },
+  // 线法山 (Xianfashan spiral hill in NE Changchun Yuan; mound already in GLB so soften terrain cone)
+  { x: 38.4, z: -27.4, rx: 4.2, rz: 3.1, h: 0.78 },
   { x: 37.2, z: 26.5, rx: 4.2, rz: 3.0, h: 1.55 },
   { x: 13.0, z: 27.2, rx: 3.8, rz: 2.6, h: 1.45 },
-  { x: 12.2, z: 3.5, rx: 2.8, rz: 2.9, h: 1.35 },
+  { x: 12.2, z: 3.5, rx: 3.5, rz: 3.5, h: 0.62 },
 ];
 
 /** Boat routes (closed loops on major lakes) */
 export const BOAT_ROUTES = [
   // 福海环岛游船
   [
-    [-4.2, -5.0], [6.5, -4.6], [8.2, -10.8], [6.8, -16.8], [-3.8, -16.4], [-5.2, -10.4],
+    [-3.0, -6.2], [5.8, -6.2], [6.6, -10.8], [5.6, -15.0], [-2.8, -15.0], [-4.0, -10.8],
   ],
   // 后湖
   [
-    [-23.2, -7.8], [-15.2, -6.2], [-11.5, -10.2], [-15.4, -13.6], [-23.4, -12.4],
+    [-23.0, -7.8], [-15.5, -6.8], [-14.0, -10.2], [-15.6, -13.5], [-23.0, -12.6],
   ],
   // 长春园东湖
   [
-    [29.5, -6.2], [37.5, -6.4], [38.2, -13.2], [33.5, -16.2], [27.5, -13.5],
+    [30.5, -5.2], [37.6, -5.4], [38.6, -7.6], [34.5, -8.4], [30.2, -7.4],
   ],
   // 绮春园西湖
   [
-    [13.8, 13.5], [18.5, 17.8], [23.8, 15.2], [23.2, 10.2], [16.5, 9.8],
+    [15.8, 15.6], [18.8, 17.8], [21.8, 15.8], [21.8, 10.2], [18.8, 9.6], [15.8, 10.6],
   ],
 ];
 
