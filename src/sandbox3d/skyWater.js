@@ -8,6 +8,8 @@ import {
   ISLANDS,
   LAKES,
   WALL_SEGS,
+  ellipsePts,
+  makeOrganicClosedPoly,
   mulberry32,
   pointInPoly,
 } from './constants.js';
@@ -435,9 +437,9 @@ export function createLandscape(scene, season) {
   const group = new THREE.Group();
   group.name = 'ThreeGardens_Landscape';
 
-  // 1. Continuous subdivided terrain (760x760) with PBR soil/meadow detail
+  // 1. Continuous subdivided terrain (760x760) with ~1-unit resolution in gardens & PBR detail
   const size = 760;
-  const segs = 148;
+  const segs = 176;
   const terrainGeo = new THREE.PlaneGeometry(size, size, segs, segs);
   terrainGeo.rotateX(-Math.PI / 2);
 
@@ -450,10 +452,12 @@ export function createLandscape(scene, season) {
   const rand = mulberry32(1744);
 
   for (let i = 0; i < vCount; i++) {
-    const x = posAttr.getX(i);
-    const z = posAttr.getZ(i);
+    const ux = posAttr.getX(i) / 380;
+    const uz = posAttr.getZ(i) / 380;
+    const x = 85 * ux + 295 * ux * ux * ux;
+    const z = 85 * uz + 295 * uz * uz * uz;
     const y = terrainHeightAt(x, z);
-    posAttr.setY(i, y);
+    posAttr.setXYZ(i, x, y, z);
     if (uvAttr) uvAttr.setXY(i, x * 0.14, z * 0.14);
 
     inGardenFlag[i] = GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly)) ? 1 : 0;
@@ -717,6 +721,78 @@ export function createLandscape(scene, season) {
     snowUniform.value = nextSeason.snowMix || 0;
   }
 
+  function addLakesideIslets(lodSlots) {
+    const extraIslets = [];
+    const edgeRocks = [];
+    let seedBase = 400;
+    for (const slot of lodSlots || []) {
+      seedBase += 13;
+      const onBuiltinIsl = ISLANDS.some((isl) => pointInPoly(slot.x, slot.z, isl.pts));
+      if (slot.overWater && slot.id !== 'dashuifa' && !onBuiltinIsl) {
+        const rx = slot.targetSize * 0.62;
+        const rz = slot.targetSize * 0.54;
+        const isletPts = makeOrganicClosedPoly(
+          ellipsePts(slot.x, slot.z, rx, rz, 14, 0.10, seedBase),
+          2,
+          0.08,
+          seedBase,
+        );
+        const rimPts = isletPts.map(([px, pz]) => [
+          slot.x + (px - slot.x) * 1.07,
+          slot.z + (pz - slot.z) * 1.07,
+        ]);
+        const topY = slot.y - 0.006;
+        group.add(makeShapeMesh(rimPts, 0.42, 0.55, rimMat, false, true, false));
+        group.add(makeShapeMesh(isletPts, 0.46, topY, islandMat, true, true, true));
+        extraIslets.push({ pts: isletPts, y: topY, cx: slot.x, cz: slot.z, r: rx, sceneId: slot.id });
+
+        for (let i = 0; i < isletPts.length && edgeRocks.length < 220; i += 4) {
+          const [px, pz] = isletPts[i];
+          edgeRocks.push({
+            x: slot.x + (px - slot.x) * 0.96,
+            y: Math.max(0.49, topY - 0.06),
+            z: slot.z + (pz - slot.z) * 0.96,
+            sx: 0.45 + rand() * 0.55,
+            sy: 0.42 + rand() * 0.50,
+            sz: 0.45 + rand() * 0.55,
+            ry: rand() * Math.PI * 2,
+          });
+        }
+      } else if (!slot.overWater && slot.slopeDrop > 0.38) {
+        for (let k = 0; k < 4 && edgeRocks.length < 220; k++) {
+          const ang = (k / 4) * Math.PI * 2 + rand() * 0.6;
+          const bx = slot.x + Math.cos(ang) * slot.targetSize * 0.52;
+          const bz = slot.z + Math.sin(ang) * slot.targetSize * 0.52;
+          if (LAKES.some((lk) => pointInPoly(bx, bz, lk.pts))) continue;
+          edgeRocks.push({
+            x: bx,
+            y: terrainHeightAt(bx, bz) - 0.05,
+            z: bz,
+            sx: 0.42 + rand() * 0.48,
+            sy: 0.38 + rand() * 0.44,
+            sz: 0.42 + rand() * 0.48,
+            ry: rand() * Math.PI * 2,
+          });
+        }
+      }
+    }
+    if (edgeRocks.length) {
+      const eRockInst = new THREE.InstancedMesh(rockGeo, rockMat, edgeRocks.length);
+      eRockInst.castShadow = true;
+      eRockInst.receiveShadow = true;
+      edgeRocks.forEach((rp, idx) => {
+        rDummy.position.set(rp.x, rp.y, rp.z);
+        rDummy.rotation.set(0, rp.ry, 0);
+        rDummy.scale.set(rp.sx, rp.sy, rp.sz);
+        rDummy.updateMatrix();
+        eRockInst.setMatrixAt(idx, rDummy.matrix);
+      });
+      eRockInst.instanceMatrix.needsUpdate = true;
+      group.add(eRockInst);
+    }
+    return extraIslets;
+  }
+
   updateSeason(season);
   scene.add(group);
 
@@ -724,6 +800,8 @@ export function createLandscape(scene, season) {
     group,
     updateSeason,
     snowUniform,
+    terrainPBR,
+    addLakesideIslets,
     dispose() {
       terrainPBR.map.dispose();
       terrainPBR.normalMap.dispose();

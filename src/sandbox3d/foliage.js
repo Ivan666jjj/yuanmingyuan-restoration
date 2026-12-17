@@ -65,7 +65,7 @@ function makeBranchSegment(x0, y0, z0, x1, y1, z1, rBot, rTop) {
  * Dense alpha-tested leaf-card Chinese woodland (~5,500 trees, lakeside willows,
  * courtyard-framing shrubs, and shallow-cove reeds) in 7 GPU draw calls.
  */
-export function buildFoliage(scene, occupied, season) {
+export function buildFoliage(scene, occupied, season, extraIslets = []) {
   const rand = mulberry32(202608);
   const lakePolys = [...LAKES.map((l) => l.pts), ...CANALS];
 
@@ -76,8 +76,17 @@ export function buildFoliage(scene, occupied, season) {
     return false;
   }
 
-  function isValidTree(tx, tz, occScale = 0.84) {
-    if (inLakeOrCanal(tx, tz)) return false;
+  function findIsletAt(tx, tz) {
+    for (let i = 0; i < ISLANDS.length; i++) {
+      if (pointInPoly(tx, tz, ISLANDS[i].pts)) return ISLANDS[i];
+    }
+    for (let i = 0; i < extraIslets.length; i++) {
+      if (pointInPoly(tx, tz, extraIslets[i].pts)) return extraIslets[i];
+    }
+    return null;
+  }
+
+  function isOutsideOccupied(tx, tz, occScale = 0.84) {
     for (let i = 0; i < occupied.length; i++) {
       const o = occupied[i];
       const rad = o.r * occScale;
@@ -86,6 +95,11 @@ export function buildFoliage(scene, occupied, season) {
       if (dx * dx + dz * dz < rad * rad) return false;
     }
     return true;
+  }
+
+  function isValidTree(tx, tz, occScale = 0.84) {
+    if (inLakeOrCanal(tx, tz)) return false;
+    return isOutsideOccupied(tx, tz, occScale);
   }
 
   const deciduousData = [];
@@ -197,36 +211,54 @@ export function buildFoliage(scene, occupied, season) {
     }
   }
   for (const isl of ISLANDS) {
-    for (let i = 0; i < isl.pts.length && willowData.length < 420; i += 2) {
+    for (let i = 0; i < isl.pts.length && willowData.length < 440; i += 3) {
       const [px, pz] = isl.pts[i];
-      const wx = isl.cx + (px - isl.cx) * 0.90;
-      const wz = isl.cz + (pz - isl.cz) * 0.90;
-      if (isValidTree(wx, wz, 0.74)) {
+      const wx = isl.cx + (px - isl.cx) * 0.89;
+      const wz = isl.cz + (pz - isl.cz) * 0.89;
+      if (isOutsideOccupied(wx, wz, 0.72)) {
         willowData.push({ x: wx, y: isl.y, z: wz, scale: 0.44 + rand() * 0.22, seedIdx: Math.floor(rand() * 1000) });
       }
-      if (reedData.length < 340 && i % 4 === 0) {
+      if (reedData.length < 420 && i % 6 === 0) {
         const rrx = isl.cx + (px - isl.cx) * 1.07;
         const rrz = isl.cz + (pz - isl.cz) * 1.07;
         reedData.push({ x: rrx, y: 0.495, z: rrz, scale: 0.32 + rand() * 0.18, seedIdx: Math.floor(rand() * 1000) });
       }
     }
   }
+  for (const isl of extraIslets) {
+    let addedW = 0;
+    for (let i = 0; i < isl.pts.length && willowData.length < 490; i += 3) {
+      const [px, pz] = isl.pts[i];
+      const wx = isl.cx + (px - isl.cx) * 0.90;
+      const wz = isl.cz + (pz - isl.cz) * 0.90;
+      if (addedW < 3 && isOutsideOccupied(wx, wz, 0.70) && rand() < 0.55) {
+        willowData.push({ x: wx, y: isl.y, z: wz, scale: 0.38 + rand() * 0.18, seedIdx: Math.floor(rand() * 1000) });
+        addedW++;
+      }
+      if (reedData.length < 480 && i % 6 === 0) {
+        const rrx = isl.cx + (px - isl.cx) * 1.06;
+        const rrz = isl.cz + (pz - isl.cz) * 1.06;
+        reedData.push({ x: rrx, y: 0.495, z: rrz, scale: 0.30 + rand() * 0.18, seedIdx: Math.floor(rand() * 1000) });
+      }
+    }
+  }
 
-  // 4. Courtyard-framing low garden shrubs nestled seamlessly around compounds (~1,150 bushes)
+  // 4. Courtyard-framing low garden shrubs nestled tightly around foundation corners (~1,280 bushes)
   for (const o of occupied) {
-    const nShrub = 9 + Math.floor(rand() * 6);
-    for (let k = 0; k < nShrub && shrubData.length < 1180; k++) {
-      const ang = (k / nShrub) * Math.PI * 2 + (rand() - 0.5) * 0.45;
-      const rad = o.r * (0.86 + rand() * 0.56);
+    const nShrub = 10 + Math.floor(rand() * 6);
+    for (let k = 0; k < nShrub && shrubData.length < 1320; k++) {
+      const ang = (k / nShrub) * Math.PI * 2 + (rand() - 0.5) * 0.42;
+      const rad = o.r * (0.78 + rand() * 0.52);
       const sx = o.x + Math.cos(ang) * rad;
       const sz = o.z + Math.sin(ang) * rad;
       if (!GARDEN_POLYS.some((poly) => pointInPoly(sx, sz, poly))) continue;
-      if (inLakeOrCanal(sx, sz)) continue;
+      const isletHit = findIsletAt(sx, sz);
+      if (inLakeOrCanal(sx, sz) && !isletHit) continue;
       let clipsOther = false;
       for (let i = 0; i < occupied.length; i++) {
         const other = occupied[i];
         if (other === o) continue;
-        const rr = other.r * 0.84;
+        const rr = other.r * 0.80;
         const dx = sx - other.x;
         const dz = sz - other.z;
         if (dx * dx + dz * dz < rr * rr) {
@@ -235,13 +267,7 @@ export function buildFoliage(scene, occupied, season) {
         }
       }
       if (clipsOther) continue;
-      let sy = Math.max(0.51, terrainHeightAt(sx, sz));
-      for (const isl of ISLANDS) {
-        if (pointInPoly(sx, sz, isl.pts)) {
-          sy = isl.y;
-          break;
-        }
-      }
+      const sy = isletHit ? isletHit.y : Math.max(0.51, terrainHeightAt(sx, sz));
       shrubData.push({ x: sx, y: sy, z: sz, scale: 0.38 + rand() * 0.30, seedIdx: Math.floor(rand() * 1000) });
     }
   }

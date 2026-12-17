@@ -309,3 +309,66 @@ export function makeLeafCardTextures() {
 
   return { broadleafTex, pineTex, willowTex, reedTex };
 }
+
+/**
+ * Generates an organic scalloped & feathered courtyard earth apron + wall-root
+ * contact-AO decal texture so land compounds melt seamlessly into the meadow.
+ */
+export function makeFoundationBlendTexture() {
+  const size = 256;
+  const tex = makeCanvasTexture(size, (ctx, S) => {
+    const img = ctx.createImageData(S, S);
+    const data = img.data;
+    const half = S * 0.5;
+    for (let y = 0; y < S; y++) {
+      const dy = (y - half) / half;
+      for (let x = 0; x < S; x++) {
+        const dx = (x - half) / half;
+        const r = Math.hypot(dx, dy);
+        const ang = Math.atan2(dy, dx);
+        const scallop =
+          0.08 * Math.sin(ang * 5.0 + 1.2) +
+          0.05 * Math.cos(ang * 9.0 - 0.7) +
+          0.03 * Math.sin(ang * 14.0 + 2.4);
+        const u = x / S;
+        const v = y / S;
+        const n1 = periodicNoise(u, v, 8);
+        const n2 = periodicNoise(u, v, 24);
+        const rn = r + scallop + (n1 - 0.5) * 0.14;
+
+        let alpha = 0;
+        let colR = 44;
+        let colG = 38;
+        let colB = 28;
+        if (rn < 0.45) {
+          const t = Math.max(0, rn / 0.45);
+          alpha = 0.56 - t * 0.18;
+          colR = 42;
+          colG = 36;
+          colB = 27;
+        } else if (rn < 0.75) {
+          const t = (rn - 0.45) / 0.30;
+          alpha = 0.38 * (1 - t * 0.55);
+          colR = Math.round(52 + n2 * 14);
+          colG = Math.round(47 + n2 * 12);
+          colB = Math.round(35 + n2 * 9);
+        } else if (rn < 0.98) {
+          const t = (rn - 0.75) / 0.23;
+          const sm = t * t * (3 - 2 * t);
+          alpha = 0.17 * (1 - sm);
+          colR = Math.round(58 + n2 * 12);
+          colG = Math.round(52 + n2 * 10);
+          colB = Math.round(38 + n2 * 8);
+        }
+        const speck = 0.88 + n2 * 0.24;
+        const idx = (y * S + x) * 4;
+        data[idx] = Math.min(255, Math.round(colR * speck));
+        data[idx + 1] = Math.min(255, Math.round(colG * speck));
+        data[idx + 2] = Math.min(255, Math.round(colB * speck));
+        data[idx + 3] = Math.max(0, Math.min(255, Math.round(alpha * 255)));
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  });
+  return tex;
+}

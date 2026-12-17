@@ -122,6 +122,10 @@ export function enhanceArchitectureMaterial(mat, { isGlaze = false } = {}) {
         float ymyCompound = ymyFbm2(vYmyWPos.xz * 0.35);
         ymyTone *= (0.94 + ymyCoarse * 0.08 + (ymyCompound - 0.5) * 0.08);
         diffuseColor.rgb = clamp(diffuseColor.rgb * ymyTone, 0.0, 1.0);
+
+        // Low ground-contact earth/moss patina where plinths & walls meet soil
+        float ymyBaseMoss = (1.0 - smoothstep(0.50, 0.84, vYmyWPos.y)) * smoothstep(0.38, 0.72, ymyCoarse);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.88, 0.78), ymyBaseMoss * 0.45);
         `,
       )
       .replace(

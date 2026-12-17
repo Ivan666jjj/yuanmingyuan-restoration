@@ -20,7 +20,8 @@ import {
 import { buildScenes3D } from './architecture.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildFoliage } from './foliage.js';
-import { enhanceArchitectureMaterial, enhanceTerrainMaterial, makeSoftShadowTexture } from './materials.js';
+import { enhanceArchitectureMaterial, enhanceTerrainMaterial } from './materials.js';
+import { makeFoundationBlendTexture } from './textures.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
@@ -136,7 +137,8 @@ export function createYuanmingyuanSandbox({
   const water = createWaterSystem(scene);
   const useLod = qualityMode === 'high';
   const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
-  const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx]);
+  const extraIslets = landscape.addLakesideIslets(arch.lodSlots || []);
+  const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx], extraIslets);
 
   // Post-processing pipeline (half-res GTAO + subtle Bloom + ACES OutputPass for high mode)
   const initW = container.clientWidth || 960;
@@ -285,18 +287,26 @@ export function createYuanmingyuanSandbox({
     { isGlaze: true },
   );
   const lodTerraceTopMat = enhanceTerrainMaterial(
-    new THREE.MeshStandardMaterial({ color: 0xa89b79, roughness: 0.90, metalness: 0.02 }),
+    new THREE.MeshStandardMaterial({
+      color: 0xa89b79,
+      map: landscape.terrainPBR.map,
+      normalMap: landscape.terrainPBR.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: landscape.terrainPBR.roughnessMap,
+      roughness: 0.92,
+      metalness: 0.02,
+    }),
     { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: false },
   );
   const lodTerraceSkirtMat = enhanceTerrainMaterial(
     new THREE.MeshStandardMaterial({ color: 0xa69c88, roughness: 0.82, metalness: 0.02 }),
     { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: true },
   );
-  const contactAoTex = makeSoftShadowTexture();
+  const foundationBlendTex = makeFoundationBlendTexture();
   const lodContactAoMat = new THREE.MeshBasicMaterial({
-    map: contactAoTex,
+    map: foundationBlendTex,
     transparent: true,
-    opacity: 0.48,
+    opacity: 0.62,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -1,
@@ -318,7 +328,7 @@ export function createYuanmingyuanSandbox({
   function syncLodSeasonMaterials(season) {
     const land = new THREE.Color(season.landGarden);
     const warmStone = new THREE.Color(season.id === 'winter' ? 0xcfd5dc : 0xb8ae96);
-    lodTerraceTopMat.color.copy(land).lerp(warmStone, 0.42);
+    lodTerraceTopMat.color.copy(land).lerp(warmStone, 0.16);
     lodTerraceSkirtMat.color.setHex(season.id === 'winter' ? 0xc8cfd6 : 0xa69c88);
     lodMatteMat.color.setHex(
       season.id === 'autumn' ? 0xfff7ea : season.id === 'winter' ? 0xf2f6fa : 0xfdfbf4,
@@ -353,15 +363,14 @@ export function createYuanmingyuanSandbox({
   function buildGroundingTerrace(bounds, slot) {
     const cx = (bounds.minX + bounds.maxX) * 0.5;
     const cz = (bounds.minZ + bounds.maxZ) * 0.5;
-    const w = THREE.MathUtils.clamp(bounds.maxX - bounds.minX + 0.04, 0.36, 1.20);
-    const d = THREE.MathUtils.clamp(bounds.maxZ - bounds.minZ + 0.04, 0.36, 1.20);
+    const w = THREE.MathUtils.clamp(bounds.maxX - bounds.minX + 0.02, 0.34, 1.18);
+    const d = THREE.MathUtils.clamp(bounds.maxZ - bounds.minZ + 0.02, 0.34, 1.18);
     const targetSize = (slot && slot.targetSize) || 2.5;
     const slopeDrop = (slot && slot.slopeDrop) || 0.42;
     const localSkirtH = Math.max(0.08, slopeDrop / (targetSize * Y_BOOST));
-    const needsQuay = Boolean(slot && (slot.overWater || slot.slopeDrop > 0.42));
 
     const terrace = new THREE.Group();
-    if (needsQuay) {
+    if (slot && slot.id === 'dashuifa') {
       const topGeo = new THREE.CylinderGeometry(1.0, 1.12, 0.014, 4);
       topGeo.rotateY(Math.PI * 0.25);
       topGeo.scale(w * 0.695, 1, d * 0.695);
@@ -370,7 +379,7 @@ export function createYuanmingyuanSandbox({
       topMesh.receiveShadow = true;
       topMesh.castShadow = false;
 
-      const skirtGeo = new THREE.CylinderGeometry(1.01, 1.18, localSkirtH, 4);
+      const skirtGeo = new THREE.CylinderGeometry(1.0, 1.14, localSkirtH, 4);
       skirtGeo.rotateY(Math.PI * 0.25);
       skirtGeo.scale((w + 0.02) * 0.70, 1, (d + 0.02) * 0.70);
       const skirtMesh = new THREE.Mesh(skirtGeo, lodTerraceSkirtMat);
@@ -379,19 +388,33 @@ export function createYuanmingyuanSandbox({
       skirtMesh.castShadow = true;
       terrace.add(topMesh, skirtMesh);
     } else {
-      // Flat garden terrain: hidden interior foundation prevents slope gaps without square stamps
-      const skirtGeo = new THREE.BoxGeometry(w * 0.88, localSkirtH, d * 0.88);
-      const skirtMesh = new THREE.Mesh(skirtGeo, lodTerraceSkirtMat);
-      skirtMesh.position.set(cx, -0.012 - localSkirtH * 0.5, cz);
-      skirtMesh.receiveShadow = true;
-      skirtMesh.castShadow = false;
-      terrace.add(skirtMesh);
+      // Smooth 12-sided sloped organic earth berm with continuous world-space terrain UVs
+      const bermGeo = new THREE.CylinderGeometry(0.96, 1.24, localSkirtH, 12);
+      bermGeo.scale(w * 0.56, 1, d * 0.56);
+      bermGeo.computeVertexNormals();
+      const bPos = bermGeo.attributes.position;
+      const bUv = bermGeo.attributes.uv;
+      const sx = slot ? slot.x : 0;
+      const sz = slot ? slot.z : 0;
+      if (bPos && bUv) {
+        for (let i = 0; i < bPos.count; i++) {
+          const wx = sx + (bPos.getX(i) + cx) * targetSize;
+          const wz = sz + (bPos.getZ(i) + cz) * targetSize;
+          bUv.setXY(i, wx * 0.14, wz * 0.14);
+        }
+        bUv.needsUpdate = true;
+      }
+      const bermMesh = new THREE.Mesh(bermGeo, lodTerraceTopMat);
+      bermMesh.position.set(cx, -0.006 - localSkirtH * 0.5, cz);
+      bermMesh.receiveShadow = true;
+      bermMesh.castShadow = false;
+      terrace.add(bermMesh);
     }
 
-    const aoGeo = new THREE.PlaneGeometry(w * 1.38, d * 1.38);
+    const aoGeo = new THREE.PlaneGeometry(w * 1.48, d * 1.48);
     aoGeo.rotateX(-Math.PI / 2);
     const aoMesh = new THREE.Mesh(aoGeo, lodContactAoMat);
-    aoMesh.position.set(cx, 0.002, cz);
+    aoMesh.position.set(cx, 0.004, cz);
     aoMesh.receiveShadow = false;
     aoMesh.castShadow = false;
     aoMesh.userData.noGtao = true;
@@ -521,11 +544,12 @@ export function createYuanmingyuanSandbox({
     for (const item of kept) {
       const { geo, col: c, glaze, pMaxY } = item;
       geo.translate(0, -baseLocalY, 0);
-      if (pMaxY - baseLocalY < 0.055) {
-        c.getHSL(hsl);
-        if (hsl.s < 0.14 && hsl.l < 0.52) {
-          c.lerp(warmLime, 0.42);
-        }
+      c.getHSL(hsl);
+      const preLuma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+      if (pMaxY - baseLocalY < 0.055 && hsl.s < 0.14 && hsl.l < 0.52) {
+        c.lerp(warmLime, 0.42);
+      } else if (preLuma > 0.58 && pMaxY - baseLocalY < 0.045) {
+        c.lerp(warmLime, 0.28);
       }
       const pos = geo.attributes.position;
       const nrm = geo.attributes.normal;
@@ -534,13 +558,16 @@ export function createYuanmingyuanSandbox({
       const luma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
       const lift = luma > 0.55 ? 1.08 : 1.18;
       for (let i = 0; i < count; i++) {
-        const hy = THREE.MathUtils.clamp(pos.getY(i) / hSpan, 0, 1);
+        const py = pos.getY(i);
+        const hy = THREE.MathUtils.clamp(py / hSpan, 0, 1);
         const t = THREE.MathUtils.clamp(hy / 0.35, 0, 1);
         const smooth = t * t * (3 - 2 * t);
         const ao = 0.84 + 0.16 * smooth;
+        const contactT = THREE.MathUtils.clamp(py / 0.048, 0, 1);
+        const contactAo = 0.78 + 0.22 * (contactT * contactT * (3 - 2 * contactT));
         const ny = nrm ? THREE.MathUtils.clamp(nrm.getY(i), 0, 1) : 0.4;
         const upBoost = 0.94 + 0.14 * ny;
-        const factor = ao * upBoost * lift;
+        const factor = ao * contactAo * upBoost * lift;
         colors[i * 3] = Math.min(0.96, c.r * factor);
         colors[i * 3 + 1] = Math.min(0.96, c.g * factor);
         colors[i * 3 + 2] = Math.min(0.96, c.b * factor);
@@ -718,22 +745,27 @@ export function createYuanmingyuanSandbox({
     }
 
     const activeMeshes = keptMeshes.length > 0 ? keptMeshes : meshes;
-    for (const m of activeMeshes) {
-      const mats = Array.isArray(m.material) ? m.material : [m.material];
-      for (const mat of mats) {
-        if (mat && typeof mat.envMapIntensity === 'number') {
-          mat.envMapIntensity = 0.92;
-        }
-      }
-    }
     let activeVerts = 0;
     for (const m of activeMeshes) activeVerts += m.geometry.attributes.position.count;
     const kStride = Math.max(1, Math.floor(activeVerts / 8000));
     const kXs = [];
     const kYs = [];
     const kZs = [];
+    const matBounds = new Map();
     for (const m of activeMeshes) {
       const pos = m.geometry.attributes.position;
+      let mMaxY = -Infinity;
+      const mStride = Math.max(1, Math.floor(pos.count / 1200));
+      for (let i = 0; i < pos.count; i += mStride) {
+        tmp.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+        const ny = (tmp.y - minY) * s;
+        if (ny > mMaxY) mMaxY = ny;
+      }
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      for (const mat of mats) {
+        if (!mat) continue;
+        matBounds.set(mat, Math.max(matBounds.get(mat) ?? -Infinity, mMaxY));
+      }
       for (let i = 0; i < pos.count; i += kStride) {
         tmp.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
         kXs.push((tmp.x - cx) * s);
@@ -750,6 +782,26 @@ export function createYuanmingyuanSandbox({
     const keptBounds = kXs.length
       ? { minX: kXs[kLo], maxX: kXs[kHi], minZ: kZs[kLo], maxZ: kZs[kHi] }
       : { minX: -0.4, maxX: 0.4, minZ: -0.4, maxZ: 0.4 };
+
+    const plinthHsl = { h: 0, s: 0, l: 0 };
+    const clonedMats = new Map();
+    for (const m of activeMeshes) {
+      const replaceMat = (mat) => {
+        if (!mat) return mat;
+        if (clonedMats.has(mat)) return clonedMats.get(mat);
+        const c = mat.clone();
+        if (typeof c.envMapIntensity === 'number') c.envMapIntensity = 0.92;
+        if (c.color && (matBounds.get(mat) ?? 1) - baseLocalY < 0.038) {
+          c.color.getHSL(plinthHsl);
+          if (plinthHsl.s < 0.15 && plinthHsl.l > 0.62) {
+            c.color.multiplyScalar(0.86);
+          }
+        }
+        clonedMats.set(mat, c);
+        return c;
+      };
+      m.material = Array.isArray(m.material) ? m.material.map(replaceMat) : replaceMat(m.material);
+    }
 
     const detailRoot = new THREE.Group();
     gltfScene.position.set(-cx * s, -(minY * s + baseLocalY), -cz * s);
@@ -2270,7 +2322,7 @@ export function createYuanmingyuanSandbox({
       pmremGen.dispose();
       envGeo.dispose();
       envMat.dispose();
-      contactAoTex.dispose();
+      foundationBlendTex.dispose();
       lodMatteMat.dispose();
       lodGlazeMat.dispose();
       lodTerraceTopMat.dispose();
