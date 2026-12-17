@@ -7,6 +7,7 @@ import {
   HILL_SPECS,
   ISLANDS,
   LAKES,
+  ROADS,
   WALL_SEGS,
   ellipsePts,
   makeOrganicClosedPoly,
@@ -486,39 +487,24 @@ function makeRockeryGeo() {
 }
 
 function makeWindingPathGeos() {
-  const pathRoutes = [
-    // Main Court -> Nine Isles -> West Lake -> N Yuanmingyuan
-    [[-19.7, 13.5], [-21.5, 9.5], [-25.0, 6.2], [-27.2, 1.0], [-26.2, -5.8], [-24.5, -14.0], [-27.5, -20.5]],
-    // Main Court East -> Fu Hai West -> North Shore
-    [[-16.5, 10.2], [-12.0, 8.2], [-9.2, 3.0], [-8.8, -4.5], [-9.2, -13.5], [-7.5, -20.8], [-1.5, -22.2]],
-    // Fu Hai East -> Changchun West Lake -> East Lake
-    [[11.8, -4.5], [12.4, -11.5], [13.8, -16.8], [16.8, -20.2], [22.8, -19.8], [26.8, -21.8]],
-    // Xiyang Lou southern lakeside promenade
-    [[13.4, -24.1], [18.2, -24.1], [24.2, -24.1], [30.2, -24.1], [36.4, -24.1], [40.2, -23.5]],
-    // Fu Hai South -> Qichun West & East Lakes
-    [[1.5, -0.4], [8.5, 2.2], [12.2, 7.2], [12.0, 15.5], [15.5, 20.8], [24.2, 20.5], [30.5, 18.2]],
-    // Qichun East -> Zhengjuesi South
-    [[35.5, 13.5], [34.5, 19.5], [29.5, 23.8], [24.2, 26.2], [18.0, 26.5]],
-  ];
+  // 真实园路：OSM 圆明园遗址公园步行路网（footway/path/track/service 等），按等级定宽
   const geos = [];
-  for (const route of pathRoutes) {
-    const curve = new THREE.CatmullRomCurve3(route.map(([x, z]) => new THREE.Vector3(x, 0, z)));
-    const steps = 46;
-    const pts = curve.getSpacedPoints(steps);
+  for (const road of ROADS) {
+    const { pts, w, bridge } = road;
     for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i];
-      const b = pts[i + 1];
-      const mx = (a.x + b.x) * 0.5;
-      const mz = (a.z + b.z) * 0.5;
-      if (LAKES.some((lk) => pointInPoly(mx, mz, lk.pts))) continue;
-      if (CANALS.some((cn) => pointInPoly(mx, mz, cn))) continue;
-      const dx = b.x - a.x;
-      const dz = b.z - a.z;
+      const [x0, z0] = pts[i];
+      const [x1, z1] = pts[i + 1];
+      const dx = x1 - x0;
+      const dz = z1 - z0;
       const len = Math.hypot(dx, dz);
-      if (len < 0.05) continue;
+      if (len < 0.02) continue;
+      const mx = (x0 + x1) * 0.5;
+      const mz = (z0 + z1) * 0.5;
+      const wet = isWaterPoint(mx, mz);
+      if (wet && !bridge) continue;
       const ang = Math.atan2(-dz, dx);
-      const y = Math.max(0.49, terrainHeightAt(mx, mz)) + 0.022;
-      geos.push(makeBoxPart(len + 0.14, 0.036, 0.44, mx, y, mz, ang, 0));
+      const base = bridge ? Math.max(0.548, terrainHeightAt(mx, mz) + 0.02) : Math.max(0.49, terrainHeightAt(mx, mz)) + 0.02;
+      geos.push(makeBoxPart(len + 0.06, bridge ? 0.05 : 0.035, w, mx, base, mz, ang, 0));
     }
   }
   return geos;
@@ -786,11 +772,6 @@ export function createLandscape(scene, season, worldUniforms = null) {
       } else {
         const fIdx = Math.min(fieldCols.length - 1, Math.floor(fieldPatch[i] * fieldCols.length));
         tmp.copy(fieldCols[fIdx]);
-        // Subtle road grid tone
-        const road = Math.abs(Math.sin(x * 0.052)) < 0.035 || Math.abs(Math.sin(z * 0.052)) < 0.035;
-        if (road && Math.hypot(x, z) < 110) {
-          tmp.lerp(new THREE.Color(nextSeason.id === 'winter' ? 0x9aa2aa : 0x857b65), 0.42);
-        }
       }
       colAttr.setXYZ(i, tmp.r, tmp.g, tmp.b);
     }

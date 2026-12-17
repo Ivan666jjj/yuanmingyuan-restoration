@@ -643,43 +643,6 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
     lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
   }
 
-  // 园路 / 御道：仅在平滑程序化模式使用直连方砖路径，LOD 精细模式交由地形与台基衔接
-  if (opts.roads !== false && !useLod) {
-    const byGarden = new Map();
-    for (const s of scenes) {
-      if (s.status !== 'done') continue;
-      if (!byGarden.has(s.garden)) byGarden.set(s.garden, []);
-      byGarden.get(s.garden).push(s);
-    }
-    for (const arr of byGarden.values()) {
-      for (let i = 0; i < arr.length - 1; i++) {
-        const a = mapXZ(arr[i].x, arr[i].y);
-        const b = mapXZ(arr[i + 1].x, arr[i + 1].y);
-        const dx = b.x - a.x;
-        const dz = b.z - a.z;
-        const len = Math.hypot(dx, dz);
-        if (len < 1.6 || len > 14) continue;
-        const ux = dx / len;
-        const uz = dz / len;
-        const ang = Math.atan2(ux, uz);
-        const t0 = 1.15;
-        const t1 = len - 1.15;
-        if (t1 - t0 < 0.5) continue;
-        const nSeg = Math.max(1, Math.ceil((t1 - t0) / 3.2));
-        for (let k = 0; k < nSeg; k++) {
-          const s0 = t0 + ((t1 - t0) * k) / nSeg;
-          const s1 = t0 + ((t1 - t0) * (k + 1)) / nSeg;
-          const sm = (s0 + s1) / 2;
-          const mx = a.x + ux * sm;
-          const mz = a.z + uz * sm;
-          if (LAKES.some((lk) => pointInPoly(mx, mz, lk.pts))) continue; // 水面段不铺路，交给桥
-          const y = baseYSimple(mx, mz);
-          push('paving', makeBox(mx, y + 0.05, mz, 0.44, 0.06, s1 - s0 + 0.06, ang));
-        }
-      }
-    }
-  }
-
   // Merge geometry buckets into draw-call efficient meshes
   for (const [key, list] of Object.entries(buckets)) {
     if (list.length === 0) continue;
