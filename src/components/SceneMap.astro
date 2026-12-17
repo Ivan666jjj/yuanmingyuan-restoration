@@ -28,7 +28,7 @@ const L = en ? {
   overview: 'Three gardens', plan: 'Xiyang Lou plan', sandbox: '3D sandbox',
   load3d: 'Enter interactive 3D world (~165 KB · WebGL)', loading3d: 'Initializing 3D world…', retry3d: 'Retry 3D world (~165 KB · WebGL)',
   error3d: '3D sandbox failed to initialize (WebGL unavailable). You can retry or keep browsing the aerial poster and 2D maps.',
-  weakHint: 'Mobile, low-memory, or reduced-motion preference detected — keeping the crisp static aerial poster by default. You can still enter the 3D world below (starts in Smooth mode).',
+  weakHint: 'Mobile, low-memory, or reduced-motion preference detected — keeping the crisp static aerial poster by default. You can still enter the 3D world below (starts in Smooth mode; tap Quality inside to switch to Ultra and load the full 3D models).',
   ctxLost: 'WebGL graphics context was interrupted by the browser. Restored the aerial poster — you can retry anytime.',
   backPoster: 'Aerial poster', resetCam: 'Reset angle', view3d: 'Open 3D model →',
   maximize: 'Maximize', exitMax: 'Exit full view (Esc)',
@@ -48,7 +48,7 @@ const L = en ? {
   overview: '三园示意', plan: '西洋楼精确图', sandbox: '三维沙盘',
   load3d: '进入三维全景沙盘（约 165 KB · 需 WebGL）', loading3d: '三维全景沙盘启动中…', retry3d: '重新启动三维沙盘（约 165 KB · 需 WebGL）',
   error3d: '三维沙盘启动失败（当前浏览器暂不支持 WebGL），可点击重试，或继续浏览鸟瞰海报与二维地图。',
-  weakHint: '检测到移动端或轻量性能/省流设置，默认保留静态高清鸟瞰海报；点击下方按钮仍可进入交互沙盘（将以“流畅”省电档位启动）。',
+  weakHint: '检测到移动端或轻量性能/省流设置，默认保留静态高清鸟瞰海报；点击下方按钮仍可进入交互沙盘（将以“流畅”省电档位启动；进入后点右上角「画质」可切换「极致」，加载完整三维模型）。',
   ctxLost: '浏览器的 WebGL 图形上下文已中断，已自动回退到鸟瞰海报，可随时点击重新启动。',
   backPoster: '返回鸟瞰海报', resetCam: '重置视角', view3d: '查看单体 3D →',
   maximize: '全屏最大化', exitMax: '退出全屏 (Esc)',
@@ -282,13 +282,16 @@ const L = en ? {
     (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4) ||
     (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
 
-  if (sbHint && isWeakDevice) {
+  const preferHigh = (() => { try { return new URLSearchParams(location.search).has('hq'); } catch { return false; } })();
+  const useHighStart = preferHigh || !isWeakDevice;
+
+  if (sbHint && isWeakDevice && !preferHigh) {
     sbHint.textContent = L.weakHint;
     sbHint.hidden = false;
   }
 
   // 空闲时预取三维引擎模块（Three.js 约 600 KB）：弱设备/省流模式下不预取
-  if (!isWeakDevice) {
+  if (useHighStart) {
     const warmEngine = () => { loadEngine().catch(() => {}); };
     if ('requestIdleCallback' in window) requestIdleCallback(warmEngine, { timeout: 5000 });
     else setTimeout(warmEngine, 3000);
@@ -339,7 +342,7 @@ const L = en ? {
         repo,
         lang: EN ? 'en' : 'zh',
         isMaximized: root.classList.contains('is-max'),
-        initialQuality: isWeakDevice ? 'medium' : 'high',
+        initialQuality: useHighStart ? 'high' : 'medium',
         reducedMotion,
         loadStartMs,
         onSelectScene: (s) => {
@@ -367,4 +370,12 @@ const L = en ? {
       fallbackToPoster(L.error3d);
     }
   });
+
+  if (preferHigh) {
+    // 弱设备显式选择极致画质：带 ?hq=1 进入后自动启动沙盘（加载完整 LOD 模型）
+    setTimeout(() => {
+      try { sbStage?.scrollIntoView({ block: 'center' }); } catch {}
+      if (sbLoad && !sbLoad.disabled) sbLoad.click();
+    }, 80);
+  }
 </script>

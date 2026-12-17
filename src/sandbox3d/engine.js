@@ -1533,6 +1533,16 @@ export function createYuanmingyuanSandbox({
   const qualityBtn = el('button', 'sb-ctrl-text');
   qualityBtn.type = 'button';
   qualityBtn.addEventListener('click', () => {
+    if (!useLod && qualityMode !== 'high') {
+      // 以流畅档初始化时没有构建 LOD 场景：切极致改为带 ?hq=1 重载并自动进入沙盘
+      try {
+        const nu = new URL(location.href);
+        nu.searchParams.set('hq', '1');
+        nu.hash = '#sandbox';
+        location.href = nu.toString();
+      } catch {}
+      return;
+    }
     applyQuality(qualityMode === 'high' ? 'medium' : 'high');
     syncToggleUI();
   });
@@ -2403,4 +2413,5 @@ export function createYuanmingyuanSandbox({
     },
   };
 }
+
 
