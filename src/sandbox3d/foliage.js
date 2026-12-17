@@ -3,45 +3,48 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CANALS, GARDEN_POLYS, ISLANDS, LAKES, mulberry32, pointInPoly } from './constants.js';
 import { terrainHeightAt } from './skyWater.js';
 import { makeSoftShadowTexture } from './materials.js';
+import { makeLeafCardTextures } from './textures.js';
 
 /**
- * Generates an irregular smooth-shaded foliage cluster with baked top-sun / bottom-AO vertex colors.
+ * Builds a merged multi-card foliage cluster with radial crown normals
+ * and baked interior-to-tip AO vertex colors for continuous volumetric canopy shading.
  */
-function makeOrganicBlob(cx, cy, cz, rx, ry, rz, seed, segW = 8, segH = 6) {
-  const geo = new THREE.SphereGeometry(1, segW, segH).toNonIndexed();
-  if (geo.attributes.uv) geo.deleteAttribute('uv');
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const vx = pos.getX(i);
-    const vy = pos.getY(i);
-    const vz = pos.getZ(i);
-    const wobble =
-      1.0 +
-      0.16 * Math.sin(vx * 3.7 + seed * 1.3) * Math.cos(vy * 3.3 - seed * 0.9) +
-      0.10 * Math.cos(vz * 4.9 + vx * 2.1 + seed);
-    pos.setXYZ(i, cx + vx * rx * wobble, cy + vy * ry * wobble, cz + vz * rz * wobble);
-  }
-  geo.computeVertexNormals();
+function makeLeafCardCluster(cards, crownCenter = [0, 0.54, 0]) {
+  const parts = [];
+  const dir = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  const [ox, oy, oz] = crownCenter;
 
-  let minY = Infinity;
-  let maxY = -Infinity;
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    if (y < minY) minY = y;
-    if (y > maxY) maxY = y;
+  for (const c of cards) {
+    const g = new THREE.PlaneGeometry(c.w, c.h).toNonIndexed();
+    g.rotateX(c.rx || 0);
+    g.rotateY(c.ry || 0);
+    g.rotateZ(c.rz || 0);
+    g.translate(c.cx, c.cy, c.cz);
+
+    const pos = g.attributes.position;
+    const nrm = g.attributes.normal;
+    const cols = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i);
+      const vy = pos.getY(i);
+      const vz = pos.getZ(i);
+      dir.set(vx - ox, vy - oy, vz - oz);
+      if (dir.lengthSq() < 1e-4) dir.set(0, 1, 0);
+      else dir.normalize();
+      dir.lerp(up, 0.36).normalize();
+      nrm.setXYZ(i, dir.x, dir.y, dir.z);
+
+      const hBoost = THREE.MathUtils.clamp((vy - c.cy) / Math.max(c.h, 0.1) + 0.5, 0, 1);
+      const shade = c.ao * (0.86 + 0.24 * hBoost);
+      cols[i * 3] = Math.min(1.16, shade * 1.02);
+      cols[i * 3 + 1] = Math.min(1.16, shade);
+      cols[i * 3 + 2] = Math.min(1.16, shade * 0.94);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    parts.push(g);
   }
-  const spanY = Math.max(maxY - minY, 0.01);
-  const colors = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) {
-    const hFrac = THREE.MathUtils.clamp((pos.getY(i) - minY) / spanY, 0, 1);
-    const rDist = Math.hypot(pos.getX(i) - cx, pos.getZ(i) - cz) / Math.max(rx, rz, 0.01);
-    const ao = 0.56 + 0.52 * Math.pow(hFrac, 0.85) + 0.08 * THREE.MathUtils.clamp(rDist, 0, 1);
-    colors[i * 3] = Math.min(1.12, ao * 1.03);
-    colors[i * 3 + 1] = Math.min(1.12, ao);
-    colors[i * 3 + 2] = Math.min(1.12, ao * 0.93);
-  }
-  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  return geo;
+  return mergeGeometries(parts, false);
 }
 
 function makeBranchSegment(x0, y0, z0, x1, y1, z1, rBot, rTop) {
@@ -59,8 +62,8 @@ function makeBranchSegment(x0, y0, z0, x1, y1, z1, rBot, rTop) {
 }
 
 /**
- * Instanced organic Chinese garden trees (broadleaf, tiered ancient pines, lakeside willows,
- * courtyard-framing shrubs) with seasonal palettes and soft ground contact shadows.
+ * Dense alpha-tested leaf-card Chinese woodland (~5,500 trees, lakeside willows,
+ * courtyard-framing shrubs, and shallow-cove reeds) in 7 GPU draw calls.
  */
 export function buildFoliage(scene, occupied, season) {
   const rand = mulberry32(202608);
@@ -73,7 +76,7 @@ export function buildFoliage(scene, occupied, season) {
     return false;
   }
 
-  function isValidTree(tx, tz, occScale = 0.88) {
+  function isValidTree(tx, tz, occScale = 0.84) {
     if (inLakeOrCanal(tx, tz)) return false;
     for (let i = 0; i < occupied.length; i++) {
       const o = occupied[i];
@@ -89,27 +92,28 @@ export function buildFoliage(scene, occupied, season) {
   const pineData = [];
   const willowData = [];
   const shrubData = [];
+  const reedData = [];
 
-  // 1. Dense scenic courtyard & woodland clusters inside the Three Gardens (~1,420 trees)
+  // 1. Dense continuous Three Gardens woodland canopy (~2,600 trees)
   const placed = [];
-  for (let attempt = 0; attempt < 2600 && placed.length < 1420; attempt++) {
-    const cx = -41.5 + rand() * 85.0;
-    const cz = -30.5 + rand() * 61.0;
+  for (let attempt = 0; attempt < 4600 && placed.length < 2600; attempt++) {
+    const cx = -42.0 + rand() * 86.0;
+    const cz = -31.0 + rand() * 62.0;
     const inGarden = GARDEN_POLYS.some((poly) => pointInPoly(cx, cz, poly));
-    if (!inGarden || !isValidTree(cx, cz, 0.88)) continue;
+    if (!inGarden || !isValidTree(cx, cz, 0.84)) continue;
 
-    const clusterN = 2 + Math.floor(rand() * 4);
-    for (let k = 0; k < clusterN && placed.length < 1420; k++) {
-      const tx = cx + (k === 0 ? 0 : (rand() - 0.5) * 2.3);
-      const tz = cz + (k === 0 ? 0 : (rand() - 0.5) * 2.3);
+    const clusterN = 3 + Math.floor(rand() * 5);
+    for (let k = 0; k < clusterN && placed.length < 2600; k++) {
+      const tx = cx + (k === 0 ? 0 : (rand() - 0.5) * 2.5);
+      const tz = cz + (k === 0 ? 0 : (rand() - 0.5) * 2.5);
       if (!GARDEN_POLYS.some((poly) => pointInPoly(tx, tz, poly))) continue;
-      if (!isValidTree(tx, tz, 0.88)) continue;
+      if (!isValidTree(tx, tz, 0.84)) continue;
 
       let tooClose = false;
-      for (let j = Math.max(0, placed.length - 85); j < placed.length; j++) {
+      for (let j = Math.max(0, placed.length - 96); j < placed.length; j++) {
         const dx = tx - placed[j].x;
         const dz = tz - placed[j].z;
-        if (dx * dx + dz * dz < 0.38) {
+        if (dx * dx + dz * dz < 0.22) {
           tooClose = true;
           break;
         }
@@ -118,8 +122,8 @@ export function buildFoliage(scene, occupied, season) {
 
       placed.push({ x: tx, z: tz });
       const y = terrainHeightAt(tx, tz);
-      const scale = 0.44 + rand() * 0.34;
-      const isPine = rand() < 0.35;
+      const scale = 0.54 + rand() * 0.42;
+      const isPine = rand() < 0.34;
       const seedIdx = Math.floor(rand() * 1000);
       if (isPine) {
         pineData.push({ x: tx, y, z: tz, scale, seedIdx });
@@ -129,16 +133,16 @@ export function buildFoliage(scene, occupied, season) {
     }
   }
 
-  // 2. Surrounding Haidian countryside & West Hills foothills (~760 trees)
-  for (let attempt = 0; attempt < 2300 && deciduousData.length + pineData.length < 2180; attempt++) {
-    const tx = -92 + rand() * 176;
-    const tz = -76 + rand() * 144;
+  // 2. Surrounding Haidian countryside & West Hills foothills (~1,150 trees)
+  for (let attempt = 0; attempt < 3400 && deciduousData.length + pineData.length < 3750; attempt++) {
+    const tx = -95 + rand() * 184;
+    const tz = -80 + rand() * 150;
     if (GARDEN_POLYS.some((poly) => pointInPoly(tx, tz, poly))) continue;
     if (!isValidTree(tx, tz, 1.0)) continue;
     const y = terrainHeightAt(tx, tz);
-    if (y > 14.0) continue;
+    if (y > 14.5) continue;
 
-    const scale = 0.64 + rand() * 0.54;
+    const scale = 0.72 + rand() * 0.62;
     const isPine = rand() < 0.46 || y > 2.2;
     const seedIdx = Math.floor(rand() * 1000);
     if (isPine) {
@@ -148,58 +152,72 @@ export function buildFoliage(scene, occupied, season) {
     }
   }
 
-  // 3. Lakeside weeping willows framing main lakes & islands (~260 trees)
+  // 3. Lakeside & island weeping willows (~380 trees) + shallow reed clumps (~300 tufts)
   for (const lake of LAKES) {
+    if (lake.id === 'xy_canal') continue;
     const lcx = lake.pts.reduce((a, p) => a + p[0], 0) / lake.pts.length;
     const lcz = lake.pts.reduce((a, p) => a + p[1], 0) / lake.pts.length;
-    for (let i = 0; i < lake.pts.length && willowData.length < 280; i++) {
+    for (let i = 0; i < lake.pts.length; i++) {
       const p0 = lake.pts[i];
       const p1 = lake.pts[(i + 1) % lake.pts.length];
       const edgeLen = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
-      const steps = Math.max(1, Math.min(4, Math.floor(edgeLen * 0.55)));
-      for (let s = 0; s < steps && willowData.length < 280; s++) {
-        if (rand() < 0.25) continue;
-        const t = (s + 0.2 + rand() * 0.6) / steps;
+      const steps = Math.max(1, Math.min(4, Math.floor(edgeLen * 0.75)));
+      for (let s = 0; s < steps; s++) {
+        const t = (s + 0.15 + rand() * 0.7) / steps;
         const ex = p0[0] + (p1[0] - p0[0]) * t;
         const ez = p0[1] + (p1[1] - p0[1]) * t;
         const dx = ex - lcx;
         const dz = ez - lcz;
         const dLen = Math.max(Math.hypot(dx, dz), 0.1);
-        const out = 0.35 + rand() * 0.55;
+
+        // Shallow water reeds tucked right inside edge
+        if (reedData.length < 320 && rand() < 0.55) {
+          const rrx = ex - (dx / dLen) * (0.12 + rand() * 0.25);
+          const rrz = ez - (dz / dLen) * (0.12 + rand() * 0.25);
+          reedData.push({ x: rrx, y: 0.495, z: rrz, scale: 0.34 + rand() * 0.22, seedIdx: Math.floor(rand() * 1000) });
+        }
+
+        if (willowData.length >= 390 || rand() < 0.22) continue;
+        const out = 0.28 + rand() * 0.62;
         const wx = ex + (dx / dLen) * out;
         const wz = ez + (dz / dLen) * out;
         if (!GARDEN_POLYS.some((poly) => pointInPoly(wx, wz, poly))) continue;
-        if (!isValidTree(wx, wz, 0.84)) continue;
+        if (!isValidTree(wx, wz, 0.80)) continue;
         let closeW = false;
-        for (let j = Math.max(0, willowData.length - 24); j < willowData.length; j++) {
-          if (Math.hypot(wx - willowData[j].x, wz - willowData[j].z) < 0.78) {
+        for (let j = Math.max(0, willowData.length - 30); j < willowData.length; j++) {
+          if (Math.hypot(wx - willowData[j].x, wz - willowData[j].z) < 0.58) {
             closeW = true;
             break;
           }
         }
         if (closeW) continue;
         const y = Math.max(0.51, terrainHeightAt(wx, wz));
-        willowData.push({ x: wx, y, z: wz, scale: 0.48 + rand() * 0.26, seedIdx: Math.floor(rand() * 1000) });
+        willowData.push({ x: wx, y, z: wz, scale: 0.52 + rand() * 0.30, seedIdx: Math.floor(rand() * 1000) });
       }
     }
   }
   for (const isl of ISLANDS) {
-    const nPts = isl.pts.length;
-    for (let i = 0; i < nPts && willowData.length < 300; i += 3) {
+    for (let i = 0; i < isl.pts.length && willowData.length < 420; i += 2) {
       const [px, pz] = isl.pts[i];
-      const wx = isl.cx + (px - isl.cx) * 0.88;
-      const wz = isl.cz + (pz - isl.cz) * 0.88;
-      if (!isValidTree(wx, wz, 0.76)) continue;
-      willowData.push({ x: wx, y: isl.y, z: wz, scale: 0.42 + rand() * 0.20, seedIdx: Math.floor(rand() * 1000) });
+      const wx = isl.cx + (px - isl.cx) * 0.90;
+      const wz = isl.cz + (pz - isl.cz) * 0.90;
+      if (isValidTree(wx, wz, 0.74)) {
+        willowData.push({ x: wx, y: isl.y, z: wz, scale: 0.44 + rand() * 0.22, seedIdx: Math.floor(rand() * 1000) });
+      }
+      if (reedData.length < 340 && i % 4 === 0) {
+        const rrx = isl.cx + (px - isl.cx) * 1.07;
+        const rrz = isl.cz + (pz - isl.cz) * 1.07;
+        reedData.push({ x: rrx, y: 0.495, z: rrz, scale: 0.32 + rand() * 0.18, seedIdx: Math.floor(rand() * 1000) });
+      }
     }
   }
 
-  // 4. Courtyard-framing low garden shrubs nestled around building perimeters (~920 bushes)
+  // 4. Courtyard-framing low garden shrubs nestled seamlessly around compounds (~1,150 bushes)
   for (const o of occupied) {
-    const nShrub = 7 + Math.floor(rand() * 6);
-    for (let k = 0; k < nShrub && shrubData.length < 960; k++) {
+    const nShrub = 9 + Math.floor(rand() * 6);
+    for (let k = 0; k < nShrub && shrubData.length < 1180; k++) {
       const ang = (k / nShrub) * Math.PI * 2 + (rand() - 0.5) * 0.45;
-      const rad = o.r * (0.94 + rand() * 0.52);
+      const rad = o.r * (0.86 + rand() * 0.56);
       const sx = o.x + Math.cos(ang) * rad;
       const sz = o.z + Math.sin(ang) * rad;
       if (!GARDEN_POLYS.some((poly) => pointInPoly(sx, sz, poly))) continue;
@@ -208,7 +226,7 @@ export function buildFoliage(scene, occupied, season) {
       for (let i = 0; i < occupied.length; i++) {
         const other = occupied[i];
         if (other === o) continue;
-        const rr = other.r * 0.88;
+        const rr = other.r * 0.84;
         const dx = sx - other.x;
         const dz = sz - other.z;
         if (dx * dx + dz * dz < rr * rr) {
@@ -224,18 +242,19 @@ export function buildFoliage(scene, occupied, season) {
           break;
         }
       }
-      shrubData.push({ x: sx, y: sy, z: sz, scale: 0.34 + rand() * 0.26, seedIdx: Math.floor(rand() * 1000) });
+      shrubData.push({ x: sx, y: sy, z: sz, scale: 0.38 + rand() * 0.30, seedIdx: Math.floor(rand() * 1000) });
     }
   }
 
+  const leafTex = makeLeafCardTextures();
   const totalTrunked = deciduousData.length + pineData.length + willowData.length;
 
-  // Shared forked trunk geometry
+  // Shared forked trunk geometry (keeps solid GTAO)
   const trunkGeo = mergeGeometries(
     [
-      makeBranchSegment(0, 0, 0, 0, 0.34, 0, 0.068, 0.042),
-      makeBranchSegment(0, 0.26, 0, 0.11, 0.46, 0.05, 0.032, 0.014),
-      makeBranchSegment(0, 0.24, 0, -0.10, 0.44, -0.06, 0.030, 0.014),
+      makeBranchSegment(0, 0, 0, 0, 0.36, 0, 0.068, 0.042),
+      makeBranchSegment(0, 0.27, 0, 0.12, 0.48, 0.05, 0.032, 0.014),
+      makeBranchSegment(0, 0.25, 0, -0.11, 0.46, -0.06, 0.030, 0.014),
     ],
     false,
   );
@@ -244,95 +263,116 @@ export function buildFoliage(scene, occupied, season) {
   trunkInst.castShadow = true;
   trunkInst.receiveShadow = true;
 
-  // Archetype 1: Multi-cluster broadleaf garden tree
-  const decGeo = mergeGeometries(
+  // Archetype 1: Broadleaf crossed leaf-card crown (11 cards = 22 tris/tree)
+  const decGeo = makeLeafCardCluster(
     [
-      makeOrganicBlob(0.0, 0.56, 0.0, 0.30, 0.24, 0.29, 1.1, 8, 6),
-      makeOrganicBlob(0.18, 0.50, 0.09, 0.23, 0.19, 0.22, 2.7, 7, 5),
-      makeOrganicBlob(-0.17, 0.48, -0.08, 0.22, 0.19, 0.21, 4.3, 7, 5),
-      makeOrganicBlob(0.03, 0.68, -0.05, 0.21, 0.18, 0.20, 5.9, 7, 5),
-      makeOrganicBlob(-0.08, 0.54, 0.17, 0.20, 0.17, 0.19, 7.2, 7, 5),
+      { cx: 0.0, cy: 0.56, cz: 0.0, w: 0.72, h: 0.62, rx: 0, ry: 0.2, rz: 0.1, ao: 0.85 },
+      { cx: 0.0, cy: 0.56, cz: 0.0, w: 0.72, h: 0.62, rx: 0, ry: 1.77, rz: -0.1, ao: 0.88 },
+      { cx: 0.0, cy: 0.64, cz: 0.0, w: 0.76, h: 0.74, rx: -Math.PI * 0.42, ry: 0.5, rz: 0, ao: 1.06 },
+      { cx: 0.16, cy: 0.52, cz: 0.12, w: 0.56, h: 0.48, rx: 0.35, ry: 0.9, rz: 0.2, ao: 0.95 },
+      { cx: -0.16, cy: 0.50, cz: -0.12, w: 0.56, h: 0.48, rx: -0.35, ry: 2.1, rz: -0.2, ao: 0.92 },
+      { cx: -0.15, cy: 0.53, cz: 0.15, w: 0.52, h: 0.46, rx: 0.3, ry: -0.7, rz: 0.15, ao: 0.96 },
+      { cx: 0.15, cy: 0.51, cz: -0.15, w: 0.52, h: 0.46, rx: -0.3, ry: 0.6, rz: -0.15, ao: 0.90 },
+      { cx: 0.04, cy: 0.72, cz: -0.03, w: 0.58, h: 0.52, rx: -Math.PI * 0.46, ry: 1.2, rz: 0, ao: 1.12 },
+      { cx: 0.0, cy: 0.42, cz: 0.0, w: 0.64, h: 0.54, rx: Math.PI * 0.46, ry: 0.4, rz: 0, ao: 0.68 },
+      { cx: 0.08, cy: 0.62, cz: 0.07, w: 0.48, h: 0.46, rx: 0.25, ry: 2.4, rz: 0.3, ao: 1.02 },
+      { cx: -0.08, cy: 0.62, cz: -0.07, w: 0.48, h: 0.46, rx: -0.25, ry: 0.8, rz: -0.3, ao: 1.00 },
     ],
-    false,
+    [0, 0.54, 0],
   );
-  const decMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    vertexColors: true,
-    roughness: 0.88,
-    metalness: 0.0,
-  });
-  const decInst = new THREE.InstancedMesh(decGeo, decMat, deciduousData.length);
-  decInst.castShadow = true;
-  decInst.receiveShadow = true;
 
-  // Archetype 2: Tiered ancient Chinese pine (flat-topped spreading bough pads)
-  const pineGeo = mergeGeometries(
+  // Archetype 2: Tiered ancient Chinese pine (9 tiered spreading needle-spray cards = 18 tris/tree)
+  const pineGeo = makeLeafCardCluster(
     [
-      makeOrganicBlob(0.0, 0.44, 0.0, 0.34, 0.11, 0.32, 8.1, 8, 5),
-      makeOrganicBlob(0.12, 0.58, -0.07, 0.28, 0.10, 0.26, 9.4, 8, 5),
-      makeOrganicBlob(-0.10, 0.70, 0.08, 0.24, 0.09, 0.22, 11.2, 7, 5),
-      makeOrganicBlob(0.02, 0.82, 0.0, 0.16, 0.08, 0.16, 13.7, 7, 5),
+      { cx: 0.0, cy: 0.42, cz: 0.0, w: 0.84, h: 0.78, rx: -Math.PI * 0.47, ry: 0.2, rz: 0, ao: 0.78 },
+      { cx: 0.0, cy: 0.43, cz: 0.0, w: 0.78, h: 0.36, rx: 0.15, ry: 0.8, rz: 0, ao: 0.74 },
+      { cx: 0.10, cy: 0.57, cz: -0.06, w: 0.72, h: 0.68, rx: -Math.PI * 0.46, ry: 1.1, rz: 0.08, ao: 0.92 },
+      { cx: 0.10, cy: 0.58, cz: -0.06, w: 0.68, h: 0.32, rx: -0.1, ry: 2.2, rz: 0, ao: 0.86 },
+      { cx: -0.08, cy: 0.71, cz: 0.06, w: 0.58, h: 0.56, rx: -Math.PI * 0.48, ry: 2.1, rz: -0.06, ao: 1.04 },
+      { cx: -0.08, cy: 0.72, cz: 0.06, w: 0.54, h: 0.28, rx: 0.12, ry: 0.4, rz: 0, ao: 0.98 },
+      { cx: 0.02, cy: 0.84, cz: 0.0, w: 0.44, h: 0.42, rx: -Math.PI * 0.49, ry: 0.7, rz: 0, ao: 1.12 },
+      { cx: 0.0, cy: 0.64, cz: 0.0, w: 0.62, h: 0.44, rx: 0.08, ry: 1.5, rz: 0, ao: 0.90 },
+      { cx: 0.0, cy: 0.64, cz: 0.0, w: 0.62, h: 0.44, rx: -0.08, ry: -0.1, rz: 0, ao: 0.88 },
     ],
-    false,
+    [0, 0.60, 0],
   );
-  const pineMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    vertexColors: true,
-    roughness: 0.88,
-    metalness: 0.0,
-  });
-  const pineInst = new THREE.InstancedMesh(pineGeo, pineMat, pineData.length);
-  pineInst.castShadow = true;
-  pineInst.receiveShadow = true;
 
-  // Archetype 3: Lakeside weeping willow (arched crown + drooping curtains)
-  const willowGeo = mergeGeometries(
+  // Archetype 3: Lakeside weeping willow (9 arched crown + hanging curtains = 18 tris/tree)
+  const willowGeo = makeLeafCardCluster(
     [
-      makeOrganicBlob(0.0, 0.60, 0.0, 0.30, 0.18, 0.30, 15.1, 8, 5),
-      makeOrganicBlob(0.18, 0.42, 0.04, 0.12, 0.24, 0.13, 16.3, 6, 5),
-      makeOrganicBlob(-0.17, 0.40, -0.05, 0.12, 0.25, 0.12, 17.8, 6, 5),
-      makeOrganicBlob(0.04, 0.41, 0.18, 0.13, 0.24, 0.12, 19.2, 6, 5),
-      makeOrganicBlob(-0.05, 0.42, -0.17, 0.12, 0.23, 0.13, 20.6, 6, 5),
+      { cx: 0.0, cy: 0.66, cz: 0.0, w: 0.72, h: 0.68, rx: -Math.PI * 0.45, ry: 0.3, rz: 0, ao: 1.08 },
+      { cx: 0.0, cy: 0.48, cz: 0.18, w: 0.62, h: 0.64, rx: 0.16, ry: 0.0, rz: 0, ao: 0.92 },
+      { cx: 0.0, cy: 0.48, cz: -0.18, w: 0.62, h: 0.64, rx: -0.16, ry: Math.PI, rz: 0, ao: 0.88 },
+      { cx: 0.18, cy: 0.48, cz: 0.0, w: 0.62, h: 0.64, rx: 0.16, ry: Math.PI * 0.5, rz: 0, ao: 0.94 },
+      { cx: -0.18, cy: 0.48, cz: 0.0, w: 0.62, h: 0.64, rx: 0.16, ry: -Math.PI * 0.5, rz: 0, ao: 0.90 },
+      { cx: 0.12, cy: 0.44, cz: 0.12, w: 0.54, h: 0.62, rx: 0.14, ry: Math.PI * 0.25, rz: 0, ao: 0.96 },
+      { cx: -0.12, cy: 0.44, cz: -0.12, w: 0.54, h: 0.62, rx: 0.14, ry: -Math.PI * 0.75, rz: 0, ao: 0.86 },
+      { cx: 0.0, cy: 0.52, cz: 0.0, w: 0.58, h: 0.58, rx: 0, ry: 0.8, rz: 0, ao: 0.74 },
+      { cx: 0.0, cy: 0.52, cz: 0.0, w: 0.58, h: 0.58, rx: 0, ry: 2.4, rz: 0, ao: 0.74 },
     ],
-    false,
+    [0, 0.54, 0],
   );
-  const willowMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    vertexColors: true,
-    roughness: 0.90,
-    metalness: 0.0,
-  });
-  const willowInst = new THREE.InstancedMesh(willowGeo, willowMat, willowData.length);
-  willowInst.castShadow = true;
-  willowInst.receiveShadow = true;
 
-  // Archetype 4: Low compound-framing garden shrubs
-  const shrubGeo = mergeGeometries(
+  // Archetype 4: Low garden shrubs (5 crossed cards = 10 tris/shrub)
+  const shrubGeo = makeLeafCardCluster(
     [
-      makeOrganicBlob(0.0, 0.14, 0.0, 0.24, 0.14, 0.22, 22.1, 7, 5),
-      makeOrganicBlob(0.14, 0.11, 0.07, 0.17, 0.11, 0.16, 23.4, 6, 4),
-      makeOrganicBlob(-0.13, 0.12, -0.08, 0.16, 0.11, 0.17, 25.0, 6, 4),
+      { cx: 0.0, cy: 0.16, cz: 0.0, w: 0.56, h: 0.36, rx: 0, ry: 0.2, rz: 0, ao: 0.88 },
+      { cx: 0.0, cy: 0.16, cz: 0.0, w: 0.56, h: 0.36, rx: 0, ry: 1.77, rz: 0, ao: 0.88 },
+      { cx: 0.0, cy: 0.24, cz: 0.0, w: 0.58, h: 0.52, rx: -Math.PI * 0.45, ry: 0.7, rz: 0, ao: 1.06 },
+      { cx: 0.12, cy: 0.14, cz: 0.08, w: 0.42, h: 0.30, rx: 0.3, ry: 0.9, rz: 0, ao: 0.94 },
+      { cx: -0.12, cy: 0.14, cz: -0.08, w: 0.42, h: 0.30, rx: -0.3, ry: 2.3, rz: 0, ao: 0.92 },
     ],
-    false,
+    [0, 0.15, 0],
   );
-  const shrubMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    vertexColors: true,
-    roughness: 0.92,
-    metalness: 0.0,
-  });
-  const shrubInst = new THREE.InstancedMesh(shrubGeo, shrubMat, shrubData.length);
-  shrubInst.castShadow = true;
-  shrubInst.receiveShadow = true;
+
+  // Archetype 5: Shallow-cove lakeside reeds (3 crossed vertical cards = 6 tris/tuft)
+  const reedGeo = makeLeafCardCluster(
+    [
+      { cx: 0.0, cy: 0.18, cz: 0.0, w: 0.44, h: 0.38, rx: 0, ry: 0.0, rz: 0, ao: 0.96 },
+      { cx: 0.0, cy: 0.18, cz: 0.0, w: 0.44, h: 0.38, rx: 0, ry: Math.PI / 3, rz: 0, ao: 0.94 },
+      { cx: 0.0, cy: 0.18, cz: 0.0, w: 0.44, h: 0.38, rx: 0, ry: (2 * Math.PI) / 3, rz: 0, ao: 0.98 },
+    ],
+    [0, 0.16, 0],
+  );
+
+  function mkCardInst(geo, tex, count) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: tex,
+      alphaTest: 0.36,
+      side: THREE.DoubleSide,
+      vertexColors: true,
+      roughness: 0.86,
+      metalness: 0.0,
+      envMapIntensity: 0.72,
+    });
+    const depthMat = new THREE.MeshDepthMaterial({
+      depthPacking: THREE.RGBADepthPacking,
+      map: tex,
+      alphaTest: 0.36,
+    });
+    const inst = new THREE.InstancedMesh(geo, mat, count);
+    inst.customDepthMaterial = depthMat;
+    inst.castShadow = true;
+    inst.receiveShadow = true;
+    inst.userData.noGtao = true;
+    return { inst, mat, depthMat };
+  }
+
+  const dec = mkCardInst(decGeo, leafTex.broadleafTex, deciduousData.length);
+  const pine = mkCardInst(pineGeo, leafTex.pineTex, pineData.length);
+  const willow = mkCardInst(willowGeo, leafTex.willowTex, willowData.length);
+  const shrub = mkCardInst(shrubGeo, leafTex.broadleafTex, shrubData.length);
+  const reed = mkCardInst(reedGeo, leafTex.reedTex, reedData.length);
 
   // Soft ground contact-AO discs under all trees & willows
   const shadowTex = makeSoftShadowTexture();
-  const shadowGeo = new THREE.PlaneGeometry(1.12, 1.12);
+  const shadowGeo = new THREE.PlaneGeometry(1.18, 1.18);
   shadowGeo.rotateX(-Math.PI / 2);
   const shadowMat = new THREE.MeshBasicMaterial({
     map: shadowTex,
     transparent: true,
-    opacity: 0.40,
+    opacity: 0.42,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -2,
@@ -341,6 +381,7 @@ export function buildFoliage(scene, occupied, season) {
   const shadowInst = new THREE.InstancedMesh(shadowGeo, shadowMat, totalTrunked);
   shadowInst.receiveShadow = false;
   shadowInst.castShadow = false;
+  shadowInst.userData.noGtao = true;
 
   const dummy = new THREE.Object3D();
   const shadowDummy = new THREE.Object3D();
@@ -364,28 +405,37 @@ export function buildFoliage(scene, occupied, season) {
     });
   };
 
-  placeTreeList(deciduousData, decInst, 0.90, 0.01);
-  placeTreeList(pineData, pineInst, 1.00, 0.012);
-  placeTreeList(willowData, willowInst, 0.94, 0.008);
+  placeTreeList(deciduousData, dec.inst, 0.90, 0.01);
+  placeTreeList(pineData, pine.inst, 1.00, 0.012);
+  placeTreeList(willowData, willow.inst, 0.94, 0.008);
 
   shrubData.forEach((s, i) => {
-    dummy.position.set(s.x, s.y - 0.015, s.z);
+    dummy.position.set(s.x, s.y - 0.01, s.z);
     dummy.rotation.set(0, (s.seedIdx % 628) * 0.01, 0);
     dummy.scale.set(s.scale, s.scale * (0.85 + (s.seedIdx % 18) * 0.012), s.scale);
     dummy.updateMatrix();
-    shrubInst.setMatrixAt(i, dummy.matrix);
+    shrub.inst.setMatrixAt(i, dummy.matrix);
+  });
+
+  reedData.forEach((r, i) => {
+    dummy.position.set(r.x, r.y, r.z);
+    dummy.rotation.set(0, (r.seedIdx % 628) * 0.01, 0);
+    dummy.scale.set(r.scale, r.scale * (0.88 + (r.seedIdx % 20) * 0.012), r.scale);
+    dummy.updateMatrix();
+    reed.inst.setMatrixAt(i, dummy.matrix);
   });
 
   trunkInst.instanceMatrix.needsUpdate = true;
-  decInst.instanceMatrix.needsUpdate = true;
-  pineInst.instanceMatrix.needsUpdate = true;
-  willowInst.instanceMatrix.needsUpdate = true;
-  shrubInst.instanceMatrix.needsUpdate = true;
+  dec.inst.instanceMatrix.needsUpdate = true;
+  pine.inst.instanceMatrix.needsUpdate = true;
+  willow.inst.instanceMatrix.needsUpdate = true;
+  shrub.inst.instanceMatrix.needsUpdate = true;
+  reed.inst.instanceMatrix.needsUpdate = true;
   shadowInst.instanceMatrix.needsUpdate = true;
 
   const group = new THREE.Group();
   group.name = 'ThreeGardens_Foliage';
-  group.add(shadowInst, trunkInst, decInst, pineInst, willowInst, shrubInst);
+  group.add(shadowInst, trunkInst, dec.inst, pine.inst, willow.inst, shrub.inst, reed.inst);
   scene.add(group);
 
   const WILLOW_PALETTES = {
@@ -395,37 +445,64 @@ export function buildFoliage(scene, occupied, season) {
     winter: [0x7b8075, 0x93988e, 0xb8c1c5, 0x6d7369],
   };
 
+  const REED_PALETTES = {
+    autumn: [0x9f8b52, 0x8d7b47, 0xb09a5c],
+    spring: [0x6e9146, 0x7ea052, 0x5f823c],
+    summer: [0x4a7635, 0x56843d, 0x3e662b],
+    winter: [0x8e8673, 0xa29a86, 0xbec4c7],
+  };
+
   function setSeason(nextSeason) {
     const decColors = nextSeason.deciduousPalette.map((hx) => new THREE.Color(hx));
     const pineColors = nextSeason.pinePalette.map((hx) => new THREE.Color(hx));
     const willowColors = (WILLOW_PALETTES[nextSeason.id] || WILLOW_PALETTES.autumn).map((hx) => new THREE.Color(hx));
+    const reedColors = (REED_PALETTES[nextSeason.id] || REED_PALETTES.autumn).map((hx) => new THREE.Color(hx));
     const gardenBase = new THREE.Color(nextSeason.landGarden);
 
     for (let i = 0; i < deciduousData.length; i++) {
-      decInst.setColorAt(i, decColors[deciduousData[i].seedIdx % decColors.length]);
+      dec.inst.setColorAt(i, decColors[deciduousData[i].seedIdx % decColors.length]);
     }
     for (let i = 0; i < pineData.length; i++) {
-      pineInst.setColorAt(i, pineColors[pineData[i].seedIdx % pineColors.length]);
+      pine.inst.setColorAt(i, pineColors[pineData[i].seedIdx % pineColors.length]);
     }
     for (let i = 0; i < willowData.length; i++) {
-      willowInst.setColorAt(i, willowColors[willowData[i].seedIdx % willowColors.length]);
+      willow.inst.setColorAt(i, willowColors[willowData[i].seedIdx % willowColors.length]);
     }
     const tmpCol = new THREE.Color();
     for (let i = 0; i < shrubData.length; i++) {
       const idx = shrubData[i].seedIdx;
       const accent = decColors[idx % decColors.length];
       tmpCol.copy(gardenBase).lerp(accent, nextSeason.id === 'winter' ? 0.35 : 0.42);
-      shrubInst.setColorAt(i, tmpCol);
+      shrub.inst.setColorAt(i, tmpCol);
+    }
+    for (let i = 0; i < reedData.length; i++) {
+      reed.inst.setColorAt(i, reedColors[reedData[i].seedIdx % reedColors.length]);
     }
 
-    if (decInst.instanceColor) decInst.instanceColor.needsUpdate = true;
-    if (pineInst.instanceColor) pineInst.instanceColor.needsUpdate = true;
-    if (willowInst.instanceColor) willowInst.instanceColor.needsUpdate = true;
-    if (shrubInst.instanceColor) shrubInst.instanceColor.needsUpdate = true;
-    shadowMat.opacity = nextSeason.id === 'winter' ? 0.28 : 0.40;
+    if (dec.inst.instanceColor) dec.inst.instanceColor.needsUpdate = true;
+    if (pine.inst.instanceColor) pine.inst.instanceColor.needsUpdate = true;
+    if (willow.inst.instanceColor) willow.inst.instanceColor.needsUpdate = true;
+    if (shrub.inst.instanceColor) shrub.inst.instanceColor.needsUpdate = true;
+    if (reed.inst.instanceColor) reed.inst.instanceColor.needsUpdate = true;
+    shadowMat.opacity = nextSeason.id === 'winter' ? 0.28 : 0.42;
   }
 
   setSeason(season);
 
-  return { group, setSeason };
+  return {
+    group,
+    setSeason,
+    dispose() {
+      leafTex.broadleafTex.dispose();
+      leafTex.pineTex.dispose();
+      leafTex.willowTex.dispose();
+      leafTex.reedTex.dispose();
+      shadowTex.dispose();
+      dec.depthMat.dispose();
+      pine.depthMat.dispose();
+      willow.depthMat.dispose();
+      shrub.depthMat.dispose();
+      reed.depthMat.dispose();
+    },
+  };
 }

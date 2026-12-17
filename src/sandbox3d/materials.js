@@ -105,21 +105,22 @@ export function enhanceArchitectureMaterial(mat, { isGlaze = false } = {}) {
         float ymyFine = ymyVnoise2(vYmyWPos.xz * 18.0 + vYmyWPos.y * 14.0);
 
         // Tubular roof tile ribs & overlap courses
-        float ymyTone = 1.0 + ymyFlute * 0.075 * ymyRoofMask - (1.0 - ymyCourse) * 0.05 * ymyRoofMask;
+        float ymyTone = 1.0 + ymyFlute * 0.10 * ymyRoofMask - (1.0 - ymyCourse) * 0.065 * ymyRoofMask;
 
         // Masonry brick courses, plaster mottling & ground dampness
-        float ymyBrick = sin(vYmyWPos.y * 38.0) * 0.025;
-        float ymyDamp = mix(0.88, 1.0, smoothstep(0.50, 0.92, vYmyWPos.y));
+        float ymyBrick = sin(vYmyWPos.y * 38.0) * 0.028;
+        float ymyDamp = mix(0.86, 1.0, smoothstep(0.50, 0.92, vYmyWPos.y));
         ymyTone *= mix(1.0, (0.94 + ymyCoarse * 0.12 + ymyBrick) * ymyDamp, ymyWallMask);
 
         // Carved plinth / marble stone grain
-        ymyTone *= mix(1.0, 0.95 + ymyFine * 0.10, ymyFlatMask);
+        ymyTone *= mix(1.0, 0.94 + ymyFine * 0.12, ymyFlatMask);
 
         // Under-eave depth darkening
-        ymyTone *= mix(1.0, 0.78, ymyUnderMask);
+        ymyTone *= mix(1.0, 0.72, ymyUnderMask);
 
-        // Subtle overall age variation
-        ymyTone *= (0.96 + ymyCoarse * 0.08);
+        // Subtle per-compound weathering tone variation
+        float ymyCompound = ymyFbm2(vYmyWPos.xz * 0.35);
+        ymyTone *= (0.94 + ymyCoarse * 0.08 + (ymyCompound - 0.5) * 0.08);
         diffuseColor.rgb = clamp(diffuseColor.rgb * ymyTone, 0.0, 1.0);
         `,
       )
@@ -134,7 +135,7 @@ export function enhanceArchitectureMaterial(mat, { isGlaze = false } = {}) {
         '#include <normal_fragment_maps>',
         /* glsl */ `
         #include <normal_fragment_maps>
-        float ymyTileSlope = cos(ymyUTile * 6.2831853) * 0.22 * ymyRoofMask;
+        float ymyTileSlope = cos(ymyUTile * 6.2831853) * 0.26 * ymyRoofMask;
         normal = normalize(normal + vYmyHorizView * ymyTileSlope);
         `,
       );

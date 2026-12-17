@@ -12,6 +12,7 @@ import {
   pointInPoly,
 } from './constants.js';
 import { enhanceArchitectureMaterial, enhanceTerrainMaterial } from './materials.js';
+import { makeTerrainPBRTextures, makeWaterNormalTexture } from './textures.js';
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
@@ -274,6 +275,14 @@ function makeShapeMesh(ptsXZ, y0, y1, material, castShadow = false, receiveShado
   });
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, y0, 0);
+  const posAttr = geo.attributes.position;
+  const uvAttr = geo.attributes.uv;
+  if (posAttr && uvAttr) {
+    for (let i = 0; i < posAttr.count; i++) {
+      uvAttr.setXY(i, posAttr.getX(i) * 0.14, posAttr.getZ(i) * 0.14);
+    }
+    uvAttr.needsUpdate = true;
+  }
   const mesh = new THREE.Mesh(geo, material);
   mesh.castShadow = castShadow;
   mesh.receiveShadow = receiveShadow;
@@ -295,20 +304,145 @@ function makeFlatShapeGeo(ptsXZ) {
   return nonIdx;
 }
 
+function makeBoxPart(w, h, d, x, y, z, rotY = 0, rotZ = 0) {
+  const g = new THREE.BoxGeometry(w, h, d).toNonIndexed();
+  g.deleteAttribute('uv');
+  if (rotZ !== 0) g.rotateZ(rotZ);
+  if (rotY !== 0) g.rotateY(rotY);
+  g.translate(x, y, z);
+  return g;
+}
+
+function makeArchedBridgeGeos(b) {
+  const out = [];
+  const segs = 7;
+  const archH = Math.min(0.42, b.len * 0.16);
+  const baseY = 0.56;
+  const segLen = b.len / segs;
+  const cosR = Math.cos(b.rotY);
+  const sinR = Math.sin(b.rotY);
+  const toWorld = (lx, ly, lz) => [b.x + lx * cosR + lz * sinR, ly, b.z - lx * sinR + lz * cosR];
+
+  for (let i = 0; i < segs; i++) {
+    const u0 = -0.5 + i / segs;
+    const u1 = -0.5 + (i + 1) / segs;
+    const um = (u0 + u1) * 0.5;
+    const y0 = baseY + archH * (1.0 - 4.0 * u0 * u0);
+    const y1 = baseY + archH * (1.0 - 4.0 * u1 * u1);
+    const ym = (y0 + y1) * 0.5;
+    const pitch = Math.atan2(y1 - y0, segLen);
+    const chord = Math.hypot(segLen, y1 - y0) + 0.03;
+
+    const [dx, dy, dz] = toWorld(um * b.len, ym, 0);
+    out.push(makeBoxPart(chord, 0.13, b.w, dx, dy, dz, b.rotY, pitch));
+
+    // Carved marble parapet railings + posts
+    for (const side of [-1, 1]) {
+      const lz = side * (b.w * 0.45);
+      const [rx, ry, rz] = toWorld(um * b.len, ym + 0.12, lz);
+      out.push(makeBoxPart(chord, 0.14, 0.05, rx, ry, rz, b.rotY, pitch));
+      if (i % 2 === 0) {
+        const [px, py, pz] = toWorld(u0 * b.len, y0 + 0.15, lz);
+        out.push(makeBoxPart(0.065, 0.22, 0.065, px, py, pz, b.rotY, 0));
+      }
+    }
+  }
+  // End stone abutments / piers extending down into lake bed
+  for (const end of [-1, 1]) {
+    const [ax, ay, az] = toWorld(end * b.len * 0.48, 0.44, 0);
+    out.push(makeBoxPart(0.24, 0.28, b.w + 0.08, ax, ay, az, b.rotY, 0));
+  }
+  return out;
+}
+
+function makeRockeryGeo() {
+  const parts = [];
+  const specs = [
+    { cx: 0.0, cy: 0.16, cz: 0.0, rx: 0.34, ry: 0.22, rz: 0.28, seed: 1.7 },
+    { cx: 0.18, cy: 0.24, cz: -0.06, rx: 0.22, ry: 0.26, rz: 0.20, seed: 4.1 },
+    { cx: -0.16, cy: 0.19, cz: 0.10, rx: 0.24, ry: 0.18, rz: 0.22, seed: 7.3 },
+  ];
+  for (const sp of specs) {
+    const g = new THREE.DodecahedronGeometry(1.0, 1).toNonIndexed();
+    if (g.attributes.uv) g.deleteAttribute('uv');
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i);
+      const vy = pos.getY(i);
+      const vz = pos.getZ(i);
+      // Craggy stratified limestone folds
+      const strata = 1.0 + 0.24 * Math.sin(vy * 5.2 + sp.seed) + 0.16 * Math.cos(vx * 3.8 - vz * 4.2 + sp.seed);
+      pos.setXYZ(i, sp.cx + vx * sp.rx * strata, sp.cy + vy * sp.ry * strata, sp.cz + vz * sp.rz * strata);
+    }
+    g.computeVertexNormals();
+    const cols = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const h = THREE.MathUtils.clamp((pos.getY(i) + 0.05) / 0.55, 0, 1);
+      const v = 0.62 + 0.42 * h;
+      cols[i * 3] = v;
+      cols[i * 3 + 1] = v * 0.99;
+      cols[i * 3 + 2] = v * 0.95;
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    parts.push(g);
+  }
+  return mergeGeometries(parts, false);
+}
+
+function makeWindingPathGeos() {
+  const pathRoutes = [
+    // Main Court -> Nine Isles -> West Lake -> N Yuanmingyuan
+    [[-19.7, 13.5], [-21.5, 9.5], [-25.0, 6.2], [-27.2, 1.0], [-26.2, -5.8], [-24.5, -14.0], [-27.5, -20.5]],
+    // Main Court East -> Fu Hai West -> North Shore
+    [[-16.5, 10.2], [-12.0, 8.2], [-9.2, 3.0], [-8.8, -4.5], [-9.2, -13.5], [-7.5, -20.8], [-1.5, -22.2]],
+    // Fu Hai East -> Changchun West Lake -> East Lake
+    [[11.8, -4.5], [12.4, -11.5], [13.8, -16.8], [16.8, -20.2], [22.8, -19.8], [26.8, -21.8]],
+    // Xiyang Lou southern lakeside promenade
+    [[13.4, -24.5], [18.2, -24.8], [24.2, -24.6], [30.2, -24.8], [36.4, -24.4], [40.2, -23.5]],
+    // Fu Hai South -> Qichun West & East Lakes
+    [[1.5, -0.4], [8.5, 2.2], [12.2, 7.2], [12.0, 15.5], [15.5, 20.8], [24.2, 20.5], [30.5, 18.2]],
+    // Qichun East -> Zhengjuesi South
+    [[35.5, 13.5], [34.5, 19.5], [29.5, 23.8], [24.2, 26.2], [18.0, 26.5]],
+  ];
+  const geos = [];
+  for (const route of pathRoutes) {
+    const curve = new THREE.CatmullRomCurve3(route.map(([x, z]) => new THREE.Vector3(x, 0, z)));
+    const steps = 46;
+    const pts = curve.getSpacedPoints(steps);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const mx = (a.x + b.x) * 0.5;
+      const mz = (a.z + b.z) * 0.5;
+      if (LAKES.some((lk) => pointInPoly(mx, mz, lk.pts))) continue;
+      if (CANALS.some((cn) => pointInPoly(mx, mz, cn))) continue;
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const len = Math.hypot(dx, dz);
+      if (len < 0.05) continue;
+      const ang = Math.atan2(-dz, dx);
+      const y = Math.max(0.49, terrainHeightAt(mx, mz)) + 0.022;
+      geos.push(makeBoxPart(len + 0.14, 0.036, 0.44, mx, y, mz, ang, 0));
+    }
+  }
+  return geos;
+}
+
 /**
- * Creates continuous terrain + West Hills + islands + stone embankments + palace walls + bridges.
+ * Creates continuous terrain + West Hills + islands + stone embankments + palace walls + arched bridges + rockeries + paths.
  */
 export function createLandscape(scene, season) {
   const group = new THREE.Group();
   group.name = 'ThreeGardens_Landscape';
 
-  // 1. Continuous subdivided terrain (760x760)
+  // 1. Continuous subdivided terrain (760x760) with PBR soil/meadow detail
   const size = 760;
   const segs = 148;
   const terrainGeo = new THREE.PlaneGeometry(size, size, segs, segs);
   terrainGeo.rotateX(-Math.PI / 2);
 
   const posAttr = terrainGeo.attributes.position;
+  const uvAttr = terrainGeo.attributes.uv;
   const vCount = posAttr.count;
   const colors = new Float32Array(vCount * 3);
   const inGardenFlag = new Uint8Array(vCount);
@@ -320,6 +454,7 @@ export function createLandscape(scene, season) {
     const z = posAttr.getZ(i);
     const y = terrainHeightAt(x, z);
     posAttr.setY(i, y);
+    if (uvAttr) uvAttr.setXY(i, x * 0.14, z * 0.14);
 
     inGardenFlag[i] = GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly)) ? 1 : 0;
     // Deterministic patchwork value for surrounding Haidian fields
@@ -331,11 +466,16 @@ export function createLandscape(scene, season) {
   terrainGeo.computeVertexNormals();
 
   const snowUniform = { value: season.snowMix || 0 };
+  const terrainPBR = makeTerrainPBRTextures();
 
   const terrainMat = enhanceTerrainMaterial(
     new THREE.MeshStandardMaterial({
       vertexColors: true,
-      roughness: 0.92,
+      map: terrainPBR.map,
+      normalMap: terrainPBR.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: terrainPBR.roughnessMap,
+      roughness: 0.94,
       metalness: 0.02,
     }),
     { waterLevel: 0.505, snowUniform, isStoneBank: false },
@@ -346,7 +486,14 @@ export function createLandscape(scene, season) {
 
   // 2. Islands & lake stone embankments
   const islandMat = enhanceTerrainMaterial(
-    new THREE.MeshStandardMaterial({ color: season.landGarden, roughness: 0.88 }),
+    new THREE.MeshStandardMaterial({
+      color: season.landGarden,
+      map: terrainPBR.map,
+      normalMap: terrainPBR.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: terrainPBR.roughnessMap,
+      roughness: 0.90,
+    }),
     { waterLevel: 0.505, snowUniform, isStoneBank: false },
   );
   const rimMat = enhanceTerrainMaterial(
@@ -374,8 +521,9 @@ export function createLandscape(scene, season) {
     group.add(makeShapeMesh(rimPts, 0.40, 0.488, rimMat, false, true, false));
   }
 
-  // 3. Perimeter imperial walls (merged for draw call efficiency) + white marble bridges
+  // 3. Detailed perimeter imperial walls + arched marble bridges + winding stone paths + Taihu rockeries
   const wallGeos = [];
+  const wallBaseGeos = [];
   const wallCapGeos = [];
   const bridgeGeos = [];
 
@@ -384,26 +532,26 @@ export function createLandscape(scene, season) {
     const dz = z1 - z0;
     const len = Math.hypot(dx, dz);
     const ang = Math.atan2(-dz, dx);
+    const mx = (x0 + x1) * 0.5;
+    const mz = (z0 + z1) * 0.5;
 
-    const wg = new THREE.BoxGeometry(len + 0.32, 0.42, 0.32).toNonIndexed();
-    wg.deleteAttribute('uv');
-    wg.rotateY(ang);
-    wg.translate((x0 + x1) * 0.5, 0.64, (z0 + z1) * 0.5);
-    wallGeos.push(wg);
-
-    const cg = new THREE.BoxGeometry(len + 0.38, 0.12, 0.42).toNonIndexed();
-    cg.deleteAttribute('uv');
-    cg.rotateY(ang);
-    cg.translate((x0 + x1) * 0.5, 0.89, (z0 + z1) * 0.5);
-    wallCapGeos.push(cg);
+    // Stone wall skirt plinth
+    wallBaseGeos.push(makeBoxPart(len + 0.36, 0.14, 0.42, mx, 0.52, mz, ang, 0));
+    // Crimson masonry wall body
+    wallGeos.push(makeBoxPart(len + 0.32, 0.36, 0.30, mx, 0.72, mz, ang, 0));
+    // Rhythmic wall pilasters
+    const nPilasters = Math.floor(len / 5.5);
+    for (let k = 1; k < nPilasters; k++) {
+      const t = k / nPilasters;
+      wallGeos.push(makeBoxPart(0.24, 0.38, 0.38, x0 + dx * t, 0.72, z0 + dz * t, ang, 0));
+    }
+    // Pitched dark tile coping cap (two tiered bevels)
+    wallCapGeos.push(makeBoxPart(len + 0.40, 0.08, 0.44, mx, 0.92, mz, ang, 0));
+    wallCapGeos.push(makeBoxPart(len + 0.42, 0.07, 0.24, mx, 0.98, mz, ang, 0));
   }
 
   for (const b of BRIDGES) {
-    const bg = new THREE.BoxGeometry(b.len, 0.24, b.w).toNonIndexed();
-    bg.deleteAttribute('uv');
-    bg.rotateY(b.rotY);
-    bg.translate(b.x, 0.64, b.z);
-    bridgeGeos.push(bg);
+    bridgeGeos.push(...makeArchedBridgeGeos(b));
   }
 
   const wallMat = enhanceArchitectureMaterial(
@@ -418,6 +566,14 @@ export function createLandscape(scene, season) {
     new THREE.MeshStandardMaterial({ color: 0xe3ddd1, roughness: 0.54 }),
     { isGlaze: false },
   );
+  const pathMat = enhanceTerrainMaterial(
+    new THREE.MeshStandardMaterial({ color: 0x9c927d, roughness: 0.88 }),
+    { waterLevel: 0.505, snowUniform, isStoneBank: true },
+  );
+
+  const wallBaseMesh = new THREE.Mesh(mergeGeometries(wallBaseGeos), rimMat);
+  wallBaseMesh.receiveShadow = true;
+  group.add(wallBaseMesh);
 
   const wallMesh = new THREE.Mesh(mergeGeometries(wallGeos), wallMat);
   wallMesh.castShadow = true;
@@ -433,8 +589,90 @@ export function createLandscape(scene, season) {
   bridgeMesh.receiveShadow = true;
   group.add(bridgeMesh);
 
-  // Subtle decorative field lines / Haidian paths outside walls
-  void rand;
+  const pathGeos = makeWindingPathGeos();
+  if (pathGeos.length) {
+    const pathMesh = new THREE.Mesh(mergeGeometries(pathGeos), pathMat);
+    pathMesh.receiveShadow = true;
+    group.add(pathMesh);
+  }
+
+  // Sculpted Taihu Garden Rockeries (~360 clustered along lakeshores, islands & hills)
+  const rockPlacements = [];
+  for (const lake of LAKES) {
+    if (lake.id === 'xy_canal') continue;
+    const cx = lake.pts.reduce((a, p) => a + p[0], 0) / lake.pts.length;
+    const cz = lake.pts.reduce((a, p) => a + p[1], 0) / lake.pts.length;
+    for (let i = 0; i < lake.pts.length; i += 2) {
+      if (rand() < 0.32) continue;
+      const [px, pz] = lake.pts[i];
+      const dx = px - cx;
+      const dz = pz - cz;
+      const dLen = Math.max(Math.hypot(dx, dz), 0.1);
+      const rx = px + (dx / dLen) * (0.28 + rand() * 0.45);
+      const rz = pz + (dz / dLen) * (0.28 + rand() * 0.45);
+      if (LAKES.some((lk) => pointInPoly(rx, rz, lk.pts))) continue;
+      rockPlacements.push({
+        x: rx,
+        y: Math.max(0.49, terrainHeightAt(rx, rz)) - 0.04,
+        z: rz,
+        sx: 0.7 + rand() * 1.1,
+        sy: 0.6 + rand() * 1.0,
+        sz: 0.7 + rand() * 1.1,
+        ry: rand() * Math.PI * 2,
+      });
+    }
+  }
+  for (const isl of ISLANDS) {
+    for (let i = 0; i < isl.pts.length; i += 4) {
+      const [px, pz] = isl.pts[i];
+      const rx = isl.cx + (px - isl.cx) * 0.94;
+      const rz = isl.cz + (pz - isl.cz) * 0.94;
+      rockPlacements.push({
+        x: rx,
+        y: isl.y - 0.08,
+        z: rz,
+        sx: 0.6 + rand() * 0.8,
+        sy: 0.55 + rand() * 0.75,
+        sz: 0.6 + rand() * 0.8,
+        ry: rand() * Math.PI * 2,
+      });
+    }
+  }
+  for (const hs of HILL_SPECS) {
+    for (let k = 0; k < 10; k++) {
+      const ang = rand() * Math.PI * 2;
+      const rad = 0.25 + rand() * 0.55;
+      const rx = hs.x + Math.cos(ang) * hs.rx * rad;
+      const rz = hs.z + Math.sin(ang) * hs.rz * rad;
+      rockPlacements.push({
+        x: rx,
+        y: terrainHeightAt(rx, rz) - 0.06,
+        z: rz,
+        sx: 0.8 + rand() * 1.3,
+        sy: 0.7 + rand() * 1.2,
+        sz: 0.8 + rand() * 1.3,
+        ry: rand() * Math.PI * 2,
+      });
+    }
+  }
+  const rockGeo = makeRockeryGeo();
+  const rockMat = enhanceTerrainMaterial(
+    new THREE.MeshStandardMaterial({ color: 0x8e877a, vertexColors: true, roughness: 0.88 }),
+    { waterLevel: 0.505, snowUniform, isStoneBank: true },
+  );
+  const rockInst = new THREE.InstancedMesh(rockGeo, rockMat, rockPlacements.length);
+  rockInst.castShadow = true;
+  rockInst.receiveShadow = true;
+  const rDummy = new THREE.Object3D();
+  rockPlacements.forEach((rp, idx) => {
+    rDummy.position.set(rp.x, rp.y, rp.z);
+    rDummy.rotation.set(0, rp.ry, 0);
+    rDummy.scale.set(rp.sx, rp.sy, rp.sz);
+    rDummy.updateMatrix();
+    rockInst.setMatrixAt(idx, rDummy.matrix);
+  });
+  rockInst.instanceMatrix.needsUpdate = true;
+  group.add(rockInst);
 
   function updateSeason(nextSeason) {
     const colAttr = terrainGeo.attributes.color;
@@ -474,13 +712,24 @@ export function createLandscape(scene, season) {
 
     islandMat.color.setHex(nextSeason.landGarden);
     rimMat.color.setHex(nextSeason.id === 'winter' ? 0xd0d6dc : 0xb9b09f);
+    pathMat.color.setHex(nextSeason.id === 'winter' ? 0xbec5cc : 0x9c927d);
+    rockMat.color.setHex(nextSeason.id === 'winter' ? 0xb8c0c8 : 0x8e877a);
     snowUniform.value = nextSeason.snowMix || 0;
   }
 
   updateSeason(season);
   scene.add(group);
 
-  return { group, updateSeason, snowUniform };
+  return {
+    group,
+    updateSeason,
+    snowUniform,
+    dispose() {
+      terrainPBR.map.dispose();
+      terrainPBR.normalMap.dispose();
+      terrainPBR.roughnessMap.dispose();
+    },
+  };
 }
 
 /**
@@ -496,10 +745,12 @@ export function createWaterSystem(scene) {
   }
   const mergedWaterGeo = mergeGeometries(parts);
 
+  const waterNormalTex = makeWaterNormalTexture();
   const waterMat = new THREE.ShaderMaterial({
     transparent: false,
     uniforms: {
       uTime: { value: 0 },
+      uNormalMap: { value: waterNormalTex },
       uSunDir: { value: new THREE.Vector3(-0.85, 0.25, -0.45).normalize() },
       uSunColor: { value: new THREE.Color(0xffc67c) },
       uDeepColor: { value: new THREE.Color(0x144656) },
@@ -520,6 +771,7 @@ export function createWaterSystem(scene) {
     `,
     fragmentShader: /* glsl */ `
       uniform float uTime;
+      uniform sampler2D uNormalMap;
       uniform vec3 uSunDir;
       uniform vec3 uSunColor;
       uniform vec3 uDeepColor;
@@ -535,15 +787,14 @@ export function createWaterSystem(scene) {
         vec2 p = vWorldPos.xz;
         float t = uTime * 0.55;
 
-        // Multi-scale capillary ripple normal
-        float w1 = sin(p.x * 2.1 + t * 1.4) * cos(p.y * 1.9 - t * 1.1);
-        float w2 = sin((p.x + p.y) * 3.4 - t * 1.8) * 0.5;
-        float w3 = cos((p.x * 1.7 - p.y * 2.3) + t * 1.5) * 0.4;
-        float w4 = sin(p.x * 7.5 - t * 2.4) * cos(p.y * 6.8 + t * 2.1) * 0.25;
+        // Dual-layer tiled capillary ripple normal map + gentle macro swell
+        vec3 nA = texture2D(uNormalMap, p * 0.22 + vec2(t * 0.04, -t * 0.03)).xyz * 2.0 - 1.0;
+        vec3 nB = texture2D(uNormalMap, p * 0.46 + vec2(-t * 0.03, t * 0.05)).xyz * 2.0 - 1.0;
+        float swell = sin(p.x * 1.4 + t) * cos(p.y * 1.3 - t * 0.8) * 0.035;
         vec3 N = normalize(vec3(
-          (w1 + w2 + w4) * 0.052,
+          (nA.x + nB.x) * 0.14 + swell,
           1.0,
-          (w2 - w3 + w4 * 0.8) * 0.052
+          (nA.y + nB.y) * 0.14 - swell
         ));
 
         vec3 V = normalize(cameraPosition - vWorldPos);
@@ -590,6 +841,7 @@ export function createWaterSystem(scene) {
   const waterMesh = new THREE.Mesh(mergedWaterGeo, waterMat);
   waterMesh.position.y = 0.505;
   waterMesh.name = 'ThreeGardens_Water';
+  waterMesh.userData.noGtao = true;
   scene.add(waterMesh);
 
   function update(time, atmo) {
@@ -605,7 +857,13 @@ export function createWaterSystem(scene) {
     waterMat.uniforms.uNightFactor.value = atmo.nightFactor;
   }
 
-  return { mesh: waterMesh, update };
+  return {
+    mesh: waterMesh,
+    update,
+    dispose() {
+      waterNormalTex.dispose();
+    },
+  };
 }
 
 /**
@@ -625,6 +883,7 @@ export function createIntroClouds(scene) {
 
   const tex = new THREE.CanvasTexture(canvas);
   const group = new THREE.Group();
+  group.userData.noGtao = true;
   const puffs = [
     { x: -18, y: 26, z: 34, s: 56, vx: -14, vz: 6 },
     { x: 16, y: 24, z: 36, s: 60, vx: 15, vz: 5 },
@@ -642,6 +901,7 @@ export function createIntroClouds(scene) {
       fog: false,
     });
     const sp = new THREE.Sprite(mat);
+    sp.userData.noGtao = true;
     sp.position.set(p.x, p.y, p.z);
     sp.scale.set(p.s, p.s * 0.55, 1);
     group.add(sp);

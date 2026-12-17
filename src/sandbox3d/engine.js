@@ -21,6 +21,11 @@ import { buildScenes3D } from './architecture.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildFoliage } from './foliage.js';
 import { enhanceArchitectureMaterial, enhanceTerrainMaterial, makeSoftShadowTexture } from './materials.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
 
 function easeInOutCubic(t) {
@@ -125,12 +130,71 @@ export function createYuanmingyuanSandbox({
 
   // World Systems
   const skyDome = createSkyDome();
+  skyDome.userData.noGtao = true;
   scene.add(skyDome);
   const landscape = createLandscape(scene, SEASONS[seasonIdx]);
   const water = createWaterSystem(scene);
   const useLod = qualityMode === 'high';
   const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
   const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx]);
+
+  // Post-processing pipeline (half-res GTAO + subtle Bloom + ACES OutputPass for high mode)
+  const initW = container.clientWidth || 960;
+  const initH = container.clientHeight || 640;
+  const composerTarget = new THREE.WebGLRenderTarget(initW, initH, {
+    type: THREE.HalfFloatType,
+    samples: 4,
+  });
+  const composer = new EffectComposer(renderer, composerTarget);
+  const renderPass = new RenderPass(scene, camera);
+  const gtaoPass = new GTAOPass(
+    scene,
+    camera,
+    Math.max(256, Math.round(initW * 0.5)),
+    Math.max(256, Math.round(initH * 0.5)),
+  );
+  gtaoPass.output = GTAOPass.OUTPUT.Default;
+  gtaoPass.blendIntensity = 0.64;
+  gtaoPass.updateGtaoMaterial({
+    radius: 1.35,
+    distanceExponent: 1.5,
+    thickness: 1.0,
+    scale: 1.0,
+    samples: 8,
+  });
+  gtaoPass.updatePdMaterial({
+    lumaPhi: 10,
+    depthPhi: 2,
+    normalPhi: 3,
+    radius: 4,
+    rings: 2,
+    samples: 8,
+  });
+  const origGtaoOverride = gtaoPass._overrideVisibility.bind(gtaoPass);
+  gtaoPass._overrideVisibility = function () {
+    origGtaoOverride();
+    const cache = this._visibilityCache;
+    this.scene.traverse((object) => {
+      if (object.userData && object.userData.noGtao && object.visible) {
+        object.visible = false;
+        cache.push(object);
+      }
+    });
+  };
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(initW, initH), 0.18, 0.45, 0.92);
+  const outputPass = new OutputPass();
+  composer.addPass(renderPass);
+  composer.addPass(gtaoPass);
+  composer.addPass(bloomPass);
+  composer.addPass(outputPass);
+
+  function syncPostSize(w, h) {
+    const dpr = renderer.getPixelRatio();
+    composer.setPixelRatio(dpr);
+    composer.setSize(w, h);
+    gtaoPass.setSize(Math.max(256, Math.round(w * dpr * 0.5)), Math.max(256, Math.round(h * dpr * 0.5)));
+    bloomPass.setSize(w, h);
+  }
 
   // Procedural Sky-IBL (gives glazed roofs, marble, and walls sky reflections)
   const pmremGen = new THREE.PMREMGenerator(renderer);
@@ -207,9 +271,9 @@ export function createYuanmingyuanSandbox({
     lastEnvSeason = seasonIdx;
   }
 
-  // ---- LOD 模型（Blender 底稿的轻量化版本）+ 近景完整 GLB 按需替换 ----
+  // ---- LOD 模型（Blender 底稿的轻量化版本）+ 近景多处完整 GLB 按需替换 ----
   const Y_BOOST = 1.12;
-  const DETAIL_CACHE_LIMIT = 4;
+  const DETAIL_CACHE_LIMIT = 8;
   const LOD_SHA = '18a28b40845416bf45e651c634c65b2b1583d0f5';
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
   const lodMatteMat = enhanceArchitectureMaterial(
@@ -232,7 +296,7 @@ export function createYuanmingyuanSandbox({
   const lodContactAoMat = new THREE.MeshBasicMaterial({
     map: contactAoTex,
     transparent: true,
-    opacity: 0.52,
+    opacity: 0.48,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -1,
@@ -243,8 +307,13 @@ export function createYuanmingyuanSandbox({
   const detailCache = new Map();
   const detailInflight = new Map();
   let sharedGltfLoader = null;
-  let activeDetailId = null;
-  let activeDetailTargetId = null;
+  const activeDetailIds = new Set();
+  let desiredDetailIds = new Set();
+  let lastProximityCheckMs = 0;
+  function getPrimaryDetailId() {
+    if (selectedSceneId && activeDetailIds.has(selectedSceneId)) return selectedSceneId;
+    return activeDetailIds.values().next().value || null;
+  }
 
   function syncLodSeasonMaterials(season) {
     const land = new THREE.Color(season.landGarden);
@@ -284,37 +353,50 @@ export function createYuanmingyuanSandbox({
   function buildGroundingTerrace(bounds, slot) {
     const cx = (bounds.minX + bounds.maxX) * 0.5;
     const cz = (bounds.minZ + bounds.maxZ) * 0.5;
-    const w = THREE.MathUtils.clamp(bounds.maxX - bounds.minX + 0.08, 0.38, 1.24);
-    const d = THREE.MathUtils.clamp(bounds.maxZ - bounds.minZ + 0.08, 0.38, 1.24);
+    const w = THREE.MathUtils.clamp(bounds.maxX - bounds.minX + 0.04, 0.36, 1.20);
+    const d = THREE.MathUtils.clamp(bounds.maxZ - bounds.minZ + 0.04, 0.36, 1.20);
     const targetSize = (slot && slot.targetSize) || 2.5;
     const slopeDrop = (slot && slot.slopeDrop) || 0.42;
     const localSkirtH = Math.max(0.08, slopeDrop / (targetSize * Y_BOOST));
+    const needsQuay = Boolean(slot && (slot.overWater || slot.slopeDrop > 0.42));
 
     const terrace = new THREE.Group();
-    const topGeo = new THREE.CylinderGeometry(1.0, 1.12, 0.016, 4);
-    topGeo.rotateY(Math.PI * 0.25);
-    topGeo.scale(w * 0.707, 1, d * 0.707);
-    const topMesh = new THREE.Mesh(topGeo, lodTerraceTopMat);
-    topMesh.position.set(cx, -0.005, cz);
-    topMesh.receiveShadow = true;
-    topMesh.castShadow = false;
+    if (needsQuay) {
+      const topGeo = new THREE.CylinderGeometry(1.0, 1.12, 0.014, 4);
+      topGeo.rotateY(Math.PI * 0.25);
+      topGeo.scale(w * 0.695, 1, d * 0.695);
+      const topMesh = new THREE.Mesh(topGeo, lodTerraceTopMat);
+      topMesh.position.set(cx, -0.005, cz);
+      topMesh.receiveShadow = true;
+      topMesh.castShadow = false;
 
-    const skirtGeo = new THREE.CylinderGeometry(1.02, 1.18, localSkirtH, 4);
-    skirtGeo.rotateY(Math.PI * 0.25);
-    skirtGeo.scale((w + 0.03) * 0.707, 1, (d + 0.03) * 0.707);
-    const skirtMesh = new THREE.Mesh(skirtGeo, lodTerraceSkirtMat);
-    skirtMesh.position.set(cx, -0.012 - localSkirtH * 0.5, cz);
-    skirtMesh.receiveShadow = true;
-    skirtMesh.castShadow = true;
+      const skirtGeo = new THREE.CylinderGeometry(1.01, 1.18, localSkirtH, 4);
+      skirtGeo.rotateY(Math.PI * 0.25);
+      skirtGeo.scale((w + 0.02) * 0.70, 1, (d + 0.02) * 0.70);
+      const skirtMesh = new THREE.Mesh(skirtGeo, lodTerraceSkirtMat);
+      skirtMesh.position.set(cx, -0.012 - localSkirtH * 0.5, cz);
+      skirtMesh.receiveShadow = true;
+      skirtMesh.castShadow = true;
+      terrace.add(topMesh, skirtMesh);
+    } else {
+      // Flat garden terrain: hidden interior foundation prevents slope gaps without square stamps
+      const skirtGeo = new THREE.BoxGeometry(w * 0.88, localSkirtH, d * 0.88);
+      const skirtMesh = new THREE.Mesh(skirtGeo, lodTerraceSkirtMat);
+      skirtMesh.position.set(cx, -0.012 - localSkirtH * 0.5, cz);
+      skirtMesh.receiveShadow = true;
+      skirtMesh.castShadow = false;
+      terrace.add(skirtMesh);
+    }
 
-    const aoGeo = new THREE.PlaneGeometry(w * 1.42, d * 1.42);
+    const aoGeo = new THREE.PlaneGeometry(w * 1.38, d * 1.38);
     aoGeo.rotateX(-Math.PI / 2);
     const aoMesh = new THREE.Mesh(aoGeo, lodContactAoMat);
     aoMesh.position.set(cx, 0.002, cz);
     aoMesh.receiveShadow = false;
     aoMesh.castShadow = false;
+    aoMesh.userData.noGtao = true;
 
-    terrace.add(aoMesh, topMesh, skirtMesh);
+    terrace.add(aoMesh);
     return terrace;
   }
 
@@ -636,6 +718,14 @@ export function createYuanmingyuanSandbox({
     }
 
     const activeMeshes = keptMeshes.length > 0 ? keptMeshes : meshes;
+    for (const m of activeMeshes) {
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      for (const mat of mats) {
+        if (mat && typeof mat.envMapIntensity === 'number') {
+          mat.envMapIntensity = 0.92;
+        }
+      }
+    }
     let activeVerts = 0;
     for (const m of activeMeshes) activeVerts += m.geometry.attributes.position.count;
     const kStride = Math.max(1, Math.floor(activeVerts / 8000));
@@ -669,24 +759,35 @@ export function createYuanmingyuanSandbox({
     return detailRoot;
   }
 
-  function demoteDetailScene() {
-    if (!activeDetailId) return;
-    const prev = detailCache.get(activeDetailId);
-    if (prev) prev.root.visible = false;
-    const prevLod = lodMeshesById[activeDetailId];
-    if (prevLod) prevLod.visible = true;
-    activeDetailId = null;
+  function demoteDetailScene(id) {
+    if (id) {
+      if (!activeDetailIds.has(id)) return;
+      const prev = detailCache.get(id);
+      if (prev) prev.root.visible = false;
+      const prevLod = lodMeshesById[id];
+      if (prevLod) prevLod.visible = true;
+      activeDetailIds.delete(id);
+      if (typeof syncStats === 'function') syncStats();
+      return;
+    }
+    if (!activeDetailIds.size) return;
+    for (const aid of activeDetailIds) {
+      const prev = detailCache.get(aid);
+      if (prev) prev.root.visible = false;
+      const prevLod = lodMeshesById[aid];
+      if (prevLod) prevLod.visible = true;
+    }
+    activeDetailIds.clear();
     if (typeof syncStats === 'function') syncStats();
   }
 
   function applyDetailSwap(id, entry) {
-    if (disposed || activeDetailTargetId !== id) return;
-    if (activeDetailId === id) return;
-    demoteDetailScene();
+    if (disposed || !desiredDetailIds.has(id)) return;
+    if (activeDetailIds.has(id)) return;
     const lodMesh = lodMeshesById[id];
     if (lodMesh) lodMesh.visible = false;
     entry.root.visible = true;
-    activeDetailId = id;
+    activeDetailIds.add(id);
     if (typeof syncStats === 'function') syncStats();
   }
 
@@ -694,7 +795,7 @@ export function createYuanmingyuanSandbox({
     while (detailCache.size > DETAIL_CACHE_LIMIT) {
       let evictKey = null;
       for (const k of detailCache.keys()) {
-        if (k !== activeDetailId && k !== activeDetailTargetId) {
+        if (!activeDetailIds.has(k) && !desiredDetailIds.has(k)) {
           evictKey = k;
           break;
         }
@@ -709,7 +810,7 @@ export function createYuanmingyuanSandbox({
 
   function promoteDetailScene(id, { activate = true } = {}) {
     if (!useLod || !id || !slotById[id]) return;
-    if (activate) activeDetailTargetId = id;
+    if (activate) desiredDetailIds.add(id);
     if (detailCache.has(id)) {
       const entry = detailCache.get(id);
       detailCache.delete(id);
@@ -721,7 +822,7 @@ export function createYuanmingyuanSandbox({
     if (detailInflight.has(id)) {
       if (activate) {
         detailInflight.get(id).then((entry) => {
-          if (entry && activeDetailTargetId === id) applyDetailSwap(id, entry);
+          if (entry && desiredDetailIds.has(id)) applyDetailSwap(id, entry);
         });
       }
       return;
@@ -777,8 +878,50 @@ export function createYuanmingyuanSandbox({
     detailInflight.set(id, p);
     if (activate) {
       p.then((entry) => {
-        if (entry && activeDetailTargetId === id) applyDetailSwap(id, entry);
+        if (entry && desiredDetailIds.has(id)) applyDetailSwap(id, entry);
       });
+    }
+  }
+
+  function syncProximityDetails(force = false) {
+    if (!useLod || !sharedGltfLoader || disposed) return;
+    const now = performance.now();
+    if (!force && now - lastProximityCheckMs < 320) return;
+    lastProximityCheckMs = now;
+
+    const camDist = camera.position.distanceTo(controls.target);
+    const nextDesired = new Set();
+    const slots = arch.lodSlots || [];
+
+    if (selectedSceneId && slotById[selectedSceneId]) {
+      nextDesired.add(selectedSceneId);
+      const selSlot = slotById[selectedSceneId];
+      const neighbors = slots
+        .filter((s) => s.id !== selectedSceneId)
+        .map((s) => ({ id: s.id, d: Math.hypot(s.x - selSlot.x, s.z - selSlot.z) }))
+        .filter((n) => n.d < 15.5)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 2);
+      for (const n of neighbors) nextDesired.add(n.id);
+    } else if (camDist < 34) {
+      const tx = controls.target.x;
+      const tz = controls.target.z;
+      const nearby = slots
+        .map((s) => ({ id: s.id, d: Math.hypot(s.x - tx, s.z - tz) }))
+        .filter((n) => n.d < 16.0)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 3);
+      for (const n of nearby) nextDesired.add(n.id);
+    } else if (camDist < 48 && desiredDetailIds.size) {
+      return;
+    }
+
+    desiredDetailIds = nextDesired;
+    for (const activeId of [...activeDetailIds]) {
+      if (!desiredDetailIds.has(activeId)) demoteDetailScene(activeId);
+    }
+    for (const wantId of desiredDetailIds) {
+      if (!activeDetailIds.has(wantId)) promoteDetailScene(wantId, { activate: true });
     }
   }
 
@@ -792,7 +935,9 @@ export function createYuanmingyuanSandbox({
       .then(({ GLTFLoader }) => {
         const loader = new GLTFLoader();
         sharedGltfLoader = loader;
-        if (activeDetailTargetId) promoteDetailScene(activeDetailTargetId, { activate: true });
+        if (desiredDetailIds.size) {
+          for (const wantId of desiredDetailIds) promoteDetailScene(wantId, { activate: true });
+        }
         const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
         const queue = arch.lodSlots.slice();
         const MAX = 12;
@@ -822,7 +967,7 @@ export function createYuanmingyuanSandbox({
                       built.group.name = `lod_${slot.id}`;
                       built.group.position.set(slot.x, slot.y - 0.008, slot.z);
                       built.group.scale.set(slot.targetSize, slot.targetSize * Y_BOOST, slot.targetSize);
-                      if (activeDetailId === slot.id) built.group.visible = false;
+                      if (activeDetailIds.has(slot.id)) built.group.visible = false;
                       lodMeshesById[slot.id] = built.group;
                       arch.lodGroup.add(built.group);
                       if (arch.sceneAnchors[slot.id]) {
@@ -883,6 +1028,7 @@ export function createYuanmingyuanSandbox({
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();
+    syncPostSize(w, h);
   }
 
   // Atmosphere application
@@ -914,6 +1060,8 @@ export function createYuanmingyuanSandbox({
     skyDome.material.uniforms.uNightFactor.value = atmo.nightFactor;
 
     updateEnvironment(atmo, false);
+    bloomPass.strength = THREE.MathUtils.lerp(0.18, 0.40, atmo.nightFactor);
+    bloomPass.threshold = THREE.MathUtils.lerp(0.92, 0.72, atmo.nightFactor);
     arch.setNightFactor(atmo.nightFactor);
     updateSunArcUI();
   }
@@ -1069,7 +1217,8 @@ export function createYuanmingyuanSandbox({
         if (p.sceneId && byId[p.sceneId]) {
           selectSceneInternal(p.sceneId, { fly: false, notify: true });
         } else {
-          activeDetailTargetId = null;
+          selectedSceneId = null;
+          desiredDetailIds.clear();
           demoteDetailScene();
         }
         announce((en ? p.en : p.zh) + (en ? ' viewpoint' : '视角'));
@@ -1369,7 +1518,7 @@ export function createYuanmingyuanSandbox({
     if (st.sid) {
       promoteDetailScene(st.sid, { activate: true });
     } else {
-      activeDetailTargetId = null;
+      desiredDetailIds.clear();
       demoteDetailScene();
     }
     const nextSt = gardenTour.stops[gardenTour.idx + 1];
@@ -1763,7 +1912,7 @@ export function createYuanmingyuanSandbox({
       flyTo([a.x + offset.x, Math.max(4.5, a.y + offset.y), a.z + offset.z], [a.x, a.y * 0.6, a.z], 950);
     }
     if (fly || notify) {
-      promoteDetailScene(id, { activate: true });
+      syncProximityDetails(true);
     }
     if (notify) {
       onSelectScene?.(byId[id]);
@@ -1927,6 +2076,7 @@ export function createYuanmingyuanSandbox({
         renderer.setSize(stageW, stageH, false);
         camera.aspect = stageW / stageH;
         camera.updateProjectionMatrix();
+        syncPostSize(stageW, stageH);
         refreshHudRects();
       }
     }
@@ -1957,7 +2107,7 @@ export function createYuanmingyuanSandbox({
     tour: gardenTour ? gardenTour.kind : null,
     tourStep: gardenTour ? gardenTour.idx : null,
     lod: lodState.on ? `${lodState.loaded}/${lodState.total}` : 'off',
-    detail: activeDetailId || null,
+    detail: getPrimaryDetailId(),
     drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     heapMB: performance.memory
@@ -2027,12 +2177,17 @@ export function createYuanmingyuanSandbox({
 
       controls.update();
       updateDynamicShadow();
+      if (!gardenTour) syncProximityDetails(false);
       skyDome.material.uniforms.uTime.value = elapsed;
       water.update(elapsed, currentAtmo);
       arch.update(elapsed, dt);
       introClouds.update(elapsed);
 
-      renderer.render(scene, camera);
+      if (qualityMode === 'high') {
+        composer.render(dt);
+      } else {
+        renderer.render(scene, camera);
+      }
       if (firstFrameMs === null) {
         firstFrameMs = Math.max(initMs, Math.round(performance.now() - loadStartMs));
       }
@@ -2078,7 +2233,8 @@ export function createYuanmingyuanSandbox({
     stopTour: stopGardenTour,
     resetView() {
       if (gardenTour) stopGardenTour();
-      activeDetailTargetId = null;
+      selectedSceneId = null;
+      desiredDetailIds.clear();
       demoteDetailScene();
       activePresetId = 'overview';
       syncPresetUI();
@@ -2086,8 +2242,8 @@ export function createYuanmingyuanSandbox({
     },
     dispose() {
       stopGardenTour();
-      activeDetailTargetId = null;
-      activeDetailId = null;
+      desiredDetailIds.clear();
+      activeDetailIds.clear();
       detailInflight.clear();
       for (const entry of detailCache.values()) {
         arch.lodGroup.remove(entry.root);
@@ -2120,6 +2276,14 @@ export function createYuanmingyuanSandbox({
       lodTerraceTopMat.dispose();
       lodTerraceSkirtMat.dispose();
       lodContactAoMat.dispose();
+      if (typeof landscape.dispose === 'function') landscape.dispose();
+      if (typeof water.dispose === 'function') water.dispose();
+      if (typeof foliage.dispose === 'function') foliage.dispose();
+      gtaoPass.dispose();
+      bloomPass.dispose();
+      outputPass.dispose();
+      composer.dispose();
+      composerTarget.dispose();
       renderer.dispose();
       renderer.domElement.remove();
       hud.remove();
