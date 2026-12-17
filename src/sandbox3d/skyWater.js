@@ -296,6 +296,13 @@ export function isWaterPoint(x, z) {
   return false;
 }
 
+function isLakePoint(x, z) {
+  for (let i = 0; i < LAKES.length; i++) {
+    if (boxHas(LAKE_BOX[i], x, z) && pointInPoly(x, z, LAKES[i].pts)) return true;
+  }
+  return false;
+}
+
 export function isIslandPoint(x, z) {
   for (let i = 0; i < ISLANDS.length; i++) {
     if (boxHas(ISLAND_BOX[i], x, z) && pointInPoly(x, z, ISLANDS[i].pts)) return true;
@@ -311,7 +318,7 @@ export function terrainHeightAt(x, z) {
   if (inGarden) {
     h = 0.46;
     // 湖盆下挖：水面 0.505 之下到 0.30（岛面由岛网格覆盖）
-    if (!isIslandPoint(x, z) && isWaterPoint(x, z)) h = 0.30;
+    if (!isIslandPoint(x, z) && isLakePoint(x, z)) h = 0.30;
   } else {
     // Gentle Haidian plain rolling earth outside walls
     h = 0.26 + Math.sin(x * 0.035) * Math.cos(z * 0.04) * 0.12;
@@ -1103,3 +1110,4 @@ export function createIntroClouds(scene) {
 
   return { group, update, reset };
 }
+
