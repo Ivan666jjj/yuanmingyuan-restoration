@@ -173,7 +173,7 @@ const T = en
 ---
 <Base lang={lang} title={T.title}>
   <section class="hero">
-    <img class="bg" src={cdn('images/restorations/dashuifa.webp')} onerror={fb('images/restorations/dashuifa.webp')} alt={T.heroAlt} fetchpriority="high" decoding="async" />
+    <img class="bg" src={cdn('images/hero/dashuifa-hero-1800.webp')} srcset={`${cdn('images/hero/dashuifa-hero-960.webp')} 960w, ${cdn('images/hero/dashuifa-hero-1800.webp')} 1800w`} sizes="100vw" onerror={fb('images/hero/dashuifa-hero-1800.webp')} alt={T.heroAlt} fetchpriority="high" decoding="async" />
     <div class="top">
       <span>YUANMINGYUAN · DIGITAL RESTORATION</span>
       <span>1744 — 1786 — 1860</span>
