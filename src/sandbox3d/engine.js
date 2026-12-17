@@ -20,6 +20,7 @@ import {
 import { buildScenes3D } from './architecture.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildFoliage } from './foliage.js';
+import { enhanceArchitectureMaterial, enhanceTerrainMaterial, makeSoftShadowTexture } from './materials.js';
 import { GARDEN_EN, CATEGORY_EN } from '../data/i18n.js';
 
 function easeInOutCubic(t) {
@@ -131,15 +132,112 @@ export function createYuanmingyuanSandbox({
   const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
   const foliage = buildFoliage(scene, arch.occupied, SEASONS[seasonIdx]);
 
+  // Procedural Sky-IBL (gives glazed roofs, marble, and walls sky reflections)
+  const pmremGen = new THREE.PMREMGenerator(renderer);
+  pmremGen.compileEquirectangularShader();
+  const envScene = new THREE.Scene();
+  const envGeo = new THREE.SphereGeometry(20, 16, 12);
+  const envMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: {
+      uZenith: { value: new THREE.Color(0x3d5c84) },
+      uMid: { value: new THREE.Color(0x8fa1b2) },
+      uHorizon: { value: new THREE.Color(0xe6be8a) },
+      uGround: { value: new THREE.Color(0x524636) },
+      uSunDir: { value: new THREE.Vector3(-0.85, 0.25, -0.45).normalize() },
+      uSunColor: { value: new THREE.Color(0xffc67c) },
+      uNightFactor: { value: 0.0 },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uZenith;
+      uniform vec3 uMid;
+      uniform vec3 uHorizon;
+      uniform vec3 uGround;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform float uNightFactor;
+      varying vec3 vDir;
+      void main() {
+        vec3 d = normalize(vDir);
+        vec3 col;
+        if (d.y >= 0.0) {
+          float h = clamp(d.y, 0.0, 1.0);
+          col = mix(uHorizon, uMid, smoothstep(0.0, 0.28, h));
+          col = mix(col, uZenith, smoothstep(0.24, 0.85, h));
+          float s = max(dot(d, normalize(uSunDir)), 0.0);
+          col += uSunColor * pow(s, 18.0) * 0.65 * (1.0 - uNightFactor * 0.85);
+        } else {
+          col = mix(uHorizon * 0.65, uGround, smoothstep(0.0, 0.35, -d.y));
+        }
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+  envScene.add(new THREE.Mesh(envGeo, envMat));
+  let envRT = null;
+  let lastEnvHour = null;
+  let lastEnvSeason = -1;
+
+  function updateEnvironment(atmo, force = false) {
+    if (!force && lastEnvHour !== null && Math.abs(currentHour - lastEnvHour) < 0.35 && lastEnvSeason === seasonIdx) {
+      return;
+    }
+    envMat.uniforms.uZenith.value.copy(atmo.skyZenith);
+    envMat.uniforms.uMid.value.copy(atmo.skyMid);
+    envMat.uniforms.uHorizon.value.copy(atmo.skyHorizon);
+    envMat.uniforms.uGround.value.copy(atmo.hemiGround);
+    envMat.uniforms.uSunDir.value.copy(atmo.sunDir);
+    envMat.uniforms.uSunColor.value.copy(atmo.sunColor);
+    envMat.uniforms.uNightFactor.value = atmo.nightFactor;
+
+    const nextRT = pmremGen.fromScene(envScene, 0.04);
+    scene.environment = nextRT.texture;
+    scene.environmentIntensity = THREE.MathUtils.lerp(0.68, 0.36, atmo.nightFactor);
+    if (envRT) envRT.dispose();
+    envRT = nextRT;
+    lastEnvHour = currentHour;
+    lastEnvSeason = seasonIdx;
+  }
+
   // ---- LOD 模型（Blender 底稿的轻量化版本）+ 近景完整 GLB 按需替换 ----
   const Y_BOOST = 1.12;
   const DETAIL_CACHE_LIMIT = 4;
   const LOD_SHA = '18a28b40845416bf45e651c634c65b2b1583d0f5';
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
-  const lodMatteMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.80, metalness: 0.02 });
-  const lodGlazeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28, metalness: 0.22 });
-  const lodTerraceTopMat = new THREE.MeshStandardMaterial({ color: 0xa89b79, roughness: 0.90, metalness: 0.02 });
-  const lodTerraceSkirtMat = new THREE.MeshStandardMaterial({ color: 0xa69c88, roughness: 0.82, metalness: 0.02 });
+  const lodMatteMat = enhanceArchitectureMaterial(
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.80, metalness: 0.02 }),
+    { isGlaze: false },
+  );
+  const lodGlazeMat = enhanceArchitectureMaterial(
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.24, metalness: 0.16, envMapIntensity: 1.25 }),
+    { isGlaze: true },
+  );
+  const lodTerraceTopMat = enhanceTerrainMaterial(
+    new THREE.MeshStandardMaterial({ color: 0xa89b79, roughness: 0.90, metalness: 0.02 }),
+    { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: false },
+  );
+  const lodTerraceSkirtMat = enhanceTerrainMaterial(
+    new THREE.MeshStandardMaterial({ color: 0xa69c88, roughness: 0.82, metalness: 0.02 }),
+    { waterLevel: 0.505, snowUniform: landscape.snowUniform, isStoneBank: true },
+  );
+  const contactAoTex = makeSoftShadowTexture();
+  const lodContactAoMat = new THREE.MeshBasicMaterial({
+    map: contactAoTex,
+    transparent: true,
+    opacity: 0.52,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
   const slotById = Object.fromEntries((arch.lodSlots || []).map((s) => [s.id, s]));
   const lodMeshesById = {};
   const detailCache = new Map();
@@ -193,19 +291,30 @@ export function createYuanmingyuanSandbox({
     const localSkirtH = Math.max(0.08, slopeDrop / (targetSize * Y_BOOST));
 
     const terrace = new THREE.Group();
-    const topGeo = new THREE.BoxGeometry(w, 0.014, d);
+    const topGeo = new THREE.CylinderGeometry(1.0, 1.12, 0.016, 4);
+    topGeo.rotateY(Math.PI * 0.25);
+    topGeo.scale(w * 0.707, 1, d * 0.707);
     const topMesh = new THREE.Mesh(topGeo, lodTerraceTopMat);
-    topMesh.position.set(cx, -0.004, cz);
+    topMesh.position.set(cx, -0.005, cz);
     topMesh.receiveShadow = true;
     topMesh.castShadow = false;
 
-    const skirtGeo = new THREE.BoxGeometry(w + 0.03, localSkirtH, d + 0.03);
+    const skirtGeo = new THREE.CylinderGeometry(1.02, 1.18, localSkirtH, 4);
+    skirtGeo.rotateY(Math.PI * 0.25);
+    skirtGeo.scale((w + 0.03) * 0.707, 1, (d + 0.03) * 0.707);
     const skirtMesh = new THREE.Mesh(skirtGeo, lodTerraceSkirtMat);
-    skirtMesh.position.set(cx, -0.011 - localSkirtH * 0.5, cz);
+    skirtMesh.position.set(cx, -0.012 - localSkirtH * 0.5, cz);
     skirtMesh.receiveShadow = true;
     skirtMesh.castShadow = true;
 
-    terrace.add(topMesh, skirtMesh);
+    const aoGeo = new THREE.PlaneGeometry(w * 1.42, d * 1.42);
+    aoGeo.rotateX(-Math.PI / 2);
+    const aoMesh = new THREE.Mesh(aoGeo, lodContactAoMat);
+    aoMesh.position.set(cx, 0.002, cz);
+    aoMesh.receiveShadow = false;
+    aoMesh.castShadow = false;
+
+    terrace.add(aoMesh, topMesh, skirtMesh);
     return terrace;
   }
 
@@ -388,7 +497,15 @@ export function createYuanmingyuanSandbox({
       if (o.material) {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         for (const m of mats) {
-          if (m === lodMatteMat || m === lodGlazeMat || m === lodTerraceTopMat || m === lodTerraceSkirtMat) continue;
+          if (
+            m === lodMatteMat ||
+            m === lodGlazeMat ||
+            m === lodTerraceTopMat ||
+            m === lodTerraceSkirtMat ||
+            m === lodContactAoMat
+          ) {
+            continue;
+          }
           for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) {
             if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
           }
@@ -776,7 +893,7 @@ export function createYuanmingyuanSandbox({
     const atmo = computeAtmosphere(currentHour, season);
     currentAtmo = atmo;
 
-    sunLight.position.copy(atmo.sunDir).multiplyScalar(95);
+    sunLight.position.copy(sunLight.target.position).addScaledVector(atmo.sunDir, 95);
     sunLight.color.copy(atmo.sunColor);
     sunLight.intensity = atmo.sunIntensity;
 
@@ -796,6 +913,7 @@ export function createYuanmingyuanSandbox({
     skyDome.material.uniforms.uSunColor.value.copy(atmo.sunColor);
     skyDome.material.uniforms.uNightFactor.value = atmo.nightFactor;
 
+    updateEnvironment(atmo, false);
     arch.setNightFactor(atmo.nightFactor);
     updateSunArcUI();
   }
@@ -1154,6 +1272,7 @@ export function createYuanmingyuanSandbox({
     foliage.setSeason(next);
     syncLodSeasonMaterials(next);
     applyAtmosphere(currentHour);
+    updateEnvironment(currentAtmo, true);
     syncToggleUI();
   });
 
@@ -1857,6 +1976,27 @@ export function createYuanmingyuanSandbox({
   let rafId = 0;
   let startClock = null;
   let lastFrame = null;
+  let lastShadowSpan = 56;
+
+  function updateDynamicShadow() {
+    if (qualityMode !== 'high' || !sunLight.castShadow) return;
+    const camDist = camera.position.distanceTo(controls.target);
+    const span = THREE.MathUtils.clamp(camDist * 0.58, 16, 58);
+    const texel = (span * 2) / 2048;
+    const sx = Math.round(controls.target.x / texel) * texel;
+    const sz = Math.round(controls.target.z / texel) * texel;
+    if (Math.abs(span - lastShadowSpan) > 0.5) {
+      lastShadowSpan = span;
+      sunLight.shadow.camera.left = -span;
+      sunLight.shadow.camera.right = span;
+      sunLight.shadow.camera.top = span;
+      sunLight.shadow.camera.bottom = -span;
+      sunLight.shadow.camera.updateProjectionMatrix();
+      sunLight.shadow.normalBias = THREE.MathUtils.lerp(0.014, 0.038, (span - 16) / 42);
+    }
+    sunLight.target.position.set(sx, 0.5, sz);
+    sunLight.position.copy(sunLight.target.position).addScaledVector(currentAtmo.sunDir, 95);
+  }
 
   function tick(now) {
     if (disposed) return;
@@ -1886,6 +2026,7 @@ export function createYuanmingyuanSandbox({
       }
 
       controls.update();
+      updateDynamicShadow();
       skyDome.material.uniforms.uTime.value = elapsed;
       water.update(elapsed, currentAtmo);
       arch.update(elapsed, dt);
@@ -1969,6 +2110,16 @@ export function createYuanmingyuanSandbox({
           arr.forEach((m) => m.dispose());
         }
       });
+      if (envRT) envRT.dispose();
+      pmremGen.dispose();
+      envGeo.dispose();
+      envMat.dispose();
+      contactAoTex.dispose();
+      lodMatteMat.dispose();
+      lodGlazeMat.dispose();
+      lodTerraceTopMat.dispose();
+      lodTerraceSkirtMat.dispose();
+      lodContactAoMat.dispose();
       renderer.dispose();
       renderer.domElement.remove();
       hud.remove();

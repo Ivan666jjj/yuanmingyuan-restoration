@@ -11,6 +11,7 @@ import {
   mulberry32,
   pointInPoly,
 } from './constants.js';
+import { enhanceArchitectureMaterial, enhanceTerrainMaterial } from './materials.js';
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
@@ -329,18 +330,29 @@ export function createLandscape(scene, season) {
   terrainGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   terrainGeo.computeVertexNormals();
 
-  const terrainMat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.92,
-    metalness: 0.02,
-  });
+  const snowUniform = { value: season.snowMix || 0 };
+
+  const terrainMat = enhanceTerrainMaterial(
+    new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.92,
+      metalness: 0.02,
+    }),
+    { waterLevel: 0.505, snowUniform, isStoneBank: false },
+  );
   const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
   terrainMesh.receiveShadow = true;
   group.add(terrainMesh);
 
   // 2. Islands & lake stone embankments
-  const islandMat = new THREE.MeshStandardMaterial({ color: season.landGarden, roughness: 0.88 });
-  const rimMat = new THREE.MeshStandardMaterial({ color: 0xb9b09f, roughness: 0.72 });
+  const islandMat = enhanceTerrainMaterial(
+    new THREE.MeshStandardMaterial({ color: season.landGarden, roughness: 0.88 }),
+    { waterLevel: 0.505, snowUniform, isStoneBank: false },
+  );
+  const rimMat = enhanceTerrainMaterial(
+    new THREE.MeshStandardMaterial({ color: 0xb9b09f, roughness: 0.78 }),
+    { waterLevel: 0.505, snowUniform, isStoneBank: true },
+  );
 
   for (const isl of ISLANDS) {
     // Stone bank ring slightly wider than island (sits just above 0.505 water)
@@ -394,9 +406,18 @@ export function createLandscape(scene, season) {
     bridgeGeos.push(bg);
   }
 
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x7c2a21, roughness: 0.72 });
-  const capMat = new THREE.MeshStandardMaterial({ color: 0x34383d, roughness: 0.65 });
-  const marbleMat = new THREE.MeshStandardMaterial({ color: 0xe3ddd1, roughness: 0.52 });
+  const wallMat = enhanceArchitectureMaterial(
+    new THREE.MeshStandardMaterial({ color: 0x7c2a21, roughness: 0.74 }),
+    { isGlaze: false },
+  );
+  const capMat = enhanceArchitectureMaterial(
+    new THREE.MeshStandardMaterial({ color: 0x34383d, roughness: 0.65 }),
+    { isGlaze: false },
+  );
+  const marbleMat = enhanceArchitectureMaterial(
+    new THREE.MeshStandardMaterial({ color: 0xe3ddd1, roughness: 0.54 }),
+    { isGlaze: false },
+  );
 
   const wallMesh = new THREE.Mesh(mergeGeometries(wallGeos), wallMat);
   wallMesh.castShadow = true;
@@ -453,12 +474,13 @@ export function createLandscape(scene, season) {
 
     islandMat.color.setHex(nextSeason.landGarden);
     rimMat.color.setHex(nextSeason.id === 'winter' ? 0xd0d6dc : 0xb9b09f);
+    snowUniform.value = nextSeason.snowMix || 0;
   }
 
   updateSeason(season);
   scene.add(group);
 
-  return { group, updateSeason };
+  return { group, updateSeason, snowUniform };
 }
 
 /**
@@ -513,34 +535,36 @@ export function createWaterSystem(scene) {
         vec2 p = vWorldPos.xz;
         float t = uTime * 0.55;
 
-        // Dual scrolling ripple normal
+        // Multi-scale capillary ripple normal
         float w1 = sin(p.x * 2.1 + t * 1.4) * cos(p.y * 1.9 - t * 1.1);
         float w2 = sin((p.x + p.y) * 3.4 - t * 1.8) * 0.5;
         float w3 = cos((p.x * 1.7 - p.y * 2.3) + t * 1.5) * 0.4;
+        float w4 = sin(p.x * 7.5 - t * 2.4) * cos(p.y * 6.8 + t * 2.1) * 0.25;
         vec3 N = normalize(vec3(
-          (w1 + w2) * 0.055,
+          (w1 + w2 + w4) * 0.052,
           1.0,
-          (w2 - w3) * 0.055
+          (w2 - w3 + w4 * 0.8) * 0.052
         ));
 
         vec3 V = normalize(cameraPosition - vWorldPos);
         float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.0);
-        fresnel = clamp(fresnel * 0.42 + 0.05, 0.0, 0.48);
+        fresnel = clamp(fresnel * 0.52 + 0.06, 0.0, 0.58);
 
-        // Subtle spatial variation across lake bed
+        // Subtle lake-bed depth variation & warm shallow coastal jade tint
         float depthNoise = 0.5 + 0.5 * sin(p.x * 0.18 + cos(p.y * 0.21));
-        vec3 baseCol = mix(uDeepColor, uShallowColor, depthNoise * 0.55);
+        float fineDepth = 0.5 + 0.5 * cos(p.x * 0.55 - sin(p.y * 0.48));
+        vec3 baseCol = mix(uDeepColor, uShallowColor, clamp(depthNoise * 0.48 + fineDepth * 0.22, 0.0, 1.0));
 
-        // Reflected upper sky (rich blue-slate) + subtle warm horizon kiss
-        vec3 reflCol = mix(uSkyMid, uSkyHorizon, 0.24);
+        // Reflected sky & warm horizon reflection
+        vec3 reflCol = mix(uSkyMid, uSkyHorizon, 0.34);
         vec3 col = mix(baseCol, reflCol, fresnel);
 
         // Golden sun / moon specular glitter
         vec3 L = normalize(uSunDir);
         if (L.y > -0.12) {
           vec3 H = normalize(L + V);
-          float specBroad = pow(max(dot(N, H), 0.0), 42.0) * 0.45;
-          float specSharp = pow(max(dot(N, H), 0.0), 220.0) * 1.45;
+          float specBroad = pow(max(dot(N, H), 0.0), 42.0) * 0.48;
+          float specSharp = pow(max(dot(N, H), 0.0), 220.0) * 1.55;
           float vis = smoothstep(-0.10, 0.14, L.y);
           float specMask = mix(1.0, 0.35, uNightFactor);
           col += uSunColor * (specBroad + specSharp) * vis * specMask;
@@ -552,10 +576,11 @@ export function createWaterSystem(scene) {
           col += vec3(0.24, 0.14, 0.05) * centerGlow * uNightFactor * (0.4 + 0.6 * fresnel);
         }
 
-        // Exponential squared fog matching scene.fog
+        // Exponential squared fog + aerial perspective mist
         float dist = length(cameraPosition - vWorldPos);
         float fogFactor = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
-        col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
+        float aerialMist = smoothstep(85.0, 260.0, dist) * 0.18;
+        col = mix(col, uFogColor, clamp(fogFactor + aerialMist, 0.0, 1.0));
 
         gl_FragColor = vec4(col, 1.0);
       }
