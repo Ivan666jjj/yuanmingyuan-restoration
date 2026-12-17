@@ -54,7 +54,7 @@ export function buildFoliage(scene, occupied, season) {
 
       placed.push({ x: tx, z: tz });
       const y = terrainHeightAt(tx, tz);
-      const scale = 0.72 + rand() * 0.62;
+      const scale = 0.48 + rand() * 0.34;
       const isPine = rand() < 0.36;
       const seedIdx = Math.floor(rand() * 1000);
       if (isPine) {
@@ -74,7 +74,7 @@ export function buildFoliage(scene, occupied, season) {
     const y = terrainHeightAt(tx, tz);
     if (y > 14.0) continue; // keep upper West Hills rocky/misty
 
-    const scale = 0.8 + rand() * 0.75;
+    const scale = 0.68 + rand() * 0.58;
     const isPine = rand() < 0.44 || y > 2.2;
     const seedIdx = Math.floor(rand() * 1000);
     if (isPine) {
@@ -87,22 +87,22 @@ export function buildFoliage(scene, occupied, season) {
   const totalTrees = deciduousData.length + pineData.length;
 
   // Shared geometries & materials (color=0xffffff so instanceColor controls exact hue)
-  const trunkGeo = new THREE.CylinderGeometry(0.055, 0.085, 0.48, 5);
-  trunkGeo.translate(0, 0.24, 0);
+  const trunkGeo = new THREE.CylinderGeometry(0.045, 0.07, 0.38, 5);
+  trunkGeo.translate(0, 0.19, 0);
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4b3928, roughness: 0.9 });
   const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, totalTrees);
   trunkInst.castShadow = true;
   trunkInst.receiveShadow = true;
 
-  const decGeo = new THREE.IcosahedronGeometry(0.44, 1);
-  decGeo.translate(0, 0.62, 0);
+  const decGeo = new THREE.IcosahedronGeometry(0.38, 1);
+  decGeo.translate(0, 0.50, 0);
   const decMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86, flatShading: true });
   const decInst = new THREE.InstancedMesh(decGeo, decMat, deciduousData.length);
   decInst.castShadow = true;
   decInst.receiveShadow = true;
 
-  const pineGeo = new THREE.ConeGeometry(0.38, 0.96, 6);
-  pineGeo.translate(0, 0.72, 0);
+  const pineGeo = new THREE.ConeGeometry(0.32, 0.78, 6);
+  pineGeo.translate(0, 0.58, 0);
   const pineMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86, flatShading: true });
   const pineInst = new THREE.InstancedMesh(pineGeo, pineMat, pineData.length);
   pineInst.castShadow = true;

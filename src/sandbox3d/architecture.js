@@ -68,8 +68,32 @@ function makeGlowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
+const LANDMARK_IDS = new Set([
+  'zhengdaguangming',
+  'jiuzhou',
+  'anyougong',
+  'hongciyonghu',
+  'shangaoshuichang',
+  'danbohingjing',
+  'haiyantang',
+  'xieqiqu',
+  'dashuifa',
+  'yuanyingguan',
+  'fanghu',
+  'pengdao',
+  'wanfang',
+  'hanjingtang',
+  'fuchuntang',
+  'tiandiyijiachun',
+  'zhengjuesi',
+  'wenyuange',
+  'fahuisi',
+  'sheweicheng',
+  'shizilin',
+]);
+
 /**
- * Builds all 77 Yuanmingyuan scenes (34 restored miniatures + 43 puzzle plinths),
+ * Builds all 77 Yuanmingyuan scenes (restored miniatures / LOD anchors + open plinths),
  * warm night lanterns, animated boats, fountain sprays, and selection ring.
  */
 export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
@@ -191,16 +215,18 @@ export function buildScenes3D(scene, scenes, claimMap, opts = {}) {
 
     // LOD mode：已完成景不建程序化小模型，改由 engine 加载 models-lod/<id>.glb
     if (useLod) {
-      const topY = y0 + 1.5;
-      const occR = 2.2;
-      sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.38, wz);
-      sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.9 });
+      const isLandmark = LANDMARK_IDS.has(sid);
+      const targetSize = isLandmark ? 4.6 : 3.8;
+      const occR = isLandmark ? 3.05 : 2.55;
+      const topY = y0 + (isLandmark ? 2.05 : 1.65);
+      sceneAnchors[sid] = new THREE.Vector3(wx, topY + 0.35, wz);
+      sceneHitBounds.push({ id: sid, x: wx, y: (y0 + topY) * 0.5, z: wz, r: occR * 0.92 });
       occupied.push({ x: wx, z: wz, r: occR });
       lanternPoints.push(new THREE.Vector3(wx, y0 + 0.72, wz));
       if (sid === 'dashuifa' || sid === 'haiyantang') {
-        fountainPositions.push(new THREE.Vector3(wx, y0 + 0.45, wz + 0.9));
+        fountainPositions.push(new THREE.Vector3(wx, y0 + 0.45, wz + 1.1));
       }
-      lodSlots.push({ id: sid, x: wx, y: y0, z: wz, r: occR });
+      lodSlots.push({ id: sid, x: wx, y: y0, z: wz, r: occR, targetSize });
       continue;
     }
 
