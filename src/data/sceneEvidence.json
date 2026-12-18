@@ -963,11 +963,11 @@
   },
   "yuanyingguan": {
     "confirmed": [
-      "西洋楼中轴北端主殿，坐落于高台之上的钟楼式大殿，汉白玉巨柱雕刻下垂葡萄花纹，檐口山花满布石雕。",
-      "门窗镶嵌大量玻璃，南面正对大水法水景，1872–1873 年奥尔末老照片清晰保留了南立面残柱与山花。"
+      "西洋楼中轴北端主殿，坐落于青白石高台之上，南接大水法前广场（干爽石板铺地，高台左右各设外展弧形汉白玉石阶）；主殿呈凹字形单层三联钟楼式平面，中央退后三开间，两翼南凸各开巴洛克拱窗，见于 1786 年铜版画第十四图《远瀛观正面》。",
+      "中央拱门前立一对独立汉白玉葡萄纹巨柱（下置石墩与卧狮，上承涡卷拱形太阳花徽大山花）；两侧拱券窗套满饰卷草花果垂带浮雕；两翼屋顶各立一座嵌圆形花窗的方形钟楼阁亭，1872–1873 年奥尔末与 1922–1927 年赫伯特·怀特老照片清晰留存残柱、山花与券拱雕刻细节。"
     ],
     "inferred": [
-      "屋顶形制、琉璃瓦色彩与两侧门窗完整玻璃格局在 1860 年毁损后仅存石构，需结合 1786 铜版画与老照片对比推演。"
+      "1860 年焚毁后屋顶琉璃木构与门窗平板玻璃无存，1786 年铜版画与老照片又均为单色且未附标尺；重檐四坡大顶与两翼攒尖小顶的孔雀绿配黄脊琉璃色彩、具体开间高宽及内部木窗格扇均为基于清宫文献与透视比例的可溯源推定。"
     ],
     "sources": [
       {
@@ -976,9 +976,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Front of Yuanyingguan (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_yuanyingguan.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_yuanyingguan.jpg?width=720",
-        "note": "确证远瀛观高台底座、五开间汉白玉立柱及繁复巴洛克山花立面。",
-        "noteEn": "Shows Yuanyingguan's elevated terrace, five-bay marble colonnade, and ornate Baroque pediment.",
+        "image": "/images/sources/yuanyingguan-1786.webp",
+        "note": "确证远瀛观高台双弧阶、凹字形单层三联钟楼式立面、门前葡萄纹双巨柱与太阳花山花整体构图（本地高清归档）。",
+        "noteEn": "Primary plate establishing Yuanyingguan high terrace with curved corner stairs, U-shaped three-peak bell-tower facade, twin grapevine columns, and sunburst pediment (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -1016,11 +1016,11 @@
       }
     ],
     "confirmedEn": [
-      "Grand bell-tower palace at the northern end of the central Xiyang Lou axis on a tall marble terrace, featuring colossal marble columns carved with hanging grapevines and richly sculpted pediments.",
-      "Heavily glazed windows overlooked the Dashuifa fountains directly south; Ernst Ohlmer's 1872–1873 photos clearly record the standing marble columns and pediment."
+      "Main palace at the north end of the Xiyang Lou central axis perched on a broad stone terrace with twin sweeping curved south stairs overlooking the dry Dashuifa approach plaza; planned as a concave U-shaped single-story three-peak Baroque block with forward wings and recessed 3-bay center (1786 Plate 14).",
+      "Central arched portal framed by two freestanding colossal white-marble columns carved with hanging grapevines and crouching lions, surmounted by a soaring Baroque circular sunburst medallion pediment, flanked by festooned arched windows and twin square clock-tower wing turrets with oculus medallions (verified in 1872-1873 Ohlmer & 1922-1927 White photos)."
     ],
     "inferredEn": [
-      "After losing its roof and glazing in 1860, only marble piers remained; roof geometry, tile palette, and full window mullions are inferred by pairing 1786 plates with 1870s photos."
+      "After 1860 destroyed all roofs and window mullions, and because 1786 copperplates and early photos are monochrome without scale bars, the peacock-green and imperial-gold glazed roof palette, timber window latticework, and exact bay proportions are documented inferences from Qing archival records and copperplate perspective."
     ]
   },
   "dashuifa": {

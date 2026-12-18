@@ -3525,34 +3525,82 @@
     {
       "pos": [
         0.0,
-        12.0,
-        8.65
+        11.8,
+        0.85
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.65,
+        0.76
       ],
-      "label": "远瀛观主体建筑",
-      "labelEn": "Yuanyingguan main structure",
-      "note": "远瀛观三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Yuanyingguan 3D massing (parametric massing, not a survey)."
+      "label": "太阳花徽大山花与孔雀绿重檐大顶",
+      "labelEn": "Sunburst pediment & double-eave glazed roof",
+      "note": "中央拱门之上耸立涡卷拱形太阳花浮雕大山花（1873 年奥尔末照片清晰留存），其后叠起孔雀绿琉璃配黄脊双层重檐四坡大顶与雕花大宝顶。",
+      "noteEn": "Soaring scrolled Baroque pediment framing a carved circular sunburst medallion (preserved in Ohlmer 1873 photo), backed by a peacock-green and gold double-eave Chinese roof crowned with a sculpted urn finial."
+    },
+    {
+      "pos": [
+        -2.45,
+        5.8,
+        1.25
+      ],
+      "norm": [
+        -0.2,
+        0.25,
+        0.95
+      ],
+      "label": "汉白玉葡萄纹巨柱、石狮与拱券门",
+      "labelEn": "Carved grapevine marble column, lion & portal",
+      "note": "中央拱门两侧矗立两根通檐独立汉白玉巨柱，柱身深雕螺旋下垂葡萄串与藤叶，柱础前配卧狮，两旁拱券窗套饰花果垂带浮雕。",
+      "noteEn": "Pair of freestanding white-marble columns flanking the arched portal, deeply carved with hanging grapevine clusters above crouching marble lions and flanked by festooned arched windows."
+    },
+    {
+      "pos": [
+        -10.0,
+        11.2,
+        1.1
+      ],
+      "norm": [
+        -0.3,
+        0.55,
+        0.78
+      ],
+      "label": "前凸翼楼与方形钟楼式圆窗小阁",
+      "labelEn": "Forward wing & clock-tower oculus turret",
+      "note": "东西翼楼南凸合抱凹字形前庭，屋顶平设汉白玉栏杆望柱，上立嵌四面圆花窗的方形石阁，覆孔雀绿配黄脊四角攒尖琉璃小顶。",
+      "noteEn": "Forward-projecting east and west wings enclosing the U-shaped forecourt, each crowned by a balustraded flat parapet and square stone lantern turret with circular oculus medallions under a peacock-green pyramidal roof."
+    },
+    {
+      "pos": [
+        -19.0,
+        2.8,
+        19.5
+      ],
+      "norm": [
+        -0.35,
+        0.65,
+        0.67
+      ],
+      "label": "青白石高台、宝瓶栏杆与双侧弧形石阶",
+      "labelEn": "High terrace balustrade & curved corner stairs",
+      "note": "殿宇坐落高台，台缘绕汉白玉雕栏望柱与石瓶，前端左右分出对称弧形石阶降至干爽前广场（南接大水法），旁置太湖石与常绿松柏。",
+      "noteEn": "Elevated limestone terrace ringed by carved white-marble balustrades and urns, descending via symmetrical east and west curved staircases to the dry paved approach plaza beside Taihu rockeries."
     },
     {
       "pos": [
         0.0,
-        12.0,
-        0.2
+        6.2,
+        -10.5
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.35,
+        -0.94
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "北向白石拱窗立面与庭院松柏",
+      "labelEn": "North marble arched facade & garden evergreens",
+      "note": "主殿北向同样砌白石拱券玻璃窗与壁柱檐口，四面石构环整，周植柏树、垂柳与秋叶乔木，配合 360 度三维环绕检验。",
+      "noteEn": "Complete north elevation with arched Baroque windows, classical pilasters, and surrounding cypresses and autumn foliage supporting full 360-degree inspection."
     }
   ],
   "dashuifa": [

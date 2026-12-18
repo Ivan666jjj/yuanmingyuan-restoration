@@ -1685,8 +1685,8 @@
       "image": "/images/restorations/yuanyingguan.webp",
       "thumb": "/images/thumbs/yuanyingguan.webp",
       "ref": "《西洋楼二十景》铜版画·远瀛观正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园远瀛观全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼中轴北端主殿远瀛观南立面——整组殿宇坐落于一人余高的青白石须弥座高台之上，台缘汉白玉雕栏望柱环绕，南向正中阔大青白石丹陛台阶分级而下，阶前接大水法水景广场；台上一座钟楼式大殿，面阔五间：六根汉白玉巨柱立地通檐，柱身满雕下垂葡萄串、藤叶与卷草深浮雕，柱头饰西洋叶饰；檐部上下两层山花叠起，三角山花与弧形山花内满布石雕贝壳、涡卷、花环与军旗，层层收进；墙身白石砌筑，上下两层门窗满嵌西洋平板玻璃，白石窗套、方券窗配圆券头；屋顶覆孔雀绿琉璃瓦绿剪边，正脊平直、脊端鸱吻、戗脊列兽，翼角起翘；殿侧松柏四株环护，台前石屏与喷塔隐约，远处西山淡影。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园远瀛观全环境三维渲染为严格同视角底稿精绘：西南微偏南高位俯瞰清乾隆盛期长春园西洋楼中轴北端主殿远瀛观南立面——整组殿宇建于青白石高台之上，台面铺方整石板、台缘环汉白玉宝瓶雕栏望柱，两侧前端各出弧形汉白玉石阶曲线分降，阶前接干爽大青石前广场（紧连南面大水法水景，无误置湖水）并点缀太湖石假山与常绿松柏；高台上坐落凹字形单层巴洛克三联钟楼式白石宫殿：中央退后三开间，正中巴洛克拱门两侧矗立两根汉白玉独立巨柱，柱身满雕下垂葡萄串藤叶浮雕，柱础前伏雕石狮，上承卷草漩涡高大拱形太阳花徽山花，其后耸起孔雀绿琉璃瓦配黄脊双层重檐大顶与大宝顶；左右两侧翼楼南凸合抱庭院，各开巴洛克花叶拱券玻璃窗，屋顶平设汉白玉栏杆并各耸一座四角方形钟楼式小阁，四面嵌圆形太阳花浮雕窗，覆孔雀绿配黄脊四角攒尖琉璃小顶；背景西山淡影与秋日暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Yuanyingguan south facade",
       "model3d": {
         "glb": "/models/yuanyingguan.glb",
@@ -1696,13 +1696,15 @@
           "/images/3d/yuanyingguan-side.webp",
           "/images/3d/yuanyingguan-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "西洋楼中轴北端主殿，坐落于高台之上的钟楼式大殿，汉白玉巨柱雕刻下垂葡萄花纹，檐口山花满布石雕。屋顶形制、琉璃瓦色彩与两侧门窗完整玻璃格局在 1860 年毁损后仅存石构，需结合 1786 铜版画与老照片对比推演。",
-        "basisEn": "Grand bell-tower palace at the northern end of the central Xiyang Lou axis on a tall marble terrace, featuring colossal marble columns carved with hanging grapevines and richly sculpted pediments. After losing its roof and glazing in 1860, only marble piers remained; roof geometry, tile palette, and full window mullions are inferred by pairing 1786 plates with 1870s photos.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/yuanyingguan.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/yuanyingguan.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第十四图《远瀛观正面》、1872–1873 年奥尔末老照片及 1922–1927 年赫伯特·怀特废墟照片为一级实证，重写 scripts/3d/yuanyingguan.py 全环境参数化模型（纯程序化 PBR 材质，1.64 MB）：校改旧版两层重檐粉墙及台前误绘水面等失实构图，严格还原高台双侧弧形石阶与前广场、凹字形单层三峰钟楼式白石主殿、门前一对葡萄纹汉白玉独立巨柱与俯卧石狮、中央涡卷拱形太阳花徽大山花、孔雀绿黄脊重檐大顶及两侧翼楼方阁圆窗小顶。由于 1860 年焚毁后屋顶及玻璃隔扇仅存石构残迹，且铜版画与老照片均为单色，屋面孔雀绿配黄脊釉色、阁亭内构及未附标尺的细分尺寸为基于文献与透视比例的可溯源推定。",
+        "basisEn": "Rebuilt via scripts/3d/yuanyingguan.py using pure procedural PBR materials and primary evidence (1786 Plate 14 Front of Yuanyingguan, 1872-1873 Ohlmer ruins photos, and 1922-1927 Herbert White photos). Corrects the earlier two-story pink-wall block and erroneous lakeside edge: reproduces the elevated limestone terrace with symmetrical south curved stairs over the dry approach plaza, the concave U-shaped single-story Baroque marble palace, twin freestanding grapevine columns with crouching stone lions, soaring circular sunburst pediment, double-eave central roof with urn finial, and flanking wing clock-tower lantern turrets with circular oculus medallions. Roof tile palette (peacock-green with gold ridges), full timber glazing mullions, and non-dimensioned intervals are documented inferences from Qing accounts and engraving perspective.",
+        "license": "CC BY-SA 4.0",
+        "camera": "345deg 64deg 54m",
+        "target": "0m 6.2m 3m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "dashuifa",
