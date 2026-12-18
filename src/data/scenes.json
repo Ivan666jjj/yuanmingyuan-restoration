@@ -1587,8 +1587,8 @@
       "image": "/images/restorations/wuzhuting.webp",
       "thumb": "/images/thumbs/wuzhuting.webp",
       "ref": "《西洋楼二十景》铜版画·竹亭北面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园五竹亭全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼五竹亭——五座西洋式重檐攒尖敞亭环列成五瓣梅花之势，前一亭、左右各二亭，亭身四柱开敞，上下两重檐皆覆孔雀绿琉璃瓦配黄琉璃剪边，翼角起翘、宝顶铜色；亭柱、额枋、挂落与栏杆通体雕作竹节，施斑竹彩画，竹青底上紫褐斑纹，隔扇心嵌红蓝黄绿彩色玻璃与螺钿片，日光辉映珠光流动；五亭以四段弧形游廊环接，共十八间，廊柱同作竹节雕；环心为圆形汉白玉须弥座喷水池，池心立白石座承铜质水法宝珠，水线自宝顶散落成帘，池周环以汉白玉矮栏，水面如镜倒映五亭绿瓦；池畔条石墁地，四隅垂柳，亭后通荷花池与养雀笼、方外观场院。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园五竹亭全环境三维渲染为严格同视角底稿精绘：正北微偏西高位俯瞰清乾隆盛期长春园西洋楼五竹亭北面全貌——五座竹式重檐琉璃瓦亭按向北敞开的半圆形内凹月牙弧列排布（非闭合五边形连环！）：中央一座开敞穿堂石拱重檐亭，左右各翼一座方亭，两端各立一座更轩昂的双层歇山顶重檐端亭，通体柱枋栏额精雕竹节、施湘妃斑竹彩画与西洋卷草镂空透花，隔扇镶嵌斑斓彩色玻璃与螺钿微光，重檐之间露玲珑明瓦腰栏；五亭以四段弧形敞廊连成半环共十八间，端亭衔廊处设跌落小披檐；月牙弧心广庭中央置低矮圆形汉白玉喷水池单柱喷泉，中轴条石御道直通池前，御道左右对称各设一座雕花汉白玉巴洛克椭圆形卷草花台盛开牡丹芍药，前庭外隅点缀太湖石叠山与成对三球修剪塔柏，后枕青灰砖园墙与松柏垂柳秋林，北京深秋午后暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Bamboo Pavilions north",
       "model3d": {
         "glb": "/models/wuzhuting.glb",
@@ -1598,13 +1598,15 @@
           "/images/3d/wuzhuting-side.webp",
           "/images/3d/wuzhuting-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "位于养雀笼与方外观之间，由五座西洋式重檐敞亭与四座连接游廊组成，共十八间。斑竹彩画色泽、玻璃螺钿反光及木构细节依黑白铜版画构图与文字档案描述推演。",
-        "basisEn": "Set between Yangquelong and Fangwaiguan, composed of five Western-style double-eave open pavilions connected by four winding galleries totaling 18 bays. Mottled-bamboo pigments, glass/nacre sheen, and joinery details inferred from monochrome copperplate views and Qing court archival descriptions.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/wuzhuting.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/wuzhuting.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第九图《竹亭北面》为一级实证，全面重写 scripts/3d/wuzhuting.py（纯程序化 PBR 材质，2.06 MB）：彻底纠正旧版 699 KB 臆造闭合五边形亭廊及中心高柱圆球喷泉等严重失实构图，严格还原面向正北敞开的半圆形内凹弧列月牙形五亭十八间体系——含中亭穿堂拱门、两侧双攒尖翼亭、两端双檐歇山大端亭与四段弧曲斑竹花格游廊；精准复原中轴御道尽头的低矮圆形汉白玉喷水池、东西对称两座雕刻卷草巴洛克椭圆花台、四角太湖石叠峰配成对三层修剪塔柏，以及后方青砖园墙与密植秋林。黑白铜版画未标色彩，斑竹彩画、彩色玻璃螺钿微光及孔雀绿配黄脊琉璃色泽依文献推演。",
+        "basisEn": "Rebuilt via scripts/3d/wuzhuting.py using pure procedural PBR materials and 1786 Plate 9 (North Side of the Bamboo Pavilions). Replaces the fabricated closed pentagonal ring of five red kiosks and tall globe pedestal with the authentic northward-opening semicircular concave crescent exedra: central open arched-passage double-eave pavilion, two intermediate flanking square pavilions, two taller outer Xieshan (hip-and-gable) double-eave terminal pavilions, and four curved open-front mottled-bamboo fretwork galleries totaling 18 bays with stepped end collars; restores the centered circular white-marble fountain basin on the axial stone walkway flanked symmetrically by twin elliptical Baroque scroll-parapet peony parterres, corner Taihu rockeries with paired 3-tier clipped topiaries, and the rear grey-brick wall backed by dense woodland groves. Mottled-bamboo finish, stained glass/nacre inlays, and peacock-green glazed tiles inferred from Qing archival descriptions.",
+        "license": "CC BY-SA 4.0",
+        "camera": "357deg 73deg 36m",
+        "target": "0m 3.8m -4m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "fangwaiguan",

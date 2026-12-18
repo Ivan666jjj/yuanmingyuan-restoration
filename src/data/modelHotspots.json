@@ -3457,34 +3457,82 @@
     {
       "pos": [
         0.0,
-        -15.0,
-        5.86
+        6.2,
+        -12.5
       ],
       "norm": [
         0,
+        0,
+        1
+      ],
+      "label": "月牙弧心重檐穿堂主亭",
+      "labelEn": "Center Double-Eave Portal Pavilion",
+      "note": "半圆弧列正中五号主亭，下部开敞石拱穿堂可透视亭后秋林，上覆孔雀绿配黄脊重檐与明瓦腰栏。",
+      "noteEn": "Central open arched-passage double-eave pavilion on the crescent axis looking through to rear woods, crowned with peacock-green glazed eaves and pierced clerestory drum."
+    },
+    {
+      "pos": [
+        -6.0,
+        3.8,
+        -11.5
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "弧曲斑竹花格游廊（十八间）",
+      "labelEn": "Curved Mottled-Bamboo Fretwork Galleries",
+      "note": "四段弧形敞廊串联五亭共十八间，廊柱施湘妃斑竹节雕并嵌彩色玻璃螺钿，接端亭处作跌落披檐。",
+      "noteEn": "Four curved covered galleries (18 bays total) joining the five pavilions with mottled-bamboo columns, stained-glass latticework, and stepped end collars."
+    },
+    {
+      "pos": [
+        -16.2,
+        6.8,
+        0.0
+      ],
+      "norm": [
         1,
+        0,
         0
       ],
-      "label": "五竹亭主体建筑",
-      "labelEn": "Five Bamboo Pavilions main structure",
-      "note": "五竹亭三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Five Bamboo Pavilions 3D massing (parametric massing, not a survey)."
+      "label": "东西两端重檐歇山端亭",
+      "labelEn": "Outer Xieshan Double-Eave End Pavilions",
+      "note": "月牙东西两端亭体尤为高轩，正立面雕西洋透花门框，上顶覆双檐歇山琉璃脊顶（非五边形重檐方亭）。",
+      "noteEn": "Taller terminal pavilions anchoring the west and east ends of the crescent arc with ornate filigree front archways and double-eave Xieshan glazed hip-and-gable roofs."
     },
     {
       "pos": [
         0.0,
-        -15.0,
-        0.2
+        2.2,
+        -4.2
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "广庭中心圆形喷水池",
+      "labelEn": "Central Circular Marble Fountain Basin",
+      "note": "正对中轴御道置低矮白玉圆池，池心立莲座单柱冲天喷泉，取代旧版臆造高台圆球喷泉。",
+      "noteEn": "Low moulded white-marble circular basin aligned with the axial stone walkway, featuring a single vertical water plume."
+    },
+    {
+      "pos": [
+        9.2,
+        1.3,
+        3.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "双侧对称巴洛克椭圆花台",
+      "labelEn": "Twin Elliptical Baroque Flower Parterres",
+      "note": "中轴御道左右对称分设椭圆形汉白玉卷草围栏花台，繁植牡丹芍药与绿植，前隅配太湖石与三球塔柏。",
+      "noteEn": "Symmetrical carved white-marble scroll-parapet oval parterres brimming with peonies and foliage flanking the walkway, paired with corner Taihu rocks and 3-tier topiaries."
     }
   ],
   "fangwaiguan": [
