@@ -1717,8 +1717,8 @@
       "image": "/images/restorations/dashuifa.webp",
       "thumb": "/images/thumbs/dashuifa.webp",
       "ref": "《西洋楼二十景》铜版画·大水法正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园大水法全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼大水法喷泉广场——画面后方巍然矗立巴洛克石龛式大拱门，通高约八米、宽二十六米，中为深凹圆券大龛，两侧附小券柱墩，龛顶叠起贝壳纹山花与涡卷雕饰，白石砌筑、檐线层叠，后倚远瀛观高台；龛前为东西横长「菊花式」大水池，池沿砌汉白玉条石栏板，池心立石座承铜铸「猎狗逐鹿」——十只猎犬环追逐一头梅花鹿，口喷水柱交织成幕；池东西两侧各矗立一座十三级汉白玉喷水方塔，层层收分、塔顶喷水如塔；池外青石墁地广场，四周列植锥形修剪线法松与球状灌木，广场北接远瀛观丹陛、南连观水法，中轴一线贯通。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园大水法全环境三维渲染为严格同视角底稿精绘：西南微偏南高位俯瞰清乾隆盛期长春园西洋楼大水法大型喷泉广场——后方居中巍然矗立巴洛克白石半圆拱形水法大龛，内设七级石阶水流瀑布倾泻而下，龛顶冠以层叠涡卷与巨大扇形贝壳雕花山花，两侧各耸立花果垂带石柱墩与高瓶石雕（印证 1920 年代遗址照片），再向外分出逐级跌落的巴洛克卷草 S 形水法翼墙与太湖石堆叠；龛前紧接东西横长的「菊花式」多瓣曲边汉白玉主喷水池（非直角方池），池心太湖石座立铜梅花鹿角尖喷出高水幕，十只铜猎犬环立池中石墩朝向鹿心喷吐晶莹弧形水柱；东西两侧独立海棠形石水池内各矗立一座高挑纤细的十三级层叠方形汉白玉喷水塔（非矮胖方锥），塔顶喷出伞状水冠、塔身四周环绕一圈十六道垂直高水柱；广场前景中轴道旁对称布列双矩形雕栏花坛与两株修剪成六层圆盘伞形的「线法松」，弧形灰砖白石护墙与秋日金叶古松环抱广场，暖金斜阳写实纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Dashuifa front view",
       "model3d": {
         "glb": "/models/dashuifa.glb",
@@ -1728,13 +1728,15 @@
           "/images/3d/dashuifa-side.webp",
           "/images/3d/dashuifa-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "圆明园最著名的西洋喷泉遗址（位于远瀛观台基正南），背景为巴洛克石龛式大拱门，饰贝壳纹山花与涡卷雕饰。猎狗与梅花鹿铜雕已失散，雕像质感、水柱抛物线密度与周边锥形修剪松柏（「线法松」）据铜版画与现存石龛遗址推演。",
-        "basisEn": "Yuanmingyuan's most iconic Western fountain ruin just south of Yuanyingguan, backed by a grand Baroque stone niche arch crowned with shell and volute carvings. With bronze sculptures lost, metallic patina, jet arc density, and flanking clipped conical pines (\"Xianfa pines\") are inferred from copperplates and standing stonework.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/dashuifa.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/dashuifa.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第十五图《大水法正面》与民国《亚东印画辑》大水法遗址老照片为一级实证，全面重写 scripts/3d/dashuifa.py 全环境参数化模型（纯程序化 PBR 材质，728 KB）：彻底替换旧版 105 KB 简陋白盒体块与直角方水池误构，严格还原中央半圆拱形七级跌水石龛与扇形贝壳山花、双侧花瓶方柱墩及阶梯卷草跌水翼墙、菊花式多瓣主喷水池与「猎狗逐鹿」十犬一鹿喷泉、各自坐落于独立四瓣石水池内的东西两座纤细十三级喷水方塔及环塔十六道垂直水柱、双前庭花坛与六层伞形线法松及弧形园墙。铜鹿与十犬已于战火中失散，其造像姿态、水柱弧线密度及线法松冠层形态为依据铜版画透视与现存石构遗址的可溯源推定。",
+        "basisEn": "Completely rebuilt via scripts/3d/dashuifa.py using pure procedural PBR materials and primary evidence (1786 Plate 15 Front of the Great Fountain and c. 1920s Yadong Yinhuaji ruins photo). Replaces the earlier 105 KB untextured blockout and inaccurate rectangular pool: restores the central Baroque scalloped seashell grotto with 7-tier water cascade, flanking urn piers with floral festoons and sweeping stepped S-scroll cascade wings, the multi-lobed chrysanthemum main basin with the bronze stag and 10 hounds fountain, twin slender 13-tier stepped marble obelisks standing inside their own 4-lobed side basins ringed by vertical water jets, foreground symmetrical parterres, twin 6-tier umbrella Xianfa pines, and the curved perimeter wall. Bronze animal poses, water-jet density, and manicured pine tiers are documented inferences from the 1786 copperplate and standing masonry remains.",
+        "license": "CC BY-SA 4.0",
+        "camera": "346deg 65deg 52m",
+        "target": "0m 4.5m 1.5m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "guanshuifa",

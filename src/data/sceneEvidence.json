@@ -1025,11 +1025,11 @@
   },
   "dashuifa": {
     "confirmed": [
-      "圆明园最著名的西洋喷泉遗址（位于远瀛观台基正南），背景为巴洛克石龛式大拱门，饰贝壳纹山花与涡卷雕饰。",
-      "前方菊花式大水池中央设「猎狗逐鹿」铜雕喷泉（十只猎犬追逐梅花鹿喷水），东西两侧各矗立一座十三级汉白玉喷水方塔。"
+      "西洋楼中轴南段核心喷泉遗址，紧邻远瀛观高台正南：正中为巴洛克白石半圆拱形水法大龛（内筑七级叠水阶、顶冠贝壳山花与涡卷雕饰），左右附带花果垂带石柱墩、高瓶雕顶及阶梯状卷草跌水翼墙，见于 1786 年铜版画第十五图与民国《亚东印画辑》老照片。",
+      "龛前为贴石壁砌筑的「菊花式」多瓣曲边汉白玉主水池（中心设太湖石与铜铸「猎狗逐鹿」十犬一鹿喷泉）；东西两侧各自独立修筑四瓣花形石水池，池中矗立纤细收分的十三级方形汉白玉喷水塔并环列垂直喷水柱，前景夹道设花坛与两株多层伞形「线法松」。"
     ],
     "inferred": [
-      "猎狗与梅花鹿铜雕已失散，雕像质感、水柱抛物线密度与周边锥形修剪松柏（「线法松」）据铜版画与现存石龛遗址推演。"
+      "铜铸梅花鹿与十只猎犬已失散，十三级喷水塔顶部散水喷头、铜雕微姿、喷泉水幕射程与「线法松」修剪层距均无施工尺幅流传，依据 1786 年铜版画透视比例与大水法现存基座遗址进行可溯源复原与推定。"
     ],
     "sources": [
       {
@@ -1038,9 +1038,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Front of the Great Fountain / Dashuifa (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_dashuifa.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_dashuifa.jpg?width=720",
-        "note": "完整记录石龛背景、十三级双塔、猎狗逐鹿喷泉以及四周「线法松」绿篱格局。",
-        "noteEn": "Primary plate depicting the Baroque niche backdrop, twin 13-tier towers, stag-and-hounds fountain, and topiary pines.",
+        "image": "/images/sources/dashuifa-1786.webp",
+        "note": "完整记录贝壳纹石龛与七级水帘、菊花式主水池、独立水池十三级纤细双塔及双层伞形线法松格局（本地高清归档）。",
+        "noteEn": "Primary plate establishing the seashell waterfall grotto, chrysanthemum main basin, slender 13-tier obelisks in lobed side basins, and tiered Xianfa pines (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -1067,11 +1067,11 @@
       }
     ],
     "confirmedEn": [
-      "Yuanmingyuan's most iconic Western fountain ruin just south of Yuanyingguan, backed by a grand Baroque stone niche arch crowned with shell and volute carvings.",
-      "Its chrysanthemum-shaped main basin featured a bronze \"Hounds Chasing a Stag\" fountain (10 hounds and 1 stag), flanked east and west by 13-tier white marble fountain obelisks."
+      "Core Baroque fountain ensemble immediately south of Yuanyingguan high terrace: centered on a deeply recessed semicircular stone waterfall grotto (housing a 7-tier cascade under a sculpted shell pediment), flanked by festooned urn piers and stepped S-scroll cascade wings (verified in 1786 Plate 15 & c. 1920s Yadong Yinhuaji ruins photo).",
+      "Directly fronting the grotto sits a multi-lobed chrysanthemum-rimmed white-marble main basin centered on a bronze \"Hounds Chasing a Stag\" fountain (1 stag and 10 hounds), flanked east and west by twin slender 13-tier stepped marble obelisks standing inside their own 4-lobed basins ringed by vertical water jets, plus foreground parterres and twin multi-tiered Xianfa pines."
     ],
     "inferredEn": [
-      "With bronze sculptures lost, metallic patina, jet arc density, and flanking clipped conical pines (\"Xianfa pines\") are inferred from copperplates and standing stonework."
+      "With all bronze animal sculptures lost and no construction scale bars on the 1786 plate, animal postures, obelisk summit plumes, jet heights, and Xianfa pine tier intervals are documented inferences derived from engraving perspective and surviving stonework."
     ]
   },
   "guanshuifa": {

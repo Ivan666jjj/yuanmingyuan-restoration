@@ -3559,34 +3559,82 @@
     {
       "pos": [
         0.0,
-        0.0,
-        4.0
+        6.2,
+        -7.2
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "大水法主体建筑",
-      "labelEn": "Great Fountain main structure",
-      "note": "大水法三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Great Fountain 3D massing (parametric massing, not a survey)."
+      "label": "贝壳纹大石龛与七级水帘",
+      "labelEn": "Seashell grotto arch & 7-tier cascade",
+      "note": "大水法核心白石拱形水法大龛，顶冠扇形贝壳纹与涡卷山花，龛内设七级石阶水帘直泻入主池。",
+      "noteEn": "Central white-marble Baroque arched niche crowned by a radial scalloped shell pediment and housing a 7-tier stepped waterfall cascading into the main pool."
     },
     {
       "pos": [
         0.0,
-        0.0,
-        0.2
+        2.2,
+        -0.6
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.65,
+        0.76
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "菊花式主水池与「猎狗逐鹿」",
+      "labelEn": "Chrysanthemum basin & stag-and-hounds fountain",
+      "note": "依民国老照片与铜版画还原多瓣曲边汉白玉水池（非方池），池心太湖石立铜梅花鹿顶喷水幕，十犬分列东西环向喷水。",
+      "noteEn": "Multi-lobed chrysanthemum-curbed marble basin (verified by 1920s ruins photo & 1786 plate) with central bronze stag on Taihu rock encircled by ten water-spouting hounds."
+    },
+    {
+      "pos": [
+        -17.6,
+        7.5,
+        5.2
+      ],
+      "norm": [
+        0.35,
+        0.45,
+        0.82
+      ],
+      "label": "东西十三级喷水方塔与独立花池",
+      "labelEn": "Slender 13-tier obelisk tower & side basin",
+      "note": "东西双塔各立于独立四瓣海棠石池之中，塔身纤细十三级层叠收分，塔顶喷水如伞并环绕十六道垂直喷泉水柱。",
+      "noteEn": "Slender 13-tier stepped square marble obelisk standing inside its own 4-lobed side fountain basin, crowned by a top starburst plume and ringed by 16 vertical water jets."
+    },
+    {
+      "pos": [
+        4.65,
+        7.2,
+        -6.8
+      ],
+      "norm": [
+        -0.25,
+        0.45,
+        0.86
+      ],
+      "label": "花果垂带石柱墩、雕瓶与S形翼墙",
+      "labelEn": "Festooned urn pier & stepped S-scroll wing",
+      "note": "拱龛两侧耸立浮雕花果垂带石柱墩与巴洛克石瓶，向外延展逐级跌落的涡卷水法翼墙与太湖石堆叠。",
+      "noteEn": "Carved marble piers with floral festoons and Baroque urn finials flanking the central arch and descending along stepped S-scroll cascade wings toward Taihu rockeries."
+    },
+    {
+      "pos": [
+        -8.2,
+        6.5,
+        11.4
+      ],
+      "norm": [
+        0.25,
+        0.55,
+        0.8
+      ],
+      "label": "前庭对称花坛与六层伞形线法松",
+      "labelEn": "Foreground parterre & 6-tier Xianfa pine",
+      "note": "广场南向中轴步道东西设雕栏花卉模纹花坛，各植一株高大修剪成六层圆盘伞形的西洋松（「线法松」），护墙环林。",
+      "noteEn": "Symmetrical marble-curbed floral parterres flanking the south axial walkway, each centered on a tall 6-tier umbrella-pruned Xianfa pine."
     }
   ],
   "guanshuifa": [
