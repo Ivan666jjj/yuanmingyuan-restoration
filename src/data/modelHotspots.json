@@ -3491,34 +3491,82 @@
     {
       "pos": [
         0.0,
-        10.0,
-        6.46
+        10.6,
+        0.0
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.65,
+        0.76
       ],
-      "label": "方外观主体建筑",
-      "labelEn": "Fangwaiguan main structure",
-      "note": "方外观三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Fangwaiguan 3D massing (parametric massing, not a survey)."
+      "label": "齐平三开间与单檐琉璃庑殿顶",
+      "labelEn": "Flush 3-bay 2nd story & single-eave hip roof",
+      "note": "依 1786 年第八图铜版画，二层三开间与下层齐平通宽，覆中式单檐孔雀绿琉璃瓦庑殿顶配黄脊卷草，校正旧版误作重檐缩层亭之误。",
+      "noteEn": "Flush full-width 3-bay 2nd story crowned by a single-eave peacock-green and yellow glazed Chinese hip roof after 1786 Plate 8, correcting the earlier double-eave error."
     },
     {
       "pos": [
         0.0,
-        10.0,
-        0.2
+        4.8,
+        6.0
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "粗琢底层、双椭圆花窗与前凸露台",
+      "labelEn": "Rusticated 1st story, oval windows & balcony",
+      "note": "一层采用横带粗琢白石砌筑，两翼各嵌精雕白石椭圆形巴洛克花窗；中央横带门廊配半圆踏步，正上方二层挑出宝瓶石栏露台。",
+      "noteEn": "Rusticated masonry ground story featuring twin carved oval Baroque windows and a banded central porch on semicircular steps beneath the projecting 2nd-floor balcony."
+    },
+    {
+      "pos": [
+        10.6,
+        2.8,
+        2.3
+      ],
+      "norm": [
+        0.7,
+        0.45,
+        0.55
+      ],
+      "label": "东西抱厦半环形室外石阶",
+      "labelEn": "Twin hugging half-ring exterior staircases",
+      "note": "主楼左右紧贴双弧半环形汉白玉室外扶梯，曲折盘旋而上直达二层东西平台与正中观景露台。",
+      "noteEn": "Symmetrical curved semicircular white-marble exterior staircases hugging both flanks up to the 2nd-floor side landings and central balcony."
+    },
+    {
+      "pos": [
+        0.0,
+        1.0,
+        17.5
+      ],
+      "norm": [
+        0.0,
+        0.65,
+        0.76
+      ],
+      "label": "八字外展巴洛克卷草水桥",
+      "labelEn": "Flared Baroque S-scroll canal bridge",
+      "note": "前景横跨天然叠石园溪的单座宽大石板桥，两侧汉白玉栏杆随岸势呈优美八字外展卷草曲线并立四隅雕瓶。",
+      "noteEn": "Broad single stone-flagged axial bridge spanning the rock-banked garden stream with sweeping flared Baroque S-scroll marble balustrades and corner urns."
+    },
+    {
+      "pos": [
+        -17.6,
+        4.5,
+        8.8
+      ],
+      "norm": [
+        0.35,
+        0.45,
+        0.82
+      ],
+      "label": "西岸重檐八角亭与东岸水法花台",
+      "labelEn": "West octagonal pavilion & east fountain dais",
+      "note": "桥西跨小石平桥接柱廊式重檐八角琉璃亭，桥东置剪枝塔柏花坛与八角白石喷泉台（第八图左右实景配景）。",
+      "noteEn": "Double-eave octagonal glazed pavilion across a small west footbridge paired with clipped conical cypresses and a raised octagonal fountain dais on the east bank."
     }
   ],
   "yuanyingguan": [

@@ -859,11 +859,11 @@
   },
   "fangwaiguan": {
     "confirmed": [
-      "西洋楼中段南向两层三间西式小楼，由四根汉白玉方柱承重檐庑殿顶，覆孔雀绿琉璃瓦。",
-      "正立面两侧设半环形贴墙石阶登二层，楼前跨五孔石桥，立面形制完整见于 1786 年铜版画。"
+      "西洋楼中段坐北朝南的两层齐平三开间西式方楼（上下两层同宽不缩层），上覆中式单檐琉璃瓦庑殿顶配卷草正脊（非重檐双瓦顶）；一层粗琢横带石砌居中前凸门廊配半圆踏步与东西双椭圆花窗，二层设三扇矩形高窗与正中前凸石栏露台，见于 1786 年铜版画第八图。",
+      "主楼东西两侧紧抱一对半环形室外汉白玉阶梯盘旋登二层；楼前自然园溪横贯，正中跨八字外展巴洛克卷草石栏宽桥，桥西隔小石桥接重檐八角亭，桥东立剪枝塔柏与八角水法台，后绕灰砖白石园墙（第八图全幅实证）。"
     ],
     "inferred": [
-      "汉白玉方柱刻花、绿琉璃屋瓦釉色及墙面粉彩细节据铜版画与西洋楼出土琉璃构件复原。"
+      "黑白铜版画未标注色彩及施工尺幅；单檐庑殿顶孔雀绿配黄脊釉色、粉红墙面抹灰质感、汉白玉菱形柱饰微雕及溪流尺幅均据西洋楼琉璃残片、清宫档案及铜版画透视可溯源推定。"
     ],
     "sources": [
       {
@@ -872,9 +872,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Front of Fangwaiguan (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'Front_of_the_fangwaiguan'_copperplate_etching,_1786.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'Front_of_the_fangwaiguan'_copperplate_etching,_1786.jpg?width=720",
-        "note": "确证两层三间立面、左右贴墙半环形石阶与楼前五孔石桥形制。",
-        "noteEn": "Confirms the two-story three-bay facade, twin curved exterior staircases, and five-arch front bridge.",
+        "image": "/images/sources/fangwaiguan-1786.webp",
+        "note": "确证方外观上下齐平两层三开间单檐庑殿顶、底层双椭圆窗、抱厦双半环石阶及前景八字卷草水桥与左翼八角亭（本地高清归档）。",
+        "noteEn": "Primary plate establishing the flush 2-story 3-bay single-eave hip-roof pavilion, twin oval ground windows, half-ring stairs, flared scroll bridge, and west octagonal pavilion (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -890,11 +890,11 @@
       }
     ],
     "confirmedEn": [
-      "South-facing 2-story 3-bay Western kiosk mid-Xiyang Lou, featuring a double-eave hip roof in peacock-green glazed tiles supported on four square marble piers.",
-      "Curved exterior staircases hug both flanks to the upper floor behind a 5-arch stone bridge, cleanly recorded in Plate 8 of the 1786 engravings."
+      "South-facing full-width 2-story 3-bay Baroque belvedere in central Xiyang Lou (flush upper floor, NOT recessed), crowned by a single-eave Chinese glazed hip roof with scroll cresting; rusticated ground story with central banded porch on semicircular steps and twin oval marble windows, and 2nd-story projecting central balustraded balcony beneath three tall mullioned windows (1786 Plate 8).",
+      "Flanked by symmetrical half-ring exterior marble staircases hugging both sides to the upper floor; fronted across a garden stream by a broad axial bridge with flared Baroque S-scroll balustrades, with a double-eave octagonal pavilion across a west footbridge and an octagonal fountain terrace and clipped cypresses on the east bank (1786 Plate 8)."
     ],
     "inferredEn": [
-      "Marble pier carvings, peacock-green glaze tones, and pink stucco accents reconstructed from copperplates and excavated Xiyang Lou ceramic fragments."
+      "Monochrome Plate 8 carries no color notes or scale bars; peacock-green glazed tiles with imperial gold ridges, warm stucco palette, carved relief details, and exact garden stream dimensions are documented inferences from Xiyang Lou shards, Qing texts, and engraving perspective."
     ]
   },
   "haiyantang": {
