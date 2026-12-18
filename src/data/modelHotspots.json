@@ -712,67 +712,83 @@
   "xieqiqu": [
     {
       "pos": [
-        0,
-        16.5,
-        0
+        0.0,
+        13.4,
+        4.5
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.72,
+        0.69
       ],
-      "label": "中西合璧红瓦蓝脊重檐大顶与鸱吻",
-      "labelEn": "Sino-European glazed roof with chiwen finials",
-      "note": "谐奇趣为长春园西洋楼最早建成的水法宫殿，顶层收进五开间，覆传统中式举折琉璃瓦顶配蓝脊与两端兽吻，呈典型中西合璧风貌。",
-      "noteEn": "First European-style water-works palace in Changchun Yuan, crowned with a curved Chinese glazed roof, blue ridge, and terminal chiwen finials."
+      "label": "三开间顶层与孔雀蓝琉璃庑殿顶",
+      "labelEn": "3-bay upper story & turquoise glazed roof",
+      "note": "依 1786 年铜版画第一、二图与 1873 年奥尔末照片，主楼三层仅居中央三开间（非五开间），两翼二层作平顶石栏露台，正立面无虚构匾额，顶覆中式举折孔雀蓝绿琉璃瓦庑殿顶配黄脊鸱吻。",
+      "noteEn": "Verified by 1786 Plates 1 & 2 and the 1873 Ohlmer photo: the 3rd floor steps back strictly to the central 3 bays (with balustraded 2nd-floor wing terraces and no text plaque), crowned by a curved peacock-turquoise glazed hip roof with yellow-gold ridges and chiwen finials."
     },
     {
       "pos": [
-        0,
-        7.8,
-        8.3
+        0.0,
+        4.0,
+        8.5
       ],
       "norm": [
-        0,
-        0.2,
-        1
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "巴洛克三层券柱南立面",
-      "labelEn": "Three-story Baroque arcaded south facade",
-      "note": "依《西洋楼二十景》铜版画，南立面设七开间三层石雕立面，配巴洛克柱式、拱券门窗与汉白玉台基踏步。",
-      "noteEn": "Seven-bay Baroque masonry elevation with classical pilasters, arched openings, and white-marble front steps after the 1786 copperplate."
+      "label": "七开间南立面、八字石阶与中央水龛",
+      "labelEn": "7-bay south facade, chevron stairs & grotto",
+      "note": "二层七开间粉红墙面与汉白玉卷草壁柱、拱券窗套环抱中央二层观景平台，对称八字形大石阶依实砌斜坡台基东西分降，正中阶下藏巴洛克水法壁龛。",
+      "noteEn": "Seven-bay dusty-rose 2nd story with marble pilasters and arched windows opening onto twin chevron staircases on solid masonry ramps flanking a central Baroque fountain grotto."
     },
     {
       "pos": [
-        0,
-        3.3,
-        24
+        0.0,
+        2.2,
+        19.2
       ],
       "norm": [
-        0,
-        0.5,
-        0.85
+        0.0,
+        0.62,
+        0.78
       ],
-      "label": "海棠形喷水池与铜鱼铜禽喷泉",
-      "labelEn": "Begonia-shaped fountain with bronze fish & birds",
-      "note": "楼南直径约 20m 大喷水池中央立翻尾大鱼向上喷水，池沿环列十二铜禽朝向池心喷泉（模型含循环喷水示意）。",
-      "noteEn": "Twenty-meter south fountain basin centered on a spouting fish encircled by twelve water-jetting bronze waterfowl."
+      "label": "海棠形喷水池、翻尾铜鱼与滨湖石栏",
+      "labelEn": "Begonia fountain basin & lakeside balustrade",
+      "note": "南庭海棠形汉白玉池中央立翻尾吐水铜鱼，左右配雕花巴洛克水法石瓶与环池吐水铜禽；南岸沿水筑连续汉白玉栏杆并居中挑出半圆观澜台。",
+      "noteEn": "Four-lobed begonia marble fountain centered on a spouting bronze fish, flanked by carved stone fountain vases and water-jetting birds, fronted by a white-marble lakeside balustrade with semicircular overlook."
     },
     {
       "pos": [
-        20.1,
-        5.5,
-        23.3
+        21.6,
+        6.2,
+        19.2
       ],
       "norm": [
-        0.4,
-        0.65,
-        0.65
+        -0.35,
+        0.58,
+        0.73
       ],
-      "label": "弧形游廊与东翼八角音乐亭",
-      "labelEn": "Curved arcade & east octagonal music pavilion",
-      "note": "主楼两翼伸出对称弧形柱廊怀抱南喷水池，端头各接八角音乐亭，为乾隆朝宫廷演奏中西乐器之所。",
-      "noteEn": "Symmetrical curved colonnades embracing the fountain basin and terminating in octagonal pavilions where court musicians performed."
+      "label": "巴洛克石拱曲廊与二层八角音乐楼",
+      "labelEn": "Baroque stone arcade & 2-story music pavilion",
+      "note": "东西弧形连廊为巴洛克石砌券窗廊（平顶设花瓶栏杆），端接两层八角音乐楼，下层列隅柱开拱门、上层嵌窗与椭圆石雕，覆八角琉璃瓦顶与黄釉镂空宝顶。",
+      "noteEn": "Curved Baroque stone-arched galleries with flat balustraded roofs linking twin two-story octagonal music pavilions topped by curved glazed octagonal roofs with openwork gold ridge cresting."
+    },
+    {
+      "pos": [
+        0.0,
+        2.2,
+        -18.2
+      ],
+      "norm": [
+        0.0,
+        0.58,
+        -0.81
+      ],
+      "label": "北面八字石阶与四瓣水法庭院",
+      "labelEn": "North twin stairs & 4-lobed court fountain",
+      "note": "据 1786 年铜版画第二图《谐奇趣北面》，主楼北向同样设有八字形双石阶，下接四瓣花形巴洛克水池、层叠石瓶喷泉及规整剪枝柏树庭院。",
+      "noteEn": "Recorded in 1786 Plate 2: symmetrical north twin chevron staircases descending to a formal garden centered on a 4-lobed Baroque basin with a tiered marble fountain."
     }
   ],
   "haiyantang": [

@@ -1490,9 +1490,9 @@
       "image": "/images/restorations/xieqiqu.webp",
       "thumb": "/images/thumbs/xieqiqu.webp",
       "ref": "《西洋楼二十景》铜版画·谐奇趣南面",
-      "model": "Blender 4.5 LTS 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "modelEn": "Blender 4.5 LTS full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
-      "prompt": "以 Blender 4.5 LTS 圆明园谐奇趣全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的长春园西洋楼谐奇趣——巴洛克宫殿坐北朝南，主楼三层七开间，顶层收进为五开间，覆中式灰黄琉璃瓦庑殿顶，粉红灰石墙身，汉白玉卷草雕饰柱与券脸窗套精致，檐下嵌御书右起「趣奇谐」石额；东西两侧各以九间弧形游廊连接一座两层八角乐亭，亭顶攒尖；楼前汉白玉石阶分列，汉白玉石栏围合海棠形喷水池，池中翻尾石鱼喷水，水柱晶莹，池畔列吐水铜雁铜羊，青石墁地，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint",
+      "prompt": "以 Blender 5.3.1 圆明园谐奇趣全环境三维渲染为严格同视角底稿精绘：南偏东南高位俯瞰清乾隆十六年（1751）盛期的长春园西洋楼谐奇趣——巴洛克宫殿坐北朝南，一层为暖灰石砌基座与中央喷泉壁龛，二层七开间（中三间略凸、两翼各两间作平顶汉白玉栏杆露台配角瓶），三层严格收进为中央三开间（非五开间，立面无任何中文石额匾），粉红灰石墙配汉白玉科林斯壁柱、拱券窗套与卷草山花，顶覆中式孔雀蓝绿琉璃瓦庑殿顶配黄琉璃正脊、戗脊与鸱吻；主楼南北均设对称八字形石阶环抱水法，东西两侧各以八间巴洛克石拱曲廊连接一座两层八角音乐楼（上覆孔雀蓝绿琉璃配黄脊镂空顶）；南庭中心设汉白玉海棠形喷水池，内雕太湖石座与翻尾吐水铜鱼，两侧配巴洛克雕花水法石瓶，池沿环列吐水铜禽，前景湖岸汉白玉栏杆居中挑出半圆形观澜平台俯瞰南湖，秋日午后暖金斜阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/xieqiqu.glb",
         "hero": "/images/3d/xieqiqu-hero.webp",
@@ -1501,12 +1501,13 @@
           "/images/3d/xieqiqu-side.webp",
           "/images/3d/xieqiqu-oblique.webp"
         ],
-        "tool": "Blender 4.5 LTS · 参数化建模",
-        "toolEn": "Blender 4.5 LTS · Parametric modeling",
-        "basis": "三层楼身、七开间与台基柱网按参数集推定；顶层收进五开间、重檐、红瓦蓝脊，瓦垄改为按举折曲面采样贴合，四条戗脊收头、正脊两端加兽吻，檐角起翘收细；琉璃瓦、汉白玉、粉墙、木构与石板地使用 PBR 贴图（漫反射 1K、法线 512），按世界尺度投影 UV；弧形游廊半径 20 米、展开 50 度与八角亭尺度无图纸依据，按铜版画比例估算；水池直径约 20 米、喷水翻尾鱼与铜禽为示意；喷泉、铜禽与铜鱼有循环动画；门窗格心、券脸雕饰与砖石纹样仍为简化表达。",
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/xieqiqu.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/xieqiqu.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第一图《谐奇趣南面》、第二图《谐奇趣北面》及 1872–1873 年奥尔末废墟老照片为一级实证，由 scripts/3d/xieqiqu.py 程序化重建全环境三维模型（无外部贴图依赖，纯程序化 PBR 材质）：校改旧版顶层五开间误构与无据「趣奇谐」石额，严格还原二层七开间配两翼平顶石栏露台、三层收进中央三开间、南北对称八字形实墙踏步、巴洛克石拱曲廊、东西两座二层八角音乐楼（替代旧版中式木亭）、南庭海棠形喷水池与北庭四瓣花池水法及南岸汉白玉半圆观澜栏杆。由于铜版画与老照片均为单色图像且未附施工尺寸，宫殿具体开间尺寸、孔雀蓝绿琉璃瓦配黄脊色调、弧廊曲率及铜禽喷泉细部为基于清宫档案记载与透视比例的可溯源推定。",
         "license": "CC BY-SA 4.0",
-        "camera": "340deg 45deg auto",
-        "basisEn": "Parameterized 3-story, 7-bay Baroque pavilion (upper floor inset to 5 bays) with curved Chinese glazed-tile double-eave roof, red tiles with blue ridge, corner upturned eaves, and ridge beasts. PBR textures (1K albedo, 512 normal) projected in world scale for tiles, marble, plaster, timber, and paving. Curved arcade radius (20 m, 50 deg arc) and octagonal music pavilions estimated from 1786 copperplates without construction drawings; ~20 m fountain basin with animated fountains, bronze birds, and spouting fish; simplified window mullions and relief trim."
+        "camera": "345deg 62deg 64m",
+        "basisEn": "Rebuilt programmatically via scripts/3d/xieqiqu.py using pure procedural PBR materials and primary historical evidence (1786 Twenty Views of Xiyang Lou Plates 1 & 2, plus 1872-1873 Ernst Ohlmer ruins photographs). Corrects the earlier 5-bay upper-floor error, wooden pavilion oversimplification, and ungrounded Chinese plaque: models the rusticated 1st story, 7-bay 2nd story with flat balustraded wing terraces, inset 3-bay 3rd story, symmetrical north/south twin chevron staircases on solid masonry ramps, curved Baroque stone-arched galleries, twin 2-story octagonal music pavilions, south begonia fountain basin, north 4-lobed court fountain, and lakeside marble overlook. Because engravings and early photos are monochrome without scale bars, exact bay dimensions, turquoise-and-gold roof glaze palette, arcade curvature, and bronze animal fountain details are documented inferences.",
+        "target": "0m 3.5m 10m"
       },
       "refEn": "Twenty Views of Xiyang Lou engravings · Xieqiqu south facade"
     },

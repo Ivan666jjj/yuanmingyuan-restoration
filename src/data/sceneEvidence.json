@@ -653,12 +653,12 @@
   },
   "xieqiqu": {
     "confirmed": [
-      "长春园西洋楼最早建成的巴洛克宫殿，坐北朝南，主楼三层七开间（顶层收进五开间），覆中式琉璃瓦庑殿顶配粉红灰墙与汉白玉卷草柱。",
-      "东西两侧以九间弧形游廊连接两座两层八角乐亭；楼前设海棠形喷水池，内有翻尾石鱼及吐水铜雁铜羊，见于 1786 年铜版画与 1872–1873 年奥尔末老照片。"
+      "长春园西洋楼最早建成的巴洛克宫殿（乾隆十六年 / 1751 年），坐北朝南：底层为青白石横带砌筑基座与拱券壁龛，二层七开间（中三间微凸、两翼各两间作平顶石栏露台），三层严格收进为中央三开间（非五开间，立面亦无「趣奇谐」文字石额），覆中式举折琉璃瓦庑殿顶，见于 1786 年铜版画第一、二图及 1872–1873 年奥尔末老照片。",
+      "主楼南北两面均设对称八字形大石阶，依托实心石砌斜坡台基（奥尔末照片实证）；东西两翼以巴洛克石拱曲廊连接两座两层八角音乐楼（上覆八角攒尖琉璃镂空顶）；南庭设海棠形喷水池与翻尾铜鱼、石瓶及吐水铜禽，北庭设四瓣花式喷泉与对称剪枝柏树，南临大水池设汉白玉石栏及半圆挑出观澜平台。"
     ],
     "inferred": [
-      "铜版画未标施工尺幅，弧形游廊半径（约 20 m）、水池尺寸与八角乐亭高度按铜版画透视比例及遗址轮廓估算。",
-      "门窗格心、券脸雕饰细部及喷水十二铜禽为简化与艺术复原。"
+      "1786 年铜版画与 1872–1873 年奥尔末照片均为黑白/单色图像且未附施工尺幅，屋面孔雀蓝绿琉璃瓦配黄脊色调、弧形石廊曲率与开间具体尺寸、海棠池及北水池细部尺幅均结合清宫文献与透视比例推定。",
+      "门窗格心、券脸浮雕、十二铜禽及北庭剪枝绿篱等局部雕饰为基于铜版画线条的写实简化与艺术复原。"
     ],
     "sources": [
       {
@@ -707,12 +707,12 @@
       }
     ],
     "confirmedEn": [
-      "Earliest Baroque palace in Changchun Yuan's Xiyang Lou: south-facing 3-story main block (7 bays below, 5 bays above) pairing Chinese glazed-tile hip roofs and pink walls with marble scroll columns.",
-      "Flanked by 9-bay curved arcades linking twin 2-story octagonal music pavilions, facing a begonia-shaped fountain basin with bronze birds, sheep, and spouting fish (1786 plates; 1872-1873 Ohlmer photos)."
+      "Earliest Baroque palace in Changchun Yuan Xiyang Lou (1751), facing south: rusticated 1st-story masonry plinth, 7-bay 2nd story with flat balustraded 2-bay wing terraces, and an inset 3-bay (not 5-bay) 3rd story with no Chinese signboard/plaque, crowned by a Chinese curved glazed-tile hipped roof (confirmed by 1786 Plates 1 & 2 and 1872-1873 Ohlmer ruins photo).",
+      "Symmetrical north and south twin chevron stone staircases resting on solid masonry ramp walls; curved Baroque stone-arched galleries linking twin 2-story octagonal music pavilions; south begonia-shaped fountain basin with spouting bronze fish, stone vases, and birds facing a white-marble lakeside balustrade with a semicircular overlook, plus a 4-lobed north courtyard fountain (1786 Plates 1 & 2)."
     ],
     "inferredEn": [
-      "Engravings carry no scale bars; ~20 m arcade radius, basin dimensions, and pavilion heights estimated from copperplate perspective and site contours.",
-      "Window mullions, arch spandrel carvings, and bronze animal fountains are simplified artistic reconstructions."
+      "Because 1786 copperplates and 1872-1873 Ohlmer photographs are monochrome and lack scale bars, the peacock-turquoise glazed roof tiles with imperial gold ridges, curved arcade radius, bay dimensions, and basin proportions are inferred from Qing archival accounts and engraving perspective.",
+      "Timber window latticework, scrolled relief carvings, bronze waterfowl spouts, and clipped garden topiaries are disciplined reconstructions adapted from the copperplate engravings."
     ]
   },
   "wanhuazhen": {
