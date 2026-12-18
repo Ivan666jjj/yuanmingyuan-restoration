@@ -778,67 +778,83 @@
   "haiyantang": [
     {
       "pos": [
-        -7.2,
-        7.6,
+        -7.5,
+        9.5,
         0
       ],
       "norm": [
         -1,
-        0.2,
+        0.3,
         0
       ],
-      "label": "西立面巴洛克雕花券门与叠落台阶",
-      "labelEn": "West Baroque carved portal & twin staircases",
-      "note": "海晏堂西面主入口设双柱巴洛克雕花门套、弧形山花与石狮，前接汉白玉卷草浮雕栏板及八字形大台阶。",
-      "noteEn": "Monumental west Baroque portal framed by paired columns, scrolled pediment, lions, and carved marble balustrades descending to the forecourt."
+      "label": "十一开间西立面与巴洛克大山花",
+      "labelEn": "11-bay west facade & Baroque pediment",
+      "note": "上下两层、面阔十一开间（南北各两间凸出翼楼、两侧两间凹进翼廊与中央三间凸出主殿），中央高耸三段贝壳纹巴洛克山花与六座石雕宝瓶。",
+      "noteEn": "Two-story, 11-bay west elevation (twin projecting corner pavilions, recessed galleries, and central 3-bay frontispiece crowned by a tall scrolled shell pediment with six vase finials)."
     },
     {
       "pos": [
-        0,
-        15.2,
+        -15.4,
+        2.3,
+        8.0
+      ],
+      "norm": [
+        -0.6,
+        0.7,
+        0.4
+      ],
+      "label": "八字形叠水双大石阶",
+      "labelEn": "Twin chevron stepped cascade staircases",
+      "note": "二层门前平台向西北、西南呈对称八字形跌落至前庭广场，踏步两侧配逐级跌落的巴洛克石栏，底层砖石支撑斜坡遗构仍见于 1902 年老照片。",
+      "noteEn": "Symmetrical chevron stairways descending from the second-story landing with stepped Baroque cascade balustrades on solid masonry supports, documented in the pre-1902 ruins photograph."
+    },
+    {
+      "pos": [
+        -12.3,
+        2.9,
+        0
+      ],
+      "norm": [
+        -1,
+        0.4,
+        0
+      ],
+      "label": "巨型竖立汉白玉扇贝与花瓶喷泉",
+      "labelEn": "Giant standing marble scallop & vase fountain",
+      "note": "八字阶心叠石假山上矗立巨型放射棱纹白石扇贝，水幕泻入三弯弧形石池；池心立层叠雕花石座花瓶喷泉，前庭左右另有双座巴洛克石灯座。",
+      "noteEn": "Giant standing fluted marble scallop set on rockery cascading into a tri-lobed stone pool centered on a tiered Baroque marble vase fountain, flanked by twin foreground lantern pedestals."
+    },
+    {
+      "pos": [
+        -17.0,
+        2.0,
+        -6.5
+      ],
+      "norm": [
+        -0.4,
+        0.7,
+        0.6
+      ],
+      "label": "十二生肖兽首人身袍服坐像",
+      "labelEn": "Twelve Zodiac bronze statues in Qing robes",
+      "note": "水池南北八字石台对称端坐十二尊身穿宽袖清代袍服的兽首人身铜像（北六南六），按十二时辰轮流口喷水柱汇入池心。",
+      "noteEn": "Twelve seated bronze zodiac-headed figures wearing traditional Qing court robes arranged in chevrons (six north, six south), spouting water arcs in bi-hourly rotation."
+    },
+    {
+      "pos": [
+        23.0,
+        10.5,
         0
       ],
       "norm": [
         0,
         1,
-        0
-      ],
-      "label": "孔雀绿琉璃重檐顶与大型蓄水楼",
-      "labelEn": "Peacock-green double-eave roof & reservoir hall",
-      "note": "海晏堂是西洋楼体量最大的建筑，中式孔雀绿琉璃重檐大顶之下实为大型高架蓄水池，借重力水压驱动全区水法喷泉。",
-      "noteEn": "Largest palace in the Western Mansions; beneath its peacock-green Chinese glazed roof sat a vast elevated cistern powering the fountains."
-    },
-    {
-      "pos": [
-        -14.4,
-        2.6,
-        -10.2
-      ],
-      "norm": [
-        -0.45,
-        0.5,
-        -0.75
-      ],
-      "label": "十二生肖兽首人身报时铜像",
-      "labelEn": "Twelve Zodiac bronze water-clock statues",
-      "note": "水池南北两侧八字排布十二尊兽首人身坐姿铜像，按十二时辰轮流口喷水柱报时，正午时分十二生肖齐喷，蔚为奇观。",
-      "noteEn": "Twelve seated bronze zodiac figures arranged in a chevron flanking the basin, jetting water in turn each two-hour period and all together at noon."
-    },
-    {
-      "pos": [
-        -19.3,
-        2.5,
-        0
-      ],
-      "norm": [
-        -0.3,
-        0.9,
         0.2
       ],
-      "label": "三弯弧形水池与池心喷水石蟾",
-      "labelEn": "Curved fountain basin & central stone toad",
-      "note": "前缘三弯弧形石池中央置石蟾驮蛤蜊主喷泉，池角立喷水石狮，承接两侧十二生肖水线交汇。",
-      "noteEn": "Three-lobed stone pool centered on a toad-and-clam fountain with spouting corner lions receiving the zodiac water jets."
+      "label": "东延工字蓄水楼（锡海）与屋顶双亭",
+      "labelEn": "East H-wing reservoir hall & rooftop pavilions",
+      "note": "西翼后方东延为九开间工字形蓄水楼，内置大型高架锡衬蓄水池（锡海）以重力水压驱动全园水法，屋顶设通长宝瓶石栏与两座绿瓦小亭。",
+      "noteEn": "Nine-bay east reservoir wing (Xihai) behind the west palace, storing water above grade to drive the fountains by gravity and topped with roof balustrades and twin glazed pavilions."
     }
   ],
   "huayuanmen": [

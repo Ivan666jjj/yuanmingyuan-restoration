@@ -1650,10 +1650,10 @@
       "tier": "A",
       "image": "/images/restorations/haiyantang.webp",
       "thumb": "/images/thumbs/haiyantang.webp",
-      "ref": "《西洋楼二十景》铜版画·海晏堂西面",
-      "model": "Blender 4.5 LTS 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "modelEn": "Blender 4.5 LTS full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
-      "prompt": "以 Blender 4.5 LTS 圆明园海晏堂全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼最大建筑海晏堂西立面——上下两层、正立面居中五开间：明间巴洛克雕花门套，双柱夹峙，券门内嵌木格玻璃门，门楣上弧形山花满雕卷草，两端蹲坐小石狮；四次间设半圆拱券窗，白石券脸浮雕卷草、彩画拱窗；墙面为粉红灰泥抹面；上部孔雀绿琉璃瓦重檐庑殿顶，筒瓦逐垄分明，正脊两端鸱吻、戗脊列走兽，翼角起翘；下层通设汉白玉须弥座台基、卷草浮雕栏板与丹陛大台阶直落池岸；台前弧形喷水池，前缘三弯，池沿石栏连环，池心石蟾驮蛤蜊承转轮水法，两角石狮喷水；沿池两侧八字形十二座汉白玉石台上，十二生肖兽首人身坐姿铜像双手持玉笏，按十二时辰次第喷水，铜色黝润；池外线法松修剪成锥、红墙绿瓦围墙，四隅古松。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "ref": "《西洋楼二十景》铜版画·海晏堂西面与南面、1902 年前废墟照片",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint",
+      "prompt": "以 Blender 5.3.1 圆明园海晏堂全环境三维渲染为严格同视角底稿，并对照 1786 年《西洋楼二十景·海晏堂西面》铜版画精绘：西南高位三四分视角俯瞰西洋楼最大工字形宫殿海晏堂——西翼上下两层、面阔十一开间（南北各两间凸出四坡顶翼楼 + 两侧两间凹进翼廊 + 中央三间凸出巴洛克主殿）；孔雀绿琉璃瓦逐垄铺设配黄琉璃正脊与鸱吻，中央三间顶部高耸三段巴洛克贝壳卷涡山花女儿墙与六座宝瓶饰，粉红灰泥抹面墙体嵌汉白玉壁柱与高大木格玻璃窗，明间设双圆柱巴洛克大门；后方东延工字蓄水楼（锡海）屋顶配通长宝瓶石栏与两座绿瓦小亭；二层平台前引出标志性八字形叠水双大石阶与逐级跌落巴洛克石栏，阶心夹角叠石上矗立巨型竖立汉白玉大扇贝喷泉倾泻入三弯弧形石池；池心立层叠雕花白石花瓶喷泉（无石蟾），水面严格低于池沿；池旁八字石台对称端坐十二尊身穿宽袖清代袍服的兽首人身铜像（北六南六），各向池心喷射细弧水柱；前景左右对称立两座巴洛克石雕座灯柱，斜铺青石广场、修剪圆锥松、红墙绿瓦与北京秋日金黄银杏垂柳。秋日午后 16° 暖金斜阳写实古建纪实摄影质感，无版画刻线与印章。",
       "model3d": {
         "glb": "/models/haiyantang.glb",
         "hero": "/images/3d/haiyantang-hero.webp",
@@ -1662,15 +1662,15 @@
           "/images/3d/haiyantang-side.webp",
           "/images/3d/haiyantang-oblique.webp"
         ],
-        "tool": "Blender 4.5 LTS · 参数化精建（Kimi 精致版）",
-        "toolEn": "Blender 4.5 LTS · Refined parametric modeling (Kimi edition)",
-        "basis": "本版以二维复原图的主立面构图重建：孔雀绿重檐，筒瓦逐片着色，正脊鸱吻与戗脊脊兽；明间为巴洛克雕花门套，双柱、券门、弧形山花与两端小狮子；四次间券窗配彩色拱窗、木格心与雕花券脸；汉白玉须弥座台基、卷草浮雕栏板与丹陛大台阶；弧形石池前缘三弯，池心石蟾驮蛤蜊，两角石狮喷水；十二生肖为兽首人身坐姿铜像，双手持玉笏，沿池两侧八字排列，水线落入池中，兽首与主喷水带循环动画。主立面按复原图取五开间，与文献「上下各十一间」不同，属构图性示意；卷草为程序化浮雕纹样，非原物测绘。",
+        "tool": "Blender 5.3.1 · 全环境参数化精建",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "考古与图档确证（1786 年铜版画第十图「海晏堂西面」、第十一图「海晏堂南面」、1902 年前废墟照片及西洋楼总平面）：完整建出工字形上下两层主体——西翼面阔十一开间（南北各 2 间凸出翼楼 + 2 间凹进翼廊 + 中央 3 间凸出主殿），东延蓄水楼（锡海）南北九开间及屋顶宝瓶栏杆与双小亭；西立面二层门前设高台与标志性八字形叠水双大石阶（含实砌砖石支撑体，对照 1902 年废墟照）；八字夹角叠石上矗立巨型竖立汉白玉扇贝，前接三弯弧形石池与池心层叠石座花瓶喷泉，池旁八字石台排列十二尊穿清代袍服兽首人身铜像向池心喷水；前景两侧设双座巴洛克石雕灯座与斜铺石广场。卷草浮雕细节、灰墙粉红明度及后院围墙树阵属清代西洋楼规制推断；纯程序化 PBR 导出 1.43 MB 无压缩 GLB，脚本 scripts/3d/haiyantang.py 可完全复现。",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 74deg 52m",
-        "target": "-8m 5m 0m",
-        "basisEn": "Reconstructed from the main west-facade gallery composition: peacock-green double-eave roof, individually tinted cylinder tiles, ridge chimeras, central Baroque carved portal with double columns, scroll pediment, and lions; 4 flanking arched bays with colored fanlight glazing and carved surrounds; carved marble Sumeru terrace, scroll balustrades, and grand stairways; tri-lobed pool with central toad-and-clam fountain, corner lions, and 12 zodiac bronze figures spouting in animated cycles. Shown as a 5-bay main composition (matching the 2D painting rather than the 11-bay documented total); procedural scroll reliefs."
+        "camera": "307deg 73deg 59m",
+        "target": "-9m 4.4m -0.5m",
+        "basisEn": "Reconstructed strictly from the 1786 Xiyang Lou engravings (Plates 10 & 11), the pre-1902 ruins photograph, and the site plan: complete two-story H-shaped complex comprising the 11-bay west palace (twin 2-bay projecting corner pavilions, twin 2-bay recessed wings, and central 3-bay Baroque frontispiece crowned by a tall scalloped scroll pediment) and the 9-bay east reservoir hall (Xushuilou) with roof balustrades and twin small glazed pavilions; signature twin chevron stepped cascade marble staircases on solid masonry supports descending from the central portal; central rockery supporting a giant standing fluted marble scallop above a tri-lobed basin with a tiered marble vase fountain; 12 seated bronze zodiac figures in Qing robes spouting arcs toward the basin center; diagonal stone plaza, twin foreground Baroque lantern pedestals, and flanking garden walls. Ornament reliefs, plaster tint saturation, and outer garden trees are inferred; 1.43 MB uncompressed GLB reproducible via scripts/3d/haiyantang.py."
       },
-      "refEn": "Twenty Views of Xiyang Lou engravings · Haiyantang west facade"
+      "refEn": "Twenty Views of Xiyang Lou engravings (West & South facades) & pre-1902 ruins photo"
     },
     {
       "id": "yuanyingguan",

@@ -899,34 +899,34 @@
   },
   "haiyantang": {
     "confirmed": [
-      "西洋楼规模最大的建筑，主体为孔雀绿琉璃瓦顶配粉红灰墙，文献记为上下各十一间（含东端蓄水楼）。",
-      "西立面正前设弧形喷水池与八字形十二座石台，台上手持玉笏的十二生肖兽首人身铜像按十二时辰依次喷水报时；池心置石蟾驮蛤蜊与转轮水法。"
+      "西洋楼规模最大的工字形宫殿，西翼上下两层、面阔十一开间（南北各两间凸出翼楼、两侧两间凹进翼廊与中央三间凸出巴洛克主殿），后接东延蓄水楼（锡海），屋顶覆孔雀绿琉璃瓦配粉红灰泥抹面墙体。",
+      "西立面二层大门前设标志性八字形叠水双大石阶与实心砖石支撑体，阶心叠石上矗立巨型竖立汉白玉扇贝喷泉；前接三弯弧形水池，池心置层叠石座花瓶喷泉，池旁八字石台上排列十二尊穿清代袍服的兽首人身铜像按时辰依次喷水。"
     ],
     "inferred": [
-      "当前三维与主图聚焦西面正中五开间主立面构图，属构图性示意而非十一开间全长展开。",
-      "门套卷草浮雕、粉红灰墙色度与十二铜像具体神态据铜版画与现存兽首实物比例推演。"
+      "门套及巴洛克山花卷草浮雕细部、粉红灰泥明度与十二铜像具体面貌神态据铜版画与现存兽首实物比例推演。",
+      "前庭红墙绿瓦围墙边界与松柏垂柳树阵参考铜版画第十、十一图与清代西洋楼园林规制推断补全。"
     ],
     "sources": [
       {
         "type": "engraving",
         "title": "《西洋楼二十景》铜版画 · 第十图「海晏堂西面」（1786 年）",
-        "titleEn": "Twenty Views of Xiyang Lou: West Façade of Haiyantang (1786)",
+        "titleEn": "Twenty Views of Xiyang Lou: West Facade of Haiyantang (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_haiyan.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_haiyan.jpg?width=720",
-        "note": "完整记录海晏堂西立面、巴洛克大台阶与八字形十二生肖水法池。",
-        "noteEn": "Primary west-facade engraving depicting the grand Baroque stairs and the twelve-zodiac fountain clock.",
+        "image": "/images/sources/haiyantang-west-1786.webp",
+        "note": "完整记录海晏堂西立面十一开间、八字形叠水双大石阶、巨型扇贝喷泉、花瓶水钵、十二生肖坐像及前景双石灯座。",
+        "noteEn": "Primary west-facade engraving depicting the 11-bay facade, twin chevron cascade stairs, giant standing scallop, vase fountain, twelve-zodiac clock statues, and twin foreground lantern pedestals.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
         "type": "engraving",
-        "title": "《西洋楼二十景》铜版画 · 第十三图「海晏堂南面」（1786 年）",
+        "title": "《西洋楼二十景》铜版画 · 第十一图「海晏堂南面」（1786 年）",
         "titleEn": "Twenty Views of Xiyang Lou: South Side of Haiyantang (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'South_Side_of_the_Haiyantang',_1786.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'South_Side_of_the_Haiyantang',_1786.jpg?width=720",
-        "note": "展示海晏堂南侧立面与东端蓄水楼的工字形体量关系。",
-        "noteEn": "Documents the south elevation and the rear water-reservoir tower of the H-shaped Haiyantang complex.",
+        "image": "/images/sources/haiyantang-south-1786.webp",
+        "note": "展示海晏堂南侧九开间立面、屋顶宝瓶栏杆与东端蓄水楼屋顶双小亭的工字形体量关系。",
+        "noteEn": "Documents the 9-bay south elevation, rooftop balustrade, and twin rooftop pavilions of the H-shaped Haiyantang reservoir complex.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -937,8 +937,8 @@
         "institutionEn": "Ein Tagebuch in Bildern (before 1902) · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Mittelgeb%C3%A4ude_im_europ%C3%A4ischen_Stil_f%C3%BCr_die_Wasseranlagen_von_Y%C3%BCanmingy%C3%BCan.jpg",
         "image": "/images/sources/haiyantang-ruins-1902.webp",
-        "note": "清晰展示海晏堂西向大台阶遗构、砖石壁体与南侧翼楼券门比例。",
-        "noteEn": "Clearly depicts Haiyantang’s western grand stair slope, masonry shell, and south wing arched doorway."
+        "note": "清晰展示海晏堂西向大台阶斜坡支撑遗构、砖石壁体与南侧翼楼券门比例。",
+        "noteEn": "Clearly depicts Haiyantang's western grand stair masonry support slope, brickwork shell, and south wing arched doorway."
       },
       {
         "type": "plan",
@@ -953,12 +953,12 @@
       }
     ],
     "confirmedEn": [
-      "Largest palace in Xiyang Lou, combining peacock-green glazed roofs with pink-grey stucco walls across 11 documented bays per story including the eastern Xushuilou reservoir.",
-      "Its west forecourt held a curved basin lined by two diagonal rows of 6 seated bronze-headed zodiac statues spouting water in bi-hourly succession, centered on a stone toad-and-clam fountain."
+      "Largest H-shaped palace in Xiyang Lou: an 11-bay, two-story west wing (projecting 2-bay corner pavilions, recessed 2-bay galleries, and central 3-bay frontispiece) joined to the eastern Xushuilou reservoir hall, clad in peacock-green glazed roofs and pink-grey stucco.",
+      "Its west portal fronted a landing descending via twin chevron cascade stone staircases on solid masonry supports, framing a giant standing fluted marble scallop above a curved tri-lobed basin with a tiered marble vase fountain and 12 seated bronze zodiac figures in Qing court robes."
     ],
     "inferredEn": [
-      "The present 3D model and main view focus on the central 5-bay west facade composition as a representative elevation rather than the full 11-bay span.",
-      "Scrollwork portal reliefs, wall tones, and zodiac figure postures inferred from copperplates and surviving bronze animal heads."
+      "Exact Baroque scrollwork relief density, pink stucco saturation, and individual facial expressions of the 12 bronze zodiac statues are inferred from copperplates and surviving bronze animal heads.",
+      "Perimeter red garden walls and outer pine-and-willow plantings follow Plates 10–11 and Qing Xiyang Lou garden conventions."
     ]
   },
   "yuanyingguan": {
