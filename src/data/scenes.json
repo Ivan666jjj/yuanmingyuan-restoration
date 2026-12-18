@@ -1490,9 +1490,9 @@
       "image": "/images/restorations/xieqiqu.webp",
       "thumb": "/images/thumbs/xieqiqu.webp",
       "ref": "《西洋楼二十景》铜版画·谐奇趣南面",
-      "model": "Blender 4.5 LTS 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "modelEn": "Blender 4.5 LTS full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
-      "prompt": "以 Blender 4.5 LTS 圆明园谐奇趣全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的长春园西洋楼谐奇趣——巴洛克宫殿坐北朝南，主楼三层七开间，顶层收进为五开间，覆中式灰黄琉璃瓦庑殿顶，粉红灰石墙身，汉白玉卷草雕饰柱与券脸窗套精致，檐下嵌御书右起「趣奇谐」石额；东西两侧各以九间弧形游廊连接一座两层八角乐亭，亭顶攒尖；楼前汉白玉石阶分列，汉白玉石栏围合海棠形喷水池，池中翻尾石鱼喷水，水柱晶莹，池畔列吐水铜雁铜羊，青石墁地，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint",
+      "prompt": "以 Blender 5.3.1 圆明园谐奇趣全环境三维渲染为严格同视角底稿精绘：南偏东南高位俯瞰清乾隆十六年（1751）盛期的长春园西洋楼谐奇趣——巴洛克宫殿坐北朝南，一层为暖灰石砌基座与中央喷泉壁龛，二层七开间（中三间略凸、两翼各两间作平顶汉白玉栏杆露台配角瓶），三层严格收进为中央三开间（非五开间，立面无任何中文石额匾），粉红灰石墙配汉白玉科林斯壁柱、拱券窗套与卷草山花，顶覆中式孔雀蓝绿琉璃瓦庑殿顶配黄琉璃正脊、戗脊与鸱吻；主楼南北均设对称八字形石阶环抱水法，东西两侧各以八间巴洛克石拱曲廊连接一座两层八角音乐楼（上覆孔雀蓝绿琉璃配黄脊镂空顶）；南庭中心设汉白玉海棠形喷水池，内雕太湖石座与翻尾吐水铜鱼，两侧配巴洛克雕花水法石瓶，池沿环列吐水铜禽，前景湖岸汉白玉栏杆居中挑出半圆形观澜平台俯瞰南湖，秋日午后暖金斜阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/xieqiqu.glb",
         "hero": "/images/3d/xieqiqu-hero.webp",
@@ -1501,12 +1501,13 @@
           "/images/3d/xieqiqu-side.webp",
           "/images/3d/xieqiqu-oblique.webp"
         ],
-        "tool": "Blender 4.5 LTS · 参数化建模",
-        "toolEn": "Blender 4.5 LTS · Parametric modeling",
-        "basis": "三层楼身、七开间与台基柱网按参数集推定；顶层收进五开间、重檐、红瓦蓝脊，瓦垄改为按举折曲面采样贴合，四条戗脊收头、正脊两端加兽吻，檐角起翘收细；琉璃瓦、汉白玉、粉墙、木构与石板地使用 PBR 贴图（漫反射 1K、法线 512），按世界尺度投影 UV；弧形游廊半径 20 米、展开 50 度与八角亭尺度无图纸依据，按铜版画比例估算；水池直径约 20 米、喷水翻尾鱼与铜禽为示意；喷泉、铜禽与铜鱼有循环动画；门窗格心、券脸雕饰与砖石纹样仍为简化表达。",
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/xieqiqu.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/xieqiqu.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第一图《谐奇趣南面》、第二图《谐奇趣北面》及 1872–1873 年奥尔末废墟老照片为一级实证，由 scripts/3d/xieqiqu.py 程序化重建全环境三维模型（无外部贴图依赖，纯程序化 PBR 材质）：校改旧版顶层五开间误构与无据「趣奇谐」石额，严格还原二层七开间配两翼平顶石栏露台、三层收进中央三开间、南北对称八字形实墙踏步、巴洛克石拱曲廊、东西两座二层八角音乐楼（替代旧版中式木亭）、南庭海棠形喷水池与北庭四瓣花池水法及南岸汉白玉半圆观澜栏杆。由于铜版画与老照片均为单色图像且未附施工尺寸，宫殿具体开间尺寸、孔雀蓝绿琉璃瓦配黄脊色调、弧廊曲率及铜禽喷泉细部为基于清宫档案记载与透视比例的可溯源推定。",
         "license": "CC BY-SA 4.0",
-        "camera": "340deg 45deg auto",
-        "basisEn": "Parameterized 3-story, 7-bay Baroque pavilion (upper floor inset to 5 bays) with curved Chinese glazed-tile double-eave roof, red tiles with blue ridge, corner upturned eaves, and ridge beasts. PBR textures (1K albedo, 512 normal) projected in world scale for tiles, marble, plaster, timber, and paving. Curved arcade radius (20 m, 50 deg arc) and octagonal music pavilions estimated from 1786 copperplates without construction drawings; ~20 m fountain basin with animated fountains, bronze birds, and spouting fish; simplified window mullions and relief trim."
+        "camera": "345deg 62deg 64m",
+        "basisEn": "Rebuilt programmatically via scripts/3d/xieqiqu.py using pure procedural PBR materials and primary historical evidence (1786 Twenty Views of Xiyang Lou Plates 1 & 2, plus 1872-1873 Ernst Ohlmer ruins photographs). Corrects the earlier 5-bay upper-floor error, wooden pavilion oversimplification, and ungrounded Chinese plaque: models the rusticated 1st story, 7-bay 2nd story with flat balustraded wing terraces, inset 3-bay 3rd story, symmetrical north/south twin chevron staircases on solid masonry ramps, curved Baroque stone-arched galleries, twin 2-story octagonal music pavilions, south begonia fountain basin, north 4-lobed court fountain, and lakeside marble overlook. Because engravings and early photos are monochrome without scale bars, exact bay dimensions, turquoise-and-gold roof glaze palette, arcade curvature, and bronze animal fountain details are documented inferences.",
+        "target": "0m 3.5m 10m"
       },
       "refEn": "Twenty Views of Xiyang Lou engravings · Xieqiqu south facade"
     },
@@ -1668,10 +1669,10 @@
       "tier": "A",
       "image": "/images/restorations/haiyantang.webp",
       "thumb": "/images/thumbs/haiyantang.webp",
-      "ref": "《西洋楼二十景》铜版画·海晏堂西面",
-      "model": "Blender 4.5 LTS 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "modelEn": "Blender 4.5 LTS full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
-      "prompt": "以 Blender 4.5 LTS 圆明园海晏堂全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼最大建筑海晏堂西立面——上下两层、正立面居中五开间：明间巴洛克雕花门套，双柱夹峙，券门内嵌木格玻璃门，门楣上弧形山花满雕卷草，两端蹲坐小石狮；四次间设半圆拱券窗，白石券脸浮雕卷草、彩画拱窗；墙面为粉红灰泥抹面；上部孔雀绿琉璃瓦重檐庑殿顶，筒瓦逐垄分明，正脊两端鸱吻、戗脊列走兽，翼角起翘；下层通设汉白玉须弥座台基、卷草浮雕栏板与丹陛大台阶直落池岸；台前弧形喷水池，前缘三弯，池沿石栏连环，池心石蟾驮蛤蜊承转轮水法，两角石狮喷水；沿池两侧八字形十二座汉白玉石台上，十二生肖兽首人身坐姿铜像双手持玉笏，按十二时辰次第喷水，铜色黝润；池外线法松修剪成锥、红墙绿瓦围墙，四隅古松。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "ref": "《西洋楼二十景》铜版画·海晏堂西面与南面、1902 年前废墟照片",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint",
+      "prompt": "以 Blender 5.3.1 圆明园海晏堂全环境三维渲染为严格同视角底稿，并对照 1786 年《西洋楼二十景·海晏堂西面》铜版画精绘：西南高位三四分视角俯瞰西洋楼最大工字形宫殿海晏堂——西翼上下两层、面阔十一开间（南北各两间凸出四坡顶翼楼 + 两侧两间凹进翼廊 + 中央三间凸出巴洛克主殿）；孔雀绿琉璃瓦逐垄铺设配黄琉璃正脊与鸱吻，中央三间顶部高耸三段巴洛克贝壳卷涡山花女儿墙与六座宝瓶饰，粉红灰泥抹面墙体嵌汉白玉壁柱与高大木格玻璃窗，明间设双圆柱巴洛克大门；后方东延工字蓄水楼（锡海）屋顶配通长宝瓶石栏与两座绿瓦小亭；二层平台前引出标志性八字形叠水双大石阶与逐级跌落巴洛克石栏，阶心夹角叠石上矗立巨型竖立汉白玉大扇贝喷泉倾泻入三弯弧形石池；池心立层叠雕花白石花瓶喷泉（无石蟾），水面严格低于池沿；池旁八字石台对称端坐十二尊身穿宽袖清代袍服的兽首人身铜像（北六南六），各向池心喷射细弧水柱；前景左右对称立两座巴洛克石雕座灯柱，斜铺青石广场、修剪圆锥松、红墙绿瓦与北京秋日金黄银杏垂柳。秋日午后 16° 暖金斜阳写实古建纪实摄影质感，无版画刻线与印章。",
       "model3d": {
         "glb": "/models/haiyantang.glb",
         "hero": "/images/3d/haiyantang-hero.webp",
@@ -1680,15 +1681,15 @@
           "/images/3d/haiyantang-side.webp",
           "/images/3d/haiyantang-oblique.webp"
         ],
-        "tool": "Blender 4.5 LTS · 参数化精建（Kimi 精致版）",
-        "toolEn": "Blender 4.5 LTS · Refined parametric modeling (Kimi edition)",
-        "basis": "本版以二维复原图的主立面构图重建：孔雀绿重檐，筒瓦逐片着色，正脊鸱吻与戗脊脊兽；明间为巴洛克雕花门套，双柱、券门、弧形山花与两端小狮子；四次间券窗配彩色拱窗、木格心与雕花券脸；汉白玉须弥座台基、卷草浮雕栏板与丹陛大台阶；弧形石池前缘三弯，池心石蟾驮蛤蜊，两角石狮喷水；十二生肖为兽首人身坐姿铜像，双手持玉笏，沿池两侧八字排列，水线落入池中，兽首与主喷水带循环动画。主立面按复原图取五开间，与文献「上下各十一间」不同，属构图性示意；卷草为程序化浮雕纹样，非原物测绘。",
+        "tool": "Blender 5.3.1 · 全环境参数化精建",
+        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
+        "basis": "考古与图档确证（1786 年铜版画第十图「海晏堂西面」、第十一图「海晏堂南面」、1902 年前废墟照片及西洋楼总平面）：完整建出工字形上下两层主体——西翼面阔十一开间（南北各 2 间凸出翼楼 + 2 间凹进翼廊 + 中央 3 间凸出主殿），东延蓄水楼（锡海）南北九开间及屋顶宝瓶栏杆与双小亭；西立面二层门前设高台与标志性八字形叠水双大石阶（含实砌砖石支撑体，对照 1902 年废墟照）；八字夹角叠石上矗立巨型竖立汉白玉扇贝，前接三弯弧形石池与池心层叠石座花瓶喷泉，池旁八字石台排列十二尊穿清代袍服兽首人身铜像向池心喷水；前景两侧设双座巴洛克石雕灯座与斜铺石广场。卷草浮雕细节、灰墙粉红明度及后院围墙树阵属清代西洋楼规制推断；纯程序化 PBR 导出 1.43 MB 无压缩 GLB，脚本 scripts/3d/haiyantang.py 可完全复现。",
         "license": "CC BY-SA 4.0",
-        "camera": "300deg 74deg 52m",
-        "target": "-8m 5m 0m",
-        "basisEn": "Reconstructed from the main west-facade gallery composition: peacock-green double-eave roof, individually tinted cylinder tiles, ridge chimeras, central Baroque carved portal with double columns, scroll pediment, and lions; 4 flanking arched bays with colored fanlight glazing and carved surrounds; carved marble Sumeru terrace, scroll balustrades, and grand stairways; tri-lobed pool with central toad-and-clam fountain, corner lions, and 12 zodiac bronze figures spouting in animated cycles. Shown as a 5-bay main composition (matching the 2D painting rather than the 11-bay documented total); procedural scroll reliefs."
+        "camera": "307deg 73deg 59m",
+        "target": "-9m 4.4m -0.5m",
+        "basisEn": "Reconstructed strictly from the 1786 Xiyang Lou engravings (Plates 10 & 11), the pre-1902 ruins photograph, and the site plan: complete two-story H-shaped complex comprising the 11-bay west palace (twin 2-bay projecting corner pavilions, twin 2-bay recessed wings, and central 3-bay Baroque frontispiece crowned by a tall scalloped scroll pediment) and the 9-bay east reservoir hall (Xushuilou) with roof balustrades and twin small glazed pavilions; signature twin chevron stepped cascade marble staircases on solid masonry supports descending from the central portal; central rockery supporting a giant standing fluted marble scallop above a tri-lobed basin with a tiered marble vase fountain; 12 seated bronze zodiac figures in Qing robes spouting arcs toward the basin center; diagonal stone plaza, twin foreground Baroque lantern pedestals, and flanking garden walls. Ornament reliefs, plaster tint saturation, and outer garden trees are inferred; 1.43 MB uncompressed GLB reproducible via scripts/3d/haiyantang.py."
       },
-      "refEn": "Twenty Views of Xiyang Lou engravings · Haiyantang west facade"
+      "refEn": "Twenty Views of Xiyang Lou engravings (West & South facades) & pre-1902 ruins photo"
     },
     {
       "id": "yuanyingguan",
@@ -1703,8 +1704,8 @@
       "image": "/images/restorations/yuanyingguan.webp",
       "thumb": "/images/thumbs/yuanyingguan.webp",
       "ref": "《西洋楼二十景》铜版画·远瀛观正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园远瀛观全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼中轴北端主殿远瀛观南立面——整组殿宇坐落于一人余高的青白石须弥座高台之上，台缘汉白玉雕栏望柱环绕，南向正中阔大青白石丹陛台阶分级而下，阶前接大水法水景广场；台上一座钟楼式大殿，面阔五间：六根汉白玉巨柱立地通檐，柱身满雕下垂葡萄串、藤叶与卷草深浮雕，柱头饰西洋叶饰；檐部上下两层山花叠起，三角山花与弧形山花内满布石雕贝壳、涡卷、花环与军旗，层层收进；墙身白石砌筑，上下两层门窗满嵌西洋平板玻璃，白石窗套、方券窗配圆券头；屋顶覆孔雀绿琉璃瓦绿剪边，正脊平直、脊端鸱吻、戗脊列兽，翼角起翘；殿侧松柏四株环护，台前石屏与喷塔隐约，远处西山淡影。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园远瀛观全环境三维渲染为严格同视角底稿精绘：西南微偏南高位俯瞰清乾隆盛期长春园西洋楼中轴北端主殿远瀛观南立面——整组殿宇建于青白石高台之上，台面铺方整石板、台缘环汉白玉宝瓶雕栏望柱，两侧前端各出弧形汉白玉石阶曲线分降，阶前接干爽大青石前广场（紧连南面大水法水景，无误置湖水）并点缀太湖石假山与常绿松柏；高台上坐落凹字形单层巴洛克三联钟楼式白石宫殿：中央退后三开间，正中巴洛克拱门两侧矗立两根汉白玉独立巨柱，柱身满雕下垂葡萄串藤叶浮雕，柱础前伏雕石狮，上承卷草漩涡高大拱形太阳花徽山花，其后耸起孔雀绿琉璃瓦配黄脊双层重檐大顶与大宝顶；左右两侧翼楼南凸合抱庭院，各开巴洛克花叶拱券玻璃窗，屋顶平设汉白玉栏杆并各耸一座四角方形钟楼式小阁，四面嵌圆形太阳花浮雕窗，覆孔雀绿配黄脊四角攒尖琉璃小顶；背景西山淡影与秋日暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Yuanyingguan south facade",
       "model3d": {
         "glb": "/models/yuanyingguan.glb",
@@ -1714,13 +1715,15 @@
           "/images/3d/yuanyingguan-side.webp",
           "/images/3d/yuanyingguan-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "西洋楼中轴北端主殿，坐落于高台之上的钟楼式大殿，汉白玉巨柱雕刻下垂葡萄花纹，檐口山花满布石雕。屋顶形制、琉璃瓦色彩与两侧门窗完整玻璃格局在 1860 年毁损后仅存石构，需结合 1786 铜版画与老照片对比推演。",
-        "basisEn": "Grand bell-tower palace at the northern end of the central Xiyang Lou axis on a tall marble terrace, featuring colossal marble columns carved with hanging grapevines and richly sculpted pediments. After losing its roof and glazing in 1860, only marble piers remained; roof geometry, tile palette, and full window mullions are inferred by pairing 1786 plates with 1870s photos.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/yuanyingguan.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/yuanyingguan.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第十四图《远瀛观正面》、1872–1873 年奥尔末老照片及 1922–1927 年赫伯特·怀特废墟照片为一级实证，重写 scripts/3d/yuanyingguan.py 全环境参数化模型（纯程序化 PBR 材质，1.64 MB）：校改旧版两层重檐粉墙及台前误绘水面等失实构图，严格还原高台双侧弧形石阶与前广场、凹字形单层三峰钟楼式白石主殿、门前一对葡萄纹汉白玉独立巨柱与俯卧石狮、中央涡卷拱形太阳花徽大山花、孔雀绿黄脊重檐大顶及两侧翼楼方阁圆窗小顶。由于 1860 年焚毁后屋顶及玻璃隔扇仅存石构残迹，且铜版画与老照片均为单色，屋面孔雀绿配黄脊釉色、阁亭内构及未附标尺的细分尺寸为基于文献与透视比例的可溯源推定。",
+        "basisEn": "Rebuilt via scripts/3d/yuanyingguan.py using pure procedural PBR materials and primary evidence (1786 Plate 14 Front of Yuanyingguan, 1872-1873 Ohlmer ruins photos, and 1922-1927 Herbert White photos). Corrects the earlier two-story pink-wall block and erroneous lakeside edge: reproduces the elevated limestone terrace with symmetrical south curved stairs over the dry approach plaza, the concave U-shaped single-story Baroque marble palace, twin freestanding grapevine columns with crouching stone lions, soaring circular sunburst pediment, double-eave central roof with urn finial, and flanking wing clock-tower lantern turrets with circular oculus medallions. Roof tile palette (peacock-green with gold ridges), full timber glazing mullions, and non-dimensioned intervals are documented inferences from Qing accounts and engraving perspective.",
+        "license": "CC BY-SA 4.0",
+        "camera": "345deg 64deg 54m",
+        "target": "0m 6.2m 3m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "dashuifa",
@@ -1735,8 +1738,8 @@
       "image": "/images/restorations/dashuifa.webp",
       "thumb": "/images/thumbs/dashuifa.webp",
       "ref": "《西洋楼二十景》铜版画·大水法正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园大水法全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼大水法喷泉广场——画面后方巍然矗立巴洛克石龛式大拱门，通高约八米、宽二十六米，中为深凹圆券大龛，两侧附小券柱墩，龛顶叠起贝壳纹山花与涡卷雕饰，白石砌筑、檐线层叠，后倚远瀛观高台；龛前为东西横长「菊花式」大水池，池沿砌汉白玉条石栏板，池心立石座承铜铸「猎狗逐鹿」——十只猎犬环追逐一头梅花鹿，口喷水柱交织成幕；池东西两侧各矗立一座十三级汉白玉喷水方塔，层层收分、塔顶喷水如塔；池外青石墁地广场，四周列植锥形修剪线法松与球状灌木，广场北接远瀛观丹陛、南连观水法，中轴一线贯通。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园大水法全环境三维渲染为严格同视角底稿精绘：西南微偏南高位俯瞰清乾隆盛期长春园西洋楼大水法大型喷泉广场——后方居中巍然矗立巴洛克白石半圆拱形水法大龛，内设七级石阶水流瀑布倾泻而下，龛顶冠以层叠涡卷与巨大扇形贝壳雕花山花，两侧各耸立花果垂带石柱墩与高瓶石雕（印证 1920 年代遗址照片），再向外分出逐级跌落的巴洛克卷草 S 形水法翼墙与太湖石堆叠；龛前紧接东西横长的「菊花式」多瓣曲边汉白玉主喷水池（非直角方池），池心太湖石座立铜梅花鹿角尖喷出高水幕，十只铜猎犬环立池中石墩朝向鹿心喷吐晶莹弧形水柱；东西两侧独立海棠形石水池内各矗立一座高挑纤细的十三级层叠方形汉白玉喷水塔（非矮胖方锥），塔顶喷出伞状水冠、塔身四周环绕一圈十六道垂直高水柱；广场前景中轴道旁对称布列双矩形雕栏花坛与两株修剪成六层圆盘伞形的「线法松」，弧形灰砖白石护墙与秋日金叶古松环抱广场，暖金斜阳写实纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Dashuifa front view",
       "model3d": {
         "glb": "/models/dashuifa.glb",
@@ -1746,13 +1749,15 @@
           "/images/3d/dashuifa-side.webp",
           "/images/3d/dashuifa-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "圆明园最著名的西洋喷泉遗址（位于远瀛观台基正南），背景为巴洛克石龛式大拱门，饰贝壳纹山花与涡卷雕饰。猎狗与梅花鹿铜雕已失散，雕像质感、水柱抛物线密度与周边锥形修剪松柏（「线法松」）据铜版画与现存石龛遗址推演。",
-        "basisEn": "Yuanmingyuan's most iconic Western fountain ruin just south of Yuanyingguan, backed by a grand Baroque stone niche arch crowned with shell and volute carvings. With bronze sculptures lost, metallic patina, jet arc density, and flanking clipped conical pines (\"Xianfa pines\") are inferred from copperplates and standing stonework.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/dashuifa.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/dashuifa.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第十五图《大水法正面》与民国《亚东印画辑》大水法遗址老照片为一级实证，全面重写 scripts/3d/dashuifa.py 全环境参数化模型（纯程序化 PBR 材质，728 KB）：彻底替换旧版 105 KB 简陋白盒体块与直角方水池误构，严格还原中央半圆拱形七级跌水石龛与扇形贝壳山花、双侧花瓶方柱墩及阶梯卷草跌水翼墙、菊花式多瓣主喷水池与「猎狗逐鹿」十犬一鹿喷泉、各自坐落于独立四瓣石水池内的东西两座纤细十三级喷水方塔及环塔十六道垂直水柱、双前庭花坛与六层伞形线法松及弧形园墙。铜鹿与十犬已于战火中失散，其造像姿态、水柱弧线密度及线法松冠层形态为依据铜版画透视与现存石构遗址的可溯源推定。",
+        "basisEn": "Completely rebuilt via scripts/3d/dashuifa.py using pure procedural PBR materials and primary evidence (1786 Plate 15 Front of the Great Fountain and c. 1920s Yadong Yinhuaji ruins photo). Replaces the earlier 105 KB untextured blockout and inaccurate rectangular pool: restores the central Baroque scalloped seashell grotto with 7-tier water cascade, flanking urn piers with floral festoons and sweeping stepped S-scroll cascade wings, the multi-lobed chrysanthemum main basin with the bronze stag and 10 hounds fountain, twin slender 13-tier stepped marble obelisks standing inside their own 4-lobed side basins ringed by vertical water jets, foreground symmetrical parterres, twin 6-tier umbrella Xianfa pines, and the curved perimeter wall. Bronze animal poses, water-jet density, and manicured pine tiers are documented inferences from the 1786 copperplate and standing masonry remains.",
+        "license": "CC BY-SA 4.0",
+        "camera": "346deg 65deg 52m",
+        "target": "0m 4.5m 1.5m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "guanshuifa",
@@ -1767,8 +1772,8 @@
       "image": "/images/restorations/guanshuifa.webp",
       "thumb": "/images/thumbs/guanshuifa.webp",
       "ref": "《西洋楼二十景》铜版画·观水法正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园观水法全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼观水法皇帝观瀑宝座台——坐南朝北，与北面大水法隔池相对：画面后方一道弧形石屏由五扇汉白玉石雕屏风并列而成，左右对称、微弧环抱，屏高四米六、每扇宽五米二，两面满雕西洋军旗、甲胄、刀剑、枪炮与卷草花环高浮雕，顶带石檐宝顶；屏前高台中央设皇帝宝座，座后木雕屏座、座前设脚踏，上覆黄琉璃瓦绿剪边攒尖小亭、彩绘伞盖；台东西两端各立一座汉白玉方塔，塔身方柱高八米、顶承石盘；台基周围汉白玉栏板望柱环绕，青石铺地，四角古松挺立，左右石阶上下，北向望大水法水幕喷雪、远瀛观高台浮于水气之上。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园观水法全环境三维渲染为严格同视角底稿精绘：微偏西正面高位俯瞰清乾隆盛期长春园西洋楼观水法皇帝观瀑宝座台——坐南朝北正对大水法：画面居中是一道向北内凹弧形抱合的五扇汉白玉石雕大屏风，两面精雕西洋军旗、甲胄、长矛、盾牌、战鼓与花环高浮雕，六根古典石柱上托波浪卷草顶饰与六座白石宝瓶；屏前汉白玉石台正中伸出五级半圆形弧阶，两侧曲栏角柱分蹲铜鎏金石狮；台上敞设金漆雕龙皇帝宝座与脚踏，上悬红金流苏西洋式镂空华盖宝盖（绝非封闭红墙黄瓦中式四角亭！）；石屏左右略后侧各矗立一座修长四面尖锥汉白玉方塔配盆栽花木；广场东西两翼对称耸立巴洛克花瓣垂檐汉白玉石券侧门（严密印证 1875 年查尔德照片）并接绿篱墙，屏后紧连灰砖白石高大园墙与苍翠秋叶林海（无屏后虚构湖水与瀑布）；前景宽阔半圆形石板弧道交汇中轴步道，左右前角点缀两株六层伞形修剪「线法松」，北京秋日午后暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Guanshuifa front view",
       "model3d": {
         "glb": "/models/guanshuifa.glb",
@@ -1778,13 +1783,15 @@
           "/images/3d/guanshuifa-side.webp",
           "/images/3d/guanshuifa-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "位于大水法正南（皇帝观瀑宝座台），高台中央设皇帝宝座，背后弧形立五扇汉白玉石雕屏风。宝座木器陈设、彩绘伞盖及水池四周园林环境据铜版画与遗址石屏残存实物推演。",
-        "basisEn": "Imperial fountain-viewing dais directly south of Dashuifa, centering a throne in front of a curved 5-panel carved white marble screen. Wooden throne furnishings, embroidered canopy, and surrounding parterres inferred from the 1786 engraving and surviving stone screen reliefs.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/guanshuifa.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/guanshuifa.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第十六图《观水法正面》及 1875–1877 年托马斯·查尔德《观水法侧石门》历史照片为一级实证，全面重写 scripts/3d/guanshuifa.py 全环境参数化模型（纯程序化 PBR 材质，625 KB）：彻底纠正旧版 132 KB 方盒体块及二维复原中「错加封闭黄瓦中式宝座亭」「圆孤柱代方锥塔」「遗漏两侧垂檐石券门」及「屏后误绘湖水瀑布」四项失实错误；严格还原向观者内凹的五扇军械浮雕石屏与波浪花冠六瓶、五级半圆石阶高台与双狮柱墩、敞式金漆宝座配红金流苏华盖、屏翼略后两座四面尖锥方塔、东西两侧垂檐巴洛克石券门配绿篱与连续砖石园墙及前景半圆石板游道与线法松。木构宝座与华盖织物纹饰细节无实物遗存，依据铜版画线条与清代内务府规制推定；园墙后树冠及石道尺幅按透视比例推演。",
+        "basisEn": "Completely rebuilt via scripts/3d/guanshuifa.py using pure procedural PBR materials and primary evidence (1786 Plate 16 Throne of Viewing Water and 1875-1877 Thomas Child side-gateway photograph). Corrects four major errors in the earlier 132 KB blockout and 2D plate: removes the fabricated enclosed yellow-tile Chinese gazebo over the throne and the non-existent rear lake/waterfall, replaces stubby round corner columns with two slender pyramidal obelisks behind the curved screen, and adds the iconic twin Baroque scalloped-eave side stone portals verified in Thomas Child photo. Restores the concave 5-panel military-trophy marble screen with scroll garlands and 6 urn finials, semicircular 5-step dais with corner lion pedestals, open gilded throne beneath a crimson-gold fringed filigree canopy, clipped hedges, continuous grey-brick garden wall, and foreground semicircular promenade with twin 6-tier Xianfa pines. Embroidered canopy textiles, wooden throne carvings, and unscaled masonry dimensions remain documented inferences.",
+        "license": "CC BY-SA 4.0",
+        "camera": "352deg 68deg 50m",
+        "target": "0m 3.2m 1m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "xushuilou",

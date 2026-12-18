@@ -653,12 +653,12 @@
   },
   "xieqiqu": {
     "confirmed": [
-      "长春园西洋楼最早建成的巴洛克宫殿，坐北朝南，主楼三层七开间（顶层收进五开间），覆中式琉璃瓦庑殿顶配粉红灰墙与汉白玉卷草柱。",
-      "东西两侧以九间弧形游廊连接两座两层八角乐亭；楼前设海棠形喷水池，内有翻尾石鱼及吐水铜雁铜羊，见于 1786 年铜版画与 1872–1873 年奥尔末老照片。"
+      "长春园西洋楼最早建成的巴洛克宫殿（乾隆十六年 / 1751 年），坐北朝南：底层为青白石横带砌筑基座与拱券壁龛，二层七开间（中三间微凸、两翼各两间作平顶石栏露台），三层严格收进为中央三开间（非五开间，立面亦无「趣奇谐」文字石额），覆中式举折琉璃瓦庑殿顶，见于 1786 年铜版画第一、二图及 1872–1873 年奥尔末老照片。",
+      "主楼南北两面均设对称八字形大石阶，依托实心石砌斜坡台基（奥尔末照片实证）；东西两翼以巴洛克石拱曲廊连接两座两层八角音乐楼（上覆八角攒尖琉璃镂空顶）；南庭设海棠形喷水池与翻尾铜鱼、石瓶及吐水铜禽，北庭设四瓣花式喷泉与对称剪枝柏树，南临大水池设汉白玉石栏及半圆挑出观澜平台。"
     ],
     "inferred": [
-      "铜版画未标施工尺幅，弧形游廊半径（约 20 m）、水池尺寸与八角乐亭高度按铜版画透视比例及遗址轮廓估算。",
-      "门窗格心、券脸雕饰细部及喷水十二铜禽为简化与艺术复原。"
+      "1786 年铜版画与 1872–1873 年奥尔末照片均为黑白/单色图像且未附施工尺幅，屋面孔雀蓝绿琉璃瓦配黄脊色调、弧形石廊曲率与开间具体尺寸、海棠池及北水池细部尺幅均结合清宫文献与透视比例推定。",
+      "门窗格心、券脸浮雕、十二铜禽及北庭剪枝绿篱等局部雕饰为基于铜版画线条的写实简化与艺术复原。"
     ],
     "sources": [
       {
@@ -707,12 +707,12 @@
       }
     ],
     "confirmedEn": [
-      "Earliest Baroque palace in Changchun Yuan's Xiyang Lou: south-facing 3-story main block (7 bays below, 5 bays above) pairing Chinese glazed-tile hip roofs and pink walls with marble scroll columns.",
-      "Flanked by 9-bay curved arcades linking twin 2-story octagonal music pavilions, facing a begonia-shaped fountain basin with bronze birds, sheep, and spouting fish (1786 plates; 1872-1873 Ohlmer photos)."
+      "Earliest Baroque palace in Changchun Yuan Xiyang Lou (1751), facing south: rusticated 1st-story masonry plinth, 7-bay 2nd story with flat balustraded 2-bay wing terraces, and an inset 3-bay (not 5-bay) 3rd story with no Chinese signboard/plaque, crowned by a Chinese curved glazed-tile hipped roof (confirmed by 1786 Plates 1 & 2 and 1872-1873 Ohlmer ruins photo).",
+      "Symmetrical north and south twin chevron stone staircases resting on solid masonry ramp walls; curved Baroque stone-arched galleries linking twin 2-story octagonal music pavilions; south begonia-shaped fountain basin with spouting bronze fish, stone vases, and birds facing a white-marble lakeside balustrade with a semicircular overlook, plus a 4-lobed north courtyard fountain (1786 Plates 1 & 2)."
     ],
     "inferredEn": [
-      "Engravings carry no scale bars; ~20 m arcade radius, basin dimensions, and pavilion heights estimated from copperplate perspective and site contours.",
-      "Window mullions, arch spandrel carvings, and bronze animal fountains are simplified artistic reconstructions."
+      "Because 1786 copperplates and 1872-1873 Ohlmer photographs are monochrome and lack scale bars, the peacock-turquoise glazed roof tiles with imperial gold ridges, curved arcade radius, bay dimensions, and basin proportions are inferred from Qing archival accounts and engraving perspective.",
+      "Timber window latticework, scrolled relief carvings, bronze waterfowl spouts, and clipped garden topiaries are disciplined reconstructions adapted from the copperplate engravings."
     ]
   },
   "wanhuazhen": {
@@ -901,34 +901,34 @@
   },
   "haiyantang": {
     "confirmed": [
-      "西洋楼规模最大的建筑，主体为孔雀绿琉璃瓦顶配粉红灰墙，文献记为上下各十一间（含东端蓄水楼）。",
-      "西立面正前设弧形喷水池与八字形十二座石台，台上手持玉笏的十二生肖兽首人身铜像按十二时辰依次喷水报时；池心置石蟾驮蛤蜊与转轮水法。"
+      "西洋楼规模最大的工字形宫殿，西翼上下两层、面阔十一开间（南北各两间凸出翼楼、两侧两间凹进翼廊与中央三间凸出巴洛克主殿），后接东延蓄水楼（锡海），屋顶覆孔雀绿琉璃瓦配粉红灰泥抹面墙体。",
+      "西立面二层大门前设标志性八字形叠水双大石阶与实心砖石支撑体，阶心叠石上矗立巨型竖立汉白玉扇贝喷泉；前接三弯弧形水池，池心置层叠石座花瓶喷泉，池旁八字石台上排列十二尊穿清代袍服的兽首人身铜像按时辰依次喷水。"
     ],
     "inferred": [
-      "当前三维与主图聚焦西面正中五开间主立面构图，属构图性示意而非十一开间全长展开。",
-      "门套卷草浮雕、粉红灰墙色度与十二铜像具体神态据铜版画与现存兽首实物比例推演。"
+      "门套及巴洛克山花卷草浮雕细部、粉红灰泥明度与十二铜像具体面貌神态据铜版画与现存兽首实物比例推演。",
+      "前庭红墙绿瓦围墙边界与松柏垂柳树阵参考铜版画第十、十一图与清代西洋楼园林规制推断补全。"
     ],
     "sources": [
       {
         "type": "engraving",
         "title": "《西洋楼二十景》铜版画 · 第十图「海晏堂西面」（1786 年）",
-        "titleEn": "Twenty Views of Xiyang Lou: West Façade of Haiyantang (1786)",
+        "titleEn": "Twenty Views of Xiyang Lou: West Facade of Haiyantang (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_haiyan.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_haiyan.jpg?width=720",
-        "note": "完整记录海晏堂西立面、巴洛克大台阶与八字形十二生肖水法池。",
-        "noteEn": "Primary west-facade engraving depicting the grand Baroque stairs and the twelve-zodiac fountain clock.",
+        "image": "/images/sources/haiyantang-west-1786.webp",
+        "note": "完整记录海晏堂西立面十一开间、八字形叠水双大石阶、巨型扇贝喷泉、花瓶水钵、十二生肖坐像及前景双石灯座。",
+        "noteEn": "Primary west-facade engraving depicting the 11-bay facade, twin chevron cascade stairs, giant standing scallop, vase fountain, twelve-zodiac clock statues, and twin foreground lantern pedestals.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
         "type": "engraving",
-        "title": "《西洋楼二十景》铜版画 · 第十三图「海晏堂南面」（1786 年）",
+        "title": "《西洋楼二十景》铜版画 · 第十一图「海晏堂南面」（1786 年）",
         "titleEn": "Twenty Views of Xiyang Lou: South Side of Haiyantang (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'South_Side_of_the_Haiyantang',_1786.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'South_Side_of_the_Haiyantang',_1786.jpg?width=720",
-        "note": "展示海晏堂南侧立面与东端蓄水楼的工字形体量关系。",
-        "noteEn": "Documents the south elevation and the rear water-reservoir tower of the H-shaped Haiyantang complex.",
+        "image": "/images/sources/haiyantang-south-1786.webp",
+        "note": "展示海晏堂南侧九开间立面、屋顶宝瓶栏杆与东端蓄水楼屋顶双小亭的工字形体量关系。",
+        "noteEn": "Documents the 9-bay south elevation, rooftop balustrade, and twin rooftop pavilions of the H-shaped Haiyantang reservoir complex.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -939,8 +939,8 @@
         "institutionEn": "Ein Tagebuch in Bildern (before 1902) · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Mittelgeb%C3%A4ude_im_europ%C3%A4ischen_Stil_f%C3%BCr_die_Wasseranlagen_von_Y%C3%BCanmingy%C3%BCan.jpg",
         "image": "/images/sources/haiyantang-ruins-1902.webp",
-        "note": "清晰展示海晏堂西向大台阶遗构、砖石壁体与南侧翼楼券门比例。",
-        "noteEn": "Clearly depicts Haiyantang’s western grand stair slope, masonry shell, and south wing arched doorway."
+        "note": "清晰展示海晏堂西向大台阶斜坡支撑遗构、砖石壁体与南侧翼楼券门比例。",
+        "noteEn": "Clearly depicts Haiyantang's western grand stair masonry support slope, brickwork shell, and south wing arched doorway."
       },
       {
         "type": "plan",
@@ -955,21 +955,21 @@
       }
     ],
     "confirmedEn": [
-      "Largest palace in Xiyang Lou, combining peacock-green glazed roofs with pink-grey stucco walls across 11 documented bays per story including the eastern Xushuilou reservoir.",
-      "Its west forecourt held a curved basin lined by two diagonal rows of 6 seated bronze-headed zodiac statues spouting water in bi-hourly succession, centered on a stone toad-and-clam fountain."
+      "Largest H-shaped palace in Xiyang Lou: an 11-bay, two-story west wing (projecting 2-bay corner pavilions, recessed 2-bay galleries, and central 3-bay frontispiece) joined to the eastern Xushuilou reservoir hall, clad in peacock-green glazed roofs and pink-grey stucco.",
+      "Its west portal fronted a landing descending via twin chevron cascade stone staircases on solid masonry supports, framing a giant standing fluted marble scallop above a curved tri-lobed basin with a tiered marble vase fountain and 12 seated bronze zodiac figures in Qing court robes."
     ],
     "inferredEn": [
-      "The present 3D model and main view focus on the central 5-bay west facade composition as a representative elevation rather than the full 11-bay span.",
-      "Scrollwork portal reliefs, wall tones, and zodiac figure postures inferred from copperplates and surviving bronze animal heads."
+      "Exact Baroque scrollwork relief density, pink stucco saturation, and individual facial expressions of the 12 bronze zodiac statues are inferred from copperplates and surviving bronze animal heads.",
+      "Perimeter red garden walls and outer pine-and-willow plantings follow Plates 10–11 and Qing Xiyang Lou garden conventions."
     ]
   },
   "yuanyingguan": {
     "confirmed": [
-      "西洋楼中轴北端主殿，坐落于高台之上的钟楼式大殿，汉白玉巨柱雕刻下垂葡萄花纹，檐口山花满布石雕。",
-      "门窗镶嵌大量玻璃，南面正对大水法水景，1872–1873 年奥尔末老照片清晰保留了南立面残柱与山花。"
+      "西洋楼中轴北端主殿，坐落于青白石高台之上，南接大水法前广场（干爽石板铺地，高台左右各设外展弧形汉白玉石阶）；主殿呈凹字形单层三联钟楼式平面，中央退后三开间，两翼南凸各开巴洛克拱窗，见于 1786 年铜版画第十四图《远瀛观正面》。",
+      "中央拱门前立一对独立汉白玉葡萄纹巨柱（下置石墩与卧狮，上承涡卷拱形太阳花徽大山花）；两侧拱券窗套满饰卷草花果垂带浮雕；两翼屋顶各立一座嵌圆形花窗的方形钟楼阁亭，1872–1873 年奥尔末与 1922–1927 年赫伯特·怀特老照片清晰留存残柱、山花与券拱雕刻细节。"
     ],
     "inferred": [
-      "屋顶形制、琉璃瓦色彩与两侧门窗完整玻璃格局在 1860 年毁损后仅存石构，需结合 1786 铜版画与老照片对比推演。"
+      "1860 年焚毁后屋顶琉璃木构与门窗平板玻璃无存，1786 年铜版画与老照片又均为单色且未附标尺；重檐四坡大顶与两翼攒尖小顶的孔雀绿配黄脊琉璃色彩、具体开间高宽及内部木窗格扇均为基于清宫文献与透视比例的可溯源推定。"
     ],
     "sources": [
       {
@@ -978,9 +978,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Front of Yuanyingguan (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_yuanyingguan.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_yuanyingguan.jpg?width=720",
-        "note": "确证远瀛观高台底座、五开间汉白玉立柱及繁复巴洛克山花立面。",
-        "noteEn": "Shows Yuanyingguan's elevated terrace, five-bay marble colonnade, and ornate Baroque pediment.",
+        "image": "/images/sources/yuanyingguan-1786.webp",
+        "note": "确证远瀛观高台双弧阶、凹字形单层三联钟楼式立面、门前葡萄纹双巨柱与太阳花山花整体构图（本地高清归档）。",
+        "noteEn": "Primary plate establishing Yuanyingguan high terrace with curved corner stairs, U-shaped three-peak bell-tower facade, twin grapevine columns, and sunburst pediment (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -1018,20 +1018,20 @@
       }
     ],
     "confirmedEn": [
-      "Grand bell-tower palace at the northern end of the central Xiyang Lou axis on a tall marble terrace, featuring colossal marble columns carved with hanging grapevines and richly sculpted pediments.",
-      "Heavily glazed windows overlooked the Dashuifa fountains directly south; Ernst Ohlmer's 1872–1873 photos clearly record the standing marble columns and pediment."
+      "Main palace at the north end of the Xiyang Lou central axis perched on a broad stone terrace with twin sweeping curved south stairs overlooking the dry Dashuifa approach plaza; planned as a concave U-shaped single-story three-peak Baroque block with forward wings and recessed 3-bay center (1786 Plate 14).",
+      "Central arched portal framed by two freestanding colossal white-marble columns carved with hanging grapevines and crouching lions, surmounted by a soaring Baroque circular sunburst medallion pediment, flanked by festooned arched windows and twin square clock-tower wing turrets with oculus medallions (verified in 1872-1873 Ohlmer & 1922-1927 White photos)."
     ],
     "inferredEn": [
-      "After losing its roof and glazing in 1860, only marble piers remained; roof geometry, tile palette, and full window mullions are inferred by pairing 1786 plates with 1870s photos."
+      "After 1860 destroyed all roofs and window mullions, and because 1786 copperplates and early photos are monochrome without scale bars, the peacock-green and imperial-gold glazed roof palette, timber window latticework, and exact bay proportions are documented inferences from Qing archival records and copperplate perspective."
     ]
   },
   "dashuifa": {
     "confirmed": [
-      "圆明园最著名的西洋喷泉遗址（位于远瀛观台基正南），背景为巴洛克石龛式大拱门，饰贝壳纹山花与涡卷雕饰。",
-      "前方菊花式大水池中央设「猎狗逐鹿」铜雕喷泉（十只猎犬追逐梅花鹿喷水），东西两侧各矗立一座十三级汉白玉喷水方塔。"
+      "西洋楼中轴南段核心喷泉遗址，紧邻远瀛观高台正南：正中为巴洛克白石半圆拱形水法大龛（内筑七级叠水阶、顶冠贝壳山花与涡卷雕饰），左右附带花果垂带石柱墩、高瓶雕顶及阶梯状卷草跌水翼墙，见于 1786 年铜版画第十五图与民国《亚东印画辑》老照片。",
+      "龛前为贴石壁砌筑的「菊花式」多瓣曲边汉白玉主水池（中心设太湖石与铜铸「猎狗逐鹿」十犬一鹿喷泉）；东西两侧各自独立修筑四瓣花形石水池，池中矗立纤细收分的十三级方形汉白玉喷水塔并环列垂直喷水柱，前景夹道设花坛与两株多层伞形「线法松」。"
     ],
     "inferred": [
-      "猎狗与梅花鹿铜雕已失散，雕像质感、水柱抛物线密度与周边锥形修剪松柏（「线法松」）据铜版画与现存石龛遗址推演。"
+      "铜铸梅花鹿与十只猎犬已失散，十三级喷水塔顶部散水喷头、铜雕微姿、喷泉水幕射程与「线法松」修剪层距均无施工尺幅流传，依据 1786 年铜版画透视比例与大水法现存基座遗址进行可溯源复原与推定。"
     ],
     "sources": [
       {
@@ -1040,9 +1040,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Front of the Great Fountain / Dashuifa (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_dashuifa.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_dashuifa.jpg?width=720",
-        "note": "完整记录石龛背景、十三级双塔、猎狗逐鹿喷泉以及四周「线法松」绿篱格局。",
-        "noteEn": "Primary plate depicting the Baroque niche backdrop, twin 13-tier towers, stag-and-hounds fountain, and topiary pines.",
+        "image": "/images/sources/dashuifa-1786.webp",
+        "note": "完整记录贝壳纹石龛与七级水帘、菊花式主水池、独立水池十三级纤细双塔及双层伞形线法松格局（本地高清归档）。",
+        "noteEn": "Primary plate establishing the seashell waterfall grotto, chrysanthemum main basin, slender 13-tier obelisks in lobed side basins, and tiered Xianfa pines (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -1069,20 +1069,20 @@
       }
     ],
     "confirmedEn": [
-      "Yuanmingyuan's most iconic Western fountain ruin just south of Yuanyingguan, backed by a grand Baroque stone niche arch crowned with shell and volute carvings.",
-      "Its chrysanthemum-shaped main basin featured a bronze \"Hounds Chasing a Stag\" fountain (10 hounds and 1 stag), flanked east and west by 13-tier white marble fountain obelisks."
+      "Core Baroque fountain ensemble immediately south of Yuanyingguan high terrace: centered on a deeply recessed semicircular stone waterfall grotto (housing a 7-tier cascade under a sculpted shell pediment), flanked by festooned urn piers and stepped S-scroll cascade wings (verified in 1786 Plate 15 & c. 1920s Yadong Yinhuaji ruins photo).",
+      "Directly fronting the grotto sits a multi-lobed chrysanthemum-rimmed white-marble main basin centered on a bronze \"Hounds Chasing a Stag\" fountain (1 stag and 10 hounds), flanked east and west by twin slender 13-tier stepped marble obelisks standing inside their own 4-lobed basins ringed by vertical water jets, plus foreground parterres and twin multi-tiered Xianfa pines."
     ],
     "inferredEn": [
-      "With bronze sculptures lost, metallic patina, jet arc density, and flanking clipped conical pines (\"Xianfa pines\") are inferred from copperplates and standing stonework."
+      "With all bronze animal sculptures lost and no construction scale bars on the 1786 plate, animal postures, obelisk summit plumes, jet heights, and Xianfa pine tier intervals are documented inferences derived from engraving perspective and surviving stonework."
     ]
   },
   "guanshuifa": {
     "confirmed": [
-      "位于大水法正南（皇帝观瀑宝座台），高台中央设皇帝宝座，背后弧形立五扇汉白玉石雕屏风。",
-      "石屏两面浮雕西洋军旗、甲胄、刀剑与枪炮图案（现残件仍存遗址），东西两侧各立汉白玉方塔，北望大水法水幕。"
+      "位于大水法正南（坐南朝北皇帝观瀑宝座台）：台面中央正前砌五级半圆形石阶与双狮角柱，高台敞设皇帝宝座并覆红金镂空华盖宝盖（绝非封闭黄瓦中式小亭）；背后向北微弧环抱五扇汉白玉石雕大屏风，双面浮雕西洋军旗、甲胄、长矛与火炮，柱顶立六座石瓶与卷草顶饰，见于 1786 年铜版画第十六图。",
+      "石屏左右略后侧各立四面尖锥汉白玉方塔（非前方圆柱）；东西两翼对称设巴洛克花瓣垂檐石券侧门（1875–1877 年托马斯·查尔德照片清晰记录垂檐、螺壳角花与菱形柱身浮雕），外接修剪绿篱墙、连续灰砖石墙及前景半圆弧形石板步道与两株多层伞形线法松。"
     ],
     "inferred": [
-      "宝座木器陈设、彩绘伞盖及水池四周园林环境据铜版画与遗址石屏残存实物推演。"
+      "宝座漆金雕饰、红金流苏华盖织物图案及失毁园墙外林带树种已无实物存世；1786 年铜版画未标施工尺幅，故华盖配色、部分碑座细节及广场铺砌尺度均结合清代档案与铜版画透视推演。"
     ],
     "sources": [
       {
@@ -1091,9 +1091,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Throne of Viewing Water / Guanshuifa (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_guanshuifa.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_guanshuifa.jpg?width=720",
-        "note": "确证皇帝观水宝座台、五扇弧形军械浮雕石屏及东西双塔布局。",
-        "noteEn": "Records the imperial throne platform, five-panel military-trophy marble screen, and flanking square towers.",
+        "image": "/images/sources/guanshuifa-1786.webp",
+        "note": "确证观水法五级半圆石阶、敞式华盖宝座、五扇内凹军械浮雕石屏、双尖锥方塔与两侧垂檐石券门全貌（本地高清归档）。",
+        "noteEn": "Primary plate establishing the 5-step semicircular dais, open canopy throne, concave 5-panel military-trophy marble screen, twin pyramidal obelisks, and Baroque side portals (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -1120,11 +1120,11 @@
       }
     ],
     "confirmedEn": [
-      "Imperial fountain-viewing dais directly south of Dashuifa, centering a throne in front of a curved 5-panel carved white marble screen.",
-      "Both faces of the stone screen carry high reliefs of European banners, armor, blades, and cannon (fragments survive on site), flanked by marble obelisks facing Dashuifa."
+      "Imperial fountain-viewing dais directly south of Dashuifa (facing north): centered on a semicircular 5-step marble stair and twin corner lion pedestals, carrying an open gilded throne beneath an embroidered filigree canopy (NOT an enclosed yellow-tiled Chinese gazebo), backed by a concave 5-panel white marble screen carved on both faces with European military trophies under scroll garlands and 6 urn finials (1786 Plate 16).",
+      "Flanked slightly behind the screen wings by twin tapering pyramidal marble obelisks (not cylindrical front columns), and on the east and west courtyard flanks by ornate Baroque scalloped-eave stone portals (verified in Thomas Child 1875-1877 photo), trimmed hedge walls, a continuous rear brick-and-marble garden wall (no rear lake), and a foreground semicircular stone promenade framed by Xianfa pines."
     ],
     "inferredEn": [
-      "Wooden throne furnishings, embroidered canopy, and surrounding parterres inferred from the 1786 engraving and surviving stone screen reliefs."
+      "With the wooden throne, fringed canopy textiles, and perimeter plantings lost and no scale bars on the 1786 copperplate, gilded lacquer finishes, textile palette, and exact courtyard dimensions remain documented inferences from Qing archival records and copperplate perspective."
     ]
   },
   "huayuanmen": {

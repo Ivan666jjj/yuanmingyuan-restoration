@@ -712,133 +712,165 @@
   "xieqiqu": [
     {
       "pos": [
-        0,
-        16.5,
-        0
+        0.0,
+        13.4,
+        4.5
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.72,
+        0.69
       ],
-      "label": "中西合璧红瓦蓝脊重檐大顶与鸱吻",
-      "labelEn": "Sino-European glazed roof with chiwen finials",
-      "note": "谐奇趣为长春园西洋楼最早建成的水法宫殿，顶层收进五开间，覆传统中式举折琉璃瓦顶配蓝脊与两端兽吻，呈典型中西合璧风貌。",
-      "noteEn": "First European-style water-works palace in Changchun Yuan, crowned with a curved Chinese glazed roof, blue ridge, and terminal chiwen finials."
+      "label": "三开间顶层与孔雀蓝琉璃庑殿顶",
+      "labelEn": "3-bay upper story & turquoise glazed roof",
+      "note": "依 1786 年铜版画第一、二图与 1873 年奥尔末照片，主楼三层仅居中央三开间（非五开间），两翼二层作平顶石栏露台，正立面无虚构匾额，顶覆中式举折孔雀蓝绿琉璃瓦庑殿顶配黄脊鸱吻。",
+      "noteEn": "Verified by 1786 Plates 1 & 2 and the 1873 Ohlmer photo: the 3rd floor steps back strictly to the central 3 bays (with balustraded 2nd-floor wing terraces and no text plaque), crowned by a curved peacock-turquoise glazed hip roof with yellow-gold ridges and chiwen finials."
     },
     {
       "pos": [
-        0,
-        7.8,
-        8.3
+        0.0,
+        4.0,
+        8.5
       ],
       "norm": [
-        0,
-        0.2,
-        1
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "巴洛克三层券柱南立面",
-      "labelEn": "Three-story Baroque arcaded south facade",
-      "note": "依《西洋楼二十景》铜版画，南立面设七开间三层石雕立面，配巴洛克柱式、拱券门窗与汉白玉台基踏步。",
-      "noteEn": "Seven-bay Baroque masonry elevation with classical pilasters, arched openings, and white-marble front steps after the 1786 copperplate."
+      "label": "七开间南立面、八字石阶与中央水龛",
+      "labelEn": "7-bay south facade, chevron stairs & grotto",
+      "note": "二层七开间粉红墙面与汉白玉卷草壁柱、拱券窗套环抱中央二层观景平台，对称八字形大石阶依实砌斜坡台基东西分降，正中阶下藏巴洛克水法壁龛。",
+      "noteEn": "Seven-bay dusty-rose 2nd story with marble pilasters and arched windows opening onto twin chevron staircases on solid masonry ramps flanking a central Baroque fountain grotto."
     },
     {
       "pos": [
-        0,
-        3.3,
-        24
+        0.0,
+        2.2,
+        19.2
       ],
       "norm": [
-        0,
-        0.5,
-        0.85
+        0.0,
+        0.62,
+        0.78
       ],
-      "label": "海棠形喷水池与铜鱼铜禽喷泉",
-      "labelEn": "Begonia-shaped fountain with bronze fish & birds",
-      "note": "楼南直径约 20m 大喷水池中央立翻尾大鱼向上喷水，池沿环列十二铜禽朝向池心喷泉（模型含循环喷水示意）。",
-      "noteEn": "Twenty-meter south fountain basin centered on a spouting fish encircled by twelve water-jetting bronze waterfowl."
+      "label": "海棠形喷水池、翻尾铜鱼与滨湖石栏",
+      "labelEn": "Begonia fountain basin & lakeside balustrade",
+      "note": "南庭海棠形汉白玉池中央立翻尾吐水铜鱼，左右配雕花巴洛克水法石瓶与环池吐水铜禽；南岸沿水筑连续汉白玉栏杆并居中挑出半圆观澜台。",
+      "noteEn": "Four-lobed begonia marble fountain centered on a spouting bronze fish, flanked by carved stone fountain vases and water-jetting birds, fronted by a white-marble lakeside balustrade with semicircular overlook."
     },
     {
       "pos": [
-        20.1,
-        5.5,
-        23.3
+        21.6,
+        6.2,
+        19.2
       ],
       "norm": [
-        0.4,
-        0.65,
-        0.65
+        -0.35,
+        0.58,
+        0.73
       ],
-      "label": "弧形游廊与东翼八角音乐亭",
-      "labelEn": "Curved arcade & east octagonal music pavilion",
-      "note": "主楼两翼伸出对称弧形柱廊怀抱南喷水池，端头各接八角音乐亭，为乾隆朝宫廷演奏中西乐器之所。",
-      "noteEn": "Symmetrical curved colonnades embracing the fountain basin and terminating in octagonal pavilions where court musicians performed."
+      "label": "巴洛克石拱曲廊与二层八角音乐楼",
+      "labelEn": "Baroque stone arcade & 2-story music pavilion",
+      "note": "东西弧形连廊为巴洛克石砌券窗廊（平顶设花瓶栏杆），端接两层八角音乐楼，下层列隅柱开拱门、上层嵌窗与椭圆石雕，覆八角琉璃瓦顶与黄釉镂空宝顶。",
+      "noteEn": "Curved Baroque stone-arched galleries with flat balustraded roofs linking twin two-story octagonal music pavilions topped by curved glazed octagonal roofs with openwork gold ridge cresting."
+    },
+    {
+      "pos": [
+        0.0,
+        2.2,
+        -18.2
+      ],
+      "norm": [
+        0.0,
+        0.58,
+        -0.81
+      ],
+      "label": "北面八字石阶与四瓣水法庭院",
+      "labelEn": "North twin stairs & 4-lobed court fountain",
+      "note": "据 1786 年铜版画第二图《谐奇趣北面》，主楼北向同样设有八字形双石阶，下接四瓣花形巴洛克水池、层叠石瓶喷泉及规整剪枝柏树庭院。",
+      "noteEn": "Recorded in 1786 Plate 2: symmetrical north twin chevron staircases descending to a formal garden centered on a 4-lobed Baroque basin with a tiered marble fountain."
     }
   ],
   "haiyantang": [
     {
       "pos": [
-        -7.2,
-        7.6,
+        -7.5,
+        9.5,
         0
       ],
       "norm": [
         -1,
-        0.2,
+        0.3,
         0
       ],
-      "label": "西立面巴洛克雕花券门与叠落台阶",
-      "labelEn": "West Baroque carved portal & twin staircases",
-      "note": "海晏堂西面主入口设双柱巴洛克雕花门套、弧形山花与石狮，前接汉白玉卷草浮雕栏板及八字形大台阶。",
-      "noteEn": "Monumental west Baroque portal framed by paired columns, scrolled pediment, lions, and carved marble balustrades descending to the forecourt."
+      "label": "十一开间西立面与巴洛克大山花",
+      "labelEn": "11-bay west facade & Baroque pediment",
+      "note": "上下两层、面阔十一开间（南北各两间凸出翼楼、两侧两间凹进翼廊与中央三间凸出主殿），中央高耸三段贝壳纹巴洛克山花与六座石雕宝瓶。",
+      "noteEn": "Two-story, 11-bay west elevation (twin projecting corner pavilions, recessed galleries, and central 3-bay frontispiece crowned by a tall scrolled shell pediment with six vase finials)."
     },
     {
       "pos": [
-        0,
-        15.2,
+        -15.4,
+        2.3,
+        8.0
+      ],
+      "norm": [
+        -0.6,
+        0.7,
+        0.4
+      ],
+      "label": "八字形叠水双大石阶",
+      "labelEn": "Twin chevron stepped cascade staircases",
+      "note": "二层门前平台向西北、西南呈对称八字形跌落至前庭广场，踏步两侧配逐级跌落的巴洛克石栏，底层砖石支撑斜坡遗构仍见于 1902 年老照片。",
+      "noteEn": "Symmetrical chevron stairways descending from the second-story landing with stepped Baroque cascade balustrades on solid masonry supports, documented in the pre-1902 ruins photograph."
+    },
+    {
+      "pos": [
+        -12.3,
+        2.9,
+        0
+      ],
+      "norm": [
+        -1,
+        0.4,
+        0
+      ],
+      "label": "巨型竖立汉白玉扇贝与花瓶喷泉",
+      "labelEn": "Giant standing marble scallop & vase fountain",
+      "note": "八字阶心叠石假山上矗立巨型放射棱纹白石扇贝，水幕泻入三弯弧形石池；池心立层叠雕花石座花瓶喷泉，前庭左右另有双座巴洛克石灯座。",
+      "noteEn": "Giant standing fluted marble scallop set on rockery cascading into a tri-lobed stone pool centered on a tiered Baroque marble vase fountain, flanked by twin foreground lantern pedestals."
+    },
+    {
+      "pos": [
+        -17.0,
+        2.0,
+        -6.5
+      ],
+      "norm": [
+        -0.4,
+        0.7,
+        0.6
+      ],
+      "label": "十二生肖兽首人身袍服坐像",
+      "labelEn": "Twelve Zodiac bronze statues in Qing robes",
+      "note": "水池南北八字石台对称端坐十二尊身穿宽袖清代袍服的兽首人身铜像（北六南六），按十二时辰轮流口喷水柱汇入池心。",
+      "noteEn": "Twelve seated bronze zodiac-headed figures wearing traditional Qing court robes arranged in chevrons (six north, six south), spouting water arcs in bi-hourly rotation."
+    },
+    {
+      "pos": [
+        23.0,
+        10.5,
         0
       ],
       "norm": [
         0,
         1,
-        0
-      ],
-      "label": "孔雀绿琉璃重檐顶与大型蓄水楼",
-      "labelEn": "Peacock-green double-eave roof & reservoir hall",
-      "note": "海晏堂是西洋楼体量最大的建筑，中式孔雀绿琉璃重檐大顶之下实为大型高架蓄水池，借重力水压驱动全区水法喷泉。",
-      "noteEn": "Largest palace in the Western Mansions; beneath its peacock-green Chinese glazed roof sat a vast elevated cistern powering the fountains."
-    },
-    {
-      "pos": [
-        -14.4,
-        2.6,
-        -10.2
-      ],
-      "norm": [
-        -0.45,
-        0.5,
-        -0.75
-      ],
-      "label": "十二生肖兽首人身报时铜像",
-      "labelEn": "Twelve Zodiac bronze water-clock statues",
-      "note": "水池南北两侧八字排布十二尊兽首人身坐姿铜像，按十二时辰轮流口喷水柱报时，正午时分十二生肖齐喷，蔚为奇观。",
-      "noteEn": "Twelve seated bronze zodiac figures arranged in a chevron flanking the basin, jetting water in turn each two-hour period and all together at noon."
-    },
-    {
-      "pos": [
-        -19.3,
-        2.5,
-        0
-      ],
-      "norm": [
-        -0.3,
-        0.9,
         0.2
       ],
-      "label": "三弯弧形水池与池心喷水石蟾",
-      "labelEn": "Curved fountain basin & central stone toad",
-      "note": "前缘三弯弧形石池中央置石蟾驮蛤蜊主喷泉，池角立喷水石狮，承接两侧十二生肖水线交汇。",
-      "noteEn": "Three-lobed stone pool centered on a toad-and-clam fountain with spouting corner lions receiving the zodiac water jets."
+      "label": "东延工字蓄水楼（锡海）与屋顶双亭",
+      "labelEn": "East H-wing reservoir hall & rooftop pavilions",
+      "note": "西翼后方东延为九开间工字形蓄水楼，内置大型高架锡衬蓄水池（锡海）以重力水压驱动全园水法，屋顶设通长宝瓶石栏与两座绿瓦小亭。",
+      "noteEn": "Nine-bay east reservoir wing (Xihai) behind the west palace, storing water above grade to drive the fountains by gravity and topped with roof balustrades and twin glazed pavilions."
     }
   ],
   "huayuanmen": [
@@ -3717,102 +3749,246 @@
     {
       "pos": [
         0.0,
-        12.0,
-        8.65
+        11.8,
+        0.85
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.65,
+        0.76
       ],
-      "label": "远瀛观主体建筑",
-      "labelEn": "Yuanyingguan main structure",
-      "note": "远瀛观三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Yuanyingguan 3D massing (parametric massing, not a survey)."
+      "label": "太阳花徽大山花与孔雀绿重檐大顶",
+      "labelEn": "Sunburst pediment & double-eave glazed roof",
+      "note": "中央拱门之上耸立涡卷拱形太阳花浮雕大山花（1873 年奥尔末照片清晰留存），其后叠起孔雀绿琉璃配黄脊双层重檐四坡大顶与雕花大宝顶。",
+      "noteEn": "Soaring scrolled Baroque pediment framing a carved circular sunburst medallion (preserved in Ohlmer 1873 photo), backed by a peacock-green and gold double-eave Chinese roof crowned with a sculpted urn finial."
+    },
+    {
+      "pos": [
+        -2.45,
+        5.8,
+        1.25
+      ],
+      "norm": [
+        -0.2,
+        0.25,
+        0.95
+      ],
+      "label": "汉白玉葡萄纹巨柱、石狮与拱券门",
+      "labelEn": "Carved grapevine marble column, lion & portal",
+      "note": "中央拱门两侧矗立两根通檐独立汉白玉巨柱，柱身深雕螺旋下垂葡萄串与藤叶，柱础前配卧狮，两旁拱券窗套饰花果垂带浮雕。",
+      "noteEn": "Pair of freestanding white-marble columns flanking the arched portal, deeply carved with hanging grapevine clusters above crouching marble lions and flanked by festooned arched windows."
+    },
+    {
+      "pos": [
+        -10.0,
+        11.2,
+        1.1
+      ],
+      "norm": [
+        -0.3,
+        0.55,
+        0.78
+      ],
+      "label": "前凸翼楼与方形钟楼式圆窗小阁",
+      "labelEn": "Forward wing & clock-tower oculus turret",
+      "note": "东西翼楼南凸合抱凹字形前庭，屋顶平设汉白玉栏杆望柱，上立嵌四面圆花窗的方形石阁，覆孔雀绿配黄脊四角攒尖琉璃小顶。",
+      "noteEn": "Forward-projecting east and west wings enclosing the U-shaped forecourt, each crowned by a balustraded flat parapet and square stone lantern turret with circular oculus medallions under a peacock-green pyramidal roof."
+    },
+    {
+      "pos": [
+        -19.0,
+        2.8,
+        19.5
+      ],
+      "norm": [
+        -0.35,
+        0.65,
+        0.67
+      ],
+      "label": "青白石高台、宝瓶栏杆与双侧弧形石阶",
+      "labelEn": "High terrace balustrade & curved corner stairs",
+      "note": "殿宇坐落高台，台缘绕汉白玉雕栏望柱与石瓶，前端左右分出对称弧形石阶降至干爽前广场（南接大水法），旁置太湖石与常绿松柏。",
+      "noteEn": "Elevated limestone terrace ringed by carved white-marble balustrades and urns, descending via symmetrical east and west curved staircases to the dry paved approach plaza beside Taihu rockeries."
     },
     {
       "pos": [
         0.0,
-        12.0,
-        0.2
+        6.2,
+        -10.5
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.35,
+        -0.94
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "北向白石拱窗立面与庭院松柏",
+      "labelEn": "North marble arched facade & garden evergreens",
+      "note": "主殿北向同样砌白石拱券玻璃窗与壁柱檐口，四面石构环整，周植柏树、垂柳与秋叶乔木，配合 360 度三维环绕检验。",
+      "noteEn": "Complete north elevation with arched Baroque windows, classical pilasters, and surrounding cypresses and autumn foliage supporting full 360-degree inspection."
     }
   ],
   "dashuifa": [
     {
       "pos": [
         0.0,
-        0.0,
-        4.0
+        6.2,
+        -7.2
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "大水法主体建筑",
-      "labelEn": "Great Fountain main structure",
-      "note": "大水法三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Great Fountain 3D massing (parametric massing, not a survey)."
+      "label": "贝壳纹大石龛与七级水帘",
+      "labelEn": "Seashell grotto arch & 7-tier cascade",
+      "note": "大水法核心白石拱形水法大龛，顶冠扇形贝壳纹与涡卷山花，龛内设七级石阶水帘直泻入主池。",
+      "noteEn": "Central white-marble Baroque arched niche crowned by a radial scalloped shell pediment and housing a 7-tier stepped waterfall cascading into the main pool."
     },
     {
       "pos": [
         0.0,
-        0.0,
-        0.2
+        2.2,
+        -0.6
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.65,
+        0.76
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "菊花式主水池与「猎狗逐鹿」",
+      "labelEn": "Chrysanthemum basin & stag-and-hounds fountain",
+      "note": "依民国老照片与铜版画还原多瓣曲边汉白玉水池（非方池），池心太湖石立铜梅花鹿顶喷水幕，十犬分列东西环向喷水。",
+      "noteEn": "Multi-lobed chrysanthemum-curbed marble basin (verified by 1920s ruins photo & 1786 plate) with central bronze stag on Taihu rock encircled by ten water-spouting hounds."
+    },
+    {
+      "pos": [
+        -17.6,
+        7.5,
+        5.2
+      ],
+      "norm": [
+        0.35,
+        0.45,
+        0.82
+      ],
+      "label": "东西十三级喷水方塔与独立花池",
+      "labelEn": "Slender 13-tier obelisk tower & side basin",
+      "note": "东西双塔各立于独立四瓣海棠石池之中，塔身纤细十三级层叠收分，塔顶喷水如伞并环绕十六道垂直喷泉水柱。",
+      "noteEn": "Slender 13-tier stepped square marble obelisk standing inside its own 4-lobed side fountain basin, crowned by a top starburst plume and ringed by 16 vertical water jets."
+    },
+    {
+      "pos": [
+        4.65,
+        7.2,
+        -6.8
+      ],
+      "norm": [
+        -0.25,
+        0.45,
+        0.86
+      ],
+      "label": "花果垂带石柱墩、雕瓶与S形翼墙",
+      "labelEn": "Festooned urn pier & stepped S-scroll wing",
+      "note": "拱龛两侧耸立浮雕花果垂带石柱墩与巴洛克石瓶，向外延展逐级跌落的涡卷水法翼墙与太湖石堆叠。",
+      "noteEn": "Carved marble piers with floral festoons and Baroque urn finials flanking the central arch and descending along stepped S-scroll cascade wings toward Taihu rockeries."
+    },
+    {
+      "pos": [
+        -8.2,
+        6.5,
+        11.4
+      ],
+      "norm": [
+        0.25,
+        0.55,
+        0.8
+      ],
+      "label": "前庭对称花坛与六层伞形线法松",
+      "labelEn": "Foreground parterre & 6-tier Xianfa pine",
+      "note": "广场南向中轴步道东西设雕栏花卉模纹花坛，各植一株高大修剪成六层圆盘伞形的西洋松（「线法松」），护墙环林。",
+      "noteEn": "Symmetrical marble-curbed floral parterres flanking the south axial walkway, each centered on a tall 6-tier umbrella-pruned Xianfa pine."
     }
   ],
   "guanshuifa": [
     {
       "pos": [
         0.0,
-        4.0,
-        6.4
+        4.2,
+        -3.4
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "观水法主体建筑",
-      "labelEn": "Throne of Viewing Water main structure",
-      "note": "观水法三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Throne of Viewing Water 3D massing (parametric massing, not a survey)."
+      "label": "五扇内凹军械浮雕汉白玉石屏",
+      "labelEn": "Concave 5-panel military-trophy screen",
+      "note": "向大水法方向微弧抱合的五扇汉白玉石屏，正背两面均浮雕西洋军旗、甲胄、刀剑与战鼓花环，六柱顶置石瓶与波浪卷草顶饰（遗址现仍存石屏基座残件）。",
+      "noteEn": "Shallow concave 5-panel white-marble screen carved on both faces with European banners, armor, lances, and drums, crowned with scroll garlands and six stone urn finials."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        2.8,
+        -0.25
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "五级半圆石阶台与敞式华盖宝座",
+      "labelEn": "Semicircular dais & open canopy throne",
+      "note": "台前砌五级半圆形石阶与双狮角柱栏板，台上依 1786 年铜版画设敞式金漆宝座与红金流苏镂空华盖，校正旧版误加封闭黄瓦中式亭的失实构图。",
+      "noteEn": "Broad marble dais with 5-step semicircular stair and flanking lion pedestals supporting an open gilded throne under an embroidered crimson-gold filigree canopy (correcting earlier enclosed gazebo error)."
+    },
+    {
+      "pos": [
+        -12.4,
+        3.5,
+        -3.8
+      ],
+      "norm": [
+        0.35,
+        0.4,
+        0.85
+      ],
+      "label": "东西汉白玉四面尖锥方塔",
+      "labelEn": "Flanking tapering pyramidal marble obelisk",
+      "note": "石屏左右略后侧各立一座四面收分汉白玉尖锥方塔，伴置石墩修剪盆栽，严格对应《观水法正面》铜版画位置关系。",
+      "noteEn": "Slender 4-sided tapering white-marble pyramidal obelisk positioned slightly behind each screen wing with potted topiaries, matching Plate 16."
+    },
+    {
+      "pos": [
+        -18.8,
+        3.4,
+        2.0
+      ],
+      "norm": [
+        0.3,
+        0.25,
+        0.92
+      ],
+      "label": "巴洛克花瓣垂檐侧石券门与绿篱",
+      "labelEn": "Baroque scalloped-eave side portal & hedge",
+      "note": "据 1875 年查尔德历史照片与铜版画重建的广场东西侧门：五级石阶、菱形花饰门柱、螺壳角花、波浪花瓣垂檐与贝壳山花，旁接整齐绿篱与灰砖园墙。",
+      "noteEn": "East and west Baroque stone portals reconstructed after Thomas Child 1875 photo and Plate 16, featuring 5-step stairs, rosette piers, shell spandrels, and undulating scalloped eaves."
+    },
+    {
+      "pos": [
+        22.5,
+        6.0,
+        14.2
+      ],
+      "norm": [
+        -0.3,
+        0.45,
+        0.84
+      ],
+      "label": "半圆石板游道与多层伞形线法松",
+      "labelEn": "Semicircular promenade & 6-tier Xianfa pine",
+      "note": "前景贯通东西侧门的宽阔半圆石板游道与中轴方砖路，两翼前角植修剪成六层圆盘伞形的西洋线法松，围合观瀑仪仗空间。",
+      "noteEn": "Curved stone-flagged foreground promenade connecting both side portals across the central axis, framed cleanly on outer corners by 6-tier umbrella-pruned Xianfa pines."
     }
   ],
   "haiyuekaijin": [
