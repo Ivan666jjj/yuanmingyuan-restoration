@@ -193,19 +193,10 @@ const T = en
   <script type="application/json" id="d3-hotspots" set:html={JSON.stringify(modelHotspots)}></script>
   <script>
     import { mountModelHotspots } from '../../utils/modelHotspots.js';
+    import { loadModelViewer } from '../../utils/modelViewer.js';
     const D3 = JSON.parse(document.getElementById('d3-i18n').textContent);
     const HOTSPOTS = JSON.parse(document.getElementById('d3-hotspots').textContent);
-    const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
-    let mvReady = null;
-    const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
-      if (customElements.get('model-viewer')) return resolve();
-      const el = document.createElement('script');
-      el.type = 'module';
-      el.src = MV_CDN;
-      el.onload = resolve;
-      el.onerror = () => { mvReady = null; reject(new Error('cdn')); };
-      document.head.appendChild(el);
-    }));
+    const loadMV = () => loadModelViewer();
 
     // 空闲预取 model-viewer（约 980 KB）：首次点击加载按钮时不再等脚本下载
     const warmMV = () => { loadMV().catch(() => {}); };
@@ -222,10 +213,22 @@ const T = en
           const mv = document.createElement('model-viewer');
           mv.setAttribute('loading', 'eager');
           mv.setAttribute('src', view.dataset.glb);
+          let card = null;
+          let hsBtn = null;
           mv.addEventListener('error', () => {
             const local = view.dataset.glbLocal;
-            if (local && mv.getAttribute('src') !== local) mv.setAttribute('src', local);
-          }, { once: true });
+            if (!mv.dataset.fb && local && mv.getAttribute('src') !== local) {
+              mv.dataset.fb = '1';
+              mv.setAttribute('src', local);
+            } else {
+              mv.remove();
+              card?.remove();
+              hsBtn?.remove();
+              view.classList.remove('loaded');
+              btn.disabled = false;
+              btn.textContent = D3.failed;
+            }
+          });
           if (view.dataset.sky) mv.setAttribute('skybox-image', view.dataset.sky);
           mv.setAttribute('environment-image', 'neutral');
           mv.setAttribute('shadow-softness', '0.9');
@@ -246,11 +249,11 @@ const T = en
 
           const list = HOTSPOTS[view.dataset.id];
           if (list?.length) {
-            const card = document.createElement('div');
+            card = document.createElement('div');
             card.className = 'mhs-card';
             card.hidden = true;
             const ctrl = mountModelHotspots(mv, card, list, { en: D3.en, closeLabel: D3.closeNote });
-            const hsBtn = document.createElement('button');
+            hsBtn = document.createElement('button');
             hsBtn.type = 'button';
             hsBtn.className = 'd3-hs-toggle';
             hsBtn.setAttribute('aria-pressed', 'true');

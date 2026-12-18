@@ -632,6 +632,91 @@ async function main() {
     );
     await mobCtx.close();
 
+    // 4. 3D model-viewer multi-CDN fallback + GLB double-failure error state
+    const mvFallbackStub = `
+      if (!customElements.get('model-viewer')) {
+        customElements.define('model-viewer', class extends HTMLElement {
+          static get observedAttributes() { return ['src']; }
+          attributeChangedCallback(name, _old, val) {
+            if (name !== 'src' || !val) return;
+            fetch(val).then((r) => {
+              this.dispatchEvent(new Event(r.ok ? 'load' : 'error'));
+            }).catch(() => this.dispatchEvent(new Event('error')));
+          }
+        });
+      }
+    `;
+    const run3dFallbackCheck = async ({ failLocalGlb }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const errs = [];
+      let gcoreTried = false;
+      await ctx.route('**/*', async (route) => {
+        const url = route.request().url();
+        if (url.startsWith('https://testingcf.jsdelivr.net/')) {
+          await route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
+          return;
+        }
+        if (url.includes('@google/model-viewer')) {
+          if (url.includes('gcore.jsdelivr.net')) gcoreTried = true;
+          try {
+            const resp = await route.fetch();
+            if (resp.ok()) {
+              await route.fulfill({ response: resp });
+              return;
+            }
+          } catch {}
+          await route.fulfill({ status: 200, contentType: 'application/javascript', body: mvFallbackStub });
+          return;
+        }
+        if (url.startsWith(origin)) {
+          if (failLocalGlb && url.includes('/models/') && url.endsWith('.glb')) {
+            await route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
+            return;
+          }
+          await route.continue();
+          return;
+        }
+        if (url.startsWith('data:') || url.startsWith('blob:')) {
+          await route.continue();
+          return;
+        }
+        const cleanUrl = url.split('?')[0].toLowerCase();
+        if (/\.(png|jpg|jpeg|webp|gif|svg|ico)$/.test(cleanUrl)) {
+          await route.fulfill({ status: 200, contentType: 'image/png', body: TINY_PNG });
+          return;
+        }
+        await route.fulfill({ status: 200, contentType: 'text/plain', body: '' });
+      });
+      const p = await ctx.newPage();
+      p.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
+      await p.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/#3d`, { waitUntil: 'load' });
+      if (!failLocalGlb) {
+        await p.waitForFunction(() => {
+          const mvEl = document.getElementById('sd-3d');
+          const st = document.getElementById('sd-3d-status');
+          return Boolean(mvEl && mvEl.getAttribute('src')?.includes('/models/zhengdaguangming.glb') && st?.hidden);
+        }, null, { timeout: 15000 });
+      } else {
+        await p.waitForFunction(() => {
+          const st = document.getElementById('sd-3d-status');
+          return Boolean(st && !st.hidden && /失败|failed/i.test(st.textContent || ''));
+        }, null, { timeout: 15000 });
+      }
+      const statusText = await p.locator('#sd-3d-status').textContent();
+      const mvSrc = await p.locator('#sd-3d').getAttribute('src');
+      assert(gcoreTried, 'testingcf 404 后未切换尝试 gcore.jsdelivr.net 备源');
+      assert(errs.length === 0, `3D 容灾测试存在页面错误: ${errs.join('; ')}`);
+      await ctx.close();
+      return { statusText, mvSrc };
+    };
+    const mvOk = await run3dFallbackCheck({ failLocalGlb: false });
+    const mvFail = await run3dFallbackCheck({ failLocalGlb: true });
+    record(
+      '3D 多 CDN 容灾与双失败提示',
+      true,
+      `备源切换成功(${mvOk.mvSrc}) · 双失败提示「${mvFail.statusText?.trim()}」`,
+    );
+
     await appendStepSummary(results);
   } catch (e) {
     record('冒烟断言失败', false, e?.message || String(e));

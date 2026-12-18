@@ -630,6 +630,7 @@ const T = en
   <script type="application/json" id="sd-hotspots" set:html={JSON.stringify(hsList)}></script>
   <script>
     import { mountModelHotspots } from '../../utils/modelHotspots.js';
+    import { loadModelViewer } from '../../utils/modelViewer.js';
 
     const SD = JSON.parse(document.getElementById('sd-i18n').textContent);
     const HOTSPOTS = JSON.parse(document.getElementById('sd-hotspots').textContent);
@@ -717,22 +718,14 @@ const T = en
     const mhsCard = document.getElementById('sd-mhs-card');
     const status3d = document.getElementById('sd-3d-status');
 
-    const MV_CDN = 'https://testingcf.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
-    let mvReady = null;
     let modelLoaded = false;
+    let modelFailed = false;
+    let mvListenersBound = false;
     let hsCtrl = null;
     let pos = 50;
     let dragging = false;
 
-    const loadMV = () => mvReady || (mvReady = new Promise((resolve, reject) => {
-      if (customElements.get('model-viewer')) return resolve();
-      const el = document.createElement('script');
-      el.type = 'module';
-      el.src = MV_CDN;
-      el.onload = resolve;
-      el.onerror = () => { mvReady = null; reject(new Error('cdn')); };
-      document.head.appendChild(el);
-    }));
+    const loadMV = () => loadModelViewer();
 
     const setPressed = (active) => {
       btnImg?.setAttribute('aria-pressed', String(active === 'img'));
@@ -802,17 +795,40 @@ const T = en
 
       try {
         await loadMV();
-        if (!mv.getAttribute('src')) {
-          mv.setAttribute('src', mv.dataset.glb);
+        if (!mvListenersBound) {
+          mvListenersBound = true;
           mv.addEventListener('error', () => {
             const local = mv.dataset.glbLocal;
-            if (local && mv.getAttribute('src') !== local) {
+            if (!mv.dataset.fb && local && mv.getAttribute('src') !== local) {
+              mv.dataset.fb = '1';
               mv.setAttribute('src', local);
-            } else if (status3d) {
-              status3d.textContent = SD.failed3d;
-              status3d.hidden = false;
+            } else {
+              modelFailed = true;
+              if (status3d) {
+                status3d.textContent = SD.failed3d;
+                status3d.hidden = false;
+              }
             }
-          }, { once: true });
+          });
+          mv.addEventListener('load', () => {
+            modelLoaded = true;
+            modelFailed = false;
+            if (status3d) status3d.hidden = true;
+            const kick = (n) => {
+              try { if (!mv.availableAnimations.length) return; mv.play(); } catch { return; }
+              if (mv.paused && n < 10) setTimeout(() => kick(n + 1), 150);
+            };
+            kick(0);
+          });
+        }
+
+        if (modelFailed) {
+          modelFailed = false;
+          delete mv.dataset.fb;
+          mv.removeAttribute('src');
+          mv.setAttribute('src', mv.dataset.glbLocal || mv.dataset.glb);
+        } else if (!mv.getAttribute('src')) {
+          mv.setAttribute('src', mv.dataset.glb);
         }
         if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
         mv.setAttribute('environment-image', 'neutral');
@@ -821,24 +837,17 @@ const T = en
         mv.setAttribute('camera-orbit', mv.dataset.camera || '195deg 62deg auto');
         if (mv.dataset.target) mv.setAttribute('camera-target', mv.dataset.target);
 
-        hsCtrl = mountModelHotspots(mv, mhsCard, HOTSPOTS, { en: SD.en, closeLabel: SD.closeNote });
+        if (!hsCtrl) {
+          hsCtrl = mountModelHotspots(mv, mhsCard, HOTSPOTS, { en: SD.en, closeLabel: SD.closeNote });
+        }
         mv.classList.remove('hide-hotspots');
         if (btnHs) {
           btnHs.hidden = hsCtrl.count === 0;
           btnHs.setAttribute('aria-pressed', 'true');
           btnHs.textContent = SD.hsHide;
         }
-
-        mv.addEventListener('load', () => {
-          modelLoaded = true;
-          if (status3d) status3d.hidden = true;
-          const kick = (n) => {
-            try { if (!mv.availableAnimations.length) return; mv.play(); } catch { return; }
-            if (mv.paused && n < 10) setTimeout(() => kick(n + 1), 150);
-          };
-          kick(0);
-        }, { once: true });
       } catch {
+        modelFailed = true;
         if (status3d) {
           status3d.textContent = SD.failed3d;
           status3d.hidden = false;
