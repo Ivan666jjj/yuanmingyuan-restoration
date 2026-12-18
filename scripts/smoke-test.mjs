@@ -14,6 +14,7 @@ const DIST_DIR = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BASE_PATH = '/yuanmingyuan-restoration';
 const CDN_PREFIX = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/';
+const CDN_RE = /^https:\/\/testingcf\.jsdelivr\.net\/gh\/Ivan666jjj\/yuanmingyuan-restoration@[^/]+\/public\//;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -162,8 +163,9 @@ async function setupContextRoutes(context, origin) {
       await route.continue();
       return;
     }
-    if (url.startsWith(CDN_PREFIX)) {
-      const rel = url.slice(CDN_PREFIX.length);
+    const cdnMatch = url.match(CDN_RE);
+    if (cdnMatch) {
+      const rel = url.slice(cdnMatch[0].length);
       const localFile = (await resolveStaticFile(DIST_DIR, rel)) || (await resolveStaticFile(PUBLIC_DIR, rel));
       if (localFile) {
         const ext = path.extname(localFile).toLowerCase();
@@ -631,6 +633,30 @@ async function main() {
       `流畅档 · 可见开放基座 ${hudCheck.visiblePins} 枚 / 遮挡 ${hudCheck.occludedDots} · 0 溢出 · 0 错误`,
     );
     await mobCtx.close();
+
+    // 4. /?hq=1 without #sandbox auto-switches to sandbox view + safeJson XSS guard
+    const { safeJson } = await import('../src/utils/cdn.js');
+    const escaped = safeJson({ evil: '</script><script>alert(1)</script>' });
+    assert(!escaped.includes('<'), `safeJson 未正确转义 <: ${escaped}`);
+
+    const hqCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await setupContextRoutes(hqCtx, origin);
+    const hqPage = await hqCtx.newPage();
+    const hqErrors = [];
+    hqPage.on('pageerror', (e) => hqErrors.push(`pageerror: ${e.message}`));
+    hqPage.on('console', (m) => {
+      if (m.type() === 'error') hqErrors.push(`console.error: ${m.text()}`);
+    });
+    await hqPage.goto(`${origin}${BASE_PATH}/?hq=1`, { waitUntil: 'load' });
+    await hqPage.waitForFunction(() => {
+      const sb = document.getElementById('sandboxview');
+      const vt = document.querySelector('button.vt[data-view="sandbox"]');
+      return Boolean(sb && !sb.hidden && vt?.getAttribute('aria-pressed') === 'true');
+    }, null, { timeout: 15000 });
+    await hqPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 15000 });
+    assert(hqErrors.length === 0, `/?hq=1 自动进沙盘存在控制台错误: ${hqErrors.join('; ')}`);
+    await hqCtx.close();
+    record('/?hq=1 自动切换沙盘与 safeJson 防护', true, '#sandboxview 可见 · .sb-canvas 启动 · safeJson 0 裸 <');
 
     await appendStepSummary(results);
   } catch (e) {
