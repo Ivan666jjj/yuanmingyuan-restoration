@@ -1523,8 +1523,8 @@
       "image": "/images/restorations/wanhuazhen.webp",
       "thumb": "/images/thumbs/wanhuazhen.webp",
       "ref": "《西洋楼二十景》铜版画·花园正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园万花阵（黄花阵）全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的长春园西洋楼黄花阵——南北约八十九米、东西约五十九米的长方形欧式砖砌迷宫，粉灰砖墙高约一点二米，墙顶压青石，墙面镶嵌汉白玉卍字雕花与砖雕线脚，迷宫通道宽约一米、折线清晰；迷宫正中筑八方西式石亭，汉白玉柱栏，穹顶攒尖；亭北小池中立石狮驮宝瓶喷水；南面设西洋式石券门楼，四周环植常青柏树与修剪齐整的绿篱，青石铺地，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园万花阵（黄花阵）全环境三维渲染为严格同视角底稿精绘：南偏微西南高位俯瞰清乾隆盛期长春园西洋楼黄花阵全境——画面居中矗立开敞式八方巴洛克汉白玉石柱穹窿圆亭，台基设云龙石雕栏板与左右抱厦半环形石阶，亭顶上覆中式孔雀绿配黄脊翘角琉璃瓦檐、上承八肋铜绿巴洛克穹窿与双层宝瓶刹顶（四周为开敞石板广场，无环亭内河！）；围绕中央广场构筑南北向规整回廊与东西两翼标志性 S 形对称蛇曲矮砖墙，粉灰旧砖镶汉白玉卍字回纹雕刻带与青石压顶，阵内错落四棵遮荫垂柳大伞亭与数十株修剪塔柏；南面跨过护城碧水溪流设木板石栏正桥通往双菠萝顶西洋拱门楼，东西两侧各开菠萝顶边门配小木拱桥与外围斜向砖砌园墙；迷宫北端高台筑五开间巴洛克绿瓦望亭，背倚松柏金秋杂木土山与山巅远景重檐亭影，北京深秋午后暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Maze front view",
       "model3d": {
         "glb": "/models/wanhuazhen.glb",
@@ -1534,13 +1534,15 @@
           "/images/3d/wanhuazhen-side.webp",
           "/images/3d/wanhuazhen-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "长春园西洋楼长方形欧式迷宫（黄花阵），砖墙高约 1.2 m、镶卍字雕花，占地南北约 89 m、东西约 59 m。黑白铜版画未标色彩，砖墙粉灰、汉白玉雕花与四周常青柏树质感依西洋楼色彩制度与实景照片推演。",
-        "basisEn": "Rectangular European brick hedge maze (\"Huanghua Zhen\") in Xiyang Lou with ~1.2 m walls carved with swastika fretwork over an ~89 m x 59 m footprint. Monochrome engravings omit color; pink-grey brick plaster, white marble fretwork, and flanking cypress foliage inferred from Xiyang Lou palette and later photos.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/wanhuazhen.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/wanhuazhen.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第五图《花园（黄花阵）正面》为一级实证，全面重写 scripts/3d/wanhuazhen.py（纯程序化 PBR 材质，2.16 MB）：彻底纠正旧版 185 KB 中式闭墙小方亭及环亭水濠等失实体块，严格还原开敞式八柱巴洛克石拱圆亭配环形抱厦双阶、上翘中式琉璃瓦檐与八肋洋式穹顶；精准再现方形迷宫外围与中央广场两翼对称 S 形蛇曲卍字砖墙、四角垂柳伞亭、塔柏绿篱、南北西东三座菠萝顶西洋门楼、木板石栏正桥与两侧小拱桥、沿河太湖石驳岸及北端高台五间望亭与后山林木体系。黑白铜版画未标色彩，砖墙粉灰、汉白玉雕花、孔雀绿琉璃檐与林木秋色依西洋楼色彩制度推演。",
+        "basisEn": "Rebuilt via scripts/3d/wanhuazhen.py using pure procedural PBR materials and 1786 Plate 5 (Front of Huanghuazhen). Replaces the earlier 185 KB closed Chinese square hut and tight inner moat with the authentic open 8-column arched Baroque white-marble cupola kiosk on a stepped podium with embracing twin curved stairs, upturned Chinese glazed eave ring, ribbed Baroque dome, and lantern spire; faithfully models both straight N/S corridors and symmetrical S-curved serpentine fretwork brick walls flanking the dry central plaza, four umbrella weeping willow arbors, clipped cypress topiaries, three twin-pier pineapple-finial gateways (south, west, east), the broad timber-and-stone south bridge and arched side footbridges over rock-banked moats, and the north terrace 5-bay viewing hall backed by a wooded hill with a distant ridge pavilion. Color palette inferred from Xiyang Lou glazed-tile and autumn landscape records.",
+        "license": "CC BY-SA 4.0",
+        "camera": "356deg 69deg 58m",
+        "target": "0m 2m 0m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "yangquelong",

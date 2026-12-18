@@ -717,11 +717,12 @@
   },
   "wanhuazhen": {
     "confirmed": [
-      "长春园西洋楼长方形欧式迷宫（黄花阵），砖墙高约 1.2 m、镶卍字雕花，占地南北约 89 m、东西约 59 m。",
-      "迷宫中心筑八方西式石亭，亭北池中立石狮驮宝瓶喷水，1786 年铜版画完整记录了迷宫通道折线。"
+      "长春园西洋楼大型长方形砖砌迷宫（黄花阵），外周设护城水系与太湖石驳岸，正南跨宽阔木板石栏桥通向双菠萝顶巴洛克石拱门楼，东西两侧各开菠萝顶边门配小木拱桥。",
+      "迷宫内部结合南北规整折线走廊与东西两翼对称 S 形蛇曲砖墙，墙体嵌卍字回纹雕刻带；四象限设四棵伞状垂柳花亭，正中干铺石板广场立八柱开敞巴洛克石拱圆亭，配双抱厦弧形台阶、中式琉璃瓦檐与八肋穹顶。",
+      "迷宫北端高台建五开间单檐望亭，背倚林木山丘与山巅重檐亭影，由 1786 年铜版画第五图《花园正面》完整记录。"
     ],
     "inferred": [
-      "黑白铜版画未标色彩，砖墙粉灰、汉白玉雕花与四周常青柏树质感依西洋楼色彩制度与实景照片推演。"
+      "黑白铜版画未标色彩，粉灰青砖质感、汉白玉雕花带、八方亭孔雀绿配黄脊琉璃檐及深秋林木植被色彩依西洋楼建筑制度与同时期营建档案推演。"
     ],
     "sources": [
       {
@@ -730,9 +731,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: South Side of Huanghuazhen Maze (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'South_Side_of_the_Huanghuazhen',_1786.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'South_Side_of_the_Huanghuazhen',_1786.jpg?width=720",
-        "note": "准确提供迷宫墙体高度、中心八方石亭及入口门楼构图。",
-        "noteEn": "Records the labyrinth brick walls, central octagonal stone pavilion, and southern entrance gate.",
+        "image": "/images/sources/wanhuazhen-1786.webp",
+        "note": "准确提供南桥、三座菠萝顶门楼、S 形迷宫墙体、四角垂柳伞亭、中心八柱巴洛克圆亭及北台望亭构图。",
+        "noteEn": "Records the south bridge, three pineapple-finial gateways, S-curved serpentine maze walls, four weeping willow arbors, central 8-column Baroque cupola kiosk, and north viewing hall.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -742,17 +743,18 @@
         "institution": "Maximilian Dörrbecker · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_the_Xiyang_Lou",
         "image": "/images/maps/xiyanglou-plan.webp",
-        "note": "确证黄花阵位于蓄水楼与花园门北侧的平面几何尺寸与朝向。",
-        "noteEn": "Confirms the rectangular geometry and orientation north of the Garden Gate.",
+        "note": "确证黄花阵位于蓄水楼与花园门北侧的平面几何尺度、护城水系与南北朝向。",
+        "noteEn": "Confirms the rectangular geometry, surrounding moats, and north-south orientation north of the Garden Gate.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
       }
     ],
     "confirmedEn": [
-      "Rectangular European brick hedge maze (\"Huanghua Zhen\") in Xiyang Lou with ~1.2 m walls carved with swastika fretwork over an ~89 m x 59 m footprint.",
-      "At the center stands an octagonal Western stone kiosk; north of the kiosk sits a lion fountain pedestal, with exact maze corridors recorded on Plate 5 (1786)."
+      "Rectangular European brick hedge maze (Huanghuazhen) in Xiyang Lou encircled by rock-banked moats; approached from the south across a broad timber-and-stone bridge through twin-pier pineapple-finial Baroque portals on the south, west, and east.",
+      "Labyrinth pairs straight rectilinear north/south corridors with symmetrical S-curved serpentine walls inlaid with fretwork panels around a dry central paved plaza, shaded by four umbrella weeping willow arbors and topped by an open 8-column Baroque cupola kiosk with embracing curved stairs and upturned Chinese eaves.",
+      "At the north end stands a 5-bay terrace viewing hall backed by a wooded hill and ridge pavilion, all faithfully recorded on 1786 Plate 5 (South Side of Huanghuazhen)."
     ],
     "inferredEn": [
-      "Monochrome engravings omit color; pink-grey brick plaster, white marble fretwork, and flanking cypress foliage inferred from Xiyang Lou palette and later photos."
+      "Monochrome engravings omit color; aged pink-grey brick tones, white marble carved bands, peacock-green glazed eaves, and autumn hillside foliage are inferred from Xiyang Lou palette records."
     ]
   },
   "yangquelong": {

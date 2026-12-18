@@ -3389,34 +3389,82 @@
     {
       "pos": [
         0.0,
-        0.0,
-        6.3
+        6.4,
+        1.0
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "万花阵主体建筑",
-      "labelEn": "Maze (Wanhuazhen) main structure",
-      "note": "万花阵三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Maze (Wanhuazhen) 3D massing (parametric massing, not a survey)."
+      "label": "中心八方巴洛克攒尖石亭",
+      "labelEn": "Central Octagonal Baroque Cupola Kiosk",
+      "note": "干铺中心广场正中立八柱开敞巴洛克石拱亭，抱厦双环形台阶登台，上覆中式琉璃翘角檐、八肋洋式穹顶与镀金宝顶。",
+      "noteEn": "Open 8-column arched marble kiosk on a stepped podium with embracing twin curved stairs, upturned Chinese glazed eaves, ribbed Baroque dome, and gilded spire."
+    },
+    {
+      "pos": [
+        -12.2,
+        1.35,
+        4.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "S 形蛇曲砖雕卍字迷宫墙",
+      "labelEn": "Serpentine Carved-Brick Maze Walls",
+      "note": "结合南北规整回廊与东西两翼对称 S 形蛇曲矮墙，嵌汉白玉卍字雕花带与青石压顶，配修剪塔柏常青绿篱。",
+      "noteEn": "Combines rectilinear S/N corridors with symmetrical S-curved serpentine walls inlaid with white-marble fretwork bands and stone coping, lined with clipped cypress topiaries."
     },
     {
       "pos": [
         0.0,
-        0.0,
-        0.2
+        4.4,
+        20.0
+      ],
+      "norm": [
+        0,
+        0,
+        -1
+      ],
+      "label": "南入口菠萝顶门楼与木石正桥",
+      "labelEn": "South Pineapple-Finial Gate & Timber Bridge",
+      "note": "宽阔木板石栏正桥跨越太湖石驳岸水濠，直通双菠萝石雕顶巴洛克券门楼（东西两侧各设同类边门配小木拱桥）。",
+      "noteEn": "Broad timber-and-stone bridge spanning the rock-banked moat into the twin-pier Baroque arch crowned with stone pineapple finials (matched on west and east gates)."
+    },
+    {
+      "pos": [
+        16.6,
+        3.6,
+        11.4
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "四象限垂柳遮荫伞亭",
+      "labelEn": "Quadrant Weeping Willow Umbrella Arbors",
+      "note": "迷宫四角各植一株伞形垂柳绿荫花亭，下置石桌圆凳供休憩避暑，严格对应第五图铜版画布局。",
+      "noteEn": "Four signature umbrella-shaped weeping willow arbors shading round stone tables across the four quadrants of the maze, matching Plate 5."
+    },
+    {
+      "pos": [
+        0.0,
+        6.8,
+        -24.4
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "北台五开间望亭与后山林木",
+      "labelEn": "North Terrace Viewing Hall & Wooded Hill",
+      "note": "迷宫北端汉白玉栏杆高台之上筑五开间绿琉璃瓦望亭，可俯瞰全阵走迷灯游乐，背倚松柏秋林与山巅重檐亭影。",
+      "noteEn": "Five-bay green-glazed-roof viewing hall atop a balustraded north terrace overlooking the labyrinth, backed by an autumn-wooded hill and ridge pavilion."
     }
   ],
   "yangquelong": [
