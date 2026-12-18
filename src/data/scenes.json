@@ -1555,8 +1555,8 @@
       "image": "/images/restorations/yangquelong.webp",
       "thumb": "/images/thumbs/yangquelong.webp",
       "ref": "《西洋楼二十景》铜版画·养雀笼西面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园养雀笼全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期圆明园西洋楼东段养雀笼——画面中央横列中式五楼牌坊一座，明间与两次间开三座半圆石券门洞，通体以二十四根汉白玉方石柱墩前后两列落地承托，柱墩方正起线、墩间砌券；五座屋顶中高两低层层错落，覆孔雀绿琉璃瓦，檐口镶黄琉璃剪边，额枋嵌五色琉璃花板与琉璃博风；两次间券洞内原设铜丝编网鸟笼，笼中孔雀栖木、尾屏垂曳；牌楼前右一方海蜇形石刻山子盘卷如伞，后连五间青灰筒瓦绿剪边卷棚顶院落正殿，左右各出弧形游廊接东西配院；四角垂柳掩映，青砖墁地，远处接蓄水楼与方外观方向场院及北山绿带。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园养雀笼全环境三维渲染为严格同视角底稿精绘：西南偏西高位俯瞰清乾隆盛期长春园西洋楼中西合璧双面过街门楼——养雀笼西面：横跨东西中轴线的是一座五楼阶梯式重檐中式琉璃牌坊（中楼高耸、次间次高、梢间更低，绝非单层直脊一字平屋顶！），通覆孔雀绿琉璃瓦配黄琉璃正脊与瓶状脊饰，彩绘斗拱额枋下立白石方柱；正中开半圆石券门与雕花木双扇大门配半圆格扇亮子，左右次间嵌细铜丝编织孔雀笼网（笼内孔雀隐约栖息），笼前各蹲一座刻荷叶座汉白玉石狮（第六图特征）；牌坊东背隐约可见东向巴洛克石栏杆与瓶饰；北侧伴建三间砖石配房，斜接雕花圆璧园墙；牌坊西面铺设半圆石砌坪台与笔直青石中轴步道（前庭干爽无湖水），两侧对称布列规整花坛与修剪塔柏，北京秋日午后暖金斜阳写实纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Aviary west facade",
       "model3d": {
         "glb": "/models/yangquelong.glb",
@@ -1566,13 +1566,25 @@
           "/images/3d/yangquelong-side.webp",
           "/images/3d/yangquelong-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "位于西洋楼蓄水楼与方外观之间，主体为中式五楼牌坊与三座券门，设二十四根方石柱墩，顶覆绿琉璃瓦与五色琉璃构件。黑白铜版画无色彩与材质注记，五色琉璃配色与石质肌理结合西洋楼琉璃构件残片及文献推演。",
-        "basisEn": "Sited between the Reservoir (Xushuilou) and Fangwaiguan: a 5-bay Chinese ceremonial archway with three portals, 24 square stone piers, and green-and-polychrome glazed tile roofs. No colors or material notes appear in the monochrome engravings; 5-color glazed tile hues and stone textures inferred from Xiyang Lou shards and texts.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/yangquelong.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/yangquelong.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第六图《养雀笼西面》、第七图《养雀笼东面》及 1870 年代托马斯·查尔德《养雀笼东门废墟》照片为一级实证，全面重写 scripts/3d/yangquelong.py（纯程序化 PBR 材质，714 KB），首次完整实现东西双面中西合璧形制：西面忠实还原「中高次低外更低」五楼牌坊、正门木扇、次间铜丝孔雀笼与荷叶座石狮、北侧三间配房及半圆坪台剪枝柏树庭院（去除旧版西侧误置湖水与平直单檐体块）；东面严格依第七图与查尔德照片还原向东内凹弧形白石凯旋券门、中央花叶券门洞、左右深凹贝壳穹顶三叠水法石瓶龛、转角科林斯柱墩、屋顶弧形宝瓶栏杆十脊饰及东侧石岸花栏小桥。单色铜版画无色彩注记，孔雀绿配黄脊琉璃釉色、门扇漆色及孔雀笼编网细节为基于文献与遗址残件的可溯源推定。",
+        "basisEn": "Completely rebuilt via scripts/3d/yangquelong.py using pure procedural PBR materials and primary historical evidence (1786 Plates 6 & 7 and Thomas Child 1870s ruins photo). Restores the true Janus-faced Sino-European gatehouse: its West facade features a 5-stepped-roof Chinese glazed ceremonial archway (replacing the earlier flat single-roof block and erroneous west foreground lake), copper-mesh peacock aviaries, crouching marble lions on lotus-basin pedestals, the 3-bay north side pavilion, and symmetrical trimmed-cypress parterres; its East facade reproduces the concave curved Baroque marble triumphal arch, central iron-grilled portal, twin deep shell-dome 3-tier vase fountain niches (verified in Child 1870s photo), corner Corinthian piers, curved rooftop marble balustrade with finials, and east marble canal bridge. Glazed tile hues and copper-mesh weave remain documented inferences from monochrome copperplates.",
+        "license": "CC BY-SA 4.0",
+        "camera": "255deg 66deg 46m",
+        "target": "-2m 3.4m 0m",
+        "viewLabels": [
+          "西立面（中式五楼）",
+          "东立面（巴洛克券门）",
+          "全环境轴测"
+        ],
+        "viewLabelsEn": [
+          "West facade (Chinese 5-roof)",
+          "East facade (Baroque arch)",
+          "Full oblique overview"
+        ]
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "wuzhuting",
