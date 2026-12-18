@@ -3593,34 +3593,82 @@
     {
       "pos": [
         0.0,
-        4.0,
-        6.4
+        4.2,
+        -3.4
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "观水法主体建筑",
-      "labelEn": "Throne of Viewing Water main structure",
-      "note": "观水法三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Throne of Viewing Water 3D massing (parametric massing, not a survey)."
+      "label": "五扇内凹军械浮雕汉白玉石屏",
+      "labelEn": "Concave 5-panel military-trophy screen",
+      "note": "向大水法方向微弧抱合的五扇汉白玉石屏，正背两面均浮雕西洋军旗、甲胄、刀剑与战鼓花环，六柱顶置石瓶与波浪卷草顶饰（遗址现仍存石屏基座残件）。",
+      "noteEn": "Shallow concave 5-panel white-marble screen carved on both faces with European banners, armor, lances, and drums, crowned with scroll garlands and six stone urn finials."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        2.8,
+        -0.25
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.25,
+        0.97
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "五级半圆石阶台与敞式华盖宝座",
+      "labelEn": "Semicircular dais & open canopy throne",
+      "note": "台前砌五级半圆形石阶与双狮角柱栏板，台上依 1786 年铜版画设敞式金漆宝座与红金流苏镂空华盖，校正旧版误加封闭黄瓦中式亭的失实构图。",
+      "noteEn": "Broad marble dais with 5-step semicircular stair and flanking lion pedestals supporting an open gilded throne under an embroidered crimson-gold filigree canopy (correcting earlier enclosed gazebo error)."
+    },
+    {
+      "pos": [
+        -12.4,
+        3.5,
+        -3.8
+      ],
+      "norm": [
+        0.35,
+        0.4,
+        0.85
+      ],
+      "label": "东西汉白玉四面尖锥方塔",
+      "labelEn": "Flanking tapering pyramidal marble obelisk",
+      "note": "石屏左右略后侧各立一座四面收分汉白玉尖锥方塔，伴置石墩修剪盆栽，严格对应《观水法正面》铜版画位置关系。",
+      "noteEn": "Slender 4-sided tapering white-marble pyramidal obelisk positioned slightly behind each screen wing with potted topiaries, matching Plate 16."
+    },
+    {
+      "pos": [
+        -18.8,
+        3.4,
+        2.0
+      ],
+      "norm": [
+        0.3,
+        0.25,
+        0.92
+      ],
+      "label": "巴洛克花瓣垂檐侧石券门与绿篱",
+      "labelEn": "Baroque scalloped-eave side portal & hedge",
+      "note": "据 1875 年查尔德历史照片与铜版画重建的广场东西侧门：五级石阶、菱形花饰门柱、螺壳角花、波浪花瓣垂檐与贝壳山花，旁接整齐绿篱与灰砖园墙。",
+      "noteEn": "East and west Baroque stone portals reconstructed after Thomas Child 1875 photo and Plate 16, featuring 5-step stairs, rosette piers, shell spandrels, and undulating scalloped eaves."
+    },
+    {
+      "pos": [
+        22.5,
+        6.0,
+        14.2
+      ],
+      "norm": [
+        -0.3,
+        0.45,
+        0.84
+      ],
+      "label": "半圆石板游道与多层伞形线法松",
+      "labelEn": "Semicircular promenade & 6-tier Xianfa pine",
+      "note": "前景贯通东西侧门的宽阔半圆石板游道与中轴方砖路，两翼前角植修剪成六层圆盘伞形的西洋线法松，围合观瀑仪仗空间。",
+      "noteEn": "Curved stone-flagged foreground promenade connecting both side portals across the central axis, framed cleanly on outer corners by 6-tier umbrella-pruned Xianfa pines."
     }
   ],
   "haiyuekaijin": [

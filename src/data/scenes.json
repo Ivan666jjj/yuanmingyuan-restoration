@@ -1749,8 +1749,8 @@
       "image": "/images/restorations/guanshuifa.webp",
       "thumb": "/images/thumbs/guanshuifa.webp",
       "ref": "《西洋楼二十景》铜版画·观水法正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园观水法全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼观水法皇帝观瀑宝座台——坐南朝北，与北面大水法隔池相对：画面后方一道弧形石屏由五扇汉白玉石雕屏风并列而成，左右对称、微弧环抱，屏高四米六、每扇宽五米二，两面满雕西洋军旗、甲胄、刀剑、枪炮与卷草花环高浮雕，顶带石檐宝顶；屏前高台中央设皇帝宝座，座后木雕屏座、座前设脚踏，上覆黄琉璃瓦绿剪边攒尖小亭、彩绘伞盖；台东西两端各立一座汉白玉方塔，塔身方柱高八米、顶承石盘；台基周围汉白玉栏板望柱环绕，青石铺地，四角古松挺立，左右石阶上下，北向望大水法水幕喷雪、远瀛观高台浮于水气之上。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园观水法全环境三维渲染为严格同视角底稿精绘：微偏西正面高位俯瞰清乾隆盛期长春园西洋楼观水法皇帝观瀑宝座台——坐南朝北正对大水法：画面居中是一道向北内凹弧形抱合的五扇汉白玉石雕大屏风，两面精雕西洋军旗、甲胄、长矛、盾牌、战鼓与花环高浮雕，六根古典石柱上托波浪卷草顶饰与六座白石宝瓶；屏前汉白玉石台正中伸出五级半圆形弧阶，两侧曲栏角柱分蹲铜鎏金石狮；台上敞设金漆雕龙皇帝宝座与脚踏，上悬红金流苏西洋式镂空华盖宝盖（绝非封闭红墙黄瓦中式四角亭！）；石屏左右略后侧各矗立一座修长四面尖锥汉白玉方塔配盆栽花木；广场东西两翼对称耸立巴洛克花瓣垂檐汉白玉石券侧门（严密印证 1875 年查尔德照片）并接绿篱墙，屏后紧连灰砖白石高大园墙与苍翠秋叶林海（无屏后虚构湖水与瀑布）；前景宽阔半圆形石板弧道交汇中轴步道，左右前角点缀两株六层伞形修剪「线法松」，北京秋日午后暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Guanshuifa front view",
       "model3d": {
         "glb": "/models/guanshuifa.glb",
@@ -1760,13 +1760,15 @@
           "/images/3d/guanshuifa-side.webp",
           "/images/3d/guanshuifa-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "位于大水法正南（皇帝观瀑宝座台），高台中央设皇帝宝座，背后弧形立五扇汉白玉石雕屏风。宝座木器陈设、彩绘伞盖及水池四周园林环境据铜版画与遗址石屏残存实物推演。",
-        "basisEn": "Imperial fountain-viewing dais directly south of Dashuifa, centering a throne in front of a curved 5-panel carved white marble screen. Wooden throne furnishings, embroidered canopy, and surrounding parterres inferred from the 1786 engraving and surviving stone screen reliefs.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/guanshuifa.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/guanshuifa.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第十六图《观水法正面》及 1875–1877 年托马斯·查尔德《观水法侧石门》历史照片为一级实证，全面重写 scripts/3d/guanshuifa.py 全环境参数化模型（纯程序化 PBR 材质，625 KB）：彻底纠正旧版 132 KB 方盒体块及二维复原中「错加封闭黄瓦中式宝座亭」「圆孤柱代方锥塔」「遗漏两侧垂檐石券门」及「屏后误绘湖水瀑布」四项失实错误；严格还原向观者内凹的五扇军械浮雕石屏与波浪花冠六瓶、五级半圆石阶高台与双狮柱墩、敞式金漆宝座配红金流苏华盖、屏翼略后两座四面尖锥方塔、东西两侧垂檐巴洛克石券门配绿篱与连续砖石园墙及前景半圆石板游道与线法松。木构宝座与华盖织物纹饰细节无实物遗存，依据铜版画线条与清代内务府规制推定；园墙后树冠及石道尺幅按透视比例推演。",
+        "basisEn": "Completely rebuilt via scripts/3d/guanshuifa.py using pure procedural PBR materials and primary evidence (1786 Plate 16 Throne of Viewing Water and 1875-1877 Thomas Child side-gateway photograph). Corrects four major errors in the earlier 132 KB blockout and 2D plate: removes the fabricated enclosed yellow-tile Chinese gazebo over the throne and the non-existent rear lake/waterfall, replaces stubby round corner columns with two slender pyramidal obelisks behind the curved screen, and adds the iconic twin Baroque scalloped-eave side stone portals verified in Thomas Child photo. Restores the concave 5-panel military-trophy marble screen with scroll garlands and 6 urn finials, semicircular 5-step dais with corner lion pedestals, open gilded throne beneath a crimson-gold fringed filigree canopy, clipped hedges, continuous grey-brick garden wall, and foreground semicircular promenade with twin 6-tier Xianfa pines. Embroidered canopy textiles, wooden throne carvings, and unscaled masonry dimensions remain documented inferences.",
+        "license": "CC BY-SA 4.0",
+        "camera": "352deg 68deg 50m",
+        "target": "0m 3.2m 1m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "xushuilou",

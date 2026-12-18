@@ -1076,11 +1076,11 @@
   },
   "guanshuifa": {
     "confirmed": [
-      "位于大水法正南（皇帝观瀑宝座台），高台中央设皇帝宝座，背后弧形立五扇汉白玉石雕屏风。",
-      "石屏两面浮雕西洋军旗、甲胄、刀剑与枪炮图案（现残件仍存遗址），东西两侧各立汉白玉方塔，北望大水法水幕。"
+      "位于大水法正南（坐南朝北皇帝观瀑宝座台）：台面中央正前砌五级半圆形石阶与双狮角柱，高台敞设皇帝宝座并覆红金镂空华盖宝盖（绝非封闭黄瓦中式小亭）；背后向北微弧环抱五扇汉白玉石雕大屏风，双面浮雕西洋军旗、甲胄、长矛与火炮，柱顶立六座石瓶与卷草顶饰，见于 1786 年铜版画第十六图。",
+      "石屏左右略后侧各立四面尖锥汉白玉方塔（非前方圆柱）；东西两翼对称设巴洛克花瓣垂檐石券侧门（1875–1877 年托马斯·查尔德照片清晰记录垂檐、螺壳角花与菱形柱身浮雕），外接修剪绿篱墙、连续灰砖石墙及前景半圆弧形石板步道与两株多层伞形线法松。"
     ],
     "inferred": [
-      "宝座木器陈设、彩绘伞盖及水池四周园林环境据铜版画与遗址石屏残存实物推演。"
+      "宝座漆金雕饰、红金流苏华盖织物图案及失毁园墙外林带树种已无实物存世；1786 年铜版画未标施工尺幅，故华盖配色、部分碑座细节及广场铺砌尺度均结合清代档案与铜版画透视推演。"
     ],
     "sources": [
       {
@@ -1089,9 +1089,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Throne of Viewing Water / Guanshuifa (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:Yuanmingyuan_guanshuifa.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuanmingyuan_guanshuifa.jpg?width=720",
-        "note": "确证皇帝观水宝座台、五扇弧形军械浮雕石屏及东西双塔布局。",
-        "noteEn": "Records the imperial throne platform, five-panel military-trophy marble screen, and flanking square towers.",
+        "image": "/images/sources/guanshuifa-1786.webp",
+        "note": "确证观水法五级半圆石阶、敞式华盖宝座、五扇内凹军械浮雕石屏、双尖锥方塔与两侧垂檐石券门全貌（本地高清归档）。",
+        "noteEn": "Primary plate establishing the 5-step semicircular dais, open canopy throne, concave 5-panel military-trophy marble screen, twin pyramidal obelisks, and Baroque side portals (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -1118,11 +1118,11 @@
       }
     ],
     "confirmedEn": [
-      "Imperial fountain-viewing dais directly south of Dashuifa, centering a throne in front of a curved 5-panel carved white marble screen.",
-      "Both faces of the stone screen carry high reliefs of European banners, armor, blades, and cannon (fragments survive on site), flanked by marble obelisks facing Dashuifa."
+      "Imperial fountain-viewing dais directly south of Dashuifa (facing north): centered on a semicircular 5-step marble stair and twin corner lion pedestals, carrying an open gilded throne beneath an embroidered filigree canopy (NOT an enclosed yellow-tiled Chinese gazebo), backed by a concave 5-panel white marble screen carved on both faces with European military trophies under scroll garlands and 6 urn finials (1786 Plate 16).",
+      "Flanked slightly behind the screen wings by twin tapering pyramidal marble obelisks (not cylindrical front columns), and on the east and west courtyard flanks by ornate Baroque scalloped-eave stone portals (verified in Thomas Child 1875-1877 photo), trimmed hedge walls, a continuous rear brick-and-marble garden wall (no rear lake), and a foreground semicircular stone promenade framed by Xianfa pines."
     ],
     "inferredEn": [
-      "Wooden throne furnishings, embroidered canopy, and surrounding parterres inferred from the 1786 engraving and surviving stone screen reliefs."
+      "With the wooden throne, fringed canopy textiles, and perimeter plantings lost and no scale bars on the 1786 copperplate, gilded lacquer finishes, textile palette, and exact courtyard dimensions remain documented inferences from Qing archival records and copperplate perspective."
     ]
   },
   "huayuanmen": {
