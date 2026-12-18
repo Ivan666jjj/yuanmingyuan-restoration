@@ -1523,8 +1523,8 @@
       "image": "/images/restorations/wanhuazhen.webp",
       "thumb": "/images/thumbs/wanhuazhen.webp",
       "ref": "《西洋楼二十景》铜版画·花园正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园万花阵（黄花阵）全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的长春园西洋楼黄花阵——南北约八十九米、东西约五十九米的长方形欧式砖砌迷宫，粉灰砖墙高约一点二米，墙顶压青石，墙面镶嵌汉白玉卍字雕花与砖雕线脚，迷宫通道宽约一米、折线清晰；迷宫正中筑八方西式石亭，汉白玉柱栏，穹顶攒尖；亭北小池中立石狮驮宝瓶喷水；南面设西洋式石券门楼，四周环植常青柏树与修剪齐整的绿篱，青石铺地，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园万花阵（黄花阵）全环境三维渲染为严格同视角底稿精绘：南偏微西南高位俯瞰清乾隆盛期长春园西洋楼黄花阵全境——画面居中矗立开敞式八方巴洛克汉白玉石柱穹窿圆亭，台基设云龙石雕栏板与左右抱厦半环形石阶，亭顶上覆中式孔雀绿配黄脊翘角琉璃瓦檐、上承八肋铜绿巴洛克穹窿与双层宝瓶刹顶（四周为开敞石板广场，无环亭内河！）；围绕中央广场构筑南北向规整回廊与东西两翼标志性 S 形对称蛇曲矮砖墙，粉灰旧砖镶汉白玉卍字回纹雕刻带与青石压顶，阵内错落四棵遮荫垂柳大伞亭与数十株修剪塔柏；南面跨过护城碧水溪流设木板石栏正桥通往双菠萝顶西洋拱门楼，东西两侧各开菠萝顶边门配小木拱桥与外围斜向砖砌园墙；迷宫北端高台筑五开间巴洛克绿瓦望亭，背倚松柏金秋杂木土山与山巅远景重檐亭影，北京深秋午后暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Maze front view",
       "model3d": {
         "glb": "/models/wanhuazhen.glb",
@@ -1534,13 +1534,15 @@
           "/images/3d/wanhuazhen-side.webp",
           "/images/3d/wanhuazhen-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "长春园西洋楼长方形欧式迷宫（黄花阵），砖墙高约 1.2 m、镶卍字雕花，占地南北约 89 m、东西约 59 m。黑白铜版画未标色彩，砖墙粉灰、汉白玉雕花与四周常青柏树质感依西洋楼色彩制度与实景照片推演。",
-        "basisEn": "Rectangular European brick hedge maze (\"Huanghua Zhen\") in Xiyang Lou with ~1.2 m walls carved with swastika fretwork over an ~89 m x 59 m footprint. Monochrome engravings omit color; pink-grey brick plaster, white marble fretwork, and flanking cypress foliage inferred from Xiyang Lou palette and later photos.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/wanhuazhen.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/wanhuazhen.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第五图《花园（黄花阵）正面》为一级实证，全面重写 scripts/3d/wanhuazhen.py（纯程序化 PBR 材质，2.16 MB）：彻底纠正旧版 185 KB 中式闭墙小方亭及环亭水濠等失实体块，严格还原开敞式八柱巴洛克石拱圆亭配环形抱厦双阶、上翘中式琉璃瓦檐与八肋洋式穹顶；精准再现方形迷宫外围与中央广场两翼对称 S 形蛇曲卍字砖墙、四角垂柳伞亭、塔柏绿篱、南北西东三座菠萝顶西洋门楼、木板石栏正桥与两侧小拱桥、沿河太湖石驳岸及北端高台五间望亭与后山林木体系。黑白铜版画未标色彩，砖墙粉灰、汉白玉雕花、孔雀绿琉璃檐与林木秋色依西洋楼色彩制度推演。",
+        "basisEn": "Rebuilt via scripts/3d/wanhuazhen.py using pure procedural PBR materials and 1786 Plate 5 (Front of Huanghuazhen). Replaces the earlier 185 KB closed Chinese square hut and tight inner moat with the authentic open 8-column arched Baroque white-marble cupola kiosk on a stepped podium with embracing twin curved stairs, upturned Chinese glazed eave ring, ribbed Baroque dome, and lantern spire; faithfully models both straight N/S corridors and symmetrical S-curved serpentine fretwork brick walls flanking the dry central plaza, four umbrella weeping willow arbors, clipped cypress topiaries, three twin-pier pineapple-finial gateways (south, west, east), the broad timber-and-stone south bridge and arched side footbridges over rock-banked moats, and the north terrace 5-bay viewing hall backed by a wooded hill with a distant ridge pavilion. Color palette inferred from Xiyang Lou glazed-tile and autumn landscape records.",
+        "license": "CC BY-SA 4.0",
+        "camera": "356deg 69deg 58m",
+        "target": "0m 2m 0m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "yangquelong",
@@ -1599,8 +1601,8 @@
       "image": "/images/restorations/wuzhuting.webp",
       "thumb": "/images/thumbs/wuzhuting.webp",
       "ref": "《西洋楼二十景》铜版画·竹亭北面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园五竹亭全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼五竹亭——五座西洋式重檐攒尖敞亭环列成五瓣梅花之势，前一亭、左右各二亭，亭身四柱开敞，上下两重檐皆覆孔雀绿琉璃瓦配黄琉璃剪边，翼角起翘、宝顶铜色；亭柱、额枋、挂落与栏杆通体雕作竹节，施斑竹彩画，竹青底上紫褐斑纹，隔扇心嵌红蓝黄绿彩色玻璃与螺钿片，日光辉映珠光流动；五亭以四段弧形游廊环接，共十八间，廊柱同作竹节雕；环心为圆形汉白玉须弥座喷水池，池心立白石座承铜质水法宝珠，水线自宝顶散落成帘，池周环以汉白玉矮栏，水面如镜倒映五亭绿瓦；池畔条石墁地，四隅垂柳，亭后通荷花池与养雀笼、方外观场院。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园五竹亭全环境三维渲染为严格同视角底稿精绘：正北微偏西高位俯瞰清乾隆盛期长春园西洋楼五竹亭北面全貌——五座竹式重檐琉璃瓦亭按向北敞开的半圆形内凹月牙弧列排布（非闭合五边形连环！）：中央一座开敞穿堂石拱重檐亭，左右各翼一座方亭，两端各立一座更轩昂的双层歇山顶重檐端亭，通体柱枋栏额精雕竹节、施湘妃斑竹彩画与西洋卷草镂空透花，隔扇镶嵌斑斓彩色玻璃与螺钿微光，重檐之间露玲珑明瓦腰栏；五亭以四段弧形敞廊连成半环共十八间，端亭衔廊处设跌落小披檐；月牙弧心广庭中央置低矮圆形汉白玉喷水池单柱喷泉，中轴条石御道直通池前，御道左右对称各设一座雕花汉白玉巴洛克椭圆形卷草花台盛开牡丹芍药，前庭外隅点缀太湖石叠山与成对三球修剪塔柏，后枕青灰砖园墙与松柏垂柳秋林，北京深秋午后暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Bamboo Pavilions north",
       "model3d": {
         "glb": "/models/wuzhuting.glb",
@@ -1610,13 +1612,15 @@
           "/images/3d/wuzhuting-side.webp",
           "/images/3d/wuzhuting-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "位于养雀笼与方外观之间，由五座西洋式重檐敞亭与四座连接游廊组成，共十八间。斑竹彩画色泽、玻璃螺钿反光及木构细节依黑白铜版画构图与文字档案描述推演。",
-        "basisEn": "Set between Yangquelong and Fangwaiguan, composed of five Western-style double-eave open pavilions connected by four winding galleries totaling 18 bays. Mottled-bamboo pigments, glass/nacre sheen, and joinery details inferred from monochrome copperplate views and Qing court archival descriptions.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/wuzhuting.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/wuzhuting.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第九图《竹亭北面》为一级实证，全面重写 scripts/3d/wuzhuting.py（纯程序化 PBR 材质，2.06 MB）：彻底纠正旧版 699 KB 臆造闭合五边形亭廊及中心高柱圆球喷泉等严重失实构图，严格还原面向正北敞开的半圆形内凹弧列月牙形五亭十八间体系——含中亭穿堂拱门、两侧双攒尖翼亭、两端双檐歇山大端亭与四段弧曲斑竹花格游廊；精准复原中轴御道尽头的低矮圆形汉白玉喷水池、东西对称两座雕刻卷草巴洛克椭圆花台、四角太湖石叠峰配成对三层修剪塔柏，以及后方青砖园墙与密植秋林。黑白铜版画未标色彩，斑竹彩画、彩色玻璃螺钿微光及孔雀绿配黄脊琉璃色泽依文献推演。",
+        "basisEn": "Rebuilt via scripts/3d/wuzhuting.py using pure procedural PBR materials and 1786 Plate 9 (North Side of the Bamboo Pavilions). Replaces the fabricated closed pentagonal ring of five red kiosks and tall globe pedestal with the authentic northward-opening semicircular concave crescent exedra: central open arched-passage double-eave pavilion, two intermediate flanking square pavilions, two taller outer Xieshan (hip-and-gable) double-eave terminal pavilions, and four curved open-front mottled-bamboo fretwork galleries totaling 18 bays with stepped end collars; restores the centered circular white-marble fountain basin on the axial stone walkway flanked symmetrically by twin elliptical Baroque scroll-parapet peony parterres, corner Taihu rockeries with paired 3-tier clipped topiaries, and the rear grey-brick wall backed by dense woodland groves. Mottled-bamboo finish, stained glass/nacre inlays, and peacock-green glazed tiles inferred from Qing archival descriptions.",
+        "license": "CC BY-SA 4.0",
+        "camera": "357deg 73deg 36m",
+        "target": "0m 3.8m -4m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "fangwaiguan",
@@ -1631,8 +1635,8 @@
       "image": "/images/restorations/fangwaiguan.webp",
       "thumb": "/images/thumbs/fangwaiguan.webp",
       "ref": "《西洋楼二十景》铜版画·方外观正面",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园方外观全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角俯瞰清乾隆中后期盛期西洋楼方外观——画面中央坐北朝南两层三间西式小楼，下层三开间，四根汉白玉方柱通高承托重檐庑殿顶，柱身浅刻西洋卷草与花环，柱头饰科林斯叶饰；上下两重檐皆覆孔雀绿琉璃瓦，正脊平直、戗脊列兽，檐下白石线脚与齿饰；墙面粉红灰泥抹面，券窗拱门镶白石套框，窗心木格嵌彩色玻璃；正立面两侧贴墙各起一半环形汉白玉石阶，弧形石栏顺墙盘旋登二层，阶端设石平台；楼前中轴跨五孔汉白玉石拱桥，长十六米、宽五米，五孔圆券中孔最高、向两端渐低，桥面铺条石、望柱栏板绵连，桥下碧水映影；桥北甬道接楼前月台，左右弧形游廊通五竹亭，四角垂柳、楼后松柏成列。北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Nano Banana 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园方外观全环境三维渲染为严格同视角底稿精绘：西南微偏南高位俯瞰清乾隆盛期长春园西洋楼中段方外观南立面——画面居中坐北朝南一座两层上下齐平三开间的巴洛克中西合璧方亭式主楼：二层三开间通宽并列（不收窄缩层），严密覆中式单檐孔雀绿琉璃瓦庑殿顶配黄琉璃正脊卷草与鸱吻（非重檐双瓦顶！），粉红灰石二层设三扇高大格子窗套与卷草眉额，边角叠砌汉白玉菱形花纹方柱；正中前凸二层汉白玉宝瓶栏杆露台，下承一层粗琢横带石砌前廊、双木格大门与半圆形四级白石踏步，东西两翼一层各开一扇精致白石椭圆形巴洛克花窗；主楼东西两旁紧抱一对半环形外挑白石扶梯盘旋登二层（楼后接连续灰砖白石园墙，无虚构红柱中式游廊）；前景自然园溪横贯，正中跨一座八字外展巴洛克卷草大石栏杆单桥（无重叠双桥！），桥西隔小石桥矗立一座重檐孔雀绿瓦八角凉亭，桥东环植剪枝塔柏配八角水法喷泉台，北京秋日午后暖金斜阳写实纪实摄影质感。",
       "refEn": "Twenty Views of Xiyang Lou engravings · Fangwaiguan front facade",
       "model3d": {
         "glb": "/models/fangwaiguan.glb",
@@ -1642,13 +1646,15 @@
           "/images/3d/fangwaiguan-side.webp",
           "/images/3d/fangwaiguan-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "西洋楼中段南向两层三间西式小楼，由四根汉白玉方柱承重檐庑殿顶，覆孔雀绿琉璃瓦。汉白玉方柱刻花、绿琉璃屋瓦釉色及墙面粉彩细节据铜版画与西洋楼出土琉璃构件复原。",
-        "basisEn": "South-facing 2-story 3-bay Western kiosk mid-Xiyang Lou, featuring a double-eave hip roof in peacock-green glazed tiles supported on four square marble piers. Marble pier carvings, peacock-green glaze tones, and pink stucco accents reconstructed from copperplates and excavated Xiyang Lou ceramic fragments.",
-        "license": "CC BY-SA 4.0"
+        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/fangwaiguan.py）",
+        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/fangwaiguan.py)",
+        "basis": "以 1786 年《西洋楼二十景》铜版画第八图《方外观正面》为一级实证，全面重写 scripts/3d/fangwaiguan.py（纯程序化 PBR 材质，829 KB）：彻底纠正旧版 279 KB 重檐缩层大厅、楼后虚构红柱廊庑及前景重叠双桥与大湖等严重失实之处，严格还原上下齐平两层三开间体量与单檐孔雀绿琉璃瓦庑殿顶、二层中央凸出石栏露台、一层半圆台阶横带门廊配东西双椭圆花窗、抱厦双侧半环形室外扶梯、前景八字外展巴洛克卷草栏杆单水桥、左侧小石桥通重檐八角亭及右侧八角水法花台与后方灰砖园墙。黑白铜版画无色彩注记，孔雀绿配黄脊釉色、暖粉墙面及水柱细节依据西洋楼出土琉璃构件与文献记载推定。",
+        "basisEn": "Rebuilt via scripts/3d/fangwaiguan.py using pure procedural PBR materials and 1786 Plate 8 (Front of Fangwaiguan). Corrects earlier errors (recessed double-eave Chinese roof, fabricated rear corridors, and overlapping twin bridges in a wide lake): restores the full-width 2-story 3-bay Baroque block crowned by a single-eave Chinese glazed hip roof, central projecting 2nd-floor balustraded balcony, rusticated ground story with banded portal piers, semicircular entrance steps, and twin oval marble windows, twin hugging half-ring exterior staircases, single broad axial canal bridge with flared Baroque S-scroll balustrades, flanking double-eave octagonal pavilion on the west bank, and raised octagonal fountain dais on the east bank. Peacock-green roof glaze, warm stucco tones, and garden fountain jets remain documented inferences.",
+        "license": "CC BY-SA 4.0",
+        "camera": "344deg 64deg 48m",
+        "target": "0m 3.8m 4m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
     },
     {
       "id": "haiyantang",

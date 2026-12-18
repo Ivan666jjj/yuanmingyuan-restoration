@@ -717,11 +717,12 @@
   },
   "wanhuazhen": {
     "confirmed": [
-      "长春园西洋楼长方形欧式迷宫（黄花阵），砖墙高约 1.2 m、镶卍字雕花，占地南北约 89 m、东西约 59 m。",
-      "迷宫中心筑八方西式石亭，亭北池中立石狮驮宝瓶喷水，1786 年铜版画完整记录了迷宫通道折线。"
+      "长春园西洋楼大型长方形砖砌迷宫（黄花阵），外周设护城水系与太湖石驳岸，正南跨宽阔木板石栏桥通向双菠萝顶巴洛克石拱门楼，东西两侧各开菠萝顶边门配小木拱桥。",
+      "迷宫内部结合南北规整折线走廊与东西两翼对称 S 形蛇曲砖墙，墙体嵌卍字回纹雕刻带；四象限设四棵伞状垂柳花亭，正中干铺石板广场立八柱开敞巴洛克石拱圆亭，配双抱厦弧形台阶、中式琉璃瓦檐与八肋穹顶。",
+      "迷宫北端高台建五开间单檐望亭，背倚林木山丘与山巅重檐亭影，由 1786 年铜版画第五图《花园正面》完整记录。"
     ],
     "inferred": [
-      "黑白铜版画未标色彩，砖墙粉灰、汉白玉雕花与四周常青柏树质感依西洋楼色彩制度与实景照片推演。"
+      "黑白铜版画未标色彩，粉灰青砖质感、汉白玉雕花带、八方亭孔雀绿配黄脊琉璃檐及深秋林木植被色彩依西洋楼建筑制度与同时期营建档案推演。"
     ],
     "sources": [
       {
@@ -730,9 +731,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: South Side of Huanghuazhen Maze (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'South_Side_of_the_Huanghuazhen',_1786.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'South_Side_of_the_Huanghuazhen',_1786.jpg?width=720",
-        "note": "准确提供迷宫墙体高度、中心八方石亭及入口门楼构图。",
-        "noteEn": "Records the labyrinth brick walls, central octagonal stone pavilion, and southern entrance gate.",
+        "image": "/images/sources/wanhuazhen-1786.webp",
+        "note": "准确提供南桥、三座菠萝顶门楼、S 形迷宫墙体、四角垂柳伞亭、中心八柱巴洛克圆亭及北台望亭构图。",
+        "noteEn": "Records the south bridge, three pineapple-finial gateways, S-curved serpentine maze walls, four weeping willow arbors, central 8-column Baroque cupola kiosk, and north viewing hall.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -742,17 +743,18 @@
         "institution": "Maximilian Dörrbecker · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_the_Xiyang_Lou",
         "image": "/images/maps/xiyanglou-plan.webp",
-        "note": "确证黄花阵位于蓄水楼与花园门北侧的平面几何尺寸与朝向。",
-        "noteEn": "Confirms the rectangular geometry and orientation north of the Garden Gate.",
+        "note": "确证黄花阵位于蓄水楼与花园门北侧的平面几何尺度、护城水系与南北朝向。",
+        "noteEn": "Confirms the rectangular geometry, surrounding moats, and north-south orientation north of the Garden Gate.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
       }
     ],
     "confirmedEn": [
-      "Rectangular European brick hedge maze (\"Huanghua Zhen\") in Xiyang Lou with ~1.2 m walls carved with swastika fretwork over an ~89 m x 59 m footprint.",
-      "At the center stands an octagonal Western stone kiosk; north of the kiosk sits a lion fountain pedestal, with exact maze corridors recorded on Plate 5 (1786)."
+      "Rectangular European brick hedge maze (Huanghuazhen) in Xiyang Lou encircled by rock-banked moats; approached from the south across a broad timber-and-stone bridge through twin-pier pineapple-finial Baroque portals on the south, west, and east.",
+      "Labyrinth pairs straight rectilinear north/south corridors with symmetrical S-curved serpentine walls inlaid with fretwork panels around a dry central paved plaza, shaded by four umbrella weeping willow arbors and topped by an open 8-column Baroque cupola kiosk with embracing curved stairs and upturned Chinese eaves.",
+      "At the north end stands a 5-bay terrace viewing hall backed by a wooded hill and ridge pavilion, all faithfully recorded on 1786 Plate 5 (South Side of Huanghuazhen)."
     ],
     "inferredEn": [
-      "Monochrome engravings omit color; pink-grey brick plaster, white marble fretwork, and flanking cypress foliage inferred from Xiyang Lou palette and later photos."
+      "Monochrome engravings omit color; aged pink-grey brick tones, white marble carved bands, peacock-green glazed eaves, and autumn hillside foliage are inferred from Xiyang Lou palette records."
     ]
   },
   "yangquelong": {
@@ -819,11 +821,11 @@
   },
   "wuzhuting": {
     "confirmed": [
-      "位于养雀笼与方外观之间，由五座西洋式重檐敞亭与四座连接游廊组成，共十八间。",
-      "木构表面雕作竹节与斑竹彩画，并嵌彩色玻璃与螺钿；亭前临圆形喷水池及荷花池。"
+      "位于养雀笼以东、方外观以西，实为面向正北敞开的半圆形内凹月牙弧列五亭（一中亭、两翼亭、两歇山端亭）与四段弧曲游廊相连，共十八间（并非闭合五边形连环）。",
+      "亭廊木构通体雕作竹节与卷草透花，嵌彩色玻璃与螺钿；弧心广庭正中置圆形低矮喷水池与中轴御道，左右对称分列两座巴洛克椭圆形雕石花台，前隅置太湖石与三层修剪塔柏，由 1786 年铜版画第九图《竹亭北面》完整实证。"
     ],
     "inferred": [
-      "斑竹彩画色泽、玻璃螺钿反光及木构细节依黑白铜版画构图与文字档案描述推演。"
+      "黑白铜版画未标色彩，湘妃斑竹彩画色调、彩色玻璃与螺钿反光质感、孔雀绿配黄脊琉璃瓦及深秋林木花卉色彩依据西洋楼营造档案与同时期工艺特征推演。"
     ],
     "sources": [
       {
@@ -832,9 +834,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: North Side of the Five Bamboo Pavilions (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'North_Side_of_the_Zhuting',_1786.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'North_Side_of_the_Zhuting',_1786.jpg?width=720",
-        "note": "清晰展示五座重檐亭与四段弧曲游廊相连的北向全貌及水池构图。",
-        "noteEn": "Shows all five double-eave pavilions linked by four galleries facing the north lotus pool.",
+        "image": "/images/sources/wuzhuting-1786.webp",
+        "note": "确证五竹亭呈面向正北敞开的半圆月牙弧列、五亭四廊十八间比例、中心圆形喷水池及御道两侧双椭圆花台构图。",
+        "noteEn": "Confirms the northward-opening semicircular concave crescent arrangement of 5 pavilions and 4 curved galleries, centered circular fountain, and twin flanking elliptical flower parterres.",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -844,26 +846,26 @@
         "institution": "Maximilian Dörrbecker · Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/Category:Maps_of_the_Xiyang_Lou",
         "image": "/images/maps/xiyanglou-plan.webp",
-        "note": "显示五竹亭位于养雀笼南侧水池南岸的平面轮廓。",
-        "noteEn": "Shows the Five Bamboo Pavilions curved along the southern edge of the pool.",
+        "note": "显示五竹亭位于养雀笼以东、方外观西侧南岸的半环形开口朝向与周边水木格局。",
+        "noteEn": "Confirms the semicircular open arc of the Five Bamboo Pavilions between Yangquelong and Fangwaiguan.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
       }
     ],
     "confirmedEn": [
-      "Set between Yangquelong and Fangwaiguan, composed of five Western-style double-eave open pavilions connected by four winding galleries totaling 18 bays.",
-      "Timber members were carved as bamboo joints with mottled-bamboo painted finish inlaid with colored glass and mother-of-pearl, facing circular fountains and lotus ponds."
+      "Set between Yangquelong and Fangwaiguan as an open northward-facing semicircular concave crescent exedra of five double-eave pavilions (central portal pavilion, two intermediate pavilions, and two taller Xieshan end pavilions) linked by four curved galleries totaling 18 bays rather than a closed pentagonal ring.",
+      "Structural frames featured carved bamboo-joint motifs with mottled-bamboo finish and stained-glass/nacre filigree; Plate 9 confirms the centered circular marble fountain on the axial stone walkway flanked by two carved Baroque elliptical flower parterres, corner Taihu rockeries, and paired 3-tier topiaries."
     ],
     "inferredEn": [
-      "Mottled-bamboo pigments, glass/nacre sheen, and joinery details inferred from monochrome copperplate views and Qing court archival descriptions."
+      "Monochrome engravings omit color; mottled-bamboo pigments, stained-glass and nacre sheen, peacock-green glazed eaves with yellow ridges, and autumn floral hues are inferred from Qing archival records."
     ]
   },
   "fangwaiguan": {
     "confirmed": [
-      "西洋楼中段南向两层三间西式小楼，由四根汉白玉方柱承重檐庑殿顶，覆孔雀绿琉璃瓦。",
-      "正立面两侧设半环形贴墙石阶登二层，楼前跨五孔石桥，立面形制完整见于 1786 年铜版画。"
+      "西洋楼中段坐北朝南的两层齐平三开间西式方楼（上下两层同宽不缩层），上覆中式单檐琉璃瓦庑殿顶配卷草正脊（非重檐双瓦顶）；一层粗琢横带石砌居中前凸门廊配半圆踏步与东西双椭圆花窗，二层设三扇矩形高窗与正中前凸石栏露台，见于 1786 年铜版画第八图。",
+      "主楼东西两侧紧抱一对半环形室外汉白玉阶梯盘旋登二层；楼前自然园溪横贯，正中跨八字外展巴洛克卷草石栏宽桥，桥西隔小石桥接重檐八角亭，桥东立剪枝塔柏与八角水法台，后绕灰砖白石园墙（第八图全幅实证）。"
     ],
     "inferred": [
-      "汉白玉方柱刻花、绿琉璃屋瓦釉色及墙面粉彩细节据铜版画与西洋楼出土琉璃构件复原。"
+      "黑白铜版画未标注色彩及施工尺幅；单檐庑殿顶孔雀绿配黄脊釉色、粉红墙面抹灰质感、汉白玉菱形柱饰微雕及溪流尺幅均据西洋楼琉璃残片、清宫档案及铜版画透视可溯源推定。"
     ],
     "sources": [
       {
@@ -872,9 +874,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Front of Fangwaiguan (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'Front_of_the_fangwaiguan'_copperplate_etching,_1786.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'Front_of_the_fangwaiguan'_copperplate_etching,_1786.jpg?width=720",
-        "note": "确证两层三间立面、左右贴墙半环形石阶与楼前五孔石桥形制。",
-        "noteEn": "Confirms the two-story three-bay facade, twin curved exterior staircases, and five-arch front bridge.",
+        "image": "/images/sources/fangwaiguan-1786.webp",
+        "note": "确证方外观上下齐平两层三开间单檐庑殿顶、底层双椭圆窗、抱厦双半环石阶及前景八字卷草水桥与左翼八角亭（本地高清归档）。",
+        "noteEn": "Primary plate establishing the flush 2-story 3-bay single-eave hip-roof pavilion, twin oval ground windows, half-ring stairs, flared scroll bridge, and west octagonal pavilion (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -890,11 +892,11 @@
       }
     ],
     "confirmedEn": [
-      "South-facing 2-story 3-bay Western kiosk mid-Xiyang Lou, featuring a double-eave hip roof in peacock-green glazed tiles supported on four square marble piers.",
-      "Curved exterior staircases hug both flanks to the upper floor behind a 5-arch stone bridge, cleanly recorded in Plate 8 of the 1786 engravings."
+      "South-facing full-width 2-story 3-bay Baroque belvedere in central Xiyang Lou (flush upper floor, NOT recessed), crowned by a single-eave Chinese glazed hip roof with scroll cresting; rusticated ground story with central banded porch on semicircular steps and twin oval marble windows, and 2nd-story projecting central balustraded balcony beneath three tall mullioned windows (1786 Plate 8).",
+      "Flanked by symmetrical half-ring exterior marble staircases hugging both sides to the upper floor; fronted across a garden stream by a broad axial bridge with flared Baroque S-scroll balustrades, with a double-eave octagonal pavilion across a west footbridge and an octagonal fountain terrace and clipped cypresses on the east bank (1786 Plate 8)."
     ],
     "inferredEn": [
-      "Marble pier carvings, peacock-green glaze tones, and pink stucco accents reconstructed from copperplates and excavated Xiyang Lou ceramic fragments."
+      "Monochrome Plate 8 carries no color notes or scale bars; peacock-green glazed tiles with imperial gold ridges, warm stucco palette, carved relief details, and exact garden stream dimensions are documented inferences from Xiyang Lou shards, Qing texts, and engraving perspective."
     ]
   },
   "haiyantang": {
