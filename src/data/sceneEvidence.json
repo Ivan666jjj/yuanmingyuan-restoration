@@ -757,11 +757,11 @@
   },
   "yangquelong": {
     "confirmed": [
-      "位于西洋楼蓄水楼与方外观之间，主体为中式五楼牌坊与三座券门，设二十四根方石柱墩，顶覆绿琉璃瓦与五色琉璃构件。",
-      "牌坊次间原设铜丝网笼饲养孔雀，东西两侧分立石刻海蜇形假山石（山子），形制见于铜版画东西两面。"
+      "西洋楼东西轴线上的双面中西合璧过街门楼：西面为「中高、次低、外更低」五楼中式琉璃牌坊，正中开拱门、两旁次间设细铜丝网笼养孔雀、笼前蹲荷叶座石狮，西北伴建三间配房与雕花圆璧园墙，门前铺半圆坪台与剪枝塔柏花坛（1786 年铜版画第六图《养雀笼西面》）。",
+      "东面背贴同一门楼而转作向东内凹弧形巴洛克汉白玉凯旋券门：中央贝壳涡卷山花券门、左右深凹螺壳穹顶内设三层水法石瓶龛、转角科林斯柱墩与屋顶弧形宝瓶栏杆立十座尖塔饰，东跨汉白玉花栏河桥通往方外观（第七图《养雀笼东面》及 1870 年代托马斯·查尔德照片实证）。"
     ],
     "inferred": [
-      "黑白铜版画无色彩与材质注记，五色琉璃配色与石质肌理结合西洋楼琉璃构件残片及文献推演。"
+      "黑白铜版画与老照片无色彩与尺幅注记，五楼牌坊孔雀绿配黄脊琉璃釉色、木质门扇彩绘色泽、孔雀铜丝网眼及东西院墙高度按西洋楼琉璃残片、文献记载与透视比例可溯源推定。"
     ],
     "sources": [
       {
@@ -770,9 +770,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Western Gate of Yangquelong (1786)",
         "institution": "清乾隆五十一年伊兰泰绘 · 公有领域（Wikimedia Commons）",
         "url": "https://commons.wikimedia.org/wiki/File:'Western_Gate_of_Yangquelong',_Copperplate_etching.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'Western_Gate_of_Yangquelong',_Copperplate_etching.jpg?width=720",
-        "note": "确证五楼牌坊、三座券门、次间孔雀笼与石雕山子布局。",
-        "noteEn": "Establishes the five-roof archway, triple arched portals, aviary bays, and sculpted rockeries.",
+        "image": "/images/sources/yangquelong-west-1786.webp",
+        "note": "确证五楼错落琉璃牌坊、三券门洞、次间孔雀网笼、荷叶座石狮与北侧三间配房及剪枝柏庭院（本地高清归档）。",
+        "noteEn": "Establishes the five-stepped-roof Chinese archway, copper-mesh aviaries, lotus-basin lions, north pavilion, and cypress parterres (locally archived).",
         "institutionEn": "Drawn by Ilantai (1786) · Public domain (Wikimedia Commons)"
       },
       {
@@ -781,9 +781,9 @@
         "titleEn": "Twenty Views of Xiyang Lou: Eastern Gate of Yangquelong (1786)",
         "institution": "檀香山艺术博物馆藏（Honolulu Museum of Art 13078）· Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:'Eastern_Gate_of_Yangquelong',_1786,_Honolulu_Museum_of_Art_13078.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/'Eastern_Gate_of_Yangquelong',_1786,_Honolulu_Museum_of_Art_13078.jpg?width=720",
-        "note": "提供养雀笼东向正立面及连通方外观庭院的轴线衔接关系。",
-        "noteEn": "Documents the eastern facade and axial transition toward Fangwaiguan.",
+        "image": "/images/sources/yangquelong-east-1786.webp",
+        "note": "确证东向内凹弧形巴洛克白石券门、双贝壳水法瓶龛、屋顶宝瓶栏杆与前景河桥轴线衔接（本地高清归档）。",
+        "noteEn": "Documents the east concave Baroque marble triumphal arch, twin fountain niches, rooftop balustrade, and east marble canal bridge (locally archived).",
         "institutionEn": "Honolulu Museum of Art (13078) · Wikimedia Commons"
       },
       {
@@ -810,11 +810,11 @@
       }
     ],
     "confirmedEn": [
-      "Sited between the Reservoir (Xushuilou) and Fangwaiguan: a 5-bay Chinese ceremonial archway with three portals, 24 square stone piers, and green-and-polychrome glazed tile roofs.",
-      "Copper-mesh aviary cages once flanked the side bays for peacocks, with jellyfish-shaped Taihu rocks standing east and west, documented in east and west copperplates."
+      "Janus-faced Sino-European gatehouse spanning the Xiyang Lou east-west axis: its West facade presents a 5-stepped-roof Chinese glazed archway flanking a central arched portal with twin copper-mesh peacock aviaries and crouching marble lions on lotus pedestals, paired with a 3-bay north side pavilion, medallion garden wall, and trimmed-cypress parterres (1786 Plate 6).",
+      "Its East facade turns into a concave Baroque white-marble triumphal arch featuring a scalloped central portal, twin deep shell-dome niches housing 3-tier marble fountain vases, corner Corinthian pilasters, a continuous curved rooftop balustrade with urn finials, and an east marble canal bridge (verified by 1786 Plate 7 & 1870s Thomas Child photo)."
     ],
     "inferredEn": [
-      "No colors or material notes appear in the monochrome engravings; 5-color glazed tile hues and stone textures inferred from Xiyang Lou shards and texts."
+      "Monochrome engravings and 1870s photos carry no color notes or scale bars; peacock-green and yellow-gold glazed roof colors, polychrome beam hues, fine wire mesh geometry, and yard dimensions are documented inferences from Xiyang Lou shards, archival records, and perspective."
     ]
   },
   "wuzhuting": {

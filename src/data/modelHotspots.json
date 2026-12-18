@@ -3422,35 +3422,83 @@
   "yangquelong": [
     {
       "pos": [
-        0.0,
-        6.0,
-        7.26
+        -2.0,
+        7.6,
+        0.0
       ],
       "norm": [
-        0,
-        1,
-        0
+        -0.85,
+        0.5,
+        0.15
       ],
-      "label": "养雀笼主体建筑",
-      "labelEn": "Aviary Gate main structure",
-      "note": "养雀笼三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Aviary Gate 3D massing (parametric massing, not a survey)."
+      "label": "西面中式五楼琉璃牌坊（第六图）",
+      "labelEn": "West 5-roof Chinese ceremonial archway",
+      "note": "养雀笼西向立面呈「中高、次低、外更低」五座阶梯式重檐琉璃顶，覆孔雀绿琉璃瓦配黄脊与尖瓶脊饰，下以方白石柱墩承托彩绘额枋。",
+      "noteEn": "West elevation crowned by five stepped Chinese peacock-green and yellow glazed roofs over polychrome beams and square white-marble piers (1786 Plate 6)."
     },
     {
       "pos": [
-        0.0,
-        6.0,
-        0.2
+        -2.75,
+        2.2,
+        -4.1
       ],
       "norm": [
-        0,
-        1,
-        0
+        -0.95,
+        0.25,
+        0.18
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "次间孔雀铜丝网笼与荷叶座石狮",
+      "labelEn": "Copper-mesh peacock aviary & lotus-basin lion",
+      "note": "牌坊南北次间拱券内置细铜丝编织鸟笼饲养孔雀，笼前各立一座雕荷叶水盆石墩与蹲踞白石狮，直接印证第六图铜版画细部。",
+      "noteEn": "Arched side bays enclosing fine copper-wire aviaries for court peacocks, fronted by crouching marble lions perched atop carved lotus-basin pedestals."
+    },
+    {
+      "pos": [
+        1.85,
+        4.8,
+        0.0
+      ],
+      "norm": [
+        0.92,
+        0.35,
+        0.17
+      ],
+      "label": "东面内凹巴洛克券门与双瓶水法龛（第七图）",
+      "labelEn": "East concave Baroque arch & twin fountain niches",
+      "note": "门楼东背按第七图与 1870 年代查尔德照片还原：内凹弧形白石券门居中开铁花门、两旁深凹螺壳穹顶内立三层水法石瓶，顶绕弧形宝瓶石栏。",
+      "noteEn": "East elevation transitioning into a concave Baroque marble triumphal arch with wrought-iron portal, twin deep shell-dome 3-tier fountain niches, and rooftop marble balustrade (Plate 7 & Child 1870s photo)."
+    },
+    {
+      "pos": [
+        17.5,
+        1.0,
+        0.0
+      ],
+      "norm": [
+        0.45,
+        0.85,
+        0.26
+      ],
+      "label": "东面石岸水渠与汉白玉花栏小桥",
+      "labelEn": "East canal & white-marble balustraded bridge",
+      "note": "穿养雀笼东行跨南北向方石护岸水渠，筑汉白玉栏板平桥衔接方外观方向庭院（见于铜版画第七图前景）。",
+      "noteEn": "White-marble balustraded bridge spanning the stone-banked garden canal east of Yangquelong toward Fangwaiguan (Plate 7 foreground)."
+    },
+    {
+      "pos": [
+        -8.5,
+        3.6,
+        -12.6
+      ],
+      "norm": [
+        -0.4,
+        0.4,
+        0.82
+      ],
+      "label": "北侧三间配房、圆璧园墙与西庭塔柏",
+      "labelEn": "North 3-bay pavilion & trimmed cypress parterres",
+      "note": "西北偶设三间绿瓦砖石配房，外连嵌圆形石雕壁饰园墙；西向半圆坪台前分列规整花坛与剪枝塔柏（西向干爽无湖水）。",
+      "noteEn": "Three-bay brick-and-stone north wing linked to a medallion-carved garden wall, framing the dry semicircular forecourt and trimmed conical cypresses."
     }
   ],
   "wuzhuting": [
