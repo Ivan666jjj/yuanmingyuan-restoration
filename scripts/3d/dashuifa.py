@@ -1,293 +1,823 @@
-#!/usr/bin/env python3
 """
-大水法（dashuifa）—— 圆明园数字复原计划 · 全环境三维底稿
-使用 scripts/3d/ymy_kit 公共库生成：须弥座台基、官式殿堂、游廊、石桥、树木与统一金秋/暖光渲染。
-运行：
-  blender --background --python scripts/3d/dashuifa.py -- --glb-only --out /tmp/dashuifa.glb
-  blender --background --python scripts/3d/dashuifa.py
-输出（默认路径相对本脚本）：
-  ../../../public/models/dashuifa.glb
-  ../../../public/images/3d/dashuifa-hero.webp / -front.webp / -side.webp / -oblique.webp
+Blender 5.3.1 Full-Environment Parametric Restoration Script
+Scene: 长春园 · 大水法 (Dashuifa / The Great Fountain, Xiyang Lou)
+Historical Basis:
+  - 1786 Imperial Copperplate Engraving 《圆明园西洋楼二十景》 Plate 15 (大水法正面)
+  - c. 1920s-1930s Yadong Yinhuaji ruins photograph (carved chain-link basin rim, festoon piers,
+    cascade niche, and ruins of Yuanyingguan terrace behind)
+Outputs (defaults to public/models/dashuifa.glb & public/images/3d/dashuifa-*.webp, or --out-dir):
+  - dashuifa.glb (uncompressed core glTF 2.0, metric Y-up, <= 5.5 MB)
+  - dashuifa-hero.webp    (2940x1912, golden autumn afternoon 3/4 view)
+  - dashuifa-front.webp   (1920x1200, #F2EFE9 studio ortho - South elevation)
+  - dashuifa-side.webp    (1920x1200, #F2EFE9 studio ortho - West elevation)
+  - dashuifa-oblique.webp (1920x1200, #F2EFE9 studio oblique overview)
 """
+
 import argparse
-import json
-import bpy
 import math
+import os
 import random
+import subprocess
 import sys
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
+import bmesh
+import bpy
+from mathutils import Euler, Matrix, Vector
 
-from ymy_kit import (
-    MeshGroup,
-    add_camera,
-    build_standard_palette,
-    clear_scene,
-    export_glb,
-    render_standard_views,
-)
-
-REPO_ROOT = SCRIPT_DIR.parent.parent
-PUBLIC_DIR = REPO_ROOT / "public"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def parse_args():
-    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
-    ap = argparse.ArgumentParser(description="大水法 三维复原底稿")
-    ap.add_argument("--glb-only", action="store_true", help="只导出 GLB，不渲染")
-    ap.add_argument("--out", default=str(PUBLIC_DIR / "models" / "dashuifa.glb"), help="GLB 输出路径")
-    ap.add_argument("--renders", default=str(PUBLIC_DIR / "images" / "3d"), help="渲染输出目录")
-    ap.add_argument("--samples", type=int, default=0, help="渲染采样覆盖（0 用默认）")
-    return ap.parse_args(argv)
+    argv = sys.argv
+    if "--" in argv:
+        argv = argv[argv.index("--") + 1 :]
+    else:
+        argv = []
+    parser = argparse.ArgumentParser(description="Build Dashuifa 3D scene")
+    parser.add_argument("--out-dir", type=str, default=None, help="Custom output directory")
+    parser.add_argument("--glb-only", action="store_true", help="Export GLB without rendering views")
+    parser.add_argument("--samples", type=int, default=40, help="Cycles hero render samples")
+    return parser.parse_args(argv)
 
 
-def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3.6,
-                         tile_mk="glaze_yellow", trim_mk=None, rolled=False, rot_z=0.0,
-                         upper_scale=0.62):
-    """重檐殿：下层柱网 + 下层檐 + 上层收进（按 upper_scale 缩放）+ 上层檐。"""
-    span_w = bays * bay_w
-    top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
-    g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
-    # 下层檐：只做一圈较矮的坡檐（ridge_h 小；skip_ridge 去掉正脊与吻兽，避免穿进上层墙体）
-    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.1, tile_mk=tile_mk,
-                    trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
-    # 上层：收进一圈
-    up_w = span_w * upper_scale
-    up_d = depth * upper_scale
-    up_z = top_z + col_h + 1.05
-    up_h = col_h * 0.72
-    g.add_column_grid(cx, cy, up_z, up_w, up_d, bays, col_h=up_h, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, up_z + up_h, up_w, up_d, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, up_z + up_h, up_w, up_d, ridge_h=max(1.6, up_d * 0.28),
-                    tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
-    return top_z
+ARGS = parse_args()
+if ARGS.out_dir:
+    OUT_DIR = Path(ARGS.out_dir).resolve()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    GLB_PATH = OUT_DIR / "dashuifa.glb"
+    RENDERS_DIR = OUT_DIR / "renders"
+    RENDERS_DIR.mkdir(parents=True, exist_ok=True)
+else:
+    GLB_PATH = ROOT / "public" / "models" / "dashuifa.glb"
+    GLB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RENDERS_DIR = ROOT / "public" / "images" / "3d"
+    RENDERS_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def add_three_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3.4,
-                        tile_mk="roof_gray", trim_mk=None, rolled=False, rot_z=0.0):
-    """三层重檐楼阁（戏楼/楼阁通用）：下两层重檐 + 顶层小重檐。"""
-    span_w = bays * bay_w
-    top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
-    g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
-    z2 = top_z + col_h + 0.95
-    w2, d2 = span_w * 0.86, depth * 0.86
-    g.add_column_grid(cx, cy, z2, w2, d2, bays, col_h=col_h * 0.8, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, z2 + col_h * 0.8, w2, d2, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, z2 + col_h * 0.8, w2, d2, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
-    z3 = z2 + col_h * 0.8 + 0.9
-    w3, d3 = span_w * 0.62, depth * 0.62
-    g.add_column_grid(cx, cy, z3, w3, d3, max(3, bays - 2), col_h=col_h * 0.66, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, z3 + col_h * 0.66, w3, d3, max(3, bays - 2), rot_z=rot_z)
-    g.add_qing_roof(cx, cy, z3 + col_h * 0.66, w3, d3, ridge_h=max(1.6, d3 * 0.34), tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
-    return top_z
+# ---------------------------------------------------------------------------
+# 1. Scene Reset & Pure Procedural PBR Materials
+# ---------------------------------------------------------------------------
+def clear_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def add_pavilion(g, cx, cy, z0=0.0, size=5.0, col_h=3.2, tile_mk="roof_gray",
-                 trim_mk=None, rot_z=0.0, raised=0.55, double_eave=False):
-    """攒尖方亭：低台基 + 四柱 + 真四角攒尖顶（add_pyramid_roof，无正脊吻兽）。"""
-    if raised > 0:
-        g.add_xumizuo_platform(cx, cy, z0, size + 1.8, size + 1.8, h=raised, balustrades=False)
-    base = z0 + raised
-    g.add_column_grid(cx, cy, base, size, size, 1, col_h=col_h, col_r=0.14, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, base + col_h, size, size, 1, rot_z=rot_z)
-    g.add_pyramid_roof(cx, cy, base + col_h, size, ridge_h=size * 0.62,
-                       tile_mk=tile_mk, trim_mk=trim_mk, rot_z=rot_z)
-    if double_eave:
-        u = size * 0.62
-        g.add_column_grid(cx, cy, base + col_h + 0.55, u, u, 1, col_h=col_h * 0.55, col_r=0.12, rot_z=rot_z)
-        g.add_pyramid_roof(cx, cy, base + col_h + 0.55 + col_h * 0.55, u, ridge_h=size * 0.42,
-                           tile_mk=tile_mk, trim_mk=trim_mk, rot_z=rot_z)
-    return base
+def make_pbr_mat(
+    name,
+    color,
+    roughness=0.55,
+    metallic=0.0,
+    specular=0.5,
+    coat_weight=0.0,
+    coat_roughness=0.12,
+    alpha=1.0,
+    transmission=0.0,
+    noise_scale=0.0,
+    noise_strength=0.0,
+):
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = specular
+    if "Coat Weight" in bsdf.inputs and coat_weight > 0.0:
+        bsdf.inputs["Coat Weight"].default_value = coat_weight
+        bsdf.inputs["Coat Roughness"].default_value = coat_roughness
+    if "Alpha" in bsdf.inputs and alpha < 1.0:
+        bsdf.inputs["Alpha"].default_value = alpha
+    if "Transmission Weight" in bsdf.inputs and transmission > 0.0:
+        bsdf.inputs["Transmission Weight"].default_value = transmission
+
+    if noise_scale > 0.0 and noise_strength > 0.0:
+        tex_coord = nt.nodes.new("ShaderNodeTexCoord")
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = noise_scale
+        noise.inputs["Detail"].default_value = 4.0
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.inputs[6].default_value = (*color, 1.0)
+        darker = tuple(max(0.0, c * 0.78) for c in color)
+        mix.inputs[7].default_value = (*darker, 1.0)
+        mul = nt.nodes.new("ShaderNodeMath")
+        mul.operation = "MULTIPLY"
+        mul.inputs[1].default_value = noise_strength
+        nt.links.new(tex_coord.outputs["Object"], noise.inputs["Vector"])
+        nt.links.new(noise.outputs["Fac"], mul.inputs[0])
+        nt.links.new(mul.outputs["Value"], mix.inputs["Factor"])
+        nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+    return mat
 
 
-def add_wall_line(g, x1, y1, x2, y2, z0=0.0, h=2.8, thick=0.7, mat="wall_palace_red",
-                  cap="roof_gray"):
-    """宫墙线段：红墙身 + 灰瓦墙帽。"""
-    dx, dy = x2 - x1, y2 - y1
-    length = math.hypot(dx, dy)
-    if length < 0.3:
-        return
-    ang = math.atan2(dy, dx)
-    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-    g.add_box((cx, cy, z0 + h / 2), (length, thick, h), mat, rot_z=ang)
-    g.add_box((cx, cy, z0 + h + 0.12), (length + 0.5, thick + 0.7, 0.26), cap, rot_z=ang)
+def build_materials():
+    return {
+        "marble_white": make_pbr_mat(
+            "Marble_White", (0.86, 0.83, 0.78), roughness=0.38, noise_scale=2.2, noise_strength=0.14
+        ),
+        "marble_carved": make_pbr_mat(
+            "Marble_Carved", (0.76, 0.73, 0.67), roughness=0.45, noise_scale=3.8, noise_strength=0.18
+        ),
+        "stone_rustic": make_pbr_mat(
+            "Stone_Masonry_Backing", (0.58, 0.56, 0.51), roughness=0.66, noise_scale=3.4, noise_strength=0.18
+        ),
+        "brick_gray": make_pbr_mat(
+            "Brick_Garden_Wall", (0.44, 0.43, 0.40), roughness=0.78, noise_scale=4.5, noise_strength=0.16
+        ),
+        "paving_light": make_pbr_mat(
+            "Paving_Limestone", (0.61, 0.59, 0.53), roughness=0.68, noise_scale=2.4, noise_strength=0.15
+        ),
+        "paving_dark": make_pbr_mat(
+            "Paving_Joint_Dark", (0.37, 0.36, 0.33), roughness=0.74, noise_scale=3.8, noise_strength=0.14
+        ),
+        "bronze": make_pbr_mat(
+            "Sculpture_Bronze", (0.22, 0.16, 0.10), roughness=0.35, metallic=0.85, noise_scale=4.5, noise_strength=0.15
+        ),
+        "water_pool": make_pbr_mat(
+            "Water_Pool", (0.04, 0.18, 0.18), roughness=0.09, specular=0.76, coat_weight=0.70, coat_roughness=0.05
+        ),
+        "water_jet": make_pbr_mat(
+            "Water_Jet", (0.83, 0.92, 0.95), roughness=0.14, alpha=0.70, transmission=0.35
+        ),
+        "rock_taihu": make_pbr_mat(
+            "Rock_Taihu", (0.33, 0.31, 0.29), roughness=0.82, noise_scale=3.0, noise_strength=0.22
+        ),
+        "grass": make_pbr_mat(
+            "Grass_Lawn", (0.14, 0.22, 0.08), roughness=0.88, noise_scale=2.0, noise_strength=0.20
+        ),
+        "pine": make_pbr_mat(
+            "Pine_Xianfa", (0.06, 0.15, 0.06), roughness=0.78, noise_scale=2.4, noise_strength=0.20
+        ),
+        "willow": make_pbr_mat(
+            "Willow_Foliage", (0.21, 0.28, 0.10), roughness=0.75, noise_scale=2.8, noise_strength=0.20
+        ),
+        "autumn": make_pbr_mat(
+            "Autumn_Canopy", (0.57, 0.41, 0.08), roughness=0.74, noise_scale=2.5, noise_strength=0.20
+        ),
+        "bark": make_pbr_mat(
+            "Tree_Bark", (0.20, 0.15, 0.10), roughness=0.88, noise_scale=4.0, noise_strength=0.22
+        ),
+    }
 
 
-def add_enclosure_wall(g, cx, cy, w, d, z0=0.0, h=2.8, gap_south=0.0, gap_north=0.0,
-                       gap_east=0.0, gap_west=0.0, mat="wall_palace_red", cap="roof_gray"):
-    """四面围合宫墙，可在各面中部留出豁口（用于宫门/门洞）。"""
-    x0, x1 = cx - w / 2, cx + w / 2
-    y0, y1 = cy - d / 2, cy + d / 2
-    # south (y0), north (y1)
-    for yv, gap in ((y0, gap_south), (y1, gap_north)):
-        if gap > 0:
-            add_wall_line(g, x0, yv, cx - gap / 2, yv, z0, h, mat=mat, cap=cap)
-            add_wall_line(g, cx + gap / 2, yv, x1, yv, z0, h, mat=mat, cap=cap)
-        else:
-            add_wall_line(g, x0, yv, x1, yv, z0, h, mat=mat, cap=cap)
-    for xv, gap in ((x0, gap_west), (x1, gap_east)):
-        if gap > 0:
-            add_wall_line(g, xv, y0, xv, cy - gap / 2, z0, h, mat=mat, cap=cap)
-            add_wall_line(g, xv, cy + gap / 2, xv, y1, z0, h, mat=mat, cap=cap)
-        else:
-            add_wall_line(g, xv, y0, xv, y1, z0, h, mat=mat, cap=cap)
+# ---------------------------------------------------------------------------
+# 2. BMesh Group Helper
+# ---------------------------------------------------------------------------
+class MeshGroup:
+    def __init__(self, name, mats):
+        self.name = name
+        self.bm = bmesh.new()
+        self.mats = mats
+        self.mat_order = []
+        self.mat_idx = {}
+
+    def _idx(self, mk):
+        if mk not in self.mat_idx:
+            self.mat_idx[mk] = len(self.mat_order)
+            self.mat_order.append(mk)
+        return self.mat_idx[mk]
+
+    def _tag_new_faces(self, prev_cnt, mk):
+        mi = self._idx(mk)
+        self.bm.faces.ensure_lookup_table()
+        for f in self.bm.faces[prev_cnt:]:
+            f.material_index = mi
+
+    def add_box(self, cx, cy, cz, sx, sy, sz, mk, rot_z=0.0, rot_y=0.0, rot_x=0.0):
+        prev = len(self.bm.faces)
+        mat = (
+            Matrix.Translation((cx, cy, cz))
+            @ Euler((rot_x, rot_y, rot_z), "XYZ").to_matrix().to_4x4()
+            @ Matrix.Diagonal((sx, sy, sz, 1.0))
+        )
+        bmesh.ops.create_cube(self.bm, size=1.0, matrix=mat)
+        self._tag_new_faces(prev, mk)
+
+    def add_cyl(self, cx, cy, cz, r1, r2, depth, segs, mk, rot_x=0.0, rot_y=0.0, rot_z=0.0):
+        prev = len(self.bm.faces)
+        mat = Matrix.Translation((cx, cy, cz)) @ Euler((rot_x, rot_y, rot_z), "XYZ").to_matrix().to_4x4()
+        bmesh.ops.create_cone(
+            self.bm,
+            cap_ends=True,
+            cap_tris=False,
+            segments=segs,
+            radius1=r1,
+            radius2=r2,
+            depth=depth,
+            matrix=mat,
+        )
+        self._tag_new_faces(prev, mk)
+
+    def add_ico(self, cx, cy, cz, rx, ry, rz, mk, subdiv=1):
+        prev = len(self.bm.faces)
+        mat = Matrix.Translation((cx, cy, cz)) @ Matrix.Diagonal((rx, ry, rz, 1.0))
+        bmesh.ops.create_icosphere(self.bm, subdivisions=subdiv, radius=1.0, matrix=mat)
+        self._tag_new_faces(prev, mk)
+
+    def add_tube(self, pts, radius, segs, mk):
+        if len(pts) < 2:
+            return
+        prev = len(self.bm.faces)
+        rings = []
+        vecs = [Vector(p) for p in pts]
+        for i, p in enumerate(vecs):
+            if i == 0:
+                tang = (vecs[1] - vecs[0]).normalized()
+            elif i == len(vecs) - 1:
+                tang = (vecs[-1] - vecs[-2]).normalized()
+            else:
+                tang = (vecs[i + 1] - vecs[i - 1]).normalized()
+            if tang.length < 1e-6:
+                tang = Vector((0, 0, 1))
+            up = Vector((0, 0, 1)) if abs(tang.z) < 0.92 else Vector((1, 0, 0))
+            u = tang.cross(up).normalized()
+            v = tang.cross(u).normalized()
+            ring = []
+            for k in range(segs):
+                a = 2.0 * math.pi * k / segs
+                pt = p + (u * math.cos(a) + v * math.sin(a)) * radius
+                ring.append(self.bm.verts.new(pt))
+            rings.append(ring)
+        for i in range(len(rings) - 1):
+            r0, r1 = rings[i], rings[i + 1]
+            for k in range(segs):
+                k2 = (k + 1) % segs
+                self.bm.faces.new((r0[k], r0[k2], r1[k2], r1[k]))
+        self.bm.faces.new(rings[0][::-1])
+        self.bm.faces.new(rings[-1])
+        self._tag_new_faces(prev, mk)
+
+    def finalize(self):
+        bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
+        me = bpy.data.meshes.new(self.name)
+        self.bm.to_mesh(me)
+        self.bm.free()
+        obj = bpy.data.objects.new(self.name, me)
+        bpy.context.collection.objects.link(obj)
+        for mk in self.mat_order:
+            obj.data.materials.append(self.mats[mk])
+        return obj
 
 
-def add_bamboo_grove(g, spots, z0=0.0, seed=7, height=6.5):
-    """竹林：细竹竿 + 小团竹叶（用 willow_leaf 材质）。"""
-    rng = random.Random(seed)
-    for (x, y) in spots:
-        for _ in range(4):
-            ox, oy = rng.uniform(-0.8, 0.8), rng.uniform(-0.8, 0.8)
-            h = height + rng.uniform(-1.0, 1.4)
-            g.add_cylinder((x + ox, y + oy, z0 + h / 2), 0.07, h, "bark_brown", segments=6)
-            for k in range(3):
-                zz = z0 + h * (0.62 + 0.13 * k)
-                g.add_sphere((x + ox + rng.uniform(-0.3, 0.3), y + oy + rng.uniform(-0.3, 0.3), zz),
-                             0.55, (1.0, 1.0, 0.7), "willow_leaf", seg=7, ring=5)
+# ---------------------------------------------------------------------------
+# 3. Baroque Waterfall Grotto Niche & Stepped S-Scroll Cascade Wings (Plate 15)
+# ---------------------------------------------------------------------------
+def build_grotto_backdrop(mats):
+    mg = MeshGroup("Grotto_Arch_And_Cascades", mats)
+    yg = 7.4  # North backdrop wall plane (South face at Y ~ 6.4..7.2)
+
+    # Central monumental Baroque arched grotto structure (X = -3.4..3.4, Z = 0..8.8 m)
+    mg.add_box(0.0, yg + 1.0, 4.10, 7.20, 2.40, 8.20, "stone_rustic")
+    # Recessed deep waterfall grotto cavity (framed cleanly in white marble)
+    mg.add_box(0.0, yg + 0.15, 3.60, 4.00, 1.30, 6.20, "stone_rustic")
+    # Flanking marble pilaster piers around central grotto opening
+    for sx in (-1, 1):
+        mg.add_box(sx * 2.55, yg - 0.15, 3.85, 1.25, 0.95, 7.70, "marble_white")
+        mg.add_box(sx * 2.55, yg - 0.45, 7.65, 1.50, 1.15, 0.36, "marble_carved")
+        mg.add_box(sx * 2.55, yg - 0.45, 0.35, 1.55, 1.20, 0.70, "marble_carved")
+
+    # Semicircular beaded Baroque arch over central waterfall opening (R = 2.25 m)
+    pts_arch = []
+    for k in range(13):
+        ang = math.pi * k / 12.0
+        pts_arch.append((math.cos(ang) * 2.25, yg - 0.25, 5.45 + math.sin(ang) * 2.25))
+    mg.add_tube(pts_arch, 0.28, 8, "marble_white")
+    # Outer scrolled archivolt & soaring radial scalloped seashell crest (Plate 15!)
+    pts_outer = []
+    for k in range(13):
+        ang = math.pi * k / 12.0
+        pts_outer.append((math.cos(ang) * 2.85, yg - 0.22, 6.05 + math.sin(ang) * 2.85))
+    mg.add_tube(pts_outer, 0.24, 7, "marble_carved")
+    # Solid tympanum behind shell crest + radiating shell flutes (Z = 8.4..12.6 m)
+    mg.add_cyl(0.0, yg + 0.05, 8.65, 2.35, 2.35, 0.65, 16, "marble_white", rot_x=math.pi / 2)
+    mg.add_cyl(0.0, yg - 0.20, 10.65, 1.55, 1.55, 0.45, 14, "marble_carved", rot_x=math.pi / 2)
+    for k in range(7):
+        ang = math.radians(30 + k * 20)
+        rx = math.cos(ang) * 1.45
+        rz = math.sin(ang) * 1.45
+        mg.add_tube([(0.0, yg - 0.35, 9.85), (rx, yg - 0.32, 10.65 + rz * 0.85)], 0.12, 6, "marble_white")
+    # Top crest scroll finial
+    mg.add_ico(0.0, yg - 0.20, 12.35, 0.55, 0.32, 0.52, "marble_white", subdiv=1)
+
+    # 7-tier stepped waterfall cascade inside central arched grotto!
+    for i in range(7):
+        t = i / 6.0
+        zc = 5.45 - t * 4.55
+        yc = yg - 0.15 - t * 1.55
+        mg.add_box(0.0, yc, zc, 3.30, 0.65, 0.32, "marble_carved")
+        mg.add_box(0.0, yc - 0.12, zc + 0.16, 2.95, 0.55, 0.14, "water_jet")
+
+    # Twin Tall Rectangular Marble Piers + Sculpted Urn Finials (X = +/-4.65, Z = 0..10.3 m, 1920s photo!)
+    for sx in (-1, 1):
+        px = sx * 4.65
+        mg.add_box(px, yg - 0.20, 3.70, 1.95, 1.55, 7.40, "marble_white")
+        # Festoon niche on front face of each pier (directly visible in 1920s photo!)
+        mg.add_box(px, yg - 0.96, 3.60, 1.10, 0.22, 4.60, "marble_carved")
+        mg.add_box(px, yg - 1.04, 4.20, 0.42, 0.16, 2.40, "marble_white")
+        mg.add_box(px, yg - 0.20, 7.52, 2.25, 1.85, 0.36, "marble_white")
+        # Tall Baroque stone urn crowning each pier
+        mg.add_box(px, yg - 0.20, 8.05, 1.25, 1.25, 0.72, "marble_carved")
+        mg.add_cyl(px, yg - 0.20, 8.95, 0.38, 0.58, 1.05, 10, "marble_white")
+        mg.add_cyl(px, yg - 0.20, 9.75, 0.58, 0.24, 0.58, 10, "marble_carved")
+        mg.add_ico(px, yg - 0.20, 10.22, 0.26, 0.26, 0.34, "marble_white", subdiv=1)
+
+        # Sweeping Stepped S-Scroll Wing Cascade Walls curving outward & forward (X = +/-5.6..+/-11.8)
+        n_wing = 6
+        for j in range(n_wing):
+            tw = j / (n_wing - 1)
+            wx = sx * (5.95 + tw * 5.65)
+            wy = (yg - 0.20) - tw * 3.15
+            wh = 5.45 - tw * 3.45
+            mg.add_box(wx, wy, wh * 0.5, 1.15, 1.35, wh, "marble_white")
+            mg.add_box(wx, wy - 0.10, wh + 0.14, 1.28, 1.50, 0.28, "marble_carved")
+            # Stepped cascade scroll medallion & water spill sheet along stepped wing
+            if j % 2 == 0:
+                mg.add_cyl(wx, wy - 0.70, wh * 0.62, 0.38, 0.38, 0.22, 10, "marble_carved", rot_x=math.pi / 2)
+                mg.add_box(wx, wy - 0.88, wh * 0.45, 0.55, 0.24, wh * 0.82, "water_jet")
+        # Outer S-scroll volute terminal pedestal at X = +/-11.8, Y = 3.8
+        mg.add_cyl(sx * 11.85, yg - 3.60, 1.05, 0.78, 0.78, 1.20, 10, "marble_carved", rot_y=math.pi / 2)
+        mg.add_box(sx * 12.10, yg - 3.60, 0.42, 1.50, 1.50, 0.84, "marble_white")
+
+    mg.finalize()
 
 
-def add_rockery(g, cx, cy, z0=0.0, spread=4.0, height=3.2, seed=11):
-    """太湖石叠石假山。"""
-    rng = random.Random(seed)
-    for i in range(9):
-        ox = rng.uniform(-spread, spread)
-        oy = rng.uniform(-spread * 0.6, spread * 0.6)
-        r = rng.uniform(0.7, 1.6)
-        hh = rng.uniform(0.7, 1.5) * (height / 3.2)
-        g.add_box((cx + ox, cy + oy, z0 + hh / 2 + rng.uniform(0, height * 0.35)),
-                  (r * 1.6, r * 1.3, hh), "rock_taihu", rot_z=rng.uniform(0, 3.14))
+# ---------------------------------------------------------------------------
+# 4. Lobed Chrysanthemum Basin & Bronze "Hounds Chasing a Stag" (菊花式水池)
+# ---------------------------------------------------------------------------
+def lobed_main_point(th, rx=9.4, ry=4.7):
+    """Multi-lobed Baroque scalloped chrysanthemum basin curve matching 1920s photo & Plate 15."""
+    lobe = 1.0 + 0.12 * math.cos(8.0 * th) - 0.06 * math.cos(2.0 * th)
+    return rx * lobe * math.cos(th), ry * lobe * math.sin(th)
 
 
-def add_field_patch(g, cx, cy, w, d, z0=0.0, rows=7):
-    """稻田/菜圃：浅黄绿条带（用 ginkgo/lime 之外的绿色块近似）。"""
-    g.add_box((cx, cy, z0 + 0.03), (w, d, 0.08), "grass")
-    for i in range(rows):
-        yy = cy - d / 2 + (i + 0.5) * d / rows
-        g.add_box((cx, yy, z0 + 0.09), (w * 0.94, d / rows * 0.42, 0.08), "willow_leaf")
+def build_main_fountain_basin(mats):
+    mg = MeshGroup("Chrysanthemum_Main_Basin", mats)
+    cy = 0.6
+
+    # Outer molded marble basin wall (multi-lobed Baroque curve!) + water strictly below rim (coping 0.92, water 0.58)
+    n_pts = 64
+    v_bi, v_bo, v_ti, v_to = [], [], [], []
+    w_verts = []
+    prev = len(mg.bm.faces)
+    for k in range(n_pts):
+        th = 2.0 * math.pi * k / n_pts
+        xi, yi = lobed_main_point(th, rx=8.85, ry=4.30)
+        xo, yo = lobed_main_point(th, rx=9.45, ry=4.85)
+        v_bi.append(mg.bm.verts.new((xi, cy + yi, 0.04)))
+        v_bo.append(mg.bm.verts.new((xo, cy + yo, 0.04)))
+        v_ti.append(mg.bm.verts.new((xi, cy + yi, 0.92)))
+        v_to.append(mg.bm.verts.new((xo, cy + yo, 0.92)))
+        w_verts.append(mg.bm.verts.new((xi * 0.995, cy + yi * 0.995, 0.58)))
+    for k in range(n_pts):
+        k2 = (k + 1) % n_pts
+        mg.bm.faces.new((v_bo[k], v_bo[k2], v_to[k2], v_to[k]))
+        mg.bm.faces.new((v_to[k], v_to[k2], v_ti[k2], v_ti[k]))
+        mg.bm.faces.new((v_ti[k], v_ti[k2], v_bi[k2], v_bi[k]))
+    mg._tag_new_faces(prev, "marble_white")
+
+    prev_w = len(mg.bm.faces)
+    mg.bm.faces.new(w_verts)
+    mg._tag_new_faces(prev_w, "water_pool")
+
+    # Carved front plinth frieze & oval relief discs along South edge of basin (1920s photo!)
+    for bx in range(-7, 8, 2):
+        mg.add_box(float(bx), cy - 4.75, 0.55, 1.45, 0.25, 0.42, "marble_carved")
+
+    # Central Taihu rock island + Bronze Sika Stag (梅花鹿) spouting antler water fan!
+    mg.add_ico(0.0, cy + 0.1, 0.72, 1.65, 1.35, 0.65, "rock_taihu", subdiv=2)
+    # Stylized bronze stag body, neck, head & branching antlers
+    mg.add_box(0.0, cy + 0.1, 1.85, 1.45, 0.62, 0.68, "bronze")
+    for lx, ly in [(-0.48, -0.18), (-0.48, 0.18), (0.48, -0.18), (0.48, 0.18)]:
+        mg.add_cyl(lx, cy + 0.1 + ly, 1.30, 0.08, 0.06, 0.85, 6, "bronze")
+    mg.add_cyl(0.58, cy + 0.1, 2.38, 0.20, 0.14, 0.75, 8, "bronze", rot_y=0.45)
+    mg.add_ico(0.82, cy + 0.1, 2.75, 0.26, 0.16, 0.18, "bronze", subdiv=1)
+    for sy in (-1, 1):
+        mg.add_tube([(0.72, cy + 0.1 + sy * 0.10, 2.86), (0.62, cy + 0.1 + sy * 0.34, 3.45), (0.50, cy + 0.1 + sy * 0.52, 3.92)], 0.045, 5, "bronze")
+
+    # Tall upward stag antler fountain plume (8 radiating crystal jets)
+    mg.add_cyl(0.0, cy + 0.1, 4.45, 0.12, 0.05, 3.60, 8, "water_jet")
+    for a_i in range(8):
+        th = 2.0 * math.pi * a_i / 8.0
+        p0 = Vector((0.45, cy + 0.1, 3.05))
+        p2 = Vector((math.cos(th) * 2.2, cy + 0.1 + math.sin(th) * 1.4, 0.58))
+        p1 = (p0 + p2) * 0.5 + Vector((0.0, 0.0, 2.35))
+        pts = [(1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t ** 2 * p2 for t in (i / 6.0 for i in range(7))]
+        mg.add_tube(pts, 0.042, 5, "water_jet")
+
+    # 10 Bronze Hunting Hounds (5 East, 5 West) on plinths inside the basin spouting water inward!
+    hound_pts = [
+        (-5.6, -1.6), (-4.4, 0.4), (-3.6, 2.2), (-6.2, 1.4), (-2.6, -2.0),
+        (5.6, -1.6), (4.4, 0.4), (3.6, 2.2), (6.2, 1.4), (2.6, -2.0),
+    ]
+    for hx, hy_off in hound_pts:
+        hy = cy + hy_off
+        ang = math.atan2((cy + 0.1) - hy, -hx)
+        mg.add_ico(hx, hy, 0.56, 0.45, 0.36, 0.30, "rock_taihu", subdiv=1)
+        mg.add_box(hx, hy, 0.98, 0.68, 0.28, 0.32, "bronze", rot_z=ang)
+        mg.add_cyl(hx + math.cos(ang) * 0.28, hy + math.sin(ang) * 0.28, 1.24, 0.11, 0.08, 0.34, 6, "bronze", rot_y=0.5, rot_z=ang)
+        p_s = Vector((hx + math.cos(ang) * 0.40, hy + math.sin(ang) * 0.40, 1.38))
+        p_e = Vector((hx * 0.18, cy + 0.1 + hy_off * 0.18, 0.58))
+        p_m = (p_s + p_e) * 0.5 + Vector((0.0, 0.0, 1.85))
+        pts_h = [(1 - t) ** 2 * p_s + 2 * (1 - t) * t * p_m + t ** 2 * p_e for t in (i / 6.0 for i in range(7))]
+        mg.add_tube(pts_h, 0.04, 5, "water_jet")
+
+    mg.finalize()
 
 
-def add_ground_and_sky_env(g, cx, cy, radius=260.0, z=-0.6):
-    """远山与大地（仅主图 hero 背景用）。"""
-    g.add_box((cx, cy, z), (radius * 2.2, radius * 2.2, 0.5), "grass")
+# ---------------------------------------------------------------------------
+# 5. Twin Slender 13-Tier Square Fountain Obelisks in Lobed Side Basins
+# ---------------------------------------------------------------------------
+def build_side_obelisk_towers(mats):
+    mg = MeshGroup("Twin_13Tier_Fountain_Obelisks", mats)
+
+    for sx in (-1, 1):
+        ox, oy = sx * 17.6, -5.2
+
+        # Each obelisk stands inside its OWN 4-lobed Baroque side basin (R ~ 4.4 m, Plate 15!)
+        n_pts = 48
+        v_bi, v_bo, v_ti, v_to, w_verts = [], [], [], [], []
+        prev = len(mg.bm.faces)
+        for k in range(n_pts):
+            th = 2.0 * math.pi * k / n_pts
+            r_in = 3.85 + 0.45 * math.cos(4.0 * th)
+            r_out = r_in + 0.46
+            c, s = math.cos(th), math.sin(th)
+            v_bi.append(mg.bm.verts.new((ox + r_in * c, oy + r_in * s, 0.04)))
+            v_bo.append(mg.bm.verts.new((ox + r_out * c, oy + r_out * s, 0.04)))
+            v_ti.append(mg.bm.verts.new((ox + r_in * c, oy + r_in * s, 0.85)))
+            v_to.append(mg.bm.verts.new((ox + r_out * c, oy + r_out * s, 0.85)))
+            w_verts.append(mg.bm.verts.new((ox + r_in * 0.99 * c, oy + r_in * 0.99 * s, 0.54)))
+        for k in range(n_pts):
+            k2 = (k + 1) % n_pts
+            mg.bm.faces.new((v_bo[k], v_bo[k2], v_to[k2], v_to[k]))
+            mg.bm.faces.new((v_to[k], v_to[k2], v_ti[k2], v_ti[k]))
+            mg.bm.faces.new((v_ti[k], v_ti[k2], v_bi[k2], v_bi[k]))
+        mg._tag_new_faces(prev, "marble_white")
+        prev_w = len(mg.bm.faces)
+        mg.bm.faces.new(w_verts)
+        mg._tag_new_faces(prev_w, "water_pool")
+
+        # Ornate carved square pedestal (Z = 0.54 .. 3.15 m) with corner scroll volutes
+        mg.add_box(ox, oy, 0.72, 2.90, 2.90, 0.65, "marble_carved")
+        mg.add_box(ox, oy, 1.85, 2.40, 2.40, 1.65, "marble_white")
+        mg.add_box(ox, oy, 2.82, 2.65, 2.65, 0.34, "marble_carved")
+        # Carved floral panels on pedestal faces
+        for nx, ny in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
+            mg.add_box(ox + nx * 1.24, oy + ny * 1.24, 1.85, 1.60 if ny else 0.16, 0.16 if ny else 1.60, 1.15, "marble_carved")
+
+        # SLENDER 13-Tier Stepped Square Marble Obelisk (Z = 3.00 .. 12.75 m, sleek tapering!)
+        z_cur = 3.00
+        n_tiers = 13
+        tier_h = 0.75
+        for t_i in range(n_tiers):
+            frac = t_i / (n_tiers - 1)
+            w_t = 2.05 * (1.0 - frac) + 0.62 * frac
+            mg.add_box(ox, oy, z_cur + tier_h * 0.5, w_t, w_t, tier_h * 0.88, "marble_white")
+            mg.add_box(ox, oy, z_cur + tier_h * 0.92, w_t + 0.12, w_t + 0.12, 0.12, "marble_carved")
+            z_cur += tier_h
+
+        # Apex nozzle & radial starburst water crown plume (Z = 12.75 .. 15.2 m, Plate 15!)
+        mg.add_cyl(ox, oy, z_cur + 0.25, 0.22, 0.12, 0.50, 8, "marble_carved")
+        mg.add_cyl(ox, oy, z_cur + 1.45, 0.14, 0.06, 2.15, 8, "water_jet")
+        for a_i in range(8):
+            th = 2.0 * math.pi * a_i / 8.0
+            p0 = Vector((ox, oy, z_cur + 2.35))
+            p1 = Vector((ox + math.cos(th) * 0.95, oy + math.sin(th) * 0.95, z_cur + 1.85))
+            p2 = Vector((ox + math.cos(th) * 1.45, oy + math.sin(th) * 1.45, z_cur + 0.45))
+            mg.add_tube([p0, p1, p2], 0.036, 5, "water_jet")
+
+        # Ring of 16 vertical water-jet columns around the pedestal inside each side basin (Plate 15!)
+        n_jets = 16
+        for j in range(n_jets):
+            th = 2.0 * math.pi * j / n_jets
+            r_jet = 2.95 + 0.35 * math.cos(4.0 * th)
+            jx = ox + r_jet * math.cos(th)
+            jy = oy + r_jet * math.sin(th)
+            h_jet = 3.6 + 0.55 * math.cos(4.0 * th)
+            mg.add_cyl(jx, jy, 0.62, 0.11, 0.08, 0.24, 6, "marble_carved")
+            mg.add_cyl(jx, jy, 0.72 + h_jet * 0.5, 0.065, 0.035, h_jet, 6, "water_jet")
+
+    mg.finalize()
 
 
-SCENE_SPEC = json.loads('{"water": [], "land": [{"x": 0, "y": 6, "z": -0.12, "w": 130, "d": 110, "h": 0.5, "mat": "grass"}, {"x": 0, "y": 6, "z": 0.14, "w": 80, "d": 70, "h": 0.06, "mat": "paving_court"}], "bank": [], "paving": [], "halls": [], "corridors": [], "wall_lines": [], "bridges": [], "trees": [{"spots": [[-30.0, 24.0, 0.16], [30.0, 24.0, 0.16], [-32.0, -18.0, 0.16], [32.0, -18.0, 0.16]], "style": "pine", "seed": 2011}], "bamboo": [], "rockery": [], "fields": [], "boxes": [{"x": 0.0, "y": 22.0, "z": 4.0, "w": 26.0, "d": 1.8, "h": 8.0, "mat": "marble_aged"}, {"x": -12.0, "y": 21.0, "z": 2.4, "w": 4.0, "d": 3.2, "h": 4.8, "mat": "marble_white"}, {"x": 12.0, "y": 21.0, "z": 2.4, "w": 4.0, "d": 3.2, "h": 4.8, "mat": "marble_white"}, {"x": 0.0, "y": 20.6, "z": 8.9, "w": 12.0, "d": 1.4, "h": 1.8, "mat": "marble_white"}, {"x": 0.0, "y": 20.6, "z": 9.8, "w": 6.0, "d": 1.4, "h": 1.0, "mat": "marble_white"}, {"x": -22.0, "y": -2.0, "z": 1.0, "w": 6.4, "d": 6.4, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 1.62, "w": 5.98, "d": 5.98, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 2.24, "w": 5.5600000000000005, "d": 5.5600000000000005, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 2.86, "w": 5.140000000000001, "d": 5.140000000000001, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 3.48, "w": 4.720000000000001, "d": 4.720000000000001, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 4.1, "w": 4.300000000000001, "d": 4.300000000000001, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 4.72, "w": 3.8800000000000003, "d": 3.8800000000000003, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 5.34, "w": 3.4600000000000004, "d": 3.4600000000000004, "h": 0.62, "mat": "marble_aged"}, {"x": -22.0, "y": -2.0, "z": 5.96, "w": 3.0400000000000005, "d": 3.0400000000000005, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 1.0, "w": 6.4, "d": 6.4, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 1.62, "w": 5.98, "d": 5.98, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 2.24, "w": 5.5600000000000005, "d": 5.5600000000000005, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 2.86, "w": 5.140000000000001, "d": 5.140000000000001, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 3.48, "w": 4.720000000000001, "d": 4.720000000000001, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 4.1, "w": 4.300000000000001, "d": 4.300000000000001, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 4.72, "w": 3.8800000000000003, "d": 3.8800000000000003, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 5.34, "w": 3.4600000000000004, "d": 3.4600000000000004, "h": 0.62, "mat": "marble_aged"}, {"x": 22.0, "y": -2.0, "z": 5.96, "w": 3.0400000000000005, "d": 3.0400000000000005, "h": 0.62, "mat": "marble_aged"}, {"x": 0.0, "y": 4.0, "z": 0.5, "w": 30.0, "d": 0.8, "h": 0.6, "mat": "marble_white"}, {"x": 0.0, "y": -8.0, "z": 0.5, "w": 30.0, "d": 0.8, "h": 0.6, "mat": "marble_white"}, {"x": -15.0, "y": -2.0, "z": 0.5, "w": 0.8, "d": 12.8, "h": 0.6, "mat": "marble_white"}, {"x": 15.0, "y": -2.0, "z": 0.5, "w": 0.8, "d": 12.8, "h": 0.6, "mat": "marble_white"}, {"x": 0.0, "y": -2.0, "z": 1.2, "w": 4.0, "d": 4.0, "h": 1.2, "mat": "marble_aged"}, {"x": 0.0, "y": -2.0, "z": 0.3, "w": 28.6, "d": 11.4, "h": 0.16, "mat": "water_lake"}], "cylinders": [{"x": 0.0, "y": -2.0, "z": 2.4, "r": 0.35, "h": 2.2, "mat": "water_lake", "seg": 10}], "spheres": [{"x": 0.0, "y": -2.0, "z": 3.6, "r": 0.6, "mat": "marble_white", "scale": [1.0, 1.0, 1.0]}], "env": [{"x": 0, "y": 6, "z": -0.62, "w": 520, "d": 520, "h": 0.5, "mat": "grass"}, {"x": 40, "y": 196, "z": -0.45, "w": 520, "d": 120, "h": 20.0, "mat": "pine_leaf"}], "camera": {"hero": [[-48.0, -50.0, 32.0], [0.0, 4.0, 4.0]], "lens": 35.0, "front": [[0.0, -66.0, 6.0], [0.0, 6.0, 5.0]], "front_ortho": 84.0, "side": [[-68.0, 6.0, 6.0], [0.0, 6.0, 5.0]], "side_ortho": 88.0, "oblique": [[-44.0, -44.0, 56.0], [0.0, 4.0, 3.0]], "oblique_ortho": 92.0}, "id": "dashuifa", "name": "大水法"}')
+# ---------------------------------------------------------------------------
+# 6. Plaza, Foreground Parterres, Multi-Tiered Xianfa Pines & Curved Wall
+# ---------------------------------------------------------------------------
+def add_xianfa_pine(mg, cx, cy):
+    """Iconic 6-tier umbrella-trimmed Xianfa Pine (多层伞形线法松) from Plate 15."""
+    mg.add_cyl(cx, cy, 6.1, 0.24, 0.10, 12.2, 8, "bark")
+    # Broad hemispherical base foliage dome + 5 progressively smaller umbrella tiers + oval tip
+    tiers = [
+        (3.4, 2.25, 1.35),
+        (5.4, 1.55, 0.48),
+        (6.9, 1.30, 0.42),
+        (8.3, 1.08, 0.38),
+        (9.6, 0.88, 0.34),
+        (10.8, 0.68, 0.30),
+        (12.2, 0.45, 0.62),
+    ]
+    for tz, tr, th in tiers:
+        mg.add_ico(cx, cy, tz, tr, tr, th, "pine", subdiv=2)
 
 
-def build_scene(mats):
-    g = MeshGroup("Scene_Main", mats)
-    spec = SCENE_SPEC
-    # --- 地形与水面 ---
-    for w in spec.get("water", []):
-        g.add_box((w["x"], w["y"], w["z"]), (w["w"], w["d"], w["h"]), w.get("mat", "water_lake"))
-    for b in spec.get("land", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "grass"))
-    for b in spec.get("bank", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "stone_bank"))
-    for b in spec.get("paving", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "paving_court"))
-    # --- 殿堂 ---
-    for h in spec.get("halls", []):
-        if h.get("kind") == "double":
-            add_double_eave_hall(g, h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
-                                 bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.0),
-                                 col_h=h.get("col_h", 3.6), tile_mk=h.get("tile", "glaze_yellow"),
-                                 trim_mk=h.get("trim"), rolled=h.get("rolled", False),
-                                 rot_z=h.get("rot", 0.0), upper_scale=h.get("upper_scale", 0.62))
-        elif h.get("kind") == "triple":
-            add_three_eave_hall(g, h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
-                                bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.0),
-                                col_h=h.get("col_h", 3.4), tile_mk=h.get("tile", "glaze_yellow"),
-                                trim_mk=h.get("trim"), rolled=h.get("rolled", False),
-                                rot_z=h.get("rot", 0.0))
-        elif h.get("kind") == "pavilion":
-            add_pavilion(g, h["x"], h["y"], z0=h.get("z0", 0.0), size=h.get("size", 5.0),
-                         col_h=h.get("col_h", 3.2), tile_mk=h.get("tile", "roof_gray"),
-                         trim_mk=h.get("trim"), rot_z=h.get("rot", 0.0),
-                         raised=h.get("raised", 0.55), double_eave=h.get("double_eave", False))
-        else:
-            g.add_courtyard_hall(h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
-                                 bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.5),
-                                 col_h=h.get("col_h", 3.8), tile_mk=h.get("tile", "glaze_yellow"),
-                                 trim_mk=h.get("trim"), rolled=h.get("rolled", False),
-                                 rot_z=h.get("rot", 0.0))
-    # --- 游廊 ---
-    for c in spec.get("corridors", []):
-        g.add_corridor((c["p0"][0], c["p0"][1]), (c["p1"][0], c["p1"][1]), z0=c.get("z0", 0.0),
-                       width=c.get("width", 2.4), height=c.get("height", 3.1),
-                       tile_mk=c.get("tile", "roof_gray"), trim_mk=c.get("trim", "glaze_green"))
-    # --- 宫墙 ---
-    for wl in spec.get("wall_lines", []):
-        add_wall_line(g, wl[0], wl[1], wl[2], wl[3], z0=wl[4] if len(wl) > 4 else 0.0,
-                      h=wl[5] if len(wl) > 5 else 2.8)
-    for en in spec.get("enclosures", []):
-        add_enclosure_wall(g, en["x"], en["y"], en["w"], en["d"], z0=en.get("z0", 0.0),
-                           h=en.get("h", 2.8), gap_south=en.get("gap_south", 0.0),
-                           gap_north=en.get("gap_north", 0.0), gap_east=en.get("gap_east", 0.0),
-                           gap_west=en.get("gap_west", 0.0))
-    # --- 桥 ---
-    for br in spec.get("bridges", []):
-        g.add_marble_bridge(br["x"], br["y"], z_water=br.get("z_water", -0.1),
-                            span=br.get("span", 9.0), width=br.get("width", 3.4),
-                            arch_rise=br.get("arch_rise", 1.45), rot_z=br.get("rot", 0.0))
-    # --- 植物与山石 ---
-    for t in spec.get("trees", []):
-        g.add_tree_cluster([tuple(s) for s in t["spots"]], style=t.get("style", "pine"),
-                           seed=t.get("seed", 42))
-    for bm in spec.get("bamboo", []):
-        add_bamboo_grove(g, [tuple(s) for s in bm["spots"]], z0=bm.get("z0", 0.0),
-                         seed=bm.get("seed", 7), height=bm.get("height", 6.5))
-    for rk in spec.get("rockery", []):
-        add_rockery(g, rk["x"], rk["y"], z0=rk.get("z0", 0.0), spread=rk.get("spread", 4.0),
-                    height=rk.get("height", 3.2), seed=rk.get("seed", 11))
-    for b in spec.get("boxes", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b["mat"], rot_z=b.get("rot", 0.0))
-    for cy in spec.get("cylinders", []):
-        g.add_cylinder((cy["x"], cy["y"], cy["z"]), cy["r"], cy["h"], cy["mat"],
-                       segments=cy.get("seg", 24), rot_x=cy.get("rot_x", 0.0))
-    for sp in spec.get("spheres", []):
-        g.add_sphere((sp["x"], sp["y"], sp["z"]), sp["r"], sp.get("scale", [1.0, 1.0, 1.0]),
-                     sp["mat"], seg=sp.get("seg", 12), ring=sp.get("ring", 8))
-    for cn in spec.get("cones", []):
-        g.add_cone((cn["x"], cn["y"], cn["z"]), cn["r1"], cn["r2"], cn["h"], cn["mat"], segments=cn.get("seg", 12))
-    for fd in spec.get("fields", []):
-        add_field_patch(g, fd["x"], fd["y"], fd["w"], fd["d"], z0=fd.get("z0", 0.0))
-    g.finalize()
+def build_landscape(mats):
+    env = MeshGroup("Plaza_Parterres_And_Trees", mats)
 
-    # 远景大地/远山（仅 hero 渲染可见，不进 GLB）
-    env = MeshGroup("Scene_Far_Env", mats)
-    for e in spec.get("env", []):
-        env.add_box((e["x"], e["y"], e["z"]), (e["w"], e["d"], e["h"]), e.get("mat", "grass"))
+    # 1. Paved amphitheater limestone plaza & outer lawn
+    env.add_box(0.0, -3.5, -0.25, 68.0, 44.0, 0.50, "paving_light")
+    env.add_box(0.0, 32.0, -0.40, 120.0, 34.0, 0.40, "grass")
+    env.add_box(0.0, -38.0, -0.40, 120.0, 28.0, 0.40, "grass")
+    env.add_box(-52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
+    env.add_box(52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
+
+    # Clipped limestone plaza paving grid (strictly inside X=-30..30, Y=-23..14)
+    for px in range(-28, 30, 4):
+        env.add_box(float(px), -4.5, 0.012, 0.07, 37.0, 0.016, "paving_dark")
+    for py in range(-22, 14, 4):
+        env.add_box(0.0, float(py), 0.012, 58.0, 0.07, 0.016, "paving_dark")
+
+    # 2. Central north-south axial promenade & twin foreground floral parterres (Plate 15!)
+    env.add_box(0.0, -10.5, 0.03, 3.4, 10.5, 0.04, "paving_light")
+    for sx in (-1, 1):
+        px_c = sx * 7.0
+        py_c = -10.6
+        # Molded marble parterre border frame
+        env.add_box(px_c, py_c, 0.08, 9.6, 6.8, 0.16, "marble_white")
+        env.add_box(px_c, py_c, 0.12, 8.8, 6.0, 0.14, "grass")
+        # Stylized low trimmed scroll shrubs inside each parterre
+        for dx, dy in [(-2.4, -1.4), (0.0, -1.4), (2.4, -1.4), (-2.4, 1.4), (2.4, 1.4)]:
+            env.add_ico(px_c + dx, py_c + dy, 0.38, 0.55, 0.55, 0.35, "willow", subdiv=1)
+
+    # Twin signature multi-tiered umbrella Xianfa pines (Plate 15!)
+    add_xianfa_pine(env, -8.2, -11.4)
+    add_xianfa_pine(env, 8.2, -11.4)
+
+    # 3. Curved Brick-and-Marble Backdrop Perimeter Wall sweeping around rear & outer flanks (Plate 15!)
+    n_wall = 16
+    for i in range(n_wall):
+        t0 = i / n_wall
+        t1 = (i + 1) / n_wall
+        a0 = math.pi * (0.05 + 0.90 * t0)
+        a1 = math.pi * (0.05 + 0.90 * t1)
+        p0 = Vector((math.cos(a0) * 28.0, -5.0 + math.sin(a0) * 18.5))
+        p1 = Vector((math.cos(a1) * 28.0, -5.0 + math.sin(a1) * 18.5))
+        mid = (p0 + p1) * 0.5
+        d = p1 - p0
+        ang = math.atan2(d.y, d.x)
+        env.add_box(mid.x, mid.y, 1.35, d.length + 0.20, 0.55, 2.70, "brick_gray", rot_z=ang)
+        env.add_box(mid.x, mid.y, 2.80, d.length + 0.24, 0.80, 0.24, "marble_white", rot_z=ang)
+
+    # Rugged Taihu rockeries framing outer cascade wings & side basins (Plate 15!)
+    for sx in (-1, 1):
+        for rx, ry, rs in [
+            (sx * 12.8, 1.8, 1.5), (sx * 14.5, 0.2, 1.3),
+            (sx * 11.2, -1.2, 1.1), (sx * 24.0, -9.8, 1.3),
+        ]:
+            env.add_ico(rx, ry, 0.62 * rs, 1.35 * rs, 1.05 * rs, 0.88 * rs, "rock_taihu", subdiv=1)
+
+    # Flanking conical cypresses & framing deciduous trees behind curved wall
+    rng = random.Random(1765)
+    for sx in (-1, 1):
+        for cx, cy, h in [(sx * 15.2, 4.5, 4.8), (sx * 19.8, 3.2, 5.2), (sx * 23.5, -0.5, 4.6)]:
+            env.add_cyl(cx, cy, 0.45, 0.16, 0.12, 0.90, 6, "bark")
+            env.add_cyl(cx, cy, 0.80 + h * 0.45, 0.92, 0.10, h, 8, "pine")
+
+    for tx, ty, sc, mk in [
+        (-25.0, 9.5, 1.25, "autumn"), (-17.5, 13.5, 1.30, "pine"), (-7.5, 15.5, 1.35, "willow"),
+        (7.5, 15.5, 1.35, "autumn"), (17.5, 13.5, 1.30, "pine"), (25.0, 9.5, 1.25, "willow"),
+        (-26.5, -14.0, 1.20, "pine"), (26.5, -14.0, 1.20, "autumn"),
+    ]:
+        th = 4.4 * sc
+        env.add_cyl(tx, ty, th * 0.45, 0.28 * sc, 0.18 * sc, th, 7, "bark")
+        for dx, dy, dz, r in [
+            (0.0, 0.0, th + 1.6 * sc, 2.3 * sc),
+            (-1.2 * sc, 0.8 * sc, th + 1.0 * sc, 1.7 * sc),
+            (1.1 * sc, -0.9 * sc, th + 1.1 * sc, 1.6 * sc),
+        ]:
+            env.add_ico(tx + dx, ty + dy, dz, r, r, r * 0.82, mk, subdiv=2)
+
     env.finalize()
-    return bpy.data.objects.get("Scene_Far_Env")
+
+
+def build_hero_backdrop(mats):
+    bd = MeshGroup("Hero_Backdrop", mats)
+    bd.add_box(0.0, 5.0, -0.60, 520.0, 480.0, 0.24, "grass")
+    rng = random.Random(1765)
+    for k in range(44):
+        bx = -68.0 + k * 3.1 + rng.uniform(-0.7, 0.7)
+        by = 20.0 + rng.uniform(0.0, 15.0)
+        sc = rng.uniform(1.3, 2.0)
+        mk = rng.choice(["pine", "pine", "willow", "autumn"])
+        bd.add_cyl(bx, by, 2.4 * sc, 0.28 * sc, 0.16 * sc, 4.8 * sc, 6, "bark")
+        bd.add_ico(bx, by, 5.2 * sc, 2.8 * sc, 2.8 * sc, 2.3 * sc, mk, subdiv=2)
+    for sx in (-1, 1):
+        for k in range(18):
+            bx = sx * (33.0 + rng.uniform(0.0, 14.0))
+            by = -20.0 + k * 3.0
+            sc = rng.uniform(1.2, 1.8)
+            mk = rng.choice(["pine", "willow", "autumn"])
+            bd.add_cyl(bx, by, 2.2 * sc, 0.26 * sc, 0.16 * sc, 4.4 * sc, 6, "bark")
+            bd.add_ico(bx, by, 4.8 * sc, 2.5 * sc, 2.5 * sc, 2.1 * sc, mk, subdiv=2)
+    return bd.finalize()
+
+
+# ---------------------------------------------------------------------------
+# 7. Lighting, Cameras, GLB Export & Rendering
+# ---------------------------------------------------------------------------
+def setup_cycles(samples=40):
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    prefs = bpy.context.preferences.addons.get("cycles")
+    gpu_ready = False
+    if prefs:
+        cprefs = prefs.preferences
+        for dev_type in ("OPTIX", "CUDA", "HIP", "METAL"):
+            try:
+                cprefs.compute_device_type = dev_type
+                cprefs.get_devices()
+                if any(d.type == dev_type for d in cprefs.devices):
+                    for d in cprefs.devices:
+                        d.use = d.type == dev_type
+                    gpu_ready = True
+                    break
+            except Exception:
+                continue
+    scene.cycles.device = "GPU" if gpu_ready else "CPU"
+    scene.cycles.samples = samples
+    scene.cycles.use_denoising = True
+    scene.cycles.max_bounces = 6
+    scene.cycles.diffuse_bounces = 3
+    scene.cycles.glossy_bounces = 3
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+
+
+def setup_hero_world():
+    scene = bpy.context.scene
+    world = bpy.data.worlds.new("Hero_World")
+    scene.world = world
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg = nt.nodes.new("ShaderNodeBackground")
+    sky = nt.nodes.new("ShaderNodeTexSky")
+    sky.sky_type = "MULTIPLE_SCATTERING"
+    sky.sun_disc = True
+    sky.sun_elevation = math.radians(21.0)
+    sky.sun_rotation = math.radians(235.0)
+    sky.air_density = 1.2
+    sky.aerosol_density = 1.15
+    sky.ozone_density = 1.3
+    bg.inputs["Strength"].default_value = 0.22
+    nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
+    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+
+def setup_studio_world():
+    scene = bpy.context.scene
+    for o in list(bpy.data.objects):
+        if o.type == "LIGHT":
+            bpy.data.objects.remove(o, do_unlink=True)
+    world = bpy.data.worlds.new("Studio_World")
+    scene.world = world
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Color"].default_value = (0.95, 0.94, 0.92, 1.0)
+    bg.inputs["Strength"].default_value = 0.55
+    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    s1 = bpy.data.lights.new("Studio_Sun", type="SUN")
+    s1.energy = 3.2
+    s1.angle = math.radians(2.5)
+    s1.color = (1.0, 0.96, 0.90)
+    o1 = bpy.data.objects.new("Studio_Sun", s1)
+    o1.rotation_euler = Euler((math.radians(46.0), math.radians(14.0), math.radians(-38.0)), "XYZ")
+    bpy.context.collection.objects.link(o1)
+
+
+def add_camera(name, loc, target, lens=35.0, ortho_scale=None):
+    cam_data = bpy.data.cameras.new(name)
+    if ortho_scale is not None:
+        cam_data.type = "ORTHO"
+        cam_data.ortho_scale = ortho_scale
+    else:
+        cam_data.lens = lens
+    cam_data.clip_start = 0.2
+    cam_data.clip_end = 600.0
+    cam = bpy.data.objects.new(name, cam_data)
+    cam.location = Vector(loc)
+    direction = Vector(target) - Vector(loc)
+    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    bpy.context.collection.objects.link(cam)
+    return cam
+
+
+def convert_png_to_webp(png_path, webp_path, quality=88, bg_hex=None):
+    if bg_hex is None:
+        code = (
+            "from PIL import Image; "
+            f"im = Image.open({str(png_path)!r}).convert('RGB'); "
+            f"im.save({str(webp_path)!r}, 'WEBP', quality={quality}, method=6)"
+        )
+    else:
+        r, g, b = bg_hex
+        code = (
+            "from PIL import Image; "
+            f"fg = Image.open({str(png_path)!r}).convert('RGBA'); "
+            f"bg = Image.new('RGBA', fg.size, ({r}, {g}, {b}, 255)); "
+            "out = Image.alpha_composite(bg, fg).convert('RGB'); "
+            f"out.save({str(webp_path)!r}, 'WEBP', quality={quality}, method=6)"
+        )
+    subprocess.run(["python3", "-c", code], check=True)
+    os.remove(png_path)
+
+
+def export_glb():
+    bpy.ops.export_scene.gltf(
+        filepath=str(GLB_PATH),
+        export_format="GLB",
+        export_yup=True,
+        export_apply=True,
+        export_draco_mesh_compression_enable=False,
+        export_materials="EXPORT",
+        export_cameras=False,
+        export_lights=False,
+    )
+    size_mb = GLB_PATH.stat().st_size / (1024 * 1024)
+    tris = sum(sum(max(1, len(p.vertices) - 2) for p in o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
+    print(f"[EXPORT] {GLB_PATH.name}: {size_mb:.2f} MB (~{tris} tris)", flush=True)
 
 
 def main():
-    args = parse_args()
     clear_scene()
-    mats = build_standard_palette()
-    env_obj = build_scene(mats)
-    if env_obj is not None:
-        env_obj.hide_render = True
-    spec = SCENE_SPEC
-    export_glb(args.out)
-    if args.glb_only:
+    mats = build_materials()
+
+    build_grotto_backdrop(mats)
+    build_main_fountain_basin(mats)
+    build_side_obelisk_towers(mats)
+    build_landscape(mats)
+
+    export_glb()
+    if ARGS.glb_only:
         return
-    if env_obj is not None:
-        env_obj.hide_render = False
-    cam = spec["camera"]
-    hero = add_camera("Cam_Hero", cam["hero"][0], cam["hero"][1], lens=cam.get("lens", 35.0))
-    front = add_camera("Cam_Front", cam["front"][0], cam["front"][1], ortho_scale=cam.get("front_ortho", 80.0))
-    side = add_camera("Cam_Side", cam["side"][0], cam["side"][1], ortho_scale=cam.get("side_ortho", 80.0))
-    oblique = add_camera("Cam_Oblique", cam["oblique"][0], cam["oblique"][1], ortho_scale=cam.get("oblique_ortho", 90.0))
-    render_standard_views(args.renders, "dashuifa", hero, front, side, oblique)
+
+    backdrop = build_hero_backdrop(mats)
+    setup_cycles(samples=ARGS.samples)
+    setup_hero_world()
+
+    scene = bpy.context.scene
+    scene.render.resolution_x = 2940
+    scene.render.resolution_y = 1912
+    scene.render.resolution_percentage = 100
+
+    # Elevated SW-S 3/4 view echoing Plate 15 framing the central scalloped grotto, lobed stag fountain,
+    # both 13-tier slender obelisk towers in their side basins, foreground parterres & Xianfa pines
+    cam_hero = add_camera("Cam_Hero", (-10.0, -52.0, 14.5), (0.0, -2.5, 4.6), lens=29.5)
+    scene.camera = cam_hero
+    tmp_hero = RENDERS_DIR / "_tmp_hero.png"
+    scene.render.filepath = str(tmp_hero)
+    bpy.ops.render.render(write_still=True)
+    convert_png_to_webp(tmp_hero, RENDERS_DIR / "dashuifa-hero.webp", quality=90)
+
+    bpy.data.objects.remove(backdrop, do_unlink=True)
+    setup_studio_world()
+    setup_cycles(samples=28)
+    scene.render.film_transparent = True
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.resolution_x = 1920
+    scene.render.resolution_y = 1200
+
+    # 1) Front view (South elevation matching Plate 15)
+    cam_front = add_camera("Cam_Front", (0.0, -82.0, 7.6), (0.0, 0.0, 7.2), ortho_scale=56.0)
+    scene.camera = cam_front
+    tmp_front = RENDERS_DIR / "_tmp_front.png"
+    scene.render.filepath = str(tmp_front)
+    bpy.ops.render.render(write_still=True)
+    convert_png_to_webp(tmp_front, RENDERS_DIR / "dashuifa-front.webp", quality=88, bg_hex=(242, 239, 233))
+
+    # 2) Side view (West elevation)
+    cam_side = add_camera("Cam_Side", (-82.0, -3.0, 7.6), (0.0, -3.0, 7.2), ortho_scale=52.0)
+    scene.camera = cam_side
+    tmp_side = RENDERS_DIR / "_tmp_side.png"
+    scene.render.filepath = str(tmp_side)
+    bpy.ops.render.render(write_still=True)
+    convert_png_to_webp(tmp_side, RENDERS_DIR / "dashuifa-side.webp", quality=88, bg_hex=(242, 239, 233))
+
+    # 3) Oblique studio overview
+    cam_obl = add_camera("Cam_Oblique", (-48.0, -48.0, 38.0), (0.0, -2.5, 4.5), ortho_scale=72.0)
+    scene.camera = cam_obl
+    tmp_obl = RENDERS_DIR / "_tmp_oblique.png"
+    scene.render.filepath = str(tmp_obl)
+    bpy.ops.render.render(write_still=True)
+    convert_png_to_webp(tmp_obl, RENDERS_DIR / "dashuifa-oblique.webp", quality=88, bg_hex=(242, 239, 233))
+
+    print("[DONE] Dashuifa 3D assets rendered successfully!", flush=True)
 
 
 if __name__ == "__main__":
