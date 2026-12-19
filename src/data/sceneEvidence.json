@@ -33,6 +33,13 @@
         "quoteEn": "Inside the Main Palace Gate stands the five-bay Churu Xianliang Gate, flanked by duty rooms and fronted by a stone bridge... Within Churu Xianliang Gate rises the seven-bay Hall of Rectitude and Honor (Zhengda Guangming), flanked by five-bay east and west side halls, backed by Shoushan Hall, with Dongming Hall to the east.",
         "citation": "《钦定日下旧闻考》卷八十 · 国朝苑囿圆明园一",
         "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 80 (Imperial Gardens: Yuanmingyuan I)"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 正大光明（第 002–009 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhengda Guangming (pp. 2–9)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -43,7 +50,19 @@
     "inferredEn": [
       "Sumeru terrace height (~1.76 m), bracket-set tiers, roof ridge elevation (~12.30 m), and side-hall depths inferred from Forty Views proportions and Qing imperial court carpentry standards.",
       "Courtyard brick paving, ancient pine placements, and perimeter woodland backdrop supplemented for full spatial context."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "正大光明",
+      "entryEn": "Zhengda Guangming",
+      "pages": "002–009",
+      "pagesEn": "pp. 2–9",
+      "pdfPages": "67–74"
+    }
   },
   "jiuzhou": {
     "confirmed": [
@@ -75,6 +94,13 @@
         "note": "印证了前湖东南侧汉白玉如意桥桥基及寝宫区「不施丹雘」的素雅屋面规制。",
         "noteEn": "Confirms the excavated Ruyi Bridge abutments and the plain grey-tile roof hierarchy of the residential core.",
         "institutionEn": "Yuanmingyuan archaeological excavations and Qing court archives"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 九洲清晏（第 018–029 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jiuzhou Qingyan (pp. 18–29)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -85,7 +111,19 @@
     "inferredEn": [
       "With timber structures destroyed in 1860, hall frontages (5-bay ~19.5 m, 7-bay ~26.6 m), winding corridor detailing, and eastern inner palace courts are inferred from Qing carpentry proportions.",
       "Twin-lake shorelines, south/Ruyi bridge arches, and early-autumn ginkgo/willow plantings are environmental reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "九洲清晏",
+      "entryEn": "Jiuzhou Qingyan",
+      "pages": "018–029",
+      "pagesEn": "pp. 18–29",
+      "pdfPages": "83–94"
+    }
   },
   "shangxiatiantian": {
     "confirmed": [
@@ -106,6 +144,13 @@
         "note": "为该景的核心形制依据，清晰记录临水两层楼阁、回廊曲桥与柳岸湖石布局。",
         "noteEn": "Primary visual source depicting the two-story lakeside pavilion, winding bridges, and willow banks.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 上下天光（第 050–053 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Shangxia Tianguang (pp. 50–53)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -114,7 +159,19 @@
     ],
     "inferredEn": [
       "Exact 2-story column heights, window latticework, under-eave polychrome painting, and water reflections inferred visually from the Forty Views of the Yuanmingyuan album plate."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "上下天光",
+      "entryEn": "Shangxia Tianguang",
+      "pages": "050–053",
+      "pagesEn": "pp. 50–53",
+      "pdfPages": "115–118"
+    }
   },
   "tantandangdang": {
     "confirmed": [
@@ -136,6 +193,13 @@
         "note": "明确中央矩形金鱼池、素心堂、光风霁月匾额及陆地庭院的空间关系。",
         "noteEn": "Establishes the central rectangular goldfish pond, Suxin Hall, and surrounding dry courtyard layout.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 坦坦荡荡（第 060–063 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Tantan Dangdang (pp. 60–63)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -145,7 +209,19 @@
     ],
     "inferredEn": [
       "Southern courtyard paving textures, minor rockery shapes, and carpentry joinery inferred from the Forty Views of the Yuanmingyuan painting and Qing garden precedents."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "坦坦荡荡",
+      "entryEn": "Tantan Dangdang",
+      "pages": "060–063",
+      "pagesEn": "pp. 60–63",
+      "pdfPages": "125–128"
+    }
   },
   "wanfang": {
     "confirmed": [
@@ -166,6 +242,13 @@
         "note": "清晰呈现三十三间「卍」字形殿宇及水中汉白玉台基的俯瞰构图。",
         "noteEn": "Shows the distinctive 33-bay swastika-shaped hall rising directly from its marble water terrace.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 万方安和（第 090–097 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Wanfang Anhe (pp. 90–97)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -174,7 +257,19 @@
     ],
     "inferredEn": [
       "Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "万方安和",
+      "entryEn": "Wanfang Anhe",
+      "pages": "090–097",
+      "pagesEn": "pp. 90–97",
+      "pdfPages": "155–162"
+    }
   },
   "shangaoshuichang": {
     "confirmed": [
@@ -206,6 +301,13 @@
         "note": "补充演武场、《教谕骑射碑》、武帐布设与元宵火戏格局的文献依据。",
         "noteEn": "Documents the parade ground, imperial archery stele, ceremonial tents, and Lantern Festival fireworks layout.",
         "institutionEn": "Qing archives and You Li, \"Study on the Martial Banquet at Shangao Shuichang\""
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 山高水长（第 076–083 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Shangao Shuichang (pp. 76–83)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -216,7 +318,19 @@
     "inferredEn": [
       "Without 018-7 archival sheets, main building bay spacing (~3.60 m) yields ~32.40 m width, ~1.52 m plinth height, and ~12.0 m total elevation per Qing carpentry norms.",
       "River width, 3-arch bridge curvature, and pine placement along the eastern hills inferred per Qing imperial garden layout."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "山高水长",
+      "entryEn": "Shangao Shuichang",
+      "pages": "076–083",
+      "pagesEn": "pp. 76–83",
+      "pdfPages": "141–148"
+    }
   },
   "danbohingjing": {
     "confirmed": [
@@ -248,6 +362,13 @@
         "note": "提供三十三间精确柱网尺度（14 营造尺开间）、四天井排水暗沟及御稻田植物考古实证。",
         "noteEn": "Supplies exact excavated bay dimensions (4.48 m), four courtyard drains, and phytolith proof of imperial rice paddies.",
         "institutionEn": "Beijing Institute of Archaeology et al. joint excavation report"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 澹泊宁静（第 146–149 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Danbo Ningjing (pp. 146–149)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -258,7 +379,19 @@
     "inferredEn": [
       "With timber superstructure lost, intersecting grey-tile rolled-ridge roof curvature (~7.29 m ridge), Suzhou painting bands, and lattice doors are inferred per Qing carpentry rules.",
       "Surrounding \"Bizhao\" canal revetments, twin single-arch marble bridges, rockeries, willows, and pines are landscape reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "澹泊宁静",
+      "entryEn": "Danbo Ningjing",
+      "pages": "146–149",
+      "pagesEn": "pp. 146–149",
+      "pdfPages": "211–214"
+    }
   },
   "shuimumingse": {
     "confirmed": [
@@ -290,6 +423,13 @@
         "note": "明确记载「用泰西水法引入室中，以转风扇」的水力机械纳凉原理。",
         "noteEn": "Documents the Western hydraulic waterwheel mechanism driving an indoor mechanical cooling fan.",
         "institutionEn": "Qing imperial court records"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 水木明瑟（第 156–161 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Shuimu Mingse (pp. 156–161)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -300,7 +440,19 @@
     "inferredEn": [
       "With 1860 fire destroying timber and mechanics, ~13.8 m hall width, twin culvert arches under the plinth, and Shuizhu Study scale are inferred from the painting.",
       "Eastern overshot wooden waterwheel (~3.2 m diameter), bronze drive shaft, elevated wooden flume, and rockery sluice reconstructed from Ming-Qing Taixi Shuifa treatises."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "水木明瑟",
+      "entryEn": "Shuimu Mingse",
+      "pages": "156–161",
+      "pagesEn": "pp. 156–161",
+      "pdfPages": "221–226"
+    }
   },
   "fanghu": {
     "confirmed": [
@@ -321,6 +473,13 @@
         "note": "详尽描绘福海东北岸「山」字形临水三亭、九座楼阁与三色琉璃屋顶格局。",
         "noteEn": "Illustrates the triad of waterfront pavilions, nine elevated halls connected by skyways, and polychrome glazed roofs.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 方壶胜境（第 210–219 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Fanghu Shengjing (pp. 210–219)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -329,7 +488,19 @@
     ],
     "inferredEn": [
       "Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "方壶胜境",
+      "entryEn": "Fanghu Shengjing",
+      "pages": "210–219",
+      "pagesEn": "pp. 210–219",
+      "pdfPages": "275–284"
+    }
   },
   "pengdao": {
     "confirmed": [
@@ -350,6 +521,13 @@
         "note": "确证福海一池三山岛群位置、红栏曲桥及蓝瓦黄剪边宫殿屋色。",
         "noteEn": "Confirms the three-islet Fu Hai layout, red-balustrade zigzag bridges, and blue-and-yellow glazed tiles.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 蓬岛瑶台（第 202–209 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Penglai Islet (pp. 202–209)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -358,7 +536,19 @@
     ],
     "inferredEn": [
       "Detailed timber joinery ratios, islet rock contours, and misty dawn atmosphere inferred directly from the Forty Views of the Yuanmingyuan album plate."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "蓬岛瑶台",
+      "entryEn": "Penglai Islet",
+      "pages": "202–209",
+      "pagesEn": "pp. 202–209",
+      "pdfPages": "267–274"
+    }
   },
   "zuoshilinliu": {
     "confirmed": [
@@ -391,6 +581,13 @@
         "note": "八根刻字青白石柱与御制诗石屏实物留存，直接印证兰亭的平面与柱式。",
         "noteEn": "The eight inscribed marble columns and imperial stele survive intact in Zhongshan Park, confirming the octagonal plan.",
         "institutionEn": "Surviving 1779 Yuanmingyuan stone relics at Zhongshan Park, Beijing"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 坐石临流（第 268–273 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zuoshi Linliu (pp. 268–273)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -401,7 +598,19 @@
     "inferredEn": [
       "Octagonal plinth radius (~6.20 m), finial height (~13.75 m), grey-tile green-trimmed eaves, and 3-bay Baopu Cottage dimensions inferred from Qing garden standards.",
       "Winding stone-lined stream channel, 3-bend bridge, single-arch bridge, and northwest rockery waterfall inferred from the silk painting."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "坐石临流",
+      "entryEn": "Zuoshi Linliu",
+      "pages": "268–273",
+      "pagesEn": "pp. 268–273",
+      "pdfPages": "333–338"
+    }
   },
   "quyuanfenghe": {
     "confirmed": [
@@ -433,6 +642,13 @@
         "note": "印证荷湖水系尺度及东西向九孔长桥跨越的岸线起止点。",
         "noteEn": "Corroborates the lotus-lake basin geometry and the east-west span of the nine-arch bridge.",
         "institutionEn": "Yuanmingyuan Ruins Park surviving shoreline and Qing court archives"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 曲院风荷（第 286–289 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Quyuan Fenghe (pp. 286–289)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -443,7 +659,19 @@
     "inferredEn": [
       "Destroyed in 1860, ~56 m bridge length, graduated arch spans, ~19.6 m hall frontage, and grey-tile green-trim finishes are inferred from the painting and Qing bridge norms.",
       "Archway and pavilion proportions, lotus pad density, and willow embankments reconstructed for spatial context."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "曲院风荷",
+      "entryEn": "Quyuan Fenghe",
+      "pages": "286–289",
+      "pagesEn": "pp. 286–289",
+      "pdfPages": "351–354"
+    }
   },
   "tongleyuan": {
     "confirmed": [
@@ -462,6 +690,13 @@
         "note": "完整保留清音阁三层大戏楼、后台扮戏楼、看戏殿与东西游廊的空间比例。",
         "noteEn": "Surviving Qing architectural scale model preserving the three-story Qingyinge stage and surrounding courtyard.",
         "institutionEn": "National Museum of China · Qing Yangshi Lei scale model (Tangyang)"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 同乐园·清音阁（第 274–279 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Tongleyuan (pp. 274–279)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -470,7 +705,19 @@
     ],
     "inferredEn": [
       "Interior woodwork carvings, stage backdrops, and spatial lighting inferred from photos of the National Museum Yangshi Lei Tangyang model and archival descriptions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "同乐园",
+      "entryEn": "Tongleyuan",
+      "pages": "274–279",
+      "pagesEn": "pp. 274–279",
+      "pdfPages": "339–344"
+    }
   },
   "sheweicheng": {
     "confirmed": [
@@ -522,6 +769,13 @@
         "note": "实测确认南城门墩台 15.4 m × 12.6 m 尺寸、城墙马道、门外值房及排水暗涵洞。",
         "noteEn": "Provides exact excavated gate base dimensions (15.4 m × 12.6 m), ramps, guardrooms, and stone drainage culvert.",
         "institutionEn": "Beijing Municipal Institute of Cultural Relics excavation brief"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 舍卫城（第 280–285 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Shewei City (pp. 280–285)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -532,7 +786,19 @@
     "inferredEn": [
       "Demolished completely by the early Republic; ~4.65 m wall height, crenelations, corner towers, and archway tile colors inferred from the 1882 photo and Qing temple city rules.",
       "Interior roof-tile finishes, side-hall proportions, and autumn ginkgo/maple grounds are inferred."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "舍卫城",
+      "entryEn": "Shewei City",
+      "pages": "280–285",
+      "pagesEn": "pp. 280–285",
+      "pdfPages": "345–350"
+    }
   },
   "anyougong": {
     "confirmed": [
@@ -599,6 +865,13 @@
         "image": "/images/sources/anyougong-gate-historic.webp",
         "note": "记录安佑宫前月河石桥台基与三座琉璃随墙门并列券洞遗址。",
         "noteEn": "Documents the surviving crescent moat bridge approaches and three aligned glazed-brick gate arches."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 安佑宫（第 110–117 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Hongci Yonghu (pp. 110–117)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -609,7 +882,19 @@
     "inferredEn": [
       "Graduated 9-bay widths, 5-bay ~21.60 m depth, ~17.85 m ridge height, and dragon-ramp carvings inferred per Qing Shouhuang Dian ritual hierarchy.",
       "Side-hall details, glazed archways, and courtyard pine arrangements are inferred."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "鸿慈永祜",
+      "entryEn": "Hongci Yonghu",
+      "pages": "110–117",
+      "pagesEn": "pp. 110–117",
+      "pdfPages": "175–182"
+    }
   },
   "wenyuange": {
     "confirmed": [
@@ -639,6 +924,13 @@
         "note": "提供六间通面阔 22.53 m、明二暗三层内部楼梯间布局及深翠绿漆柱「以水克火」制度依据。",
         "noteEn": "Supplies the six-bay asymmetric staircase plan (22.53 m width) and the dark-green/black Tianyi Pavilion color system.",
         "institutionEn": "Yangshi Lei archives and comparative study with the Forbidden City's Wenyuan Ge"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 文源阁（第 162–167 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Wenyuan Pavilion (pp. 162–167)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -649,7 +941,19 @@
     "inferredEn": [
       "Without original drawings, plinth (~1.36 m), floor heights, and ~15.0 m ridge are inferred from sister northern library Wenyuan Pavilion in the Forbidden City.",
       "Southern 3-bay black-tile gate, single-arch stone bridge, rear stele pavilion, and courtyard evergreens inferred as precinct context."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "文源阁",
+      "entryEn": "Wenyuan Pavilion",
+      "pages": "162–167",
+      "pagesEn": "pp. 162–167",
+      "pdfPages": "227–232"
+    }
   },
   "xieqiqu": {
     "confirmed": [
@@ -704,6 +1008,13 @@
         "note": "定位谐奇趣在西洋楼西端水系中的精确平面方位与轴线关系。",
         "noteEn": "Locates Xieqiqu's exact footprint and axial alignment at the western end of Xiyang Lou.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 谐奇趣（第 378–385 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Xieqiqu (pp. 378–385)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -713,7 +1024,19 @@
     "inferredEn": [
       "Because 1786 copperplates and 1872-1873 Ohlmer photographs are monochrome and lack scale bars, the peacock-turquoise glazed roof tiles with imperial gold ridges, curved arcade radius, bay dimensions, and basin proportions are inferred from Qing archival accounts and engraving perspective.",
       "Timber window latticework, scrolled relief carvings, bronze waterfowl spouts, and clipped garden topiaries are disciplined reconstructions adapted from the copperplate engravings."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "谐奇趣",
+      "entryEn": "Xieqiqu",
+      "pages": "378–385",
+      "pagesEn": "pp. 378–385",
+      "pdfPages": "443–450"
+    }
   },
   "wanhuazhen": {
     "confirmed": [
@@ -746,6 +1069,13 @@
         "note": "确证黄花阵位于蓄水楼与花园门北侧的平面几何尺度、护城水系与南北朝向。",
         "noteEn": "Confirms the rectangular geometry, surrounding moats, and north-south orientation north of the Garden Gate.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 万花阵（第 386–389 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Huanghuazhen Maze (pp. 386–389)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -755,7 +1085,19 @@
     ],
     "inferredEn": [
       "Monochrome engravings omit color; aged pink-grey brick tones, white marble carved bands, peacock-green glazed eaves, and autumn hillside foliage are inferred from Xiyang Lou palette records."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "黄花阵",
+      "entryEn": "Huanghuazhen Maze",
+      "pages": "386–389",
+      "pagesEn": "pp. 386–389",
+      "pdfPages": "451–454"
+    }
   },
   "yangquelong": {
     "confirmed": [
@@ -809,6 +1151,13 @@
         "note": "标明养雀笼在西洋楼东西通道上的节点位置。",
         "noteEn": "Marks Yangquelong's gate position along the east-west Xiyang Lou axis.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 养雀笼（第 390–393 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Aviary Gate (pp. 390–393)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -817,7 +1166,19 @@
     ],
     "inferredEn": [
       "Monochrome engravings and 1870s photos carry no color notes or scale bars; peacock-green and yellow-gold glazed roof colors, polychrome beam hues, fine wire mesh geometry, and yard dimensions are documented inferences from Xiyang Lou shards, archival records, and perspective."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "养雀笼",
+      "entryEn": "Aviary Gate",
+      "pages": "390–393",
+      "pagesEn": "pp. 390–393",
+      "pdfPages": "455–458"
+    }
   },
   "wuzhuting": {
     "confirmed": [
@@ -889,6 +1250,13 @@
         "note": "标注方外观在五竹亭东侧、海晏堂西侧的平面坐标。",
         "noteEn": "Locates Fangwaiguan between the Bamboo Pavilions and Haiyantang.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 方外观（第 394–399 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Fangwaiguan (pp. 394–399)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -897,7 +1265,19 @@
     ],
     "inferredEn": [
       "Monochrome Plate 8 carries no color notes or scale bars; peacock-green glazed tiles with imperial gold ridges, warm stucco palette, carved relief details, and exact garden stream dimensions are documented inferences from Xiyang Lou shards, Qing texts, and engraving perspective."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "方外观",
+      "entryEn": "Fangwaiguan",
+      "pages": "394–399",
+      "pagesEn": "pp. 394–399",
+      "pdfPages": "459–464"
+    }
   },
   "haiyantang": {
     "confirmed": [
@@ -952,6 +1332,13 @@
         "note": "明确海晏堂在西洋楼东西中段的主体占地轮廓。",
         "noteEn": "Shows Haiyantang's central footprint along the Xiyang Lou axis.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 海晏堂（第 400–407 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Haiyantang (pp. 400–407)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -961,7 +1348,19 @@
     "inferredEn": [
       "Exact Baroque scrollwork relief density, pink stucco saturation, and individual facial expressions of the 12 bronze zodiac statues are inferred from copperplates and surviving bronze animal heads.",
       "Perimeter red garden walls and outer pine-and-willow plantings follow Plates 10–11 and Qing Xiyang Lou garden conventions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "海晏堂",
+      "entryEn": "Haiyantang",
+      "pages": "400–407",
+      "pagesEn": "pp. 400–407",
+      "pdfPages": "465–472"
+    }
   },
   "yuanyingguan": {
     "confirmed": [
@@ -1015,6 +1414,13 @@
         "note": "显示远瀛观位于大水法正北高台的中轴位置。",
         "noteEn": "Marks Yuanyingguan directly north of the Great Fountain (Dashuifa).",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 远瀛观（第 408–413 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yuanyingguan and Dashuifa (pp. 408–413)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1023,7 +1429,19 @@
     ],
     "inferredEn": [
       "After 1860 destroyed all roofs and window mullions, and because 1786 copperplates and early photos are monochrome without scale bars, the peacock-green and imperial-gold glazed roof palette, timber window latticework, and exact bay proportions are documented inferences from Qing archival records and copperplate perspective."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "远瀛观大水法",
+      "entryEn": "Yuanyingguan and Dashuifa",
+      "pages": "408–413",
+      "pagesEn": "pp. 408–413",
+      "pdfPages": "473–478"
+    }
   },
   "dashuifa": {
     "confirmed": [
@@ -1066,6 +1484,13 @@
         "note": "明确大水法居于远瀛观与观水法之间的喷泉广场轴心。",
         "noteEn": "Shows Dashuifa's exact axial placement between Yuanyingguan and Guanshuifa.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 大水法（第 408–413 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yuanyingguan and Dashuifa (pp. 408–413)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1074,7 +1499,19 @@
     ],
     "inferredEn": [
       "With all bronze animal sculptures lost and no construction scale bars on the 1786 plate, animal postures, obelisk summit plumes, jet heights, and Xianfa pine tier intervals are documented inferences derived from engraving perspective and surviving stonework."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "远瀛观大水法",
+      "entryEn": "Yuanyingguan and Dashuifa",
+      "pages": "408–413",
+      "pagesEn": "pp. 408–413",
+      "pdfPages": "473–478"
+    }
   },
   "guanshuifa": {
     "confirmed": [
@@ -1117,6 +1554,13 @@
         "note": "标出观水法在大水法南岸的坐南朝北观演关系。",
         "noteEn": "Shows Guanshuifa facing north across the Great Fountain basin.",
         "institutionEn": "Maximilian Dörrbecker · Wikimedia Commons"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 观水法（见远瀛观大水法条目，第 412–413 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yuanyingguan and Dashuifa (pp. 412–413)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1125,7 +1569,21 @@
     ],
     "inferredEn": [
       "With the wooden throne, fringed canopy textiles, and perimeter plantings lost and no scale bars on the 1786 copperplate, gilded lacquer finishes, textile palette, and exact courtyard dimensions remain documented inferences from Qing archival records and copperplate perspective."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "远瀛观大水法",
+      "entryEn": "Yuanyingguan and Dashuifa",
+      "pages": "412–413",
+      "pagesEn": "pp. 412–413",
+      "pdfPages": "477–478",
+      "note": "见同一条目内记载",
+      "noteEn": "within the Yuanyingguan & Dashuifa entry"
+    }
   },
   "huayuanmen": {
     "confirmed": [
@@ -1212,6 +1670,13 @@
         "note": "呈现三券凯旋门式巴洛克东门（「螺蛳牌楼」）及军鼓番草浮雕细节。",
         "noteEn": "Documents the triumphal-arch eastern gate decorated with Baroque scrolls and military-trophy reliefs.",
         "institutionEn": "Honolulu Museum of Art (Wikimedia Commons)"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 线法山（第 414–417 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Perspective Hill (pp. 414–417)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1222,7 +1687,19 @@
     "inferredEn": [
       "With the hilltop pavilion and archways shattered after 1860, ~48.8 m mound diameter, ~8.4 m height, and ramp width are inferred from site contours and engravings.",
       "Peacock-blue and imperial-yellow octagonal roof glaze inferred from Sino-Western roof palettes at Xieqiqu and Fangwaiguan."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "线法山",
+      "entryEn": "Perspective Hill",
+      "pages": "414–417",
+      "pagesEn": "pp. 414–417",
+      "pdfPages": "479–482"
+    }
   },
   "haiyuekaijin": {
     "confirmed": [
@@ -1250,6 +1727,13 @@
         "note": "遗址圆形岛基与周边湖泊岸线直接确定了建筑群的平面尺度。",
         "noteEn": "The surviving 90 m circular island terrace directly anchors the complex's footprint.",
         "institutionEn": "Surviving terrace foundation at Yuanmingyuan Ruins Park"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 海岳开襟（第 328–333 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Haiyue Kaijin (pp. 328–333)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1258,7 +1742,19 @@
     ],
     "inferredEn": [
       "With partial deterioration visible by 1882, roof glaze colors, painted timberwork, and surrounding summer lotus lake are inferred per Qing lake-island pavilion norms."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "海岳开襟",
+      "entryEn": "Haiyue Kaijin",
+      "pages": "328–333",
+      "pagesEn": "pp. 328–333",
+      "pdfPages": "393–398"
+    }
   },
   "hanjingtang": {
     "confirmed": [
@@ -1288,6 +1784,13 @@
         "note": "明确含经堂、淳化轩、梵香楼与霞翥楼的功能分区及匾额题名。",
         "noteEn": "Documents the hall names, plaques, Buddhist tower (Fanxianglou), and library wing (Xiazhulou).",
         "institutionEn": "National Library of China · Qing Yangshi Lei archives"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 含经堂（第 300–311 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Hanjing Tang (pp. 300–311)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1298,7 +1801,19 @@
     "inferredEn": [
       "Timber structures lost in 1860; roof elevations, ~27 m main hall width, and roof-tile hierarchy (imperial yellow vs green-trimmed grey/yellow) inferred per Qing standards.",
       "Island revetments, white marble arch bridge, and late-autumn pine/ginkgo/maple plantings are environmental reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "含经堂",
+      "entryEn": "Hanjing Tang",
+      "pages": "300–311",
+      "pagesEn": "pp. 300–311",
+      "pdfPages": "365–376"
+    }
   },
   "shizilin": {
     "confirmed": [
@@ -1328,6 +1843,13 @@
         "note": "印证皇家「粉墙黛瓦」江南园中园形制及东部太湖叠石迷宫遗存。",
         "noteEn": "Corroborates the Jiangnan white-plaster/dark-tile idiom and the eastern Taihu rockery labyrinth remains.",
         "institutionEn": "Yuanmingyuan site survey and Qianlong Southern Inspection sketch records"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 狮子林（第 350–357 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Lion Grove (pp. 350–357)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1338,7 +1860,19 @@
     "inferredEn": [
       "Timber buildings lost; ~20 m hall frontage, double-eave Qingbi proportions, boat roof curvature, and pierced wall apertures inferred from Yangshi Lei and Suzhou's original.",
       "Taihu limestone peak silhouettes and late-autumn maple/willow foliage inferred as Jiangnan imperial garden atmosphere."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "狮子林",
+      "entryEn": "Lion Grove",
+      "pages": "350–357",
+      "pagesEn": "pp. 350–357",
+      "pdfPages": "415–422"
+    }
   },
   "fahuisi": {
     "confirmed": [
@@ -1359,6 +1893,13 @@
         "note": "精确标明 23.55 m 七层三段琉璃塔各段高程、五彩瓦色及东院工字殿平面。",
         "noteEn": "Precisely specifies the 23.55 m pagoda's square-octagonal-round tiers, five glazed colors, and eastern I-shaped hall.",
         "institutionEn": "National Library of China Qing Yangshi Lei archives · Qinding Rixia Jiuwen Kao"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 法慧寺（第 334–337 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Fahui Temple (pp. 334–337)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1369,7 +1910,19 @@
     "inferredEn": [
       "Reduced to ruins in 1860; tier taper curves, Buddha niches, wind bells, gate battlements, and I-hall roof details inferred from Yangshi Lei elevation plans and Qing temple norms.",
       "Slope terrace grading and autumn ginkgo/maple landscape are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "法慧寺",
+      "entryEn": "Fahui Temple",
+      "pages": "334–337",
+      "pagesEn": "pp. 334–337",
+      "pdfPages": "399–402"
+    }
   },
   "tiandiyijiachun": {
     "confirmed": [
@@ -1451,6 +2004,13 @@
         "image": "/images/sources/zhengjuesi-historic-1920s.webp",
         "note": "记录圆明园唯一幸存地面古建群正觉寺三圣殿七开间庑殿与松林庭院原貌，为现存复建工程重要实景参照。",
         "noteEn": "Records the surviving seven-bay Sansheng Hall and pine-shaded courtyard of Zhengjue Temple prior to modern park restoration."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 正觉寺（第 514–519 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhengjue Temple (pp. 514–519)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1460,7 +2020,19 @@
     ],
     "inferredEn": [
       "Color hierarchy between grey cylinder tiles with green trim and imperial yellow glaze, exact column heights, and perimeter walls align on-site reconstruction with Qing temple standards."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "正觉寺",
+      "entryEn": "Zhengjue Temple",
+      "pages": "514–519",
+      "pagesEn": "pp. 514–519",
+      "pdfPages": "579–584"
+    }
   },
   "zhanshiyinglv": {
     "confirmed": [
@@ -1490,6 +2062,13 @@
         "note": "确证约 100 m × 60 m 独立水岛地形与东邻涵秋馆的湖岸格局。",
         "noteEn": "Confirms the isolated island topography (~100 m × 60 m) along the south shore of Hou Hu.",
         "institutionEn": "Qichun Yuan archaeological remains at Yuanmingyuan Ruins Park"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 展诗应律（第 448–451 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhanshi Yinglv (pp. 448–451)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1500,7 +2079,19 @@
     "inferredEn": [
       "Timber buildings destroyed in 1860; ~19.6 m main hall width, green-trimmed grey hip-and-gable roof, ~1.62 m stage plinth, and backstage partition inferred per inner court stage conventions.",
       "Island revetments, eastern marble arch bridge, and late-spring crabapple/peony beds are courtyard garden reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "展诗应律",
+      "entryEn": "Zhanshi Yinglv",
+      "pages": "448–451",
+      "pagesEn": "pp. 448–451",
+      "pdfPages": "513–516"
+    }
   },
   "xushuilou": {
     "confirmed": [
@@ -1551,6 +2142,13 @@
         "image": "/images/maps/xiyanglou-plan.webp",
         "note": "明确蓄水楼紧邻谐奇趣西北侧及长春园西墙的平面方位与供水轴线。",
         "noteEn": "Locates Xushuilou northwest of Xieqiqu along Changchun Yuan's western wall and hydraulic axis."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 蓄水楼（见谐奇趣条目，第 382–383 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Xieqiqu (pp. 382–383)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1560,7 +2158,21 @@
     "inferredEn": [
       "With timber roofs and hydraulic machinery destroyed in 1860, the 26.0 m 5-bay frontage, 15.5 m depth, ~15.8 m elevation, and peacock-blue/green/yellow straight-eave roof palette are inferred from Plate 3 and Xiyang Lou precedents.",
       "Baroque east pediment crest carvings, octagonal forecourt test basin, stone conduit channel, and walled evergreen courtyard are landscape reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "谐奇趣",
+      "entryEn": "Xieqiqu",
+      "pages": "382–383",
+      "pagesEn": "pp. 382–383",
+      "pdfPages": "447–448",
+      "note": "见同一条目内记载",
+      "noteEn": "within the Xieqiqu entry"
+    }
   },
   "xianfahua": {
     "confirmed": [
@@ -1600,6 +2212,13 @@
         "image": "/images/maps/xiyanglou-plan.webp",
         "note": "定位线法画在方河东岸的扇形八字收口平面与东西轴线关系。",
         "noteEn": "Plots the splayed fan-shaped footprint of the perspective walls along Fanghe's eastern shore."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 线法画（第 418–421 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Perspective Painting (pp. 418–421)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1609,7 +2228,19 @@
     "inferredEn": [
       "With screen walls and oil/mural paintings lost after 1860, wall splay angles, tapered avenue widths, faux 2-story townhouse bays, and terracotta/glazed copings are inferred from Plate 20.",
       "The central domed bell-tower vanishing vista, Baroque cresting, and Fanghe east-bank marble balustrades are reconstructed for full spatial context."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "线法画",
+      "entryEn": "Perspective Painting",
+      "pages": "418–421",
+      "pagesEn": "pp. 418–421",
+      "pdfPages": "483–486"
+    }
   },
   "fanghe": {
     "confirmed": [
@@ -1678,6 +2309,13 @@
         "institutionEn": "Qing imperial gazetteer and National Library Yangshi Lei archive scholarship",
         "note": "详载勤政亲贤殿在正大光明殿东侧的听政规制、门殿名称与后院衔接关系。",
         "noteEn": "Documents Qinzheng Qinxian's governance role east of Zhengda Guangming and its courtyard sequence."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 勤政亲贤（第 010–017 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Qinzheng Qinxian (pp. 10–17)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1687,7 +2325,19 @@
     "inferredEn": [
       "With timber halls destroyed in 1860, ~20.5 m hall frontage, 2-tier Sumeru terrace proportions, side halls, and Feiyun Xuan dimensions are inferred from the 1744 album and Qing carpentry rules.",
       "Eastern pond shoreline, single-arch marble bridge curvature, and early-autumn pine/willow/ginkgo plantings are environmental reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "勤政亲贤",
+      "entryEn": "Qinzheng Qinxian",
+      "pages": "010–017",
+      "pagesEn": "pp. 10–17",
+      "pdfPages": "75–82"
+    }
   },
   "chunhuaxuan": {
     "confirmed": [
@@ -1716,6 +2366,13 @@
         "institutionEn": "National Library of China · Qing Yangshi Lei architectural archives",
         "note": "记录淳化轩室内外开间布局、回廊嵌装法帖石刻规制及与含经堂中轴衔接。",
         "noteEn": "Records the bay layout, stele-gallery mounting arrangement, and axial connection with Hanjing Tang."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 淳化轩（第 300–311 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Hanjing Tang (pp. 300–311)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1725,7 +2382,19 @@
     "inferredEn": [
       "With timber superstructure lost in 1860, ~27.65 m hall frontage, grey-tile roof with emerald-green glazed trim, and triple-stairway details are inferred from excavated foundations and Changchun Yuan hierarchy.",
       "Framed calligraphy tablet bays along the inner corridor walls (36 representative panels), corner pavilions, and late-autumn ginkgo/maple plantings are spatial reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "含经堂",
+      "entryEn": "Hanjing Tang",
+      "pages": "300–311",
+      "pagesEn": "pp. 300–311",
+      "pdfPages": "365–376"
+    }
   },
   "louyuekaiyun": {
     "confirmed": [
@@ -1754,6 +2423,13 @@
         "institutionEn": "Qing imperial gazetteer and Yuanmingyuan site archaeological survey",
         "note": "确证全殿采用金丝楠木不施彩绘规制、纪恩堂后殿位置及后湖东南岸遗址边界。",
         "noteEn": "Confirms the unpainted golden nanmu carpentry specification, rear Ji'en Hall placement, and southeast Hou Hu site contours."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 镂月开云（第 030–035 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Louyue Kaiyun (pp. 30–35)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1763,7 +2439,19 @@
     "inferredEn": [
       "With timber structures lost in 1860, 13.8 m x 9.0 m main hall span, flanking ear rooms, Ji'en Hall dimensions, and nanmu lattice detailing are inferred from the 1744 album and Qing carpentry norms.",
       "Two-tier white-marble planter heights, spring crimson/pink/ivory/gold peony clusters, single-arch marble bridge span, and lakeside bamboo/willow plantings are environmental reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "镂月开云",
+      "entryEn": "Louyue Kaiyun",
+      "pages": "030–035",
+      "pagesEn": "pp. 30–35",
+      "pdfPages": "95–100"
+    }
   },
   "huifangshuyuan": {
     "confirmed": [
@@ -1793,6 +2481,13 @@
         "note": "罕见实拍 1860 年焚掠后北部尚存木构建筑的屋顶、柱网与院墙尺度比例。",
         "noteEn": "Rare post-1860 photographs documenting surviving timber roof pitches, bays, and courtyard wall proportions.",
         "institutionEn": "Robert de Semallé historical photographic archive"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 汇芳书院（第 124–127 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Huifang Shuyuan (pp. 124–127)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1803,7 +2498,19 @@
     "inferredEn": [
       "Lost before 1900; column heights (3.5-3.8 m), crescent terrace curvature, and plain grey tile roof proportions are inferred from Yangshi Lei plans and imperial academy conventions.",
       "Stream stone coping, rockery arrangement, and autumn ginkgo/maple plantings are environmental reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "汇芳书院",
+      "entryEn": "Huifang Shuyuan",
+      "pages": "124–127",
+      "pagesEn": "pp. 124–127",
+      "pdfPages": "189–192"
+    }
   },
   "lianxilechu": {
     "confirmed": [
@@ -1833,6 +2540,13 @@
         "note": "实拍 1860 年劫后仍屹立的九间大殿屋脊与木构开间比例，为清代中式殿宇珍贵影像实证。",
         "noteEn": "On-site 1882 photographs capturing the surviving 9-bay timber halls' rooflines and bay rhythm.",
         "institutionEn": "Robert de Semallé historical photographic archive"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 濂溪乐处（第 136–141 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Lianxi Lechu (pp. 136–141)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1843,7 +2557,19 @@
     "inferredEn": [
       "Exact 29.7 m frontage, rolled-ridge grey-tile roof heights, and the south single-arch marble bridge span are derived from Yangshi Lei proportions and Semallé's 1882 rooflines.",
       "The 92 m x 92 m summer lotus lake boundary, willows, pines, and Taihu rocks are landscape reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "濂溪乐处",
+      "entryEn": "Lianxi Lechu",
+      "pages": "136–141",
+      "pagesEn": "pp. 136–141",
+      "pdfPages": "201–206"
+    }
   },
   "yuyueyuanfei": {
     "confirmed": [
@@ -1873,6 +2599,13 @@
         "note": "记录该景在 1860 年幸存至 1900 年毁灭前的真实重檐攒尖屋冠、出廊木柱与周边地貌。",
         "noteEn": "Captures the intact double-eave pyramidal roof silhouette, wrap-around colonnade, and mound topography prior to 1900.",
         "institutionEn": "Robert de Semallé historical photographic archive"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 鱼跃鸢飞（第 168–171 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yuyue Yuanfei (pp. 168–171)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1883,7 +2616,19 @@
     "inferredEn": [
       "The 15.2 m outer colonnade span, curved pyramidal grey roofs, and gilded finial follow Yangshi Lei ratios and 1882 photographic profiles.",
       "Winding creek banks, red-railing footbridges, and early-autumn pines and maples are contextual landscape reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "鱼跃鸢飞",
+      "entryEn": "Yuyue Yuanfei",
+      "pages": "168–171",
+      "pagesEn": "pp. 168–171",
+      "pdfPages": "233–236"
+    }
   },
   "beiyuanshancun": {
     "confirmed": [
@@ -1912,6 +2657,13 @@
         "note": "直观佐证晚清北路木构村居建筑的硬山粉墙、灰色瓦垄与未施彩漆的质朴柱梁形制。",
         "noteEn": "Visual proof of the surviving northern rustic timber frames, whitewashed gables, and plain grey tile roofs.",
         "institutionEn": "Robert de Semallé historical photographic archive"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 北远山村（第 178–183 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Beiyuan Shancun (pp. 178–183)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1921,7 +2673,19 @@
     "inferredEn": [
       "Unpainted rustic cedar columns and whitewashed grey-tile yingshan roofs (distinct from formal palace red/yellow palettes) and Daoliang Lou's 15.0 m frontage follow album paintings and 1882 timber proportions.",
       "Foreground 2x4 terraced golden rice paddies, wooden canal bridge, bamboo clumps, and autumn willows represent contextual harvest landscaping."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "北远山村",
+      "entryEn": "Beiyuan Shancun",
+      "pages": "178–183",
+      "pagesEn": "pp. 178–183",
+      "pdfPages": "243–248"
+    }
   },
   "kuorandagong": {
     "confirmed": [
@@ -1988,6 +2752,13 @@
         "image": "/images/sources/kuorandagong-guiyue-historic.webp",
         "note": "直观印证规月桥半圆石拱券、弧形弯月屋脊廊架与两侧连接白墙形制。",
         "noteEn": "Directly corroborates Guiyue Bridge’s semicircular stone arch, crescent-curved roofed corridor, and flanking whitewashed walls."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 廓然大公（第 258–267 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Kuoran Dagong (pp. 258–267)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -1998,7 +2769,19 @@
     "inferredEn": [
       "Destroyed in 1860; the 22.4 m main hall frontage, crescent covered bridge curvature, and plain grey rolled-ridge roof pitches follow Yangshi Lei ratios.",
       "Inner lake stone coping, Taihu rockery clusters, and early-autumn pines, willows, and maples are contextual garden reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "廓然大公",
+      "entryEn": "Kuoran Dagong",
+      "pages": "258–267",
+      "pagesEn": "pp. 258–267",
+      "pdfPages": "323–332"
+    }
   },
   "changchunxianguan": {
     "confirmed": [
@@ -2028,6 +2811,13 @@
         "note": "呈现环水四合院寝宫群落与西侧含碧堂园林小斋的水岸空间关系。",
         "noteEn": "Illustrates the moated four-sided imperial residence and west waterside Hanbi Tang court.",
         "institutionEn": "Bibliothèque nationale de France"
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 长春仙馆（第 068–075 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Changchun Xianguan (pp. 68–75)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2038,7 +2828,19 @@
     "inferredEn": [
       "Lost in 1860; the 17.0 m main frontage, green-trimmed grey xieshan roof over red palace walls, and column heights follow Yangshi Lei Tangyang proportions.",
       "Island stone embankments and midspring white magnolia and pink crabapple blossoms are contextual landscape reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "长春仙馆",
+      "entryEn": "Changchun Xianguan",
+      "pages": "068–075",
+      "pagesEn": "pp. 68–75",
+      "pdfPages": "133–140"
+    }
   },
   "jiajingmingqin": {
     "confirmed": [
@@ -2083,6 +2885,13 @@
         "citationEn": "Qinding Rixia Jiuwen Kao, Vol. 82 (Imperial Gardens: Yuanmingyuan III)",
         "note": "明确夹镜鸣琴与南侧聚远楼、东侧广育宫凝祥殿及南屏晚钟钟亭的周边拓扑关系。",
         "noteEn": "Establishes the topological relationship between Jiajing Mingqin, Juyuan Lou to the south, Guangyu Gong (Ningxiang Hall), and the Nanping Wanzhong bell pavilion to the east."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 夹镜鸣琴（第 246–251 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jiajing Mingqin (pp. 246–251)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2093,7 +2902,19 @@
     "inferredEn": [
       "Timber fabric destroyed in 1860; the 25.0 m bridge span, open semicircular arch vault, double-eave pavilion profile, and 8.7 m Juyuan Lou frontage follow Yangshi Lei ratios.",
       "Fu Hai peninsula shorelines, stepped waterfall cascade, and autumn maple/ginkgo plantings are landscape reconstructions."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "夹镜鸣琴",
+      "entryEn": "Jiajing Mingqin",
+      "pages": "246–251",
+      "pagesEn": "pp. 246–251",
+      "pdfPages": "311–316"
+    }
   },
   "tianrantuhua": {
     "confirmed": [
@@ -2123,6 +2944,13 @@
         "institutionEn": "Qing imperial edition, National Library of China",
         "note": "记载竹子院沿革、修篁万竿与双桐相映、西为高楼折而南翼以重榭及五福堂玉兰。",
         "noteEn": "Records the Zhuzi Yuan history, bamboo and twin paulownia, the western tower with double verandas, and the Wufu Tang magnolia."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 天然图画（第 036–041 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Tianran Tuhua (pp. 36–41)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2133,7 +2961,19 @@
     "inferredEn": [
       "Destroyed after 1860; bay widths, grey-tile rolled-ridge profiles and plinth arch dimensions are inferred from the 1744 painting and Qing official building norms.",
       "Bamboo density, twin paulownia and magnolia positions, rockwork banks and the sightline to West Hills and the Jade Spring pagoda are environmental inference."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "天然图画",
+      "entryEn": "Tianran Tuhua",
+      "pages": "036–041",
+      "pagesEn": "pp. 36–41",
+      "pdfPages": "101–106"
+    }
   },
   "bitongshuyuan": {
     "confirmed": [
@@ -2163,6 +3003,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park",
         "note": "遗址存长方形水池与石栏残迹，印证彩绘本前院水景与三进院落格局。",
         "noteEn": "The surviving rectangular pond and stone rail confirm the painted front-court water feature and 3-courtyard layout."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 碧桐书院（第 042–045 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Bitong Shuyuan (pp. 42–45)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2173,7 +3020,19 @@
     "inferredEn": [
       "After the 1860 burning only a rectangular pond and stone rail fragments remain; hall frontages, depths and grey-tile rolled-ridge profiles are inferred from the album and Qing academy norms.",
       "Gallery bays, side-room counts, paulownia spacing and the hill-stream course are environmental inference."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "碧桐书院",
+      "entryEn": "Bitong Shuyuan",
+      "pages": "042–045",
+      "pagesEn": "pp. 42–45",
+      "pdfPages": "107–110"
+    }
   },
   "ciyunpuhu": {
     "confirmed": [
@@ -2203,6 +3062,13 @@
         "institutionEn": "Yuanmingyuan Administration Office and National Library of China Qing archives",
         "note": "记载欢喜佛场三楹、楼宇三楹奉观音关帝、昭福龙王殿及雍正三匾；2004 年清理见钟楼与欢喜佛场基址。",
         "noteEn": "Records the 3-bay Huanxi Fochang, 3-bay Guanyin and Guandi tower, Zhaofu Longwang Hall and three Yongzheng plaques; the 2004 clearing exposed the bell tower and Huanxi Fochang foundations."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 慈云普护（第 046–049 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ciyun Puhu (pp. 46–49)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2213,7 +3079,19 @@
     "inferredEn": [
       "Burned in 1860; the 2004 clearing exposed the bell tower and Huanxi Fochang foundations. Its height (about 10 m), brackets, roof tiles and bay sizes follow Qing garden temple norms.",
       "The exact hanging position of the Ciyun Puhu plaque, wisteria trellis and peony positions, west inlet revetment and pine planting are environmental inference."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "慈云普护",
+      "entryEn": "Ciyun Puhu",
+      "pages": "046–049",
+      "pagesEn": "pp. 46–49",
+      "pdfPages": "111–114"
+    }
   },
   "xinghuachunguan": {
     "confirmed": [
@@ -2243,6 +3121,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park and National Library of China Qing archives",
         "note": "发掘确认春雨轩大殿、得树亭与屏岩城关基址，文献载杏花春馆、春雨轩、镜水斋、翠微堂、抑斋诸额。",
         "noteEn": "Excavation confirmed the Chunyu Xuan hall, Deshu Ting and Pingyan gate foundations; texts list Xinghua Chunguan, Chunyu Xuan, Jingshui Zhai, Cuiwei Tang and Yizhai."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 杏花春馆（第 054–059 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Xinghua Chunguan (pp. 54–59)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2253,7 +3138,19 @@
     "inferredEn": [
       "Burned in 1860 with only foundations left; depths, plinth heights, grey-tile roofs and painted details of Chunyu Xuan and Xinghua Chunguan follow the album, excavation report and Qing norms.",
       "Vegetable plot layout, spacing of several hundred apricot trees, the well and windlass, and stone banks are environmental inference."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "杏花春馆",
+      "entryEn": "Xinghua Chunguan",
+      "pages": "054–059",
+      "pagesEn": "pp. 54–59",
+      "pdfPages": "119–124"
+    }
   },
   "ruguhanjin": {
     "confirmed": [
@@ -2283,6 +3180,13 @@
         "institutionEn": "Qing court archives, National Library of China",
         "note": "载正殿五楹南向、韶景轩四面各五楹、茂育斋、竹香斋与静通斋位置及乾隆匾额。",
         "noteEn": "Records the 5-bay south-facing hall, 5-bay-per-side Shaojing Xuan, positions of Maoyu Zhai, Zhuxiang Zhai and Jingtong Zhai, and Qianlong plaques."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 茹古涵今（第 064–067 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Rugu Hanjin (pp. 64–67)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2293,7 +3197,19 @@
     "inferredEn": [
       "Burned in 1860 with nothing standing; frontages, heights, eaves projections and grey-tile roof profiles of the main hall and Shaojing Xuan are inferred from the album and Qing pavilion norms.",
       "Nanmu panelling, rosewood window frames, the chuihua gate and double-eave pavilion dimensions, and pine, willow and bamboo densities are inferred."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "茹古涵今",
+      "entryEn": "Rugu Hanjin",
+      "pages": "064–067",
+      "pagesEn": "pp. 64–67",
+      "pdfPages": "129–132"
+    }
   },
   "wulingchunse": {
     "confirmed": [
@@ -2323,6 +3239,13 @@
         "institutionEn": "Qing court archives, National Library of China",
         "note": "载全碧堂、小隐栖迟、天君泰然、桃花坞、清水濯缨、桃源深处、绾春轩、品诗堂与桃花洞沿革。",
         "noteEn": "Records Quanbi Tang, Xiaoyin Qichi, Tianjun Tairan, Taohua Wu, Qingshui Zhuoying, Taoyuan Shenchu, Wanchun Xuan, Pinshi Tang and Taohua Dong."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 武陵春色（第 098–103 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Wuling Chunse (pp. 98–103)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2333,7 +3256,19 @@
     "inferredEn": [
       "Burned in 1860 with nothing standing; bay sizes, depths, grey-tile roofs and gallery spans of Taohua Wu, Taoyuan Shenchu and Quanbi Tang are inferred from the album and Qing practice.",
       "Stream width, cave dimensions, mountain-peach density and planting, and bridge position are environmental inference."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "武陵春色",
+      "entryEn": "Wuling Chunse",
+      "pages": "098–103",
+      "pagesEn": "pp. 98–103",
+      "pdfPages": "163–168"
+    }
   },
   "yuediyunju": {
     "confirmed": [
@@ -2363,6 +3298,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park and National Library of China Qing archives",
         "note": "遗址存牌楼四柱夹杆石；文献载正殿五楹、前有方殿、后楼七楹，东为法源楼与静室，西北为刘猛将军庙。",
         "noteEn": "The site preserves four gateway post clamp stones; texts record the 5-bay main hall, front square hall, 7-bay rear tower, Fayan Lou, meditation room and Liu Meng Jiangjun temple."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 月地云居（第 104–109 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yuedi Yunju (pp. 104–109)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2373,7 +3315,19 @@
     "inferredEn": [
       "Burned in 1860, leaving only the gateway clamp stones; frontages, depths, plinth heights and grey-tile with green-trim roofs are inferred from the album and Qing temple norms.",
       "Details of the flanking double-eave octagonal pavilions, pine planting and the rear hill stream are environmental inference."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "月地云居",
+      "entryEn": "Yuedi Yunju",
+      "pages": "104–109",
+      "pagesEn": "pp. 104–109",
+      "pdfPages": "169–174"
+    }
   },
   "hongciyonghu": {
     "confirmed": [
@@ -2403,6 +3357,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park; Peking University; National Library of China",
         "note": "现存华表实测通高约 8 m、柱径约 1 m，雕蟠龙、云板与望天吼，印证文献所载华表形制与位置。",
         "noteEn": "The surviving huabiao columns measure about 8 m high and 1 m in diameter, carved with coiled dragons, cloud boards and crouching beasts, confirming the recorded form and placing."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 鸿慈永祜（第 110–117 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Hongci Yonghu (pp. 110–117)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2413,7 +3374,19 @@
     "inferredEn": [
       "After the 1860 burning only the huabiao columns and footings survive; bay widths, roof pitch and side-hall depths are inferred from the album's proportions and Qing ancestral-temple practice.",
       "Wall height, pine distribution and the masonry of the crescent-moat banks are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "鸿慈永祜",
+      "entryEn": "Hongci Yonghu",
+      "pages": "110–117",
+      "pagesEn": "pp. 110–117",
+      "pdfPages": "175–182"
+    }
   },
   "ritianlinyu": {
     "confirmed": [
@@ -2452,6 +3425,13 @@
         "institutionEn": "Yuanmingyuan Administration, Haidian District, Beijing",
         "note": "地表建筑无存，仅余夯土基址与溪河岸线残迹，用于校核景区方位与水系走向。",
         "noteEn": "No buildings survive above ground; only rammed-earth foundations and stream banks remain, used to check the site orientation and watercourses."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 日天琳宇（第 132–135 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ritian Linyu (pp. 132–135)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2462,7 +3442,19 @@
     "inferredEn": [
       "Bay widths, depths, terrace heights and bridge spans are not recorded; they are estimated from standard seven-bay tower practice and the painting's proportions, with about ten percent uncertainty.",
       "Grey roof tiles, green glazed borders, the details of the painted beams and the pines and ginkgos in the courts are inferred from Qianlong-era Buddhist tower practice and the painting's palette."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "日天琳宇",
+      "entryEn": "Ritian Linyu",
+      "pages": "132–135",
+      "pagesEn": "pp. 132–135",
+      "pdfPages": "197–200"
+    }
   },
   "yingshuilanxiang": {
     "confirmed": [
@@ -2501,6 +3493,13 @@
         "institutionEn": "Yuanmingyuan Administration, Haidian District, Beijing",
         "note": "建筑无存，仅存土山、稻田旧畦与水系岸线，用于校核临水关系。",
         "noteEn": "Buildings are gone; only earth mounds, old paddy divisions and watercourses remain, used to check the relation to the water."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 映水兰香（第 150–155 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yingshui Lanxiang (pp. 150–155)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2511,7 +3510,19 @@
     "inferredEn": [
       "The hall's bay widths and depth, the porch and terrace sizes, and the acreage of paddy are unrecorded and estimated from standard five-bay hall practice and the painting's proportions.",
       "The positions of orchid beds, bamboo and willows, and the shore shapes of Yinyue Pond and Zhuolin Zhao are environmental conjectures based on their names and the terrain."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "映水兰香",
+      "entryEn": "Yingshui Lanxiang",
+      "pages": "150–155",
+      "pagesEn": "pp. 150–155",
+      "pdfPages": "215–220"
+    }
   },
   "duojiaruyun": {
     "confirmed": [
@@ -2550,6 +3561,13 @@
         "institutionEn": "Yuanmingyuan Administration, Haidian District, Beijing",
         "note": "建筑无存，2023 年起恢复稻田种植，可校核田块方位与北部水陆格局。",
         "noteEn": "Buildings are gone; paddy cultivation was revived in 2023, allowing checks on field orientation and the northern land-and-water layout."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 多稼如云（第 128–131 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Duojia Ruyun (pp. 128–131)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2560,7 +3578,19 @@
     "inferredEn": [
       "Bay widths and depths of the halls, the pond edge and the acreage of paddy are unmeasured, estimated from five-bay hall practice and the painting's proportions.",
       "Field furrows, rice stacks, scarecrows, waterwheels and straw-clad farmers are added as rural staffage from the poem's imagery, and are conjectural."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "多稼如云",
+      "entryEn": "Duojia Ruyun",
+      "pages": "128–131",
+      "pagesEn": "pp. 128–131",
+      "pdfPages": "193–196"
+    }
   },
   "xifengxiuse": {
     "confirmed": [
@@ -2599,6 +3629,13 @@
         "institutionEn": "Yuanmingyuan Administration, Haidian District, Beijing",
         "note": "建筑无存，尚存土山、叠石残件与河道岸线，用于校核山形走向与临河关系。",
         "noteEn": "Buildings are gone; earth mounds, rockery fragments and stream banks survive, used to check the ridge line and the relation to the water."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 西峰秀色（第 172–177 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Xifeng Xiuse (pp. 172–177)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2609,7 +3646,19 @@
     "inferredEn": [
       "The hall's three-bay width, the rockery height and the waterfall drop are unmeasured, estimated from the painting's proportions and Qing rockwork practice.",
       "The width of Hanyun Zhai, the positions of the magnolias, the shape of the Huagang Guanyu pool and its zigzag bridge are conjectural; pine and maple density follows the poems."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "西峰秀色",
+      "entryEn": "Xifeng Xiuse",
+      "pages": "172–177",
+      "pagesEn": "pp. 172–177",
+      "pdfPages": "237–242"
+    }
   },
   "siyishuwu": {
     "confirmed": [
@@ -2648,6 +3697,13 @@
         "institutionEn": "Yuanmingyuan Administration, Haidian District, Beijing",
         "note": "建筑无存，尚存曲池岸线、土山与基址残迹，用于校核水池范围与建筑组群方位。",
         "noteEn": "Buildings are gone; pond banks, earth mounds and foundation traces remain, used to check the pond extent and group orientation."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 四宜书屋（第 188–195 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Siyi Shuwu (Anlanyuan) (pp. 188–195)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2658,7 +3714,19 @@
     "inferredEn": [
       "The depth of the five-bay hall, the storey counts of Yanyue Qingzhen Tower and Ranxia Tower, the pond outline and the distances between the ten views are unmeasured, inferred from the painting and the ten-view poems.",
       "Grey-blue tiles, timber tones of the bridges and galleries, bamboo, pines, and the layering of Taihu stone screens are imagined from the Jiangnan Anlan Yuan and Qianlong's writings."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "四宜书屋（安澜园）",
+      "entryEn": "Siyi Shuwu (Anlanyuan)",
+      "pages": "188–195",
+      "pagesEn": "pp. 188–195",
+      "pdfPages": "253–260"
+    }
   },
   "zaoshenyude": {
     "confirmed": [
@@ -2697,6 +3765,13 @@
         "institutionEn": "Yuanmingyuan Administration, Haidian District, Beijing",
         "note": "建筑无存，尚存石驳岸残段与土山，福海湖面完整，可校核岸线与水榭位置。",
         "noteEn": "Buildings are gone, but stone quay fragments and earth mounds survive and Fuhai itself is intact, allowing checks on the shoreline and the hall's position."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 澡身浴德（第 252–257 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zaoshen Yude (pp. 252–257)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2707,7 +3782,19 @@
     "inferredEn": [
       "The three-bay width of Chengxu Xie, the length of its stone terrace and quay, and the tile and paint details are unmeasured, estimated from Qing waterside hall practice and the painting.",
       "Wing corridor lengths, the extent of reed shoals, numbers of waterfowl and sails, and pine planting on the far banks are environmental conjectures."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "澡身浴德",
+      "entryEn": "Zaoshen Yude",
+      "pages": "252–257",
+      "pagesEn": "pp. 252–257",
+      "pdfPages": "317–322"
+    }
   },
   "pinghuqiuyue": {
     "confirmed": [
@@ -2746,6 +3833,13 @@
         "institutionEn": "Yuanmingyuan Administration, Haidian District, Beijing",
         "note": "建筑无存，尚存土山、岸线与基址残迹，福海湖面完整，可校核临湖方位与水面尺度。",
         "noteEn": "Buildings are gone; mound, shoreline and foundation traces remain and Fuhai is intact, allowing checks on orientation and lake scale."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 平湖秋月（第 196–201 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Pinghu Qiuyue (pp. 196–201)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2756,7 +3850,19 @@
     "inferredEn": [
       "The three-bay width, bridge and gallery lengths, and mound height are unmeasured, estimated from the painting's proportions and Qing lakeside hall practice.",
       "The scale and placing of Huayu Langao, Liangang Chayun and Junzi Xuan follow the documentary directions; bamboo, maple and smoke-tree planting is an environmental conjecture."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "平湖秋月",
+      "entryEn": "Pinghu Qiuyue",
+      "pages": "196–201",
+      "pagesEn": "pp. 196–201",
+      "pdfPages": "261–266"
+    }
   },
   "jiexiushanfang": {
     "confirmed": [
@@ -2795,6 +3901,13 @@
         "institutionEn": "Wuying Hall edition, Qianlong period; National Library of China",
         "note": "记接秀山房正宇三楹西向及琴趣轩、寻云楼、安隐幢、揽翠亭相对位置。",
         "noteEn": "Records the three-bay west-facing main hall and the relative positions of Qinqu Xuan, Xunyun Lou, Anyin Zhuang and Lancui Ting."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 接秀山房（第 228–233 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jiexiu Shanfang (pp. 228–233)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2805,7 +3918,19 @@
     "inferredEn": [
       "Platform heights, roof tile colour and painted details are inferred from official Qing building practice and the proportions in the album painting.",
       "Willow planting along the shore, garden trees and the layering of the Western Hills backdrop are environmental inferences, not measured plantings."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "接秀山房",
+      "entryEn": "Jiexiu Shanfang",
+      "pages": "228–233",
+      "pagesEn": "pp. 228–233",
+      "pdfPages": "293–298"
+    }
   },
   "bieyoudongtian": {
     "confirmed": [
@@ -2844,6 +3969,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park",
         "note": "1985 年起整修山水，归整补砌石舫基座并清理建筑基址。",
         "noteEn": "From 1985 the water and hills were restored, the stone-boat base rebuilt and building foundations cleared."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 别有洞天（第 234–245 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Bieyou Dongtian (pp. 234–245)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2854,7 +3986,19 @@
     "inferredEn": [
       "Roof tile colour, veranda depth and the form of the city-gate pass are inferred from proportions in the album painting.",
       "Stream embankments, the timber cabin of the stone boat and bamboo and tree planting are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "别有洞天",
+      "entryEn": "Bieyou Dongtian",
+      "pages": "234–245",
+      "pagesEn": "pp. 234–245",
+      "pdfPages": "299–310"
+    }
   },
   "hanxulangjian": {
     "confirmed": [
@@ -2893,6 +4037,13 @@
         "institutionEn": "Wuying Hall edition, Qianlong period; National Library of China",
         "note": "记涵虚朗鉴即雷峰夕照正宇及南北诸殿宇之名与次序。",
         "noteEn": "Records that Hanxu Langjian was the Leifeng Xizhao main hall and lists the halls to its north and south in order."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 涵虚朗鉴（第 224–227 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Hanxu Langjian (pp. 224–227)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2903,7 +4054,19 @@
     "inferredEn": [
       "Terrace height, balustrade form and the scale of the Yunjin Shu terrace and steps are inferred from Yangshi Lei plan proportions.",
       "Pines and willows on the earthen hills, shore reeds and the sunset over the Western Hills are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "涵虚朗鉴",
+      "entryEn": "Hanxu Langjian",
+      "pages": "224–227",
+      "pagesEn": "pp. 224–227",
+      "pdfPages": "289–292"
+    }
   },
   "dongtianshenchu": {
     "confirmed": [
@@ -2942,6 +4105,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park",
         "note": "2004 年遗址完成平整绿化，福园门门楼保留至 1937 年。",
         "noteEn": "The site was levelled and replanted in 2004; the Fuyuan Gate tower survived until 1937."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 洞天深处（第 290–293 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Dongtian Shenchu (pp. 290–293)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -2952,7 +4122,19 @@
     "inferredEn": [
       "Bay counts, roof forms and courtyard walls of the four compounds are inferred from proportions in the album painting.",
       "The stream course, earthen hills and pine and bamboo planting are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "洞天深处",
+      "entryEn": "Dongtian Shenchu",
+      "pages": "290–293",
+      "pagesEn": "pp. 290–293",
+      "pdfPages": "355–358"
+    }
   },
   "yulinglongguan": {
     "confirmed": [
@@ -2991,6 +4173,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park",
         "note": "1992 至 1994 年整修长春园山形水系，岛形、岸线与台基轮廓可辨。",
         "noteEn": "The hills and waters of Changchun Yuan were restored in 1992-1994; the island form, shoreline and platform outlines remain discernible."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 玉玲珑馆（第 358–363 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yulinglong Guan (pp. 358–363)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3001,7 +4190,19 @@
     "inferredEn": [
       "Roof tile colour, painted decoration and bridge railings are inferred from Yangshi Lei plans and official Qing building practice.",
       "The placement of the three or four rockery peaks, bamboo clumps and pines on the island is an environmental inference."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "玉玲珑馆",
+      "entryEn": "Yulinglong Guan",
+      "pages": "358–363",
+      "pagesEn": "pp. 358–363",
+      "pdfPages": "423–428"
+    }
   },
   "zelantang": {
     "confirmed": [
@@ -3040,6 +4241,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park",
         "note": "现存青石叠山、山沟石桥与部分基址，园方设牌示标识。",
         "noteEn": "Bluish-stone rockeries, ravine bridges and part of the foundations survive; the park marks the site with an interpretive plaque."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 泽兰堂（第 342–345 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zelan Tang (pp. 342–345)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3050,7 +4258,19 @@
     "inferredEn": [
       "Roof tile colour, painted decoration and window forms of the main hall and Aishan Lou are inferred from Yangshi Lei plans.",
       "The specific forms of the bluish-stone rockeries, ravine bridges and plantings are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "泽兰堂",
+      "entryEn": "Zelan Tang",
+      "pages": "342–345",
+      "pagesEn": "pp. 342–345",
+      "pdfPages": "407–410"
+    }
   },
   "qianyuan": {
     "confirmed": [
@@ -3089,6 +4309,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park; the original Qinglianduo stone is in the Museum of Chinese Gardens and Landscape Architecture",
         "note": "遗址设牌示标识，并仿制青莲朵奇石与梅石碑；青莲朵原石 2013 年入藏中国园林博物馆。",
         "noteEn": "The site is marked with an interpretive plaque and replicas of the Qinglianduo stone and Meishi stele; the original stone entered the Museum of Chinese Gardens and Landscape Architecture in 2013."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 蒨园（第 318–323 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Qian Garden (pp. 318–323)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3099,7 +4326,19 @@
     "inferredEn": [
       "The scale of the inner harbour, covered bridge, zigzag bridge and three-arch stone bridge is inferred from Yangshi Lei plan proportions.",
       "Tile colour, painted decoration, rockery forms and the dense bamboo and vine planting are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "茜园",
+      "entryEn": "Qian Garden",
+      "pages": "318–323",
+      "pagesEn": "pp. 318–323",
+      "pdfPages": "383–388"
+    }
   },
   "baoxiangsi": {
     "confirmed": [
@@ -3138,6 +4377,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "遗址存留院落基址与城关、桥址痕迹，可校核建筑群南北进深与东西边界；地上木构无存。",
         "noteEn": "Footings of the courtyards, the fortified gate and the bridge approach survive and fix the north-south depth and east-west limits; no timber stands above ground."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 宝相寺（第 338–341 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Baoxiang Temple (pp. 338–341)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3148,7 +4394,19 @@
     "inferredEn": [
       "Roof pitch, grey tubular tile with green glazed border and the rank of painted decoration are inferred from standard Qianlong-period imperial temple practice, since no timber survived after 1860.",
       "The planting of old pines, ginkgo and late-autumn maples, together with the brick crenellation details of the gate and fortified gate, are environmental and detailing inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "宝相寺",
+      "entryEn": "Baoxiang Temple",
+      "pages": "338–341",
+      "pagesEn": "pp. 338–341",
+      "pdfPages": "403–406"
+    }
   },
   "fuchuntang": {
     "confirmed": [
@@ -3187,6 +4445,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "遗址北半部今为圆明园管理处所在地，存院落台基、驳岸与西宫门单孔石拱桥，可校核中轴序列与地块范围。",
         "noteEn": "The northern half of the site now houses the park administration; courtyard platforms, embankments and the single-arch stone bridge at the west gate survive and fix the axis and plot limits."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 敷春堂（第 428–433 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Fuchun Tang (pp. 428–433)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3197,7 +4462,19 @@
     "inferredEn": [
       "Roof pitch, grey tile with green glazed border, Suzhou-style painted beams and interior details such as the throne bed and heated kang are inferred from the Yangshi Lei drafts and Daoguang-period residential norms.",
       "The rear lake edge, the water-side scale of Wenyue Lou and Lingxu Ge, and the planting of pines, crab apple and weeping willow are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "敷春堂",
+      "entryEn": "Fuchun Tang",
+      "pages": "428–433",
+      "pagesEn": "pp. 428–433",
+      "pdfPages": "493–498"
+    }
   },
   "qingxiazhai": {
     "confirmed": [
@@ -3236,6 +4513,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "存土山、水系与建筑基址，可校核两院并列的范围与引水穿院的走向。",
         "noteEn": "Surviving mounds, watercourses and footings fix the extent of the twin courts and the course of the stream led through them."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 清夏斋（第 478–483 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yanshou Temple and Qingxia Zhai (pp. 478–483)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3246,7 +4530,19 @@
     "inferredEn": [
       "The roof pitch of the seven-bay I-shaped hall, its grey tile with green glazed border and its painted decoration are inferred from the bay counts in the Yangshi Lei drawings and Jiaqing-period official practice, no timber surviving.",
       "The earthen mound to the north-west, the lotus ponds and vegetable plots south of the wall, and the bamboo and dense locust shade within the courts are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "延寿寺清夏斋",
+      "entryEn": "Yanshou Temple and Qingxia Zhai",
+      "pages": "478–483",
+      "pagesEn": "pp. 478–483",
+      "pdfPages": "543–548"
+    }
   },
   "chengxintang": {
     "confirmed": [
@@ -3285,6 +4581,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "存岛形、块石驳岸与殿基，可校核岛上建筑群范围与桥岸关系。",
         "noteEn": "The island outline, stone embankments and hall footings fix the extent of the group and its relation to the bridges."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 澄心堂（第 504–507 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Chengxin Tang (pp. 504–507)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3295,7 +4598,19 @@
     "inferredEn": [
       "Roof pitch, grey tile with green glazed border, Suzhou-style painting and the bay details of the side wings are inferred from the Yangshi Lei drawings and Jiaqing-period practice, no timber surviving.",
       "The bamboo groves, scholar rocks and willows along the bank, and the precise form of the stone and zigzag bridges, are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "澄心堂",
+      "entryEn": "Chengxin Tang",
+      "pages": "504–507",
+      "pagesEn": "pp. 504–507",
+      "pdfPages": "569–572"
+    }
   },
   "yinghuidian": {
     "confirmed": [
@@ -3334,6 +4649,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "迎晖殿等遗址建筑台基尚存，今为一小型花园，可校核正殿与月台尺度。",
         "noteEn": "The platform footings of Yinghui Dian and its neighbours survive as a small garden, fixing the scale of hall and terrace."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 迎晖殿（第 422–427 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yinghui Hall (pp. 422–427)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3344,7 +4666,19 @@
     "inferredEn": [
       "Roof pitch, grey tile with green glazed border, imperial-style painted beams, coffered ceiling and throne screen are inferred from Jiaqing-period main-hall practice, no timber surviving.",
       "The bronze tripods and cranes on the terrace, the bay counts of the side halls, and the planting of locust, crab apple and magnolia are inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "迎晖殿",
+      "entryEn": "Yinghui Hall",
+      "pages": "422–427",
+      "pagesEn": "pp. 422–427",
+      "pdfPages": "487–492"
+    }
   },
   "hanqiuguan": {
     "confirmed": [
@@ -3383,6 +4717,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "1987 年廓清古建基址并立石刻图，基址保存完好；东山凹存露水神台山石基座。",
         "noteEn": "The building footings were cleared and marked with an inscribed stone in 1987 and remain intact; the rockwork base of the Dew Terrace survives in the eastern hollow."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 涵秋馆（第 444–447 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Hanqiu Guan (pp. 444–447)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3393,7 +4734,19 @@
     "inferredEn": [
       "The roof pitch of the seven-bay double I-shaped hall, its grey tile with green glazed border and painted decoration are inferred from the bay counts in the Yangshi Lei drawings and Jiaqing-period official practice, no timber surviving.",
       "The precise form of the rockwork fountain and covered bridge, and the density of maple, ginkgo, pine and locust planting, are inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "涵秋馆",
+      "entryEn": "Hanqiu Guan",
+      "pages": "444–447",
+      "pagesEn": "pp. 444–447",
+      "pdfPages": "509–512"
+    }
   },
   "fenglinzhou": {
     "confirmed": [
@@ -3432,6 +4785,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "1992 年驳岸整修、基址清理，西侧增建九曲仿木桥并立石刻图；存基址、叠石与古木垂柳。",
         "noteEn": "Embankments were repaired and footings cleared in 1992, with a timber-style zigzag bridge added on the west and an inscribed stone plan; footings, rockwork and old willows survive."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 凤麟洲（第 440–443 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Fenglin Islet (pp. 440–443)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3442,7 +4802,19 @@
     "inferredEn": [
       "Roof pitch, grey tile with green glazed border, painted decoration and the fittings of the open hall are inferred from the bay counts in the Yangshi Lei drawings and Jiaqing-period practice, no timber surviving.",
       "The rockwork embankments, the form of the zigzag bridge, the willow, reed and lotus planting, and the detail of the south landing are inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "凤麟洲",
+      "entryEn": "Fenglin Islet",
+      "pages": "440–443",
+      "pagesEn": "pp. 440–443",
+      "pdfPages": "505–508"
+    }
   },
   "lingxuge": {
     "confirmed": [
@@ -3481,6 +4853,13 @@
         "institutionEn": "Yuanmingyuan Ruins Park Administration",
         "note": "存建筑基址与后湖岸线，可校核阁址范围与临水关系；地上无存。",
         "noteEn": "Building footings and the rear-lake edge survive, fixing the tower's plot and waterside relation; nothing stands above ground."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 凌虚阁（见敷春堂条目，第 429–430 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Fuchun Tang (pp. 429–430)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
     ],
     "confirmedEn": [
@@ -3491,7 +4870,21 @@
     "inferredEn": [
       "The number of storeys, the double-eaved xieshan roof, bay count, grey tile with green glazed border and balcony railings are inferred from general Qing garden tower practice, since no elevation drawing or scale model survives.",
       "The rockwork before the tower, the lake landing and the lotus and willow planting seen from it are environmental inferences."
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "敷春堂",
+      "entryEn": "Fuchun Tang",
+      "pages": "429–430",
+      "pagesEn": "pp. 429–430",
+      "pdfPages": "494–495",
+      "note": "见同一条目内记载",
+      "noteEn": "within the Fuchun Tang entry"
+    }
   },
   "zaoyuan": {
     "confirmed": [
@@ -3515,12 +4908,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 藻园",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zaoyuan",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 藻园（第 084–089 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zaoyuan (pp. 84–89)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "藻园",
+      "entryEn": "Zaoyuan",
+      "pages": "084–089",
+      "pagesEn": "pp. 84–89",
+      "pdfPages": "149–154"
+    }
   },
   "zibishanfang": {
     "confirmed": [
@@ -3544,12 +4949,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 紫碧山房",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zibi Shanfang",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 紫碧山房（第 118–123 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zibi Shanfang (pp. 118–123)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "紫碧山房",
+      "entryEn": "Zibi Shanfang",
+      "pages": "118–123",
+      "pagesEn": "pp. 118–123",
+      "pdfPages": "183–188"
+    }
   },
   "ruofanzhige": {
     "confirmed": [
@@ -3573,12 +4990,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 若帆之阁",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ruofan Zhi Ge",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 若帆之阁（第 184–187 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ruofan Zhi Ge (pp. 184–187)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "若帆之阁",
+      "entryEn": "Ruofan Zhi Ge",
+      "pages": "184–187",
+      "pagesEn": "pp. 184–187",
+      "pdfPages": "249–252"
+    }
   },
   "danhuaitang": {
     "confirmed": [
@@ -3602,12 +5031,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 澹怀堂",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Danhuai Tang",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 澹怀堂（第 294–299 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Danhuai Tang (pp. 294–299)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "澹怀堂",
+      "entryEn": "Danhuai Tang",
+      "pages": "294–299",
+      "pagesEn": "pp. 294–299",
+      "pdfPages": "359–364"
+    }
   },
   "siyongzhai": {
     "confirmed": [
@@ -3631,12 +5072,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 思永斋",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Siyong Zhai",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 思永斋（第 312–317 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Siyong Zhai (pp. 312–317)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "思永斋",
+      "entryEn": "Siyong Zhai",
+      "pages": "312–317",
+      "pagesEn": "pp. 312–317",
+      "pdfPages": "377–382"
+    }
   },
   "dequange": {
     "confirmed": [
@@ -3660,12 +5113,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 得全阁",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Dequan Ge",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 得全阁（第 324–327 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Dequan Ge (pp. 324–327)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "得全阁",
+      "entryEn": "Dequan Ge",
+      "pages": "324–327",
+      "pagesEn": "pp. 324–327",
+      "pdfPages": "389–392"
+    }
   },
   "zhuanxiangfan": {
     "confirmed": [
@@ -3689,12 +5154,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 转香帆",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhuanxiang Fan",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 转香帆（第 346–349 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhuanxiang Fan (pp. 346–349)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "转湘帆",
+      "entryEn": "Zhuanxiang Fan",
+      "pages": "346–349",
+      "pagesEn": "pp. 346–349",
+      "pdfPages": "411–414"
+    }
   },
   "yingqingzhai": {
     "confirmed": [
@@ -3718,12 +5195,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 映清斋",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yingqing Zhai",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 映清斋（第 364–367 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yingqing Zhai (pp. 364–367)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "映清斋",
+      "entryEn": "Yingqing Zhai",
+      "pages": "364–367",
+      "pagesEn": "pp. 364–367",
+      "pdfPages": "429–432"
+    }
   },
   "ruyuan": {
     "confirmed": [
@@ -3747,12 +5236,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 如园",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ruyuan Garden",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 如园（第 368–373 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ruyuan Garden (pp. 368–373)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "如园",
+      "entryEn": "Ruyuan Garden",
+      "pages": "368–373",
+      "pagesEn": "pp. 368–373",
+      "pdfPages": "433–438"
+    }
   },
   "jianyuan": {
     "confirmed": [
@@ -3776,12 +5277,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 鉴园",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jianyuan Garden",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 鉴园（第 374–377 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jianyuan Garden (pp. 374–377)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "鉴园",
+      "entryEn": "Jianyuan Garden",
+      "pages": "374–377",
+      "pagesEn": "pp. 374–377",
+      "pdfPages": "439–442"
+    }
   },
   "jianbiting": {
     "confirmed": [
@@ -3805,12 +5318,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 鉴碧亭",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jianbi Ting",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 鉴碧亭（第 436–439 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jianbi Ting (pp. 436–439)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "鉴碧亭",
+      "entryEn": "Jianbi Ting",
+      "pages": "436–439",
+      "pagesEn": "pp. 436–439",
+      "pdfPages": "501–504"
+    }
   },
   "chunzezhai": {
     "confirmed": [
@@ -3834,12 +5359,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 春泽斋",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Chunze Zhai",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 春泽斋（第 452–455 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Chunze Zhai (pp. 452–455)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "春泽斋",
+      "entryEn": "Chunze Zhai",
+      "pages": "452–455",
+      "pagesEn": "pp. 452–455",
+      "pdfPages": "517–520"
+    }
   },
   "shengdongshi": {
     "confirmed": [
@@ -3863,12 +5400,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 生冬室",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Shengdong Shi",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 生冬室（第 456–459 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Shengdong Shi (pp. 456–459)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "生冬室",
+      "entryEn": "Shengdong Shi",
+      "pages": "456–459",
+      "pagesEn": "pp. 456–459",
+      "pdfPages": "521–524"
+    }
   },
   "songfenglouyue": {
     "confirmed": [
@@ -3892,12 +5441,24 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 松风萝月",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Songfeng Luoyue",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 松风萝月（第 460–463 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Songfeng Luoyue (pp. 460–463)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "松风萝月",
+      "entryEn": "Songfeng Luoyue",
+      "pages": "460–463",
+      "pagesEn": "pp. 460–463",
+      "pdfPages": "525–528"
+    }
   },
   "zhanqingxuan": {
     "confirmed": [
@@ -3921,11 +5482,23 @@
     "sources": [
       {
         "type": "archive",
-        "title": "《圆明园百景图志》· 湛清轩",
-        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhanqing Xuan",
-        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
-        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+        "title": "《圆明园百景图志》· 湛清轩（第 510–513 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhanqing Xuan (pp. 510–513)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
       }
-    ]
+    ],
+    "gazetteer": {
+      "title": "圆明园百景图志",
+      "titleEn": "Yuanmingyuan Baijing Tuzhi: An Illustrated Gazetteer of a Hundred Scenes",
+      "edition": "圆明园管理处编，中国大百科全书出版社，2010年9月第1版，圆明园丛书",
+      "editionEn": "Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (Yuanmingyuan Series)",
+      "isbn": "978-7-5000-8403-7",
+      "entry": "湛清轩",
+      "entryEn": "Zhanqing Xuan",
+      "pages": "510–513",
+      "pagesEn": "pp. 510–513",
+      "pdfPages": "575–578"
+    }
   }
 }
