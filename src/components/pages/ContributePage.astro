@@ -184,7 +184,7 @@ const T = en
         ) : (
           <ol>
             <li><b>Claim</b>: open a <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">claim issue</a>, or click a hollow dot on the map.</li>
-            <li><b>Research</b>: find references (copperplates, album, old photos, Lei drawings) per the scene's listed basis.</li>
+            <li><b>Research</b>: start from the scene's <em>Yuanmingyuan Baijing Tuzhi</em> entry and page; cross-check the 1744 album, 1786 copperplates, historic photos and Yangshi Lei drawings — locate album leaves and historic photographs on Wikidata / Wikimedia Commons and record QID/file names.</li>
             <li><b>Make</b>: write parameter-rich prompts, generate with references, self-check the physics list.</li>
             <li><b>Submit</b>: attach image + metadata to the issue; Git users open a PR, others we merge for you.</li>
           </ol>
@@ -199,7 +199,7 @@ const T = en
       ) : (
         <ol>
           <li><b>认领</b>：开一个 <a href={`${repo}/issues/new?template=claim-scene.yml`} target="_blank" rel="noopener">认领 Issue</a>，或从地图上点一个空心圆点。</li>
-          <li><b>考据</b>：按该景点的“可用依据”找参考图（铜版画、彩绘本、老照片、样式雷图档）。</li>
+          <li><b>考据</b>：先查该景在《圆明园百景图志》的条目与页码，再对照 1744《四十景图咏》、铜版画、老照片与样式雷图档；绘本与历史影像在 Wikidata / Wikimedia Commons 定位并记录 QID 或文件名。</li>
           <li><b>制作</b>：写清形制参数的提示词，用参考图生成，按物理清单自查。</li>
           <li><b>提交</b>：在 Issue 附成图与元数据；会 Git 的直接提 PR，不会的我们帮你合入。</li>
         </ol>
@@ -210,23 +210,27 @@ const T = en
         <>
           <ul>
             <li>Image: 2940×1912 PNG or WebP ≥1600px.</li>
-            <li>Reference source: link or holding info, public domain or licensed.</li>
+            <li><b>Baseline gazetteer</b>: cite the corresponding entry and page in <em>Yuanmingyuan Baijing Tuzhi</em> (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 2010; ISBN 978-7-5000-8403-7).</li>
+            <li><b>Primary evidence first</b>: 1744 <em>Forty Views of the Yuanmingyuan</em>, 1786 Xiyang Lou copperplates, Yangshi Lei drawings, Qing archives, site survey.</li>
+            <li><b>Cross-validation</b>: locate album leaves and historic photographs on Wikidata / Wikimedia Commons; record QID or file name, creator, date, holding institution and licence, and check them against the gazetteer entry. List conflicts in the PR.</li>
             <li>Full prompt + model name/version.</li>
             <li>One line: what is sourced, what is inferred.</li>
             <li>Credit: your name/ID for the contributor wall.</li>
           </ul>
-          <div class="note">Rules: no fabricated “sources”; never present AI images as photographs or surveys; references must be traceable; images shared under CC BY-SA 4.0.</div>
+          <div class="note">Rules: no fabricated “sources”; never present AI images as photographs or surveys; references must be traceable (gazetteer page + Wikidata/Wikimedia file where applicable); book scans are not uploaded without permission; images shared under CC BY-SA 4.0.</div>
         </>
       ) : (
         <>
           <ul>
             <li>成图：2940×1912 PNG，或长边 ≥1600 的 WebP。</li>
-            <li>参考图出处：链接或馆藏信息，须为公有领域或获授权。</li>
+            <li><b>基准志书</b>：写明《圆明园百景图志》（圆明园管理处编，中国大百科全书出版社，2010 年 9 月第 1 版，ISBN 978-7-5000-8403-7）对应条目与页码，作为沿革、平面与尺度的基准。</li>
+            <li><b>原始依据优先</b>：1744《圆明园四十景图咏》、1786 西洋楼铜版画、样式雷图档、清宫档案、遗址实测。</li>
+            <li><b>交叉验证</b>：绘本与历史影像在 Wikidata / Wikimedia Commons 定位，记录 QID 或文件名、作者、年代、馆藏与许可，并与《百景图志》记载对照；冲突按「原始图档与实测 ＞ 百景图志 ＞ 现代复原绘图 ＞ 推断」处理并在 PR 注明。</li>
             <li>完整提示词与模型名/版本。</li>
             <li>一句话说明：哪些细节有据，哪些是推断。</li>
             <li>署名：你的名字或 ID，用于贡献者墙。</li>
           </ul>
-          <div class="note">规则：不得虚构“史料”；不得把 AI 图宣称为照片或测绘；参考图必须可溯源；复原图统一以 CC BY-SA 4.0 共享。</div>
+          <div class="note">规则：不得虚构“史料”；不得把 AI 图宣称为照片或测绘；参考必须可溯源（《百景图志》页码 + 可用的 Wikidata / Wikimedia 文件名）；未经许可不搬运书内图版；复原图统一以 CC BY-SA 4.0 共享。</div>
         </>
       )}
 

@@ -35,6 +35,7 @@ const T = en
       lead: `${items.length} scene${items.length === 1 ? '' : 's'} with a rotatable 3D model. Form and dimensions can be checked; textured with glazed tiles, marble, brick, and timber, and select waterworks include animated fountains.`,
       stdHeading: 'How a 3D restoration is made',
       stdDesc: "Every 3D entry follows three rules: the compound is modeled together with its setting; the gallery image is rendered from the same model at the same angle; and the setting itself is annotated item by item as evidence or inference.",
+      stdBasis: "Baseline: cite the scene entry and page in Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 2010; ISBN 978-7-5000-8403-7). Primary evidence — the 1744 album, 1786 copperplates, Yangshi Lei drawings and site survey — takes precedence; album leaves and historic photographs are cross-checked on Wikidata / Wikimedia Commons with QID or file name recorded. Conflicts follow the order primary records > Baijing Tuzhi > modern restoration drawings > inference.",
       stdCard1Alt: 'Zhengda Guangming 3D reference example',
       stdCard1Name: 'Zhengda Guangming',
       stdCard1Tag: 'Reference',
@@ -69,6 +70,7 @@ const T = en
       lead: `${items.length} 景已建成可旋转三维模型。形体与尺度可核，附带琉璃瓦、汉白玉、青砖与木构材质，部分西洋楼水法场景支持喷泉与铜禽动画。`,
       stdHeading: '三维复原怎么做',
       stdDesc: '每个三维条目都按三条标准做：把院落环境一起做进模型与成图；图册主图与模型同视角、同形制；环境部分同样逐项写明依据与推断。',
+      stdBasis: '基准志书：《圆明园百景图志》（圆明园管理处编，中国大百科全书出版社，2010 年 9 月第 1 版，ISBN 978-7-5000-8403-7）对应条目与页码。原始依据优先：1744《圆明园四十景图咏》、1786 西洋楼铜版画、样式雷图档与遗址实测；绘本与历史影像在 Wikidata / Wikimedia Commons 交叉核验（记录 QID 或文件名）。冲突按「原始图档与实测 ＞ 百景图志 ＞ 现代复原绘图 ＞ 推断」裁决。',
       stdCard1Alt: '正大光明三维标准图',
       stdCard1Name: '正大光明',
       stdCard1Tag: '标准图',
@@ -113,6 +115,7 @@ const T = en
         <div class="t">
           <h2 class="h2">{T.stdHeading}</h2>
           <p>{T.stdDesc}</p>
+          <p class="small" style="margin-top:10px;max-width:80ch">{T.stdBasis}</p>
         </div>
       </div>
       <div class="std-grid" data-reveal>
