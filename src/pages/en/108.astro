@@ -42,7 +42,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
         </div>
       </div>
       <p class="small s108-note">
-        Note: scene names and grouping are provisionally compiled from public sources; full annotations are pending transcription from the printed volume.
+        Note: scene names and grouping are provisionally compiled from public sources; annotations are transcribed from Yuanmingyuan Baijing Tuzhi and related records where available, and marked pending otherwise.
         {extra.length} earlier restored supplementary scenes outside the 108 register are listed at the end.
       </p>
     </div>
@@ -84,6 +84,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
                       <span class="no">{String(it.order).padStart(2, '0')}</span>
                       <span class="nm"><b>{it.en}</b></span>
                       <span class="st todo">Awaiting</span>
+                      <span class="anno">{it.scene?.annotationEn || 'Annotation pending'}</span>
                     </a>
                   )}
                 </li>
@@ -136,7 +137,8 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   .s108-card .nm { grid-column: 2; grid-row: 1; min-width: 0; line-height: 1.35; }
   .s108-card .nm b { font-family: var(--serif); font-weight: 500; font-size: 15px; }
   .s108-card .st { grid-column: 3; grid-row: 1; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; white-space: nowrap; }
-  .s108-card.todo a { background: transparent; border-style: dashed; min-height: 62px; }
+  .s108-card.todo a { background: transparent; border-style: dashed; min-height: 62px; align-items: start; }
+  .s108-card.todo .anno { grid-column: 1 / -1; grid-row: 2; font-family: var(--sans); font-size: 12px; line-height: 1.7; color: var(--muted); font-weight: 400; white-space: normal; letter-spacing: 0; }
   .s108-card.todo .st.todo { color: var(--brass); border-color: var(--brass); }
   .s108-extra-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--serif); font-size: 14px; }
   .s108-extra-list a { border-bottom: 1px solid var(--line-strong); }

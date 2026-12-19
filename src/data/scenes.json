@@ -3263,7 +3263,9 @@
       "y": 190,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于澡身浴德景区望瀛洲之西，南向殿三间、前后出廊，外檐悬雍正帝御书「深柳读书堂」匾；其屋为康熙朝旧构，匾文雍正四年（1726）御题，原为廓然大公（双鹤斋）旧称。",
+      "annotationEn": "West of Wangying Zhou in the Zaoshen Yude area: a three-bay south-facing hall with front and rear verandas, bearing the Yongzheng imperial plaque “Shenliu Dushutang”; a Kangxi-era building, the plaque inscribed in 1726, formerly the old name of Kuoran Dagong."
     },
     {
       "id": "santanyinyue",
@@ -3275,7 +3277,9 @@
       "y": 314,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于方壶胜境西侧，为福海北岸池月园林；乾隆九年《方壶胜境》诗序称「东为蕊珠宫，西则三潭印月，净渌空明，又辟一胜境矣」。",
+      "annotationEn": "West of Fanghu Shengjing on the north shore of Fu Hai: Qianlong's 1744 preface to “Fanghu Shengjing” records that “to the east is Ruizhu Palace, to the west Santan Yinyue, clear and bright, opening another realm of delight.”"
     },
     {
       "id": "liuxiangzhu",
@@ -3287,7 +3291,9 @@
       "y": 226,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "长春园早期临水景点之一，亦作「流香渚」；道光帝《泠然阁》诗有「解缆流香渚，青岚林在望」句，与思永斋一带水景相望。",
+      "annotationEn": "One of the early waterside scenes of Changchun Yuan, also written Liuxiang Zhu; the Daoguang emperor's poem on Lingran Ge mentions “casting off at Liuxiang Zhu, green hills in view,” facing the waters around Siyong Zhai."
     },
     {
       "id": "xiaoyoutianyuan",
@@ -3299,7 +3305,9 @@
       "y": 266,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "长春园思永斋景区内的一处园中园，见《日下旧闻考》与思永斋平面图标注，为环岛水景院落中的独立小景。",
+      "annotationEn": "A small garden-within-a-garden inside the Siyong Zhai precinct of Changchun Yuan, recorded in the Rixia Jiuwen Kao and marked on the Siyong Zhai plan as a distinct islet feature."
     },
     {
       "id": "congfangxie",
@@ -3311,7 +3319,9 @@
       "y": 298,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "长春园早期景群之一，约建于乾隆十年前后；见《圆明园盛世一百零八景图注》108 景名录，具体图注待补。",
+      "annotationEn": "One of the early scene groups of Changchun Yuan, built around the early Qianlong period; listed in the 108-scene register, full annotation pending."
     },
     {
       "id": "luosipaifang",
@@ -3323,7 +3333,9 @@
       "y": 222,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "西洋楼景区建筑之一，列入《圆明园盛世一百零八景图注》108 景体系；具体图注待补。",
+      "annotationEn": "One of the structures of the Western Mansions (Xiyang Lou), listed in the 108-scene register; full annotation pending."
     },
     {
       "id": "xianfaqiang",
@@ -3335,7 +3347,9 @@
       "y": 126,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "即线法画景区方湖东岸的七道左右对称八字形断墙，墙面悬挂西方景物油画；从方湖西岸线法山上东眺形成透视深远的西方街市街景，铜版图标名「湖东线法画」。",
+      "annotationEn": "The seven symmetrical splayed viewing walls on the east bank of the square lake at Xianfa Hua, hung with Western scene paintings; seen from Xianfa Shan on the west bank they create a deep perspective of a Western street, labelled “Lake-East Perspective Painting” on the copperplate."
     },
     {
       "id": "zhonghetang",
@@ -3347,7 +3361,9 @@
       "y": 434,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于绮春园宫门区迎晖殿之北、寿山之前；迎晖殿景区南起宫门前影壁，北至中和堂后边寿山。",
+      "annotationEn": "North of Yinghui Hall in the Qichun Yuan gate precinct and south of Shoushan Hill; the Yinghui Hall scene runs from the screen wall before the gate north to Shoushan beyond Zhonghe Tang."
     },
     {
       "id": "changhetang",
@@ -3359,7 +3375,9 @@
       "y": 470,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于绿满轩之南岛，嘉庆十九年（1814）前后修葺改建；南向正殿五间、两卷悬山式大殿，外檐悬「畅和堂」匾，内额「写曙涵春」，建筑面积1450平方米。",
+      "annotationEn": "On the southern islet opposite Lüman Xuan, rebuilt around 1814; a five-bay south-facing double-rolled gable hall bearing the plaque Changhe Tang and inner plaques, with 1,450 m2 of buildings."
     },
     {
       "id": "lvmanxuan",
@@ -3371,7 +3389,9 @@
       "y": 470,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于含辉楼南侧曲溪南岛（与畅和堂南北相对）；两景共有殿宇51间、游廊48间，四方亭、方胜亭各一座，建筑面积1950平方米。",
+      "annotationEn": "On the southern islet of the winding stream south of Hanhui Lou, facing Changhe Tang across the water; the two scenes share 51 rooms, 48 bays of corridors, a square and a lozenge pavilion, 1,950 m2 in all."
     },
     {
       "id": "zhaoliangxie",
@@ -3383,7 +3403,9 @@
       "y": 418,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于含辉楼景区内，与含辉楼同为嘉庆朝御制诗题咏之景；含辉楼景区南北长200米、东西宽310米，占地5万余平方米。",
+      "annotationEn": "Within the Hanhui Lou scene, and like it celebrated in Jiaqing's poems; the precinct measures 200 m north-south by 310 m east-west, over 5 ha."
     },
     {
       "id": "hanhuilou",
@@ -3395,7 +3417,9 @@
       "y": 538,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于绮春园西路、北邻延英论道。园址旧称含晖园，嘉庆十六年（1811）庄敬和硕公主病逝后重归绮春园，嘉庆帝命就地建楼；景区由含辉楼与招凉榭组成，建筑面积1800平方米。",
+      "annotationEn": "On the west side of Qichun Yuan, north of Yanying Lundao. The site was formerly Hanhui Yuan; after the death of Princess Zhuangjing in 1811 it returned to Qichun Yuan and Jiaqing ordered the tower built there; the scene comprises Hanhui Lou and Zhaoliang Xie, 1,800 m2."
     },
     {
       "id": "yanshousi",
@@ -3407,7 +3431,9 @@
       "y": 458,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于绮春园西路，亦称竹林院，与清夏斋东西并列；东为寺庙园林延寿寺（建筑面积1500平方米），北山门额「竹林院」，东城关额「环秀」。",
+      "annotationEn": "On the west side of Qichun Yuan, also called Zhulin Yuan, paired east-west with Qingxia Zhai; a temple garden of 1,500 m2 with the north gate inscribed “Zhulin Yuan” and the east gate “Huanxiu.”"
     },
     {
       "id": "siyishuwu-qichun",
@@ -3419,7 +3445,9 @@
       "y": 478,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于生冬室之西长河对岸，建成于嘉庆十年（1805），为「绮春园三十景」之一；南北长75米、东西宽约63米，占地约2万平方米，建筑面积1400平方米，有夕霏榭、六方亭等。",
+      "annotationEn": "Across the long river west of Shengdong Shi, completed in 1805 and one of Jiaqing's Thirty Scenes of Qichun Yuan; 75 m north-south by about 63 m east-west (2 ha), 1,400 m2 of buildings, including Xifei Xie and a hexagonal pavilion."
     },
     {
       "id": "zhuangyanfajie",
@@ -3431,7 +3459,9 @@
       "y": 570,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于展诗应律南侧，东、南、北三面临池，是一处小型寺庙园林；占地3200平方米，建筑面积560平方米，南向方亭式山门悬「庄严法界」匾，门殿见方3.52米。",
+      "annotationEn": "South of Zhanshi Yinglv, a small temple garden surrounded by ponds on three sides; 3,200 m2 with 560 m2 of buildings, its south-facing square-pavilion gate bearing the plaque “Zhuangyan Fajie,” 3.52 m square."
     },
     {
       "id": "tianxinshuimian",
@@ -3443,7 +3473,9 @@
       "y": 594,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于鉴碧亭以北小岛外端，为南北向屋宇五间、前后有廊；与长春园得全阁同名，得全阁又名「天心水面」。",
+      "annotationEn": "At the outer tip of the islet north of Jianbi Ting: a five-bay north-south hall with front and rear verandas; shares its name with Dequan Ge in Changchun Yuan, which is also called Tianxin Shuimian."
     },
     {
       "id": "weizaotang",
@@ -3455,7 +3487,9 @@
       "y": 598,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "属敷春堂景群，为嘉庆朝「绮春园三十景」之一；嘉庆七、八年（1802—1803）已见御制诗。",
+      "annotationEn": "Part of the Fuchun Tang precinct and one of Jiaqing's Thirty Scenes of Qichun Yuan, already celebrated in imperial poems in 1802–1803."
     },
     {
       "id": "pinxiangxie",
@@ -3467,7 +3501,9 @@
       "y": 590,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "东邻庄严法界，西、北为冈阜，南临清溪，占地4000平方米、建筑面积500平方米；西部有长方形条石水池，南北各建三间四围廊敞厅，南榭悬「频香榭」匾。",
+      "annotationEn": "East of Zhuangyan Fajie, backed by low hills to the west and north and fronting a clear stream to the south; 4,000 m2 with 500 m2 of buildings. A long stone-lined pool runs east-west, with three-bay verandaed open halls at its north and south ends; the plaque Pinxiang Xie hangs on the south hall."
     },
     {
       "id": "woyunxuan",
@@ -3479,7 +3515,9 @@
       "y": 618,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "居生冬室前池对岸小岛上，为山石间北向三间敞厅，前后有廊，外檐悬「卧云轩」匾；南倚土山。",
+      "annotationEn": "On the islet across the pond before Shengdong Shi: a three-bay north-facing open hall among rockery, with front and rear verandas and the plaque Woyun Xuan, backed by an earthen hill to the south."
     },
     {
       "id": "handeyuan",
@@ -3491,7 +3529,9 @@
       "y": 634,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于生冬室、春泽斋一带：时登楼西山口有三间西向门殿，额曰「含德园」，门前为南北长河。",
+      "annotationEn": "In the Shengdong Shi / Chunze Zhai area: a three-bay west-facing gate hall at the western mouth beside Shideng Lou, inscribed Hande Yuan, fronting the long north-south river."
     },
     {
       "id": "xiyushanfang",
@@ -3503,7 +3543,9 @@
       "y": 498,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于绮春园西路最东北隅，东北邻圆明园秀清村门；景区由喜雨山房、知乐轩、烟雨楼等组成，南北长210米、东西宽170米，占地2.5万平方米，建筑面积1300平方米，为「绮春园三十景」之一。",
+      "annotationEn": "At the north-east corner of Qichun Yuan's west side, adjoining Xiuqing Village Gate of Yuanmingyuan; comprising Xiyu Shanfang, Zhile Xuan and Yanyu Lou, 210 m by 170 m (2.5 ha), 1,300 m2, one of the Thirty Scenes of Qichun Yuan."
     },
     {
       "id": "huixinch",
@@ -3515,7 +3557,9 @@
       "y": 642,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "居后湖西岸，为东向高台房三间，悬「会心处」匾；高台南北皆有踏跺。",
+      "annotationEn": "On the west bank of the rear lake: three east-facing rooms on a raised terrace, inscribed Huixin Chu, with steps to north and south."
     },
     {
       "id": "xinjingxuan",
@@ -3527,7 +3571,9 @@
       "y": 650,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "位于绮春园宫门东侧、二宫门与迎晖殿东配殿正东小岛上；南向屋宇三间前有廊，悬「心镜轩」匾，左右有东西廊，占地1.75万平方米，建筑面积约800平方米，嘉庆十四年（1809）建成。",
+      "annotationEn": "On the islet east of the Second Palace Gate and the eastern side hall of Yinghui Dian, east of the Qichun Yuan gate: three south-facing rooms with a front veranda and the plaque Xinjing Xuan, flanked by east and west galleries; 1.75 ha, about 800 m2, built in 1809."
     },
     {
       "id": "qichunyuan-gongmen",
@@ -3539,7 +3585,9 @@
       "y": 646,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open"
+      "status": "open",
+      "annotation": "嘉庆十四年（1809）添建，俗称新宫门，位于正觉寺东，门殿额「勤政」；宫门区南北长200米、东西宽120米，占地2.4万平方米，建筑面积2050平方米。",
+      "annotationEn": "Added in 1809 and known as the New Palace Gate, east of Zhengjue Temple, its gate hall inscribed “Qinzheng”; the gate precinct measures 200 m north-south by 120 m east-west (2.4 ha) with 2,050 m2 of buildings."
     }
   ]
 }
