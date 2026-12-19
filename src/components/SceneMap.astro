@@ -5,17 +5,19 @@ import { GARDEN_EN, CATEGORY_EN, TIER_META } from '../data/i18n.js';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
-const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('images/') || p.startsWith('/images/')) ? '?v=20261217' : '');
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('images/') || p.startsWith('/images/') || p.startsWith('models/') || p.startsWith('/models/')) ? '?v=20261219' : '');
 const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
-const done = scenes.scenes.filter((s) => s.status === 'done');
+const doneAll = scenes.scenes.filter((s) => s.status === 'done');
+const done = doneAll.filter((s) => !s.supplement);
+const supplements = doneAll.filter((s) => s.supplement);
 const open = scenes.scenes.filter((s) => s.status === 'open');
 const claims = claimsData.claims || {};
 const claimedIds = new Set(Object.keys(claims));
 const openUnclaimed = open.filter((s) => !claimedIds.has(s.id));
 const claimedOpen = open.filter((s) => claimedIds.has(s.id));
-const total = scenes.scenes.length;
+const total = done.length + open.length;
 const pct = Math.round((done.length / total) * 100);
 const complete = open.length === 0;
 const PLAN_POS = {
@@ -24,7 +26,7 @@ const PLAN_POS = {
   dashuifa: [51.5, 51.5], guanshuifa: [52.0, 55.0], yuanyingguan: [51.0, 46.8],
 };
 const L = en ? {
-  restored: 'Restored', open: 'To claim', claimed: 'In progress', hint: 'Click a point for sources',
+  restored: 'Restored', open: 'Awaiting restoration', claimed: 'In progress', supp: 'Supplementary restored', hint: 'Click a point for sources',
   overview: 'Three gardens', plan: 'Xiyang Lou plan', sandbox: '3D sandbox',
   load3d: 'Enter interactive 3D world (~165 KB · WebGL)', loading3d: 'Initializing 3D world…', retry3d: 'Retry 3D world (~165 KB · WebGL)',
   error3d: '3D sandbox failed to initialize (WebGL unavailable). You can retry or keep browsing the aerial poster and 2D maps.',
@@ -33,18 +35,18 @@ const L = en ? {
   backPoster: 'Aerial poster', resetCam: 'Reset angle', view3d: 'Open 3D model →',
   maximize: 'Maximize', exitMax: 'Exit full view (Esc)',
   sandboxControls: 'Drag to orbit · Right-drag to pan · Scroll to zoom · Click pins or buildings for details',
-  sandboxAttrib: `3D world: real-time Three.js topography, distant West Hills, animated water, seasonal foliage, and 24-hour sun/lantern lighting driven directly by scenes.json. ${done.length} restored scenes appear as lightweight Blender-derived 3D models with place labels and night lanterns${complete ? ' — all scenes are restored' : `; ${open.length} open sites appear as recessed puzzle plinths`}. Aerial poster painted over the 3D layout — not an aerial survey.`,
-  pick: 'Pick a scene', pickBody: complete ? 'All 77 scenes are restored — select any dot to see its sources, 3D model and notes.' : 'Solid dots are restored, translucent dots are claimed, hollow dots await a contributor. Select one to see its sources and notes.',
+  sandboxAttrib: `3D world: real-time Three.js topography, distant West Hills, animated water, seasonal foliage, and 24-hour sun/lantern lighting driven directly by scenes.json. ${doneAll.length} restored scenes appear as lightweight Blender-derived 3D models with place labels and night lanterns${complete ? ' — all scenes are restored' : `; ${open.length} sites await restoration and appear as recessed puzzle plinths`}. Aerial poster painted over the 3D layout — not an aerial survey.`,
+  pick: 'Pick a scene', pickBody: complete ? `All ${total} scenes are restored — select any dot to see its sources, 3D model and notes.` : 'Solid dots are restored, translucent dots are claimed, hollow dots await restoration. Select one to see its sources and notes.',
   progress: 'PROGRESS', basis: 'Basis', model: 'Model', view: 'View details', download: 'Download image', revise: 'Suggest revision',
   claimBody: 'Not yet restored. Use the sources above with any AI image tool, then submit it here.',
   claim: 'Claim this scene', claimIssue: 'Claim issue', claimedNote: 'Already claimed — follow the issue for progress.',
   attrib: 'Plan © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5',
-  toClaim: 'To claim',
+  toClaim: 'Awaiting restoration',
   sameSiteTag: 'Same-site note',
   viewPaired: 'View paired scene →',
   promptLabel: 'View original Chinese prompt',
 } : {
-  restored: '已复原', open: '待认领', claimed: '认领中', hint: '点击查看依据',
+  restored: '已复原', open: '待修复', claimed: '认领中', supp: '补充已复原', hint: '点击查看依据',
   overview: '三园示意', plan: '西洋楼精确图', sandbox: '三维沙盘',
   load3d: '进入三维全景沙盘（约 165 KB · 需 WebGL）', loading3d: '三维全景沙盘启动中…', retry3d: '重新启动三维沙盘（约 165 KB · 需 WebGL）',
   error3d: '三维沙盘启动失败（当前浏览器暂不支持 WebGL），可点击重试，或继续浏览鸟瞰海报与二维地图。',
@@ -53,13 +55,13 @@ const L = en ? {
   backPoster: '返回鸟瞰海报', resetCam: '重置视角', view3d: '查看单体 3D →',
   maximize: '全屏最大化', exitMax: '退出全屏 (Esc)',
   sandboxControls: '左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · 点击竖排地标或建筑查看景点',
-  sandboxAttrib: `三维全景沙盘：基于 Three.js 实时构建圆明三园水系格局、京西西山、动态水波、四季林木与昼夜宫灯光影（由 scenes.json 实时驱动）；${done.length} 处已复原景为 Blender 底稿轻量化三维模型与竖排地标（流畅档回退为微缩建筑）${complete ? '（全园已复原完成）' : `，${open.length} 处待认领景为素白拼图基座`}；鸟瞰海报据同构三维底模精绘，非实测航拍。`,
-  pick: '从地图上选一景', pickBody: complete ? '77 景已全部复原——点选任意圆点，查看参照文献、三维模型与复原说明。' : '实心圆为已复原，半透明为认领中，空心为待认领。选中后可查看参照文献与复原说明。',
+  sandboxAttrib: `三维全景沙盘：基于 Three.js 实时构建圆明三园水系格局、京西西山、动态水波、四季林木与昼夜宫灯光影（由 scenes.json 实时驱动）；${doneAll.length} 处已复原景为 Blender 底稿轻量化三维模型与竖排地标（流畅档回退为微缩建筑）${complete ? '（全园已复原完成）' : `，${open.length} 处待修复景为素白拼图基座`}；鸟瞰海报据同构三维底模精绘，非实测航拍。`,
+  pick: '从地图上选一景', pickBody: complete ? `全部 ${total} 景已复原——点选任意圆点，查看参照文献、三维模型与复原说明。` : '实心圆为已复原，半透明为认领中，空心为待修复（可认领）。选中后可查看参照文献与复原说明。',
   progress: '复原进度', basis: '依据', model: '模型', view: '查看详情', download: '下载原图', revise: '提出修订',
   claimBody: '这项复原尚未完成。可依据上述文献，用任意 AI 图像工具完成，再提交到本站。',
   claim: '认领这个景点', claimIssue: '认领 Issue', claimedNote: '这一景已有认领，进度见 Issue。',
   attrib: '平面图 © Maximilian Dörrbecker / Wikimedia Commons · CC BY-SA 2.5 · 编号与景点对应',
-  toClaim: '待认领',
+  toClaim: '待修复',
   sameSiteTag: '同址对照提示',
   viewPaired: '查看同址对照 →',
   promptLabel: '查看完整生成提示词',
@@ -71,6 +73,7 @@ const L = en ? {
       <span><i></i>{L.restored} {done.length}</span>
       {openUnclaimed.length > 0 && <span><i class="open"></i>{L.open} {openUnclaimed.length}</span>}
       {claimedOpen.length > 0 && <span><i class="claimed"></i>{L.claimed} {claimedOpen.length}</span>}
+      {supplements.length > 0 && <span><i></i>{L.supp} {supplements.length}</span>}
       <span>{L.hint}</span>
       <span class="viewtoggle" role="group" aria-label={en ? 'Map view' : '地图视图'}>
         <button class="vt" data-view="overview" aria-pressed="true">{L.overview}</button>
@@ -153,7 +156,7 @@ const L = en ? {
   const root = document.querySelector('.mapwrap');
   const BASE = root.getAttribute('data-base') || '/';
   const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
-  const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('images/') || p.startsWith('/images/')) ? '?v=20261217' : '');
+  const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('images/') || p.startsWith('/images/') || p.startsWith('models/') || p.startsWith('/models/')) ? '?v=20261219' : '');
   const EN = root.getAttribute('data-lang') === 'en';
   const L = JSON.parse(document.getElementById('map-i18n').textContent);
   const scenes = JSON.parse(document.getElementById('scene-data').textContent);
@@ -162,8 +165,9 @@ const L = en ? {
   const panel = document.getElementById('panel');
   const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   const asset = (p) => BASE.replace(/\/$/, '') + p;
-  const doneCount = scenes.filter((s) => s.status === 'done').length;
-  const pct = Math.round((doneCount / scenes.length) * 100);
+  const doneCount = scenes.filter((s) => s.status === 'done' && !s.supplement).length;
+  const totalReg = doneCount + scenes.filter((s) => s.status === 'open').length;
+  const pct = Math.round((doneCount / totalReg) * 100);
   const name = (s) => EN ? s.en : s.name;
   const gardenName = (g) => EN ? (L.gardens?.[g] || g) : g;
   const catName = (c) => EN ? (L.categories?.[c] || c) : c;
@@ -181,7 +185,7 @@ const L = en ? {
       ? (paired.status === 'done' ? asset(EN ? `/en/gallery/${paired.id}/` : `/gallery/${paired.id}/`) : `#${encodeURIComponent(paired.id)}`)
       : '';
     panel.innerHTML = `
-      <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${scenes.length} · ${pct}%</span></div>
+      <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${totalReg} · ${pct}%</span></div>
       <div class="bar" style="margin:12px 0 18px"><i style="width:${pct}%"></i></div>
       ${s.status === 'done' ? `<img src="${cdn(s.thumb)}" onerror="this.onerror=null;this.src='${asset(s.thumb)}'" alt="${esc(name(s))}" loading="lazy" />` : ''}
       <h3>${esc(name(s))}</h3>

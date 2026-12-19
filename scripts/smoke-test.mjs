@@ -518,19 +518,28 @@ async function main() {
     await deskPage.locator('#sd-3d-wrap').waitFor({ state: 'visible', timeout: 5000 });
     record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 卷帘 ${cmpBefore}%→${cmpAfter}% · #sd-3d-wrap 可见`);
 
-    // 2d. Contribute page — completion state (/contribute/)
+    // 2d. Contribute page — pending scenes or completion state (/contribute/)
     await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
-    assert(await deskPage.locator('.complete-banner').first().isVisible(), '共建页应显示竣工横幅');
-    assert((await deskPage.locator('#claim-list').count()) === 0, '竣工态不应再渲染待认领清单');
-    const wallRows = await deskPage.locator('.claim-list .row').count();
-    assert(wallRows >= 4, `贡献者墙应至少 4 行，实际 ${wallRows}`);
-    const fixLinks = await deskPage.locator('.fix-links a').count();
-    assert(fixLinks >= 3, `竣工态应提供 3 个修订入口，实际 ${fixLinks}`);
-    assert(
-      (await deskPage.locator('.fix-links a[href*="revise-scene"]').count()) === 1,
-      '竣工态应提供考据修订入口',
-    );
-    record('共建页（竣工态）', true, `竣工横幅可见 · 3 个修订入口 · 贡献者墙 ${wallRows} 行`);
+    if (expectedAvailableCount > 0) {
+      assert((await deskPage.locator('.complete-banner').count()) === 0, '仍有待修复景点时不应显示竣工横幅');
+      const claimRows = await deskPage.locator('#claim-list .row').count();
+      assert(claimRows === expectedAvailableCount, `待修复清单应渲染 ${expectedAvailableCount} 景，实际 ${claimRows}`);
+      const wallRows = await deskPage.locator('.claim-list .row').count();
+      assert(wallRows >= 4, `贡献者墙应至少 4 行，实际 ${wallRows}`);
+      record('共建页（待修复清单）', true, `待修复 ${claimRows} 景 · 贡献者墙 ${wallRows} 行`);
+    } else {
+      assert(await deskPage.locator('.complete-banner').first().isVisible(), '共建页应显示竣工横幅');
+      assert((await deskPage.locator('#claim-list').count()) === 0, '竣工态不应再渲染待认领清单');
+      const wallRows = await deskPage.locator('.claim-list .row').count();
+      assert(wallRows >= 4, `贡献者墙应至少 4 行，实际 ${wallRows}`);
+      const fixLinks = await deskPage.locator('.fix-links a').count();
+      assert(fixLinks >= 3, `竣工态应提供 3 个修订入口，实际 ${fixLinks}`);
+      assert(
+        (await deskPage.locator('.fix-links a[href*="revise-scene"]').count()) === 1,
+        '竣工态应提供考据修订入口',
+      );
+      record('共建页（竣工态）', true, `竣工横幅可见 · 3 个修订入口 · 贡献者墙 ${wallRows} 行`);
+    }
 
     // 2e. 3D massing page (/3d/)
     await deskPage.goto(`${origin}${BASE_PATH}/3d/`, { waitUntil: 'load' });

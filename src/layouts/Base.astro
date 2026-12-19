@@ -7,7 +7,7 @@ const { lang = 'zh', title, desc, ogImage: ogImageProp } = Astro.props;
 const en = lang === 'en';
 const T = en ? {
   brand: 'Yuanmingyuan Restoration', sub: '圆明园数字复原计划',
-  nav: [['', 'Home'], ['gallery', 'Gallery'], ['3d', '3D Models'], ['method', 'Method'], ['contribute', 'Contribute']],
+  nav: [['', 'Home'], ['gallery', 'Gallery'], ['108', '108 Scenes'], ['3d', '3D Models'], ['method', 'Method'], ['contribute', 'Contribute']],
   defaultTitle: 'Yuanmingyuan Digital Restoration',
   defaultDesc: 'Rebuilding the pre-1860 Yuanmingyuan scene by scene from public-domain albums, engravings, Yangshi Lei drawings, and historic photographs — open for anyone to complete.',
   footerAbout: 'An open, individual-led restoration project: reconstructing the pre-1860 Yuanmingyuan from public-domain imagery, publishing the method, prompts and sources alongside every image.',
@@ -24,7 +24,7 @@ const T = en ? {
   navAria: 'Primary navigation',
 } : {
   brand: '圆明园数字复原计划', sub: 'Yuanmingyuan Restoration',
-  nav: [['', '首页'], ['gallery', '复原图册'], ['3d', '三维模型'], ['method', '复原方法'], ['contribute', '参与共建']],
+  nav: [['', '首页'], ['gallery', '复原图册'], ['108', '108景'], ['3d', '三维模型'], ['method', '复原方法'], ['contribute', '参与共建']],
   defaultTitle: '圆明园数字复原计划',
   defaultDesc: '以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片等公有领域资料为据，逐景复原 1860 年前的圆明园，并开放给所有人共同拼完。',
   footerAbout: '一个个人发起的开放复原项目：以公有领域图像为据，逐景重建 1860 年前的圆明园，并把方法、提示词与出处一并公开。',
