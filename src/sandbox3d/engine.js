@@ -281,7 +281,7 @@ export function createYuanmingyuanSandbox({
   const loadAbortCtrl = new AbortController();
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
 
-  function fetchGlbBuffer(cdnUrl, localUrl, { hedgeMs = 600 } = {}) {
+  function fetchGlbBuffer(cdnUrl, localUrl, { hedgeMs = 3000 } = {}) {
     if (disposed || loadAbortCtrl.signal.aborted) {
       return Promise.reject(new Error('aborted'));
     }
@@ -1005,7 +1005,7 @@ export function createYuanmingyuanSandbox({
     const slot = slotById[id];
     const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
     const fullCdn = `https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@${LOD_SHA}/public/models/`;
-    const p = fetchGlbBuffer(fullCdn + id + '.glb', base + 'models/' + id + '.glb', { hedgeMs: 800 })
+    const p = fetchGlbBuffer(fullCdn + id + '.glb', base + 'models/' + id + '.glb', { hedgeMs: 3000 })
       .then((buf) => {
         if (disposed) return null;
         return new Promise((resolve) => {
@@ -1113,7 +1113,7 @@ export function createYuanmingyuanSandbox({
           while (active < MAX && queue.length) {
             const slot = queue.shift();
             active += 1;
-            fetchGlbBuffer(CDN_BASE + slot.id + '.glb', base + 'models-lod/' + slot.id + '.glb', { hedgeMs: 600 })
+            fetchGlbBuffer(CDN_BASE + slot.id + '.glb', base + 'models-lod/' + slot.id + '.glb', { hedgeMs: 3000 })
               .then((buf) => {
                 if (disposed) {
                   active -= 1;

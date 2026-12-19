@@ -67,7 +67,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
                         src={cdn(it.scene.thumb)}
                         onerror={`this.onerror=null;this.src='${u(it.scene.thumb)}'`}
                         alt={it.name}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                       />
                       <span class="nm">
                         <b>{it.name}</b>
@@ -143,8 +143,9 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   }
   .s108-nums {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 16px;
     margin-top: 10px;
     font-family: var(--serif);
     font-size: 15px;
@@ -160,6 +161,11 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   }
   .s108-note {
     max-width: 72ch;
+    overflow-wrap: anywhere;
+  }
+  .s108-nums span {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .s108-body {
     padding: 40px 0 80px;
@@ -194,9 +200,13 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
   }
+  .s108-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 110px;
+  }
   .s108-card a {
     display: grid;
-    grid-template-columns: 28px 1fr auto;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: 10px;
@@ -233,6 +243,11 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     grid-row: 1;
     min-width: 0;
     line-height: 1.35;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .s108-card .nm b {
+    display: block;
   }
   .s108-card .nm b {
     font-family: var(--serif);
@@ -269,6 +284,9 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     font-weight: 400;
     white-space: normal;
     letter-spacing: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .s108-card.todo .st.todo {
     color: var(--brass);
@@ -294,7 +312,12 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     .s108-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .s108-hero { padding-top: calc(var(--header-h-mob) + 36px); }
   }
-  @media (max-width: 460px) {
-    .s108-grid { grid-template-columns: 1fr; }
+  @media (max-width: 620px) {
+    .s108-hero { padding: calc(var(--header-h-mob) + 28px) 0 30px; }
+    .s108-hero .display { font-size: clamp(32px, 12vw, 52px); }
+    .s108-grid { grid-template-columns: minmax(0, 1fr); }
+    .s108-card a { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 10px; column-gap: 8px; }
+    .s108-card .nm b { font-size: 15px; }
+    .s108-head { flex-wrap: wrap; align-items: flex-start; }
   }
 </style>

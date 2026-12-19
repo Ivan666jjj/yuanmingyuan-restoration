@@ -69,7 +69,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
                         src={cdn(it.scene.thumb)}
                         onerror={`this.onerror=null;this.src='${u(it.scene.thumb)}'`}
                         alt={it.en}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                       />
                       <span class="nm"><b>{it.en}</b></span>
                       <span class="st">Restored</span>
@@ -120,29 +120,42 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   .s108-progress { margin: 30px 0 18px; max-width: 620px; }
   .s108-bar { height: 6px; background: var(--paper-deep); border: 1px solid var(--line); overflow: hidden; }
   .s108-bar i { display: block; height: 100%; background: var(--red); }
-  .s108-nums { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-family: var(--serif); font-size: 15px; color: var(--ink-soft); }
+  .s108-nums { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 10px; font-family: var(--serif); font-size: 15px; color: var(--ink-soft); }
+  .s108-nums span { white-space: normal; overflow-wrap: anywhere; }
   .s108-nums b { font-size: 22px; font-weight: 500; color: var(--ink); }
   .todo-n b { color: var(--brass); }
-  .s108-note { max-width: 72ch; }
+  .s108-note { max-width: 72ch; overflow-wrap: anywhere; }
   .s108-body { padding: 40px 0 80px; }
   .s108-group { margin-bottom: 44px; }
   .s108-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line-strong); padding-bottom: 10px; margin-bottom: 16px; }
   .s108-head h2 { font-size: clamp(24px, 3vw, 34px); }
   .s108-cnt { font-family: var(--serif); font-size: 13px; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
   .s108-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .s108-card a { display: grid; grid-template-columns: 28px 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 6px; height: 100%; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper-card); transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .s108-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 110px;
+  }
+  .s108-card a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 6px; height: 100%; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper-card); transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
   .s108-card a:hover { border-color: var(--line-strong); transform: translateY(-1px); box-shadow: var(--shadow-plate); }
   .s108-card .no { font-family: var(--serif); font-size: 12px; color: var(--brass); letter-spacing: 0.06em; align-self: start; padding-top: 2px; }
   .s108-card img { grid-column: 1 / -1; grid-row: 2; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; order: 3; }
-  .s108-card .nm { grid-column: 2; grid-row: 1; min-width: 0; line-height: 1.35; }
+  .s108-card .nm { grid-column: 2; grid-row: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; word-break: break-word; }
+  .s108-card .nm b { display: block; }
   .s108-card .nm b { font-family: var(--serif); font-weight: 500; font-size: 15px; }
-  .s108-card .st { grid-column: 3; grid-row: 1; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; white-space: nowrap; }
+  .s108-card .st { flex-shrink: 0; grid-column: 3; grid-row: 1; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; white-space: nowrap; }
   .s108-card.todo a { background: transparent; border-style: dashed; min-height: 62px; align-items: start; }
-  .s108-card.todo .anno { grid-column: 1 / -1; grid-row: 2; font-family: var(--sans); font-size: 12px; line-height: 1.7; color: var(--muted); font-weight: 400; white-space: normal; letter-spacing: 0; }
+  .s108-card.todo .anno { grid-column: 1 / -1; grid-row: 2; font-family: var(--sans); font-size: 12px; line-height: 1.7; color: var(--muted); font-weight: 400; white-space: normal; letter-spacing: 0; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
   .s108-card.todo .st.todo { color: var(--brass); border-color: var(--brass); }
   .s108-extra-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--serif); font-size: 14px; }
   .s108-extra-list a { border-bottom: 1px solid var(--line-strong); }
   @media (max-width: 1080px) { .s108-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .s108-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s108-hero { padding-top: calc(var(--header-h-mob) + 36px); } }
-  @media (max-width: 460px) { .s108-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) {
+    .s108-hero { padding: calc(var(--header-h-mob) + 28px) 0 30px; }
+    .s108-hero .display { font-size: clamp(32px, 12vw, 52px); }
+    .s108-grid { grid-template-columns: minmax(0, 1fr); }
+    .s108-card a { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 10px; column-gap: 8px; }
+    .s108-card .nm b { font-size: 15px; }
+    .s108-head { flex-wrap: wrap; align-items: flex-start; }
+  }
 </style>
