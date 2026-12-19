@@ -12,6 +12,7 @@ const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('ima
 const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
+const open = scenes.scenes.filter((s) => s.status === 'open');
 const gardenOrder = ['圆明园', '长春园', '绮春园'];
 const gardens = gardenOrder.filter((g) => done.some((s) => s.garden === g));
 const catKeys = [...new Set(done.map((s) => s.category))];
@@ -21,7 +22,7 @@ const T = en
   ? {
       title: 'Gallery · Yuanmingyuan Restoration',
       heading: 'Restoration Gallery',
-      lead: `${done.length} scenes restored — the full set is complete${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. Each image cites its reference and model; open any scene for its full detail page.`,
+      lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. Under the 108-scene register, ${open.length} scenes still await restoration. Each image cites its reference and model; open any scene for its full detail page.`,
       gardenAria: 'Filter by garden',
       allGardens: 'All gardens',
       quickAria: 'Quick filters',
@@ -45,7 +46,7 @@ const T = en
   : {
       title: '复原图册 · 圆明园数字复原计划',
       heading: '复原图册',
-      lead: `${done.length} 景已全部复原完成${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}。每图均标注参照文献与生成模型；点击进入单景详情页。`,
+      lead: `${done.length} 景已复原${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}；按圆明三园 108 景体系，还有 ${open.length} 景待修复。每图均标注参照文献与生成模型；点击进入单景详情页。`,
       gardenAria: '按三园筛选',
       allGardens: '三园全部',
       quickAria: '快捷筛选',
@@ -74,7 +75,7 @@ const T = en
         <p class="kicker">GALLERY</p>
         <h1>{T.heading}</h1>
       </div>
-      <p>{T.lead}</p>
+      <p>{T.lead} <a class="link-arrow" href={u((en ? 'en/' : '') + '108/')}>{en ? '108-scene register →' : '108 景总表 →'}</a></p>
     </div>
   </div>
 
@@ -92,7 +93,7 @@ const T = en
       </div>
       <span class="fsep" aria-hidden="true"></span>
       <input type="search" class="fsearch" id="f-search" placeholder={T.searchPlaceholder} aria-label={T.searchAria} autocomplete="off" />
-      <span class="fcount" id="f-count" aria-live="polite">{`${done.length}/${done.length}${T.client.countUnit}`}</span>
+      <span class="fcount" id="f-count" aria-live="polite">{`${done.length}${T.client.countUnit}`}</span>
       <button type="button" class="freset" id="f-reset" hidden>{T.reset}</button>
     </div>
   </div>

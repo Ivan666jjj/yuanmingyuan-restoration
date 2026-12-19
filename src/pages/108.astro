@@ -14,10 +14,10 @@ const groups = scenes108.groups.map((g) => ({
 }));
 const all = groups.flatMap((g) => g.items);
 const total = all.length;
-const done = all.filter((x) => x.scene).length;
+const done = all.filter((x) => x.scene && x.scene.status === 'done').length;
 const todo = total - done;
 const pct = Math.round((done / total) * 100);
-const extra = scenes.scenes.filter((s) => !all.some((x) => x.sceneId === s.id));
+const extra = scenes.scenes.filter((s) => s.status === 'done' && !all.some((x) => x.sceneId === s.id));
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 ---
 <Base
@@ -60,7 +60,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
             <ol class="s108-grid">
               {g.items.map((it) => (
                 <li class:list={['s108-card', it.scene ? 'done' : 'todo']}>
-                  {it.scene ? (
+                  {it.scene && it.scene.status === 'done' ? (
                     <a href={u(`gallery/${it.scene.id}/`)}>
                       <span class="no">{String(it.order).padStart(2, '0')}</span>
                       <img

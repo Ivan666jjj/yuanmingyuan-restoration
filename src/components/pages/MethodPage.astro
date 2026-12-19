@@ -1,7 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import scenes from '../../data/scenes.json';
 
 const { lang = 'zh' } = Astro.props;
+const doneReg = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement).length;
+const openCount = scenes.scenes.filter((s) => s.status === 'open').length;
+const totalReg = doneReg + openCount;
+const supplements = scenes.scenes.filter((s) => s.status === 'done' && s.supplement).length;
 const en = lang === 'en';
 
 const toc = en
@@ -46,13 +51,13 @@ const T = en
     <div class="complete-banner" role="status">
       {en ? (
         <>
-          <b>Project complete — 77 / 77 scenes restored (December 2026).</b>
-          <span>This page is kept as the method &amp; submission standard; further corrections are reviewed under the same rules.</span>
+          <b>108-scene register — {doneReg} / {totalReg} restored, {openCount} awaiting restoration{supplements > 0 ? ` (plus ${supplements} supplementary restored scenes)` : ''}.</b>
+          <span>This page is kept as the method &amp; submission standard; corrections and new restorations are reviewed under the same rules.</span>
         </>
       ) : (
         <>
-          <b>项目已完成——77 / 77 景已复原（2026 年 12 月）。</b>
-          <span>本页作为方法与提交标准留档；后续修订仍按同一标准评审。</span>
+          <b>圆明三园 108 景体系——已复原 {doneReg} / {totalReg}，还有 {openCount} 景待修复{supplements > 0 ? `（另 ${supplements} 处补充景已复原）` : ''}。</b>
+          <span>本页作为方法与提交标准留档；后续修订与新复原仍按同一标准评审。</span>
         </>
       )}
     </div>
