@@ -41,7 +41,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
         </div>
       </div>
       <p class="small s108-note">
-        说明：108 景名录与分组暂据公开资料整理，图注内容待《圆明园盛世一百零八景图注》录入校准；另有 {extra.length} 处早期已复原的补充景点不在该 108 景体系内，列于页末。
+        说明：108 景名录与分组暂据公开资料整理；图注据《圆明园百景图志》条目与相关记载整理录入，未见于本书者标「图注待补」。另有 {extra.length} 处早期已复原的补充景点不在该 108 景体系内，列于页末。
       </p>
     </div>
   </section>
@@ -88,6 +88,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
                         {it.alias && <small>（{it.alias}）</small>}
                       </span>
                       <span class="st todo">待修复</span>
+                      <span class="anno">{it.scene?.annotation || '图注待补'}</span>
                     </a>
                   )}
                 </li>
@@ -256,6 +257,18 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     background: transparent;
     border-style: dashed;
     min-height: 62px;
+    align-items: start;
+  }
+  .s108-card.todo .anno {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 400;
+    white-space: normal;
+    letter-spacing: 0;
   }
   .s108-card.todo .st.todo {
     color: var(--brass);

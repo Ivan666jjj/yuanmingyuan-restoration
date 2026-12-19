@@ -1,7 +1,7 @@
 """Batch-decimate the 77 scene GLBs into sandbox LOD models (normalized unit size, no textures)."""
 import sys, time, json, math
 from pathlib import Path
-import bpy
+import bpy, bmesh
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -123,7 +123,13 @@ def flatten_material_colors():
         inp.default_value = (col[0], col[1], col[2], 1.0)
 
 
+report_path = ROOT / 'scripts' / '3d' / 'lod_report.json'
 report = {}
+if only and report_path.exists():
+    try:
+        report = json.loads(report_path.read_text())
+    except Exception:
+        report = {}
 t_all = time.time()
 for i, sid in enumerate(ids):
     t0 = time.time()
@@ -163,6 +169,24 @@ for i, sid in enumerate(ids):
         mod = obj.modifiers.new('dec', 'DECIMATE')
         mod.ratio = TARGET_TRIS / cur
         bpy.ops.object.modifier_apply(modifier=mod.name)
+    cur = sum(max(1, len(p.vertices) - 2) for p in obj.data.polygons)
+    if cur > TARGET_TRIS * 1.5:
+        xs = [v.co.x for v in obj.data.vertices]
+        ys = [v.co.y for v in obj.data.vertices]
+        span_xy = max(max(xs) - min(xs), max(ys) - min(ys), 1e-6)
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=span_xy * 0.002)
+        bm.to_mesh(obj.data)
+        bm.free()
+        obj.data.update()
+        for _ in range(3):
+            cur = sum(max(1, len(p.vertices) - 2) for p in obj.data.polygons)
+            if cur <= TARGET_TRIS * 1.1:
+                break
+            mod = obj.modifiers.new('dec', 'DECIMATE')
+            mod.ratio = TARGET_TRIS / cur
+            bpy.ops.object.modifier_apply(modifier=mod.name)
     me = obj.data
     for uv in list(me.uv_layers):
         me.uv_layers.remove(uv)
@@ -214,5 +238,5 @@ for i, sid in enumerate(ids):
     report[sid] = {'tris': tris, 'tris0': tris0, 'kb': round(kb, 1), 'h': round(norm_h, 3)}
     print(f'[{i+1}/{len(ids)}] {sid} tris {tris0}->{tris} {kb:.0f}KB h={norm_h:.3f} {time.time()-t0:.1f}s', flush=True)
 
-(ROOT / 'scripts' / '3d' / 'lod_report.json').write_text(json.dumps(report, ensure_ascii=False))
+report_path.write_text(json.dumps(report, ensure_ascii=False))
 print('DONE', len(report), f'{time.time()-t_all:.0f}s', flush=True)

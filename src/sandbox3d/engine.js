@@ -278,7 +278,81 @@ export function createYuanmingyuanSandbox({
   const Y_BOOST = 1.12;
   const DETAIL_CACHE_LIMIT = 8;
   const LOD_SHA = 'e6897db626e2bc8724fe46aed4eb885bb1976572';
+  const loadAbortCtrl = new AbortController();
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
+
+  function fetchGlbBuffer(cdnUrl, localUrl, { hedgeMs = 600 } = {}) {
+    if (disposed || loadAbortCtrl.signal.aborted) {
+      return Promise.reject(new Error('aborted'));
+    }
+    const cdnAc = new AbortController();
+    const localAc = new AbortController();
+    const fetchOne = async (url, ac) => {
+      const r = await fetch(url, { signal: ac.signal });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength < 12) throw new Error('empty glb');
+      if (new DataView(buf).getUint32(0, true) !== 0x46546c67) throw new Error('not glb');
+      return buf;
+    };
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      let localStarted = false;
+      let failures = 0;
+      let totalStarted = 1;
+      let hedgeTimer = null;
+
+      const onParentAbort = () => {
+        if (settled) return;
+        settled = true;
+        if (hedgeTimer) clearTimeout(hedgeTimer);
+        cdnAc.abort();
+        localAc.abort();
+        reject(new Error('aborted'));
+      };
+      const cleanup = () => {
+        if (hedgeTimer) {
+          clearTimeout(hedgeTimer);
+          hedgeTimer = null;
+        }
+        loadAbortCtrl.signal.removeEventListener('abort', onParentAbort);
+      };
+      const win = (buf, otherAc) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        otherAc.abort();
+        resolve(buf);
+      };
+      const startLocal = () => {
+        if (localStarted || settled || loadAbortCtrl.signal.aborted) return;
+        localStarted = true;
+        totalStarted = 2;
+        fetchOne(localUrl, localAc).then((b) => win(b, cdnAc), fail);
+      };
+      const fail = () => {
+        if (settled) return;
+        failures += 1;
+        if (!localStarted) {
+          if (hedgeTimer) {
+            clearTimeout(hedgeTimer);
+            hedgeTimer = null;
+          }
+          startLocal();
+          return;
+        }
+        if (failures >= totalStarted) {
+          settled = true;
+          cleanup();
+          reject(new Error('all failed'));
+        }
+      };
+
+      loadAbortCtrl.signal.addEventListener('abort', onParentAbort, { once: true });
+      hedgeTimer = setTimeout(startLocal, hedgeMs);
+      fetchOne(cdnUrl, cdnAc).then((b) => win(b, localAc), fail);
+    });
+  }
   const lodMatteMat = enhanceArchitectureMaterial(
     new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.80, metalness: 0.02 }),
     { isGlaze: false, worldUniforms },
@@ -931,47 +1005,38 @@ export function createYuanmingyuanSandbox({
     const slot = slotById[id];
     const base = String((import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/?$/, '/');
     const fullCdn = `https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@${LOD_SHA}/public/models/`;
-    const p = Promise.any([
-      fetch(fullCdn + id + '.glb').then((r) => {
-        if (!r.ok) throw new Error('cdn ' + r.status);
-        return r.arrayBuffer();
-      }),
-      fetch(base + 'models/' + id + '.glb').then((r) => {
-        if (!r.ok) throw new Error('pages ' + r.status);
-        return r.arrayBuffer();
-      }),
-    ])
-      .then(
-        (buf) =>
-          new Promise((resolve) => {
-            sharedGltfLoader.parse(
-              buf,
-              '',
-              (gltf) => {
-                if (disposed) {
-                  disposeObject3D(gltf.scene);
-                  resolve(null);
-                  return;
-                }
-                const detailRoot = normalizeFullGltfToLodSpace(gltf.scene, slot);
-                if (!detailRoot) {
-                  resolve(null);
-                  return;
-                }
-                detailRoot.name = `detail_${id}`;
-                detailRoot.position.set(slot.x, slot.y - 0.008, slot.z);
-                detailRoot.scale.set(slot.targetSize, slot.targetSize * Y_BOOST, slot.targetSize);
-                detailRoot.visible = false;
-                arch.lodGroup.add(detailRoot);
-                const entry = { root: detailRoot };
-                detailCache.set(id, entry);
-                evictDetailCacheIfNeeded();
-                resolve(entry);
-              },
-              () => resolve(null),
-            );
-          }),
-      )
+    const p = fetchGlbBuffer(fullCdn + id + '.glb', base + 'models/' + id + '.glb', { hedgeMs: 800 })
+      .then((buf) => {
+        if (disposed) return null;
+        return new Promise((resolve) => {
+          sharedGltfLoader.parse(
+            buf,
+            '',
+            (gltf) => {
+              if (disposed) {
+                disposeObject3D(gltf.scene);
+                resolve(null);
+                return;
+              }
+              const detailRoot = normalizeFullGltfToLodSpace(gltf.scene, slot);
+              if (!detailRoot) {
+                resolve(null);
+                return;
+              }
+              detailRoot.name = `detail_${id}`;
+              detailRoot.position.set(slot.x, slot.y - 0.008, slot.z);
+              detailRoot.scale.set(slot.targetSize, slot.targetSize * Y_BOOST, slot.targetSize);
+              detailRoot.visible = false;
+              arch.lodGroup.add(detailRoot);
+              const entry = { root: detailRoot };
+              detailCache.set(id, entry);
+              evictDetailCacheIfNeeded();
+              resolve(entry);
+            },
+            () => resolve(null),
+          );
+        });
+      })
       .catch(() => null)
       .finally(() => {
         detailInflight.delete(id);
@@ -1044,25 +1109,25 @@ export function createYuanmingyuanSandbox({
         const MAX = 12;
         let active = 0;
         const pump = () => {
+          if (disposed) return;
           while (active < MAX && queue.length) {
             const slot = queue.shift();
             active += 1;
-            Promise.any([
-              fetch(CDN_BASE + slot.id + '.glb').then((r) => {
-                if (!r.ok) throw new Error('cdn ' + r.status);
-                return r.arrayBuffer();
-              }),
-              fetch(base + 'models-lod/' + slot.id + '.glb').then((r) => {
-                if (!r.ok) throw new Error('pages ' + r.status);
-                return r.arrayBuffer();
-              }),
-            ])
+            fetchGlbBuffer(CDN_BASE + slot.id + '.glb', base + 'models-lod/' + slot.id + '.glb', { hedgeMs: 600 })
               .then((buf) => {
+                if (disposed) {
+                  active -= 1;
+                  return;
+                }
                 loader.parse(
                   buf,
                   '',
                   (gltf) => {
                     active -= 1;
+                    if (disposed) {
+                      disposeObject3D(gltf.scene);
+                      return;
+                    }
                     const built = buildLodMesh(gltf.scene, slot);
                     if (built) {
                       built.group.name = `lod_${slot.id}`;
@@ -1084,6 +1149,7 @@ export function createYuanmingyuanSandbox({
                   },
                   () => {
                     active -= 1;
+                    if (disposed) return;
                     lodState.failed += 1;
                     pump();
                   },
@@ -1091,6 +1157,7 @@ export function createYuanmingyuanSandbox({
               })
               .catch(() => {
                 active -= 1;
+                if (disposed) return;
                 lodState.failed += 1;
                 pump();
               });
@@ -2364,6 +2431,8 @@ export function createYuanmingyuanSandbox({
       flyTo([2, 62, 86], [0, 0.5, -2], 950);
     },
     dispose() {
+      disposed = true;
+      loadAbortCtrl.abort();
       stopGardenTour();
       desiredDetailIds.clear();
       activeDetailIds.clear();

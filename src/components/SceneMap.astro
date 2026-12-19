@@ -2,11 +2,11 @@
 import scenes from '../data/scenes.json';
 import claimsData from '../data/claims.json';
 import { GARDEN_EN, CATEGORY_EN, TIER_META } from '../data/i18n.js';
+import { cdnUrl, imgFallback, safeJson } from '../utils/cdn.js';
 const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
-const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('images/') || p.startsWith('/images/') || p.startsWith('models/') || p.startsWith('/models/')) ? '?v=20261219' : '');
-const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
+const cdn = cdnUrl;
+const fb = (p) => imgFallback(u(p));
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const doneAll = scenes.scenes.filter((s) => s.status === 'done');
@@ -143,9 +143,9 @@ const L = en ? {
   </aside>
 </div>
 
-<script type="application/json" id="scene-data" set:html={JSON.stringify(scenes.scenes.map(({ model3d, ...rest }) => ({ ...rest, has3d: Boolean(model3d) })))}></script>
-<script type="application/json" id="claim-data" set:html={JSON.stringify(claims)}></script>
-<script type="application/json" id="map-i18n" set:html={JSON.stringify({
+<script type="application/json" id="scene-data" set:html={safeJson(scenes.scenes.map(({ model3d, ...rest }) => ({ ...rest, has3d: Boolean(model3d) })))}></script>
+<script type="application/json" id="claim-data" set:html={safeJson(claims)}></script>
+<script type="application/json" id="map-i18n" set:html={safeJson({
   ...L,
   gardens: GARDEN_EN,
   categories: CATEGORY_EN,
@@ -153,10 +153,10 @@ const L = en ? {
   tiers: { A: TIER_META.A[en ? 'en' : 'zh'], B: TIER_META.B[en ? 'en' : 'zh'] },
 })}></script>
 <script>
+  import { cdnUrl } from '../utils/cdn.js';
   const root = document.querySelector('.mapwrap');
   const BASE = root.getAttribute('data-base') || '/';
-  const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
-  const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p) + ((p.startsWith('images/') || p.startsWith('/images/') || p.startsWith('models/') || p.startsWith('/models/')) ? '?v=20261219' : '');
+  const cdn = cdnUrl;
   const EN = root.getAttribute('data-lang') === 'en';
   const L = JSON.parse(document.getElementById('map-i18n').textContent);
   const scenes = JSON.parse(document.getElementById('scene-data').textContent);
@@ -187,7 +187,7 @@ const L = en ? {
     panel.innerHTML = `
       <div class="progress"><span>${esc(gardenName(s.garden))}</span><span>${doneCount}/${totalReg} · ${pct}%</span></div>
       <div class="bar" style="margin:12px 0 18px"><i style="width:${pct}%"></i></div>
-      ${s.status === 'done' ? `<img src="${cdn(s.thumb)}" onerror="this.onerror=null;this.src='${asset(s.thumb)}'" alt="${esc(name(s))}" loading="lazy" />` : ''}
+      ${s.status === 'done' ? `<img src="${cdn(s.thumb)}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${esc(asset(s.thumb))}'" alt="${esc(name(s))}" loading="lazy" />` : ''}
       <h3>${esc(name(s))}</h3>
       <div class="sub">${esc(catName(s.category))}${s.status === 'open' ? ' · ' + (claim ? L.claimed : L.toClaim) : ''}${tierBadge}</div>
       <div class="kv"><b>${L.basis}</b>　${esc(EN ? (s.refEn || s.ref) : s.ref)}</div>
@@ -197,7 +197,7 @@ const L = en ? {
         ${s.prompt ? `<details class="panel-prompt"><summary>${L.promptLabel}</summary><p>${esc(s.prompt)}</p></details>` : ''}
         <div class="actions">
           <a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/` : `/gallery/${s.id}/`)}">${L.view}</a>
-          <a class="btn ghost" href="${asset(s.image)}" download="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.webp" data-jpg="${(EN ? 'Yuanmingyuan-' : '圆明园-') + name(s)}.jpg">${L.download}</a>
+          <a class="btn ghost" href="${esc(asset(s.image))}" download="${esc((EN ? 'Yuanmingyuan-' : '圆明园-') + name(s))}.webp" data-jpg="${esc((EN ? 'Yuanmingyuan-' : '圆明园-') + name(s))}.jpg">${L.download}</a>
           ${s.has3d ? `<a class="btn ghost" href="${asset(EN ? `/en/gallery/${s.id}/#3d` : `/gallery/${s.id}/#3d`)}">${L.view3d}</a>` : ''}
           <a class="link-arrow" href="${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((EN ? '[Revise] ' : '[修订] ') + name(s))}&scene=${encodeURIComponent(name(s))}" target="_blank" rel="noopener">${L.revise}</a>
         </div>` : claim ? `
@@ -376,7 +376,8 @@ const L = en ? {
   });
 
   if (preferHigh) {
-    // 弱设备显式选择极致画质：带 ?hq=1 进入后自动启动沙盘（加载完整 LOD 模型）
+    // 弱设备显式选择极致画质：带 ?hq=1 进入后自动切到沙盘视图并启动（加载完整 LOD 模型）
+    setView('sandbox');
     setTimeout(() => {
       try { sbStage?.scrollIntoView({ block: 'center' }); } catch {}
       if (sbLoad && !sbLoad.disabled) sbLoad.click();
