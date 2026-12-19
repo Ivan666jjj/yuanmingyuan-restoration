@@ -361,14 +361,16 @@
           "order": 44,
           "name": "藻园",
           "en": "Zaoyuan",
-          "garden": "圆明园"
+          "garden": "圆明园",
+          "sceneId": "zaoyuan"
         },
         {
           "id": "zibishanfang",
           "order": 45,
           "name": "紫碧山房",
           "en": "Zibi Shanfang",
-          "garden": "圆明园"
+          "garden": "圆明园",
+          "sceneId": "zibishanfang"
         },
         {
           "id": "shenliudushutang",
@@ -382,7 +384,8 @@
           "order": 47,
           "name": "若帆之阁",
           "en": "Ruofan Zhi Ge",
-          "garden": "圆明园"
+          "garden": "圆明园",
+          "sceneId": "ruofanzhige"
         },
         {
           "id": "santanyinyue",
@@ -403,7 +406,8 @@
           "order": 1,
           "name": "澹怀堂",
           "en": "Danhuai Tang",
-          "garden": "长春园"
+          "garden": "长春园",
+          "sceneId": "danhuaitang"
         },
         {
           "id": "qianyuan",
@@ -419,14 +423,16 @@
           "order": 3,
           "name": "得全阁",
           "en": "Dequan Ge",
-          "garden": "长春园"
+          "garden": "长春园",
+          "sceneId": "dequange"
         },
         {
           "id": "siyongzhai",
           "order": 4,
           "name": "思永斋",
           "en": "Siyong Zhai",
-          "garden": "长春园"
+          "garden": "长春园",
+          "sceneId": "siyongzhai"
         },
         {
           "id": "haiyuekaijin",
@@ -474,7 +480,8 @@
           "name": "转香帆",
           "en": "Zhuanxiang Fan",
           "garden": "长春园",
-          "alias": "转湘帆"
+          "alias": "转湘帆",
+          "sceneId": "zhuanxiangfan"
         },
         {
           "id": "shizilin",
@@ -498,21 +505,24 @@
           "order": 13,
           "name": "鉴园",
           "en": "Jianyuan",
-          "garden": "长春园"
+          "garden": "长春园",
+          "sceneId": "jianyuan"
         },
         {
           "id": "ruyuan",
           "order": 14,
           "name": "如园",
           "en": "Ruyuan",
-          "garden": "长春园"
+          "garden": "长春园",
+          "sceneId": "ruyuan"
         },
         {
           "id": "yingqingzhai",
           "order": 15,
           "name": "映清斋",
           "en": "Yingqing Zhai",
-          "garden": "长春园"
+          "garden": "长春园",
+          "sceneId": "yingqingzhai"
         },
         {
           "id": "hanjingtang",
@@ -660,7 +670,8 @@
           "order": 3,
           "name": "鉴碧亭",
           "en": "Jianbi Ting",
-          "garden": "绮春园"
+          "garden": "绮春园",
+          "sceneId": "jianbiting"
         },
         {
           "id": "zhengjuesi",
@@ -675,7 +686,8 @@
           "order": 5,
           "name": "湛清轩",
           "en": "Zhanqing Xuan",
-          "garden": "绮春园"
+          "garden": "绮春园",
+          "sceneId": "zhanqingxuan"
         },
         {
           "id": "chengxintang",
@@ -741,14 +753,16 @@
           "order": 14,
           "name": "生冬室",
           "en": "Shengdong Shi",
-          "garden": "绮春园"
+          "garden": "绮春园",
+          "sceneId": "shengdongshi"
         },
         {
           "id": "chunzezhai",
           "order": 15,
           "name": "春泽斋",
           "en": "Chunze Zhai",
-          "garden": "绮春园"
+          "garden": "绮春园",
+          "sceneId": "chunzezhai"
         },
         {
           "id": "zhanshiyinglv",
@@ -844,7 +858,8 @@
           "order": 28,
           "name": "松风箩月",
           "en": "Songfeng Luoyue",
-          "garden": "绮春园"
+          "garden": "绮春园",
+          "sceneId": "songfenglouyue"
         },
         {
           "id": "xinjingxuan",

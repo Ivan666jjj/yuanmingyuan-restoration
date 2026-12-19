@@ -3492,5 +3492,440 @@
       "The number of storeys, the double-eaved xieshan roof, bay count, grey tile with green glazed border and balcony railings are inferred from general Qing garden tower practice, since no elevation drawing or scale model survives.",
       "The rockwork before the tower, the lake landing and the lotus and willow planting seen from it are environmental inferences."
     ]
+  },
+  "zaoyuan": {
+    "confirmed": [
+      "藻园位于圆明园最西南隅，西、南两面倚园墙，东望山高水长；南北长190米、东西宽125米，占地约2.3万平方米，建筑面积约2500平方米。",
+      "乾隆十七年（1752）御前太监交造办处藻园纸样大小19张，按纸样裁白绢92块供画师写画图样；乾隆二十三年（1758）东部诸景基本建成。",
+      "园内有自远轩、怀新馆、临众芳、粹藻楼、留清书屋、船坞、进水闸等建筑，是一处摹写江南园林的园中之园。"
+    ],
+    "inferred": [
+      "各殿宇的具体屋面形式（卷棚/歇山）与开间数依复原图比例及清代园林常见做法推演。",
+      "假山、水池、桥梁与植被点位属整体环境意象补充，非实测测绘。"
+    ],
+    "confirmedEn": [
+      "Zaoyuan sits at the far south-west corner of Yuanmingyuan, bounded by garden walls on the west and south, facing Shangao Shuichang to the east; it measures 190 m north-south by 125 m east-west (about 2.3 ha), with some 2,500 m2 of buildings.",
+      "In 1752 the court workshop received 19 paper models of Zaoyuan and cut 92 pieces of white silk for painters to produce design drawings; by 1758 most eastern groups were completed.",
+      "Named structures include Ziyuan Xuan, Huaixin Guan, Linzhong Fang, Cuizao Lou, Liuqing Shuwu and a boat dock; the garden imitates Jiangnan literati gardens."
+    ],
+    "inferredEn": [
+      "Exact roof forms (rolled-ridge or hip-and-gable) and bay counts are inferred from the restoration painting proportions and common Qing garden practice.",
+      "Rockeries, pond, bridges and planting positions are environmental imagery supplements, not survey measurements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 藻园",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zaoyuan",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "zibishanfang": {
+    "confirmed": [
+      "紫碧山房位于圆明园最西北隅，西北两面倚园墙，是一处人工山地风景园林，俗称寒山，为全园“山起西北”之首。",
+      "主体部分南北长125米、东西宽110米，占地1.37万平方米，建筑面积2150平方米；包括东侧顺不天大亭等。",
+      "溪水自西北墙外三孔闸引萧家河水入园；东侧附属御用果园菜园占地达20万平方米。"
+    ],
+    "inferred": [
+      "各殿宇的具体屋面、开间与爬山廊走向依复原图与山地园林惯例推演。",
+      "石峰、溪流分支、松林与墙外田畴点位属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Zibi Shanfang lies at the far north-west corner of Yuanmingyuan against garden walls on the north and west; an artificial mountain landscape known as Hanshan, it heads the garden's \"mountains rise in the north-west\" scheme.",
+      "The main section measures 125 m north-south by 110 m east-west (1.37 ha) with about 2,150 m2 of buildings, including the Shunbutian pavilion on the east.",
+      "Water is led in through a three-arch sluice in the north-west wall from the Xiaojia River; imperial orchard and vegetable plots covering 20 ha adjoin to the east."
+    ],
+    "inferredEn": [
+      "Exact roof forms, bay counts and corridor routes are inferred from the painting and mountain-garden conventions.",
+      "Rock peaks, stream branches, pines and outer fields are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 紫碧山房",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zibi Shanfang",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "ruofanzhige": {
+    "confirmed": [
+      "若帆之阁一景亦称耕云堂，位于圆明园大北门内东偏，北骑内层园墙，西南与北远山村相望，是一处倚山面溪的小型风景园林，建筑面积约1500平方米。",
+      "若帆之阁为面宽三间的方形二层殿阁；乾隆二十九年（1764）新添建，御书“若帆之阁”“耕云堂”“爽籁居”“湛虚翠轩”“碧澜亭”“御风冷然”“平临天镜”等匾。",
+      "《日下旧闻考》谓此阁下层额曰“御风冷然”，上层额曰“平临天镜”；东侧附有关帝庙。"
+    ],
+    "inferred": [
+      "二层殿阁的具体屋顶举折、抱厦与院墙、溪岸走向依复原图和清代小型园林惯例推演。",
+      "假山、松柳与桥梁点位属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Ruofan Zhi Ge, also called Gengyun Tang, stands east of the Great North Gate inside the inner wall and faces Beiyuan Shancun to the south-west; a small landscape garden backed by hill and stream, it has about 1,500 m2 of buildings.",
+      "The pavilion is a square two-storey hall three bays wide, added in 1764; Qianlong's inscriptions include Ruofan Zhi Ge, Gengyun Tang, Shuailai Ju, Zhanxu Cuixuan, Bilan Ting, Yufeng Lengran and Pinglin Tianjing.",
+      "Rixia Jiuwen Kao records the lower-storey plaque Yufeng Lengran and upper-storey Pinglin Tianjing; a Guandi temple adjoins on the east."
+    ],
+    "inferredEn": [
+      "Roof profile, porches, walls and stream banks are inferred from the painting and Qing garden practice.",
+      "Rockeries, trees and bridge positions are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 若帆之阁",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ruofan Zhi Ge",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "danhuaitang": {
+    "confirmed": [
+      "澹怀堂位于长春园南向正宫门内，为长春园正殿；本景即长春园宫门区，南起宫门前大影壁，北至临河众乐亭，南北长220米、东西宽95米，占地2.1万平方米，建筑面积2650平方米。",
+      "长春园宫门于乾隆十二年（1747）建成，门楣悬挂乾隆帝御笔“长春园”额；宫门五间，供皇帝出入，俗称二宫门。",
+      "宫门门殿通面净宽17.28米；宫门前月台设铜麒麟一对；澹怀堂大殿及配殿、重檐方亭、牌楼门、游廊、朝房等同期建成。"
+    ],
+    "inferred": [
+      "各殿宇的具体开间进深、屋顶举折与彩画细部依复原图及清宫官式建筑做法推演。",
+      "古树、月台与院墙、河道边界属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Danhuai Tang is the main hall inside Changchun Yuan's south-facing main gate; the gate precinct runs 220 m north-south and 95 m east-west (2.1 ha), with 2,650 m2 of buildings, from the great screen wall to the Zhongle pavilion by the river.",
+      "The Changchun Yuan gate was completed in 1747 with Qianlong's inscribed plaque; the five-bay gate, known as the Second Palace Gate, served the emperor.",
+      "The gate hall has a clear width of 17.28 m; a pair of bronze qilin stood on its terrace; the main hall, side halls, double-eaved square pavilion, ceremonial archway and corridors were built at the same time."
+    ],
+    "inferredEn": [
+      "Bay depths, roof profiles and painted details are inferred from the painting and Qing official architecture practice.",
+      "Trees, terraces, walls and river edge are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 澹怀堂",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Danhuai Tang",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "siyongzhai": {
+    "confirmed": [
+      "思永斋位于含经堂西侧偏南环岛上，是一处园中园；主体占地1.5万平方米，建筑面积2800平方米，于乾隆十二年（1747）基本建成。",
+      "乾隆帝御书“思永斋”“横秀亭”“山色湖光共一楼”等匾，另见结春芳、迎步廊、抱清楼、小有天园等景物。",
+      "本景平面图依《圆明园百景图志》所载环岛格局：四面环水，殿宇、亭榭由回廊联络。"
+    ],
+    "inferred": [
+      "各殿宇的屋顶形制、开间与回廊走向依复原图及清代园中园惯例推演。",
+      "假山驳岸、树木与远处含经堂背景属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Siyong Zhai stands on a ring-moated island south-west of Hanjing Tang, a garden-within-garden of 1.5 ha with 2,800 m2 of buildings, basically completed in 1747.",
+      "Qianlong inscribed plaques including Siyong Zhai, Hengxiu Ting and \"Mountain Colours and Lake Light in One Tower\"; other named features are Jiechun Fang, Yingbu Lang, Baoqing Lou and Xiaoyoutian Yuan.",
+      "The plan in the gazetteer shows buildings and pavilions linked by corridors on an island surrounded by water."
+    ],
+    "inferredEn": [
+      "Roof forms, bay counts and corridor routes are inferred from the painting and Qing garden practice.",
+      "Rock banks, trees and the distant Hanjing Tang backdrop are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 思永斋",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Siyong Zhai",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "dequange": {
+    "confirmed": [
+      "得全阁又名天心水面，位于思永斋西侧稍南之对岸，建成于乾隆十二年（1747），由三座坐西朝东的临水楼阁组成，是一处小型风景园林群。",
+      "得全阁为重檐正楼三间，两山接抱厦楼各一间，下檐前后接抱厦各一间；头停调正脊、安吻兽，瓦绿色琉璃剪边、中心布筒板瓦，朱红油漆彩画。",
+      "得全阁额曰“天心水面”，与南北配楼额同为乾隆帝御书，同年九月挂讫。"
+    ],
+    "inferred": [
+      "配楼的具体开间与临水平台、码头尺度依复原图和平面图比例推演。",
+      "岸线、垂柳古松与远山属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Dequan Ge, also named Tianxin Shuimian, stands on the opposite bank south-west of Siyong Zhai, completed in 1747 as three water-fronting pavilions facing east.",
+      "The main building is a double-eaved three-bay tower with side annex towers and front/rear lean-tos; green glazed tile borders, tubular tiles, red lacquer and painted beams.",
+      "Its plaque Tianxin Shuimian, with those of the north and south side towers, was inscribed by Qianlong and hung in 1747."
+    ],
+    "inferredEn": [
+      "Bay widths, waterside platforms and dock scale are inferred from the painting and plan proportions.",
+      "Shoreline, willows, pines and distant hills are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 得全阁",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Dequan Ge",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "zhuanxiangfan": {
+    "confirmed": [
+      "转香帆（一作转湘帆）位于泽兰堂东侧高台地上，前俯巨湖，直北即为西洋楼线法山，占地2000平方米，建筑面积600平方米。",
+      "本景群于乾隆十二年（1747）基本建成，同年八月挂讫“平畴交远风”御笔匾。",
+      "据《圆明园百景图志》平面图，本景由高台上的殿宇、亭轩与院墙组成，规模小而视野开阔。"
+    ],
+    "inferred": [
+      "殿宇开间、屋顶形制与临湖平台的尺度依复原图及平面图推演。",
+      "芦苇、垂柳与远处线法山轮廓属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Zhuanxiang Fan stands on a raised terrace east of Zelan Tang, overlooking the great lake with Perspective Hill of the Western Mansions directly north; it covers 2,000 m2 with 600 m2 of buildings.",
+      "The group was basically completed in 1747, when the Qianlong plaque Pingchou Jiao Yuanfeng was hung.",
+      "The gazetteer plan shows halls, pavilions and walls on a high terrace, small in scale with a wide prospect."
+    ],
+    "inferredEn": [
+      "Bay counts, roof forms and terrace platform dimensions are inferred from the painting and plan.",
+      "Reeds, willows and the distant Perspective Hill silhouette are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 转香帆",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhuanxiang Fan",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "yingqingzhai": {
+    "confirmed": [
+      "映清斋位于玉玲珑馆之南，占地5000平方米，建筑面积1100平方米，为乾隆三十一年（1766）新添建。",
+      "园区共有殿宇房间二十二间、楼一座五间、映清斋一座九间、重檐四方亭一座、六方亭一座、游廊五十间；另有昭旷亭、晴望楼、益思堂、豁如室等。",
+      "映清斋为东北斜向钟式书斋九间，三面临池，左右弓形游廊亦面水；临池重檐四方亭悬“昭旷亭”匾。"
+    ],
+    "inferred": [
+      "各殿宇的具体屋顶形式、开间与池岸轮廓依复原图及平面图推演。",
+      "荷叶、垂柳、古松与山石驳岸属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Yingqing Zhai lies south of Yulinglong Guan, covering 5,000 m2 with 1,100 m2 of buildings, added in 1766.",
+      "The complex had 22 rooms, a five-bay tower, the nine-bay Yingqing Zhai, one double-eaved square pavilion, one hexagonal pavilion and fifty bays of corridors; other names include Zhaokuang Ting, Qingwang Lou, Yisi Tang and Huoru Shi.",
+      "Yingqing Zhai is a nine-bay studio set diagonally to the north-east, facing water on three sides with bow-shaped corridors; the double-eaved square pavilion by the pool bears the Zhaokuang Ting plaque."
+    ],
+    "inferredEn": [
+      "Roof forms, bay counts and pond outlines are inferred from the painting and plan.",
+      "Lotus, willows, pines and rock banks are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 映清斋",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Yingqing Zhai",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "ruyuan": {
+    "confirmed": [
+      "如园位于长春园宫门区东侧，是一处园中园，占地1.9万平方米，建筑面积2800平方米，为乾隆三十二年（1767）基本建成，仿江宁瞻园。",
+      "乾隆御书匾文“如园”“新赏室”“观云榭”，另有含芳书屋、挹泉榭、敦素堂、静虚斋、明漪楼、深宁堂、合翠轩、写镜亭、冠霞阁等。",
+      "嘉庆十六年（1811）曾大规模重修如园，并御制《重修如园记》。"
+    ],
+    "inferred": [
+      "假山、水池、曲廊与各殿宇的具体布局和屋顶形制依复原图与平面图推演。",
+      "松竹梅柳与会心处、亭桥细部属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Ruyuan, a garden-within-garden east of Changchun Yuan's gate precinct, covers 1.9 ha with 2,800 m2 of buildings; basically completed in 1767, it imitates Zhan Garden in Jiangning (Nanjing).",
+      "Qianlong inscribed Ruyuan, Xinshang Shi and Guanyun Xie; other named features include Hanfang Shuwu, Yiquan Xie, Dunse Tang, Jingxu Zhai, Mingyi Lou, Shenning Tang, Hecui Xuan, Xiejiang Ting and Guanxia Ge.",
+      "Ruyuan was extensively rebuilt in 1811 under Jiaqing, who wrote an essay on the reconstruction."
+    ],
+    "inferredEn": [
+      "Rockeries, ponds, winding corridors and roof forms are inferred from the painting and plan.",
+      "Pines, bamboo, plum, willows and minor bridges are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 如园",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Ruyuan Garden",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "jianyuan": {
+    "confirmed": [
+      "鉴园位于如园东北，西临长湖，东倚园墙，是一处园中园，占地6000平方米，建筑面积1900平方米，于乾隆三十二年（1767）基本建成，略仿扬州趣园。",
+      "园内有乐性斋、师善堂、开益轩、芳晖楼、漱琼斋、绿净榭等，西向临湖敞宇五间，外檐悬“鉴园”额。",
+      "乾隆三十四年（1769）对鉴园有过修葺，嘉庆十五年（1810）再次修葺。"
+    ],
+    "inferred": [
+      "各殿宇的具体屋顶形式、开间与游廊走向依复原图/历史照片与平面图推演。",
+      "假山、松柳与石桥细部属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Jianyuan lies north-east of Ruyuan, west-facing the long lake and bounded by the garden wall on the east; a garden-within-garden of 6,000 m2 with 1,900 m2 of buildings, basically completed in 1767 in the manner of Qu Garden in Yangzhou.",
+      "Named structures include Lexing Zhai, Shishan Tang, Kaiyi Xuan, Fanghui Lou, Shuqiong Zhai and Lujing Xie; a five-bay open hall facing west to the lake bore the Jianyuan plaque.",
+      "The garden was repaired in 1769 and again in 1810."
+    ],
+    "inferredEn": [
+      "Roof forms, bays and corridor routes are inferred from the painting, historic photographs and plan.",
+      "Rockeries, trees and bridge details are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 鉴园",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jianyuan Garden",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "jianbiting": {
+    "confirmed": [
+      "鉴碧亭位于绮春园宫门内西侧湖中，西邻正觉寺；本景实为鉴碧亭、天心水面两个独立景点，连同南部水面总占地4万余平方米，建筑面积450平方米。",
+      "鉴碧亭居巨池中方形小岛上，为重檐方亭，四面各显三间，四围有廊，外檐悬“鉴碧亭”匾；东北一孔石券桥，为敷春堂西宫门外跨溪桥。",
+      "天心水面居鉴碧亭以北之小岛外端，为南北向屋宇五间，前后有廊。"
+    ],
+    "inferred": [
+      "方亭的屋顶举折、驳岸与桥梁细部依复原图及清代园林做法推演。",
+      "荷叶、垂柳与远处湖岸殿宇属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Jianbi Ting stands in the lake west of Qichun Yuan's main gate, west of Zhengjue Temple; the scene comprises Jianbi Ting and Tianxin Shuimian, covering over 40,000 m2 with 450 m2 of buildings.",
+      "Jianbi Ting is a double-eaved square pavilion on a square islet in the great pond, three bays on each face with a surrounding veranda and its plaque; a single-arch stone bridge lies to the north-east.",
+      "Tianxin Shuimian at the northern tip of the adjoining islet is a five-bay north-south hall with front and rear verandas."
+    ],
+    "inferredEn": [
+      "Roof profile, embankments and bridge details are inferred from the painting and Qing garden practice.",
+      "Lotus, willows and distant lakeside halls are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 鉴碧亭",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Jianbi Ting",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "chunzezhai": {
+    "confirmed": [
+      "春泽斋在展诗应律紧西侧，北临后湖、南俯清池；东西宽125米、南北长70米，占地8500平方米，建筑面积1800平方米。",
+      "西侧主院正殿面阔七间，接三间前抱厦、五间后抱厦，外檐悬“春泽斋”匾，内额“十分春”；殿宇55间、游廊105间，四方、六方、十字亭各一座。",
+      "另见畅惠轩、香沜、水心榭、茂悦精舍等景物；嘉庆六年（1801）八月首见御制诗。"
+    ],
+    "inferred": [
+      "各殿宇屋顶举折、抱厦细部与游廊走向依复原图及平面图推演。",
+      "荷池、垂柳、古松与驳岸属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Chunze Zhai lies immediately west of Zhanshi Yinglv, north of the rear lake and south over a clear pond; 125 m east-west by 70 m north-south (8,500 m2) with 1,800 m2 of buildings.",
+      "The main hall is seven bays wide with a three-bay front porch and five-bay rear porch, bearing the Chunze Zhai plaque and inner plaque Shifen Chun; the complex had 55 rooms, 105 bays of corridors, and square, hexagonal and cross-shaped pavilions.",
+      "Other named features include Changhui Xuan, Xiangpan, Shuixin Xie and Maoyue Jingshe; the first imperial poem dates to 1801."
+    ],
+    "inferredEn": [
+      "Roof profiles, porch details and corridor routes are inferred from the painting and plan.",
+      "Lotus pond, willows, pines and embankments are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 春泽斋",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Chunze Zhai",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "shengdongshi": {
+    "confirmed": [
+      "生冬室位居春泽斋池南，连同南边卧云轩小岛，南北长115米、东西宽130米，陆地约8000平方米，建筑面积1850平方米，为绮春园四序景观之一。",
+      "园内殿宇、楼亭、游廊、房间共76座341间；生冬室之目始见于嘉庆十二年（1807），其前身可追溯到明善堂、含淳堂。",
+      "景内有生冬室、菡萏榭、卧云轩、明善堂等建筑。"
+    ],
+    "inferred": [
+      "各殿宇开间、屋顶形制与卧云轩小岛布局依复原图和平面图推演。",
+      "荷池、垂柳、古松与石桥细部属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Shengdong Shi lies south of the Chunze Zhai pond together with the Woyun Xuan islet to the south; 115 m north-south by 130 m east-west (8,000 m2 of land) with 1,850 m2 of buildings, one of Qichun Yuan's four-season scenes.",
+      "The precinct had 76 buildings and 341 rooms; the name Shengdong Shi appears in 1807, succeeding Mingshan Tang and Hanchun Tang.",
+      "Named structures include Shengdong Shi, Handan Xie, Woyun Xuan and Mingshan Tang."
+    ],
+    "inferredEn": [
+      "Bay counts, roof forms and the Woyun Xuan islet layout are inferred from the painting and plan.",
+      "Lotus pond, willows, pines and bridge details are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 生冬室",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Shengdong Shi",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "songfenglouyue": {
+    "confirmed": [
+      "松风萝月位于绮春园后湖北岸西部，为临湖屋宇三间，建筑面积500平方米，连同后湖总占地17.5万平方米。",
+      "本景实指后湖北岸、西岸几个独立景物，含松风萝月与眺吟楼等。",
+      "后湖北岸的松风萝月、眺吟楼等景点在绮春园并入御园之初即属该园范围。"
+    ],
+    "inferred": [
+      "临湖敞轩、眺吟楼与游廊的具体形制依复原图与平面图推演。",
+      "垂柳、古松、湖石驳岸与远岸建筑群属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Songfeng Luoyue stands on the west part of the north bank of Qichun Yuan's rear lake; three lakeside bays with 500 m2 of buildings, within a lake-and-shore area of about 17.5 ha.",
+      "The scene denotes several independent features on the north and west banks, including Songfeng Luoyue and Tiaoyin Lou.",
+      "Songfeng Luoyue and Tiaoyin Lou on the north bank date from the garden's incorporation into the imperial domain."
+    ],
+    "inferredEn": [
+      "The lakeside hall, Tiaoyin Lou and corridor details are inferred from the painting and plan.",
+      "Willows, pines, embankments and distant shore buildings are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 松风萝月",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Songfeng Luoyue",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
+  },
+  "zhanqingxuan": {
+    "confirmed": [
+      "湛清轩位于澄心堂东北小岛上，为敞厅三间、四围廊，外檐悬“湛清轩”匾；三间敞厅皆面宽3.20米、进深4.48米，周围廊各深1.41米。",
+      "湛清轩于嘉庆十九年（1814）同期修建，二十年（1815）七月见御制诗。",
+      "岛东侧建有三间过河厅，滴远门为南门；南有库房两间、楼房三间。"
+    ],
+    "inferred": [
+      "敞厅屋顶形式、假山叠石与池岸轮廓依复原图及平面图推演。",
+      "荷叶、垂柳、古松与石桥细部属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Zhanqing Xuan stands on a small islet north-east of Chengxin Tang: a three-bay open hall with a surrounding veranda and its plaque; each bay is 3.20 m wide and 4.48 m deep, the veranda 1.41 m deep.",
+      "Built around 1814, it entered imperial poetry in 1815.",
+      "A three-bay river-crossing hall lies east of the islet, Diyuan Gate to the south, with two storehouses and a three-bay tower."
+    ],
+    "inferredEn": [
+      "The hall roof form, rockery and pond outlines are inferred from the painting and plan.",
+      "Lotus, willows, pines and bridge details are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 湛清轩",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Zhanqing Xuan",
+        "note": "本景条目文字、复原图与平面图，为形制、尺度与建筑名称的主要依据。",
+        "noteEn": "Gazetteer entry, restoration painting and plan; primary basis for form, scale and building names."
+      }
+    ]
   }
 }

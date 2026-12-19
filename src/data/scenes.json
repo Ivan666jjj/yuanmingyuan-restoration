@@ -2584,6 +2584,666 @@
         "basisEn": "Lingxu Ge was one of the Jiaqing emperor's Thirty Scenes of Qichun Yuan, standing east of the rear hall Wenyue Lou in the Fuchun Tang residential quarter, together with Cuihe Xuan, Chengguang Xie and Weizao Tang, as a lookout within the garden. The model follows the position recorded in the Yangshi Lei drawings of the Fuchun Tang area, read with the excavated footings and the rear-lake water system: a south-facing two-storey tower with double eaves, linked west by a covered gallery to Wenyue Lou and fronted by rockwork and a lake landing. No elevation drawing or scale model survives, and nothing stands above ground after 1860; only its identity as a tower (ge) east of the residential halls is documented, so its bay count, number of eaves, tile colours and balcony railings are reasonable inferences.",
         "license": "CC BY-SA 4.0"
       }
+    },
+    {
+      "id": "zaoyuan",
+      "name": "藻园",
+      "en": "Zaoyuan",
+      "garden": "圆明园",
+      "category": "园林",
+      "x": 145,
+      "y": 470,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/zaoyuan.webp",
+      "thumb": "/images/thumbs/zaoyuan.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代圆明园「藻园」写实复原图。藻园位于圆明园最西南隅，南北长190米、东西宽125米，占地约2.3万平方米，是一处摹写江南园林的园中之园：山环水带、亭台错落。前景为园门与粉墙，园内以灰瓦卷棚顶、歇山顶殿宇与二层楼阁为主，朱红柱枋、白墙、青砖台基、木格窗；中轴院落数进，两侧折廊游廊相连，含自远轩、怀新馆、临众芳、粹藻楼、留清书屋、船坞等；园中一池碧水，太湖石假山驳岸、石桥、垂柳古松，墙外西山远岫与秋林。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/zaoyuan.glb",
+        "hero": "/images/3d/zaoyuan-hero.webp",
+        "views": [
+          "/images/3d/zaoyuan-front.webp",
+          "/images/3d/zaoyuan-side.webp",
+          "/images/3d/zaoyuan-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：藻园位于圆明园最西南隅，西、南两面倚园墙，东望山高水长；南北长190米、东西宽125米，占地约2.3万平方米，建筑面积约2500平方米。；乾隆十七年（1752）御前太监交造办处藻园纸样大小19张，按纸样裁白绢92块供画师写画图样；乾隆二十三年（1758）东部诸景基本建成。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Zaoyuan sits at the far south-west corner of Yuanmingyuan, bounded by garden walls on the west and south, facing Shangao Shuichang to the east; it measures 190 m north-south by 125 m east-west (about 2.3 ha), with some 2,500 m2 of buildings. In 1752 the court workshop received 19 paper models of Zaoyuan and cut 92 pieces of white silk for painters to produce design drawings; by 1758 most eastern groups were completed. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "zibishanfang",
+      "name": "紫碧山房",
+      "en": "Zibi Shanfang",
+      "garden": "圆明园",
+      "category": "山景",
+      "x": 135,
+      "y": 190,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/zibishanfang.webp",
+      "thumb": "/images/thumbs/zibishanfang.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载复原图与平面图，绘制清代圆明园「紫碧山房」写实复原图。位于圆明园最西北隅，是一处人工山地风景园林，俗称寒山；建筑景观散布于土冈石峰之间，地势较高，为全园“山起西北”之首，溪水自西北墙外三孔闸引萧家河水入园。主体南北长125米、东西宽110米，占地约1.37万平方米，建筑面积约2150平方米。画面以层叠假山土冈、石峰、松林为骨架，山间错落灰瓦卷棚顶殿宇、亭阁、爬山廊与粉墙，山涧溪流、小池、石桥，高处有乐在人和等殿座，墙外田畴果木；山石嶙峋、植被葱郁。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/zibishanfang.glb",
+        "hero": "/images/3d/zibishanfang-hero.webp",
+        "views": [
+          "/images/3d/zibishanfang-front.webp",
+          "/images/3d/zibishanfang-side.webp",
+          "/images/3d/zibishanfang-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：紫碧山房位于圆明园最西北隅，西北两面倚园墙，是一处人工山地风景园林，俗称寒山，为全园“山起西北”之首。；主体部分南北长125米、东西宽110米，占地1.37万平方米，建筑面积2150平方米；包括东侧顺不天大亭等。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Zibi Shanfang lies at the far north-west corner of Yuanmingyuan against garden walls on the north and west; an artificial mountain landscape known as Hanshan, it heads the garden's \"mountains rise in the north-west\" scheme. The main section measures 125 m north-south by 110 m east-west (1.37 ha) with about 2,150 m2 of buildings, including the Shunbutian pavilion on the east. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "ruofanzhige",
+      "name": "若帆之阁",
+      "en": "Ruofan Zhi Ge",
+      "garden": "圆明园",
+      "category": "楼阁",
+      "x": 545,
+      "y": 150,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/ruofanzhige.webp",
+      "thumb": "/images/thumbs/ruofanzhige.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代圆明园「若帆之阁」（耕云堂）写实复原图。位于圆明园大北门内东偏，北倚内层园墙，西南与北远山村相望，是一处倚山面溪的小型园林，建筑面积约1500平方米。主体若帆之阁为面宽三间的方形二层殿阁，灰瓦歇山顶、朱红柱枋、木格窗、二层回廊；旁有耕云堂、爽籁居、湛虚翠轩、碧澜亭等殿宇亭轩及东侧关帝庙；背山面溪，溪上有小桥，前后院落错落，古松垂柳、假山叠石、粉墙环绕。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/ruofanzhige.glb",
+        "hero": "/images/3d/ruofanzhige-hero.webp",
+        "views": [
+          "/images/3d/ruofanzhige-front.webp",
+          "/images/3d/ruofanzhige-side.webp",
+          "/images/3d/ruofanzhige-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：若帆之阁一景亦称耕云堂，位于圆明园大北门内东偏，北骑内层园墙，西南与北远山村相望，是一处倚山面溪的小型风景园林，建筑面积约1500平方米。；若帆之阁为面宽三间的方形二层殿阁；乾隆二十九年（1764）新添建，御书“若帆之阁”“耕云堂”“爽籁居”“湛虚翠轩”“碧澜亭”“御风冷然”“平临天镜”等匾。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Ruofan Zhi Ge, also called Gengyun Tang, stands east of the Great North Gate inside the inner wall and faces Beiyuan Shancun to the south-west; a small landscape garden backed by hill and stream, it has about 1,500 m2 of buildings. The pavilion is a square two-storey hall three bays wide, added in 1764; Qianlong's inscriptions include Ruofan Zhi Ge, Gengyun Tang, Shuailai Ju, Zhanxu Cuixuan, Bilan Ting, Yufeng Lengran and Pinglin Tianjing. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "danhuaitang",
+      "name": "澹怀堂",
+      "en": "Danhuai Tang",
+      "garden": "长春园",
+      "category": "正殿",
+      "x": 680,
+      "y": 314,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/danhuaitang.webp",
+      "thumb": "/images/thumbs/danhuaitang.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代长春园「澹怀堂」写实复原图。澹怀堂位于长春园南向正宫门内，为全园正殿；本景即长春园宫门区，南起宫门前大影壁，北至临河众乐亭，南北长220米、东西宽95米。五间宫门门殿，门楣挂“长春园”匾（素面木匾留白），门前月台设铜麒麟一对；中轴依次为宫门、前院、东西朝房、牌楼门、澹怀堂大殿（面阔五间）、东西配殿、重檐方亭、叠落游廊，北端临河众乐亭；灰瓦歇山/卷棚顶、朱红柱枋、青砖台基、粉墙，古树夹道。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/danhuaitang.glb",
+        "hero": "/images/3d/danhuaitang-hero.webp",
+        "views": [
+          "/images/3d/danhuaitang-front.webp",
+          "/images/3d/danhuaitang-side.webp",
+          "/images/3d/danhuaitang-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：澹怀堂位于长春园南向正宫门内，为长春园正殿；本景即长春园宫门区，南起宫门前大影壁，北至临河众乐亭，南北长220米、东西宽95米，占地2.1万平方米，建筑面积2650平方米。；长春园宫门于乾隆十二年（1747）建成，门楣悬挂乾隆帝御笔“长春园”额；宫门五间，供皇帝出入，俗称二宫门。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Danhuai Tang is the main hall inside Changchun Yuan's south-facing main gate; the gate precinct runs 220 m north-south and 95 m east-west (2.1 ha), with 2,650 m2 of buildings, from the great screen wall to the Zhongle pavilion by the river. The Changchun Yuan gate was completed in 1747 with Qianlong's inscribed plaque; the five-bay gate, known as the Second Palace Gate, served the emperor. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "siyongzhai",
+      "name": "思永斋",
+      "en": "Siyong Zhai",
+      "garden": "长春园",
+      "category": "园林",
+      "x": 716,
+      "y": 284,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/siyongzhai.webp",
+      "thumb": "/images/thumbs/siyongzhai.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代长春园「思永斋」写实复原图。思永斋位于含经堂西侧偏南环岛上，是一处园中园，主体占地约1.5万平方米，建筑面积约2800平方米。画面为一处环水小岛上的精致院落：灰瓦歇山顶正殿思永斋、横秀亭、结春芳、抱清楼、小有天园、迎步廊等殿宇亭榭错落，朱红柱枋、白墙、青砖台基、木格窗；四面湖水环绕，石桥连岸，岛边太湖石驳岸、垂柳古松，远处含经堂建筑群与西山秋色。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/siyongzhai.glb",
+        "hero": "/images/3d/siyongzhai-hero.webp",
+        "views": [
+          "/images/3d/siyongzhai-front.webp",
+          "/images/3d/siyongzhai-side.webp",
+          "/images/3d/siyongzhai-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：思永斋位于含经堂西侧偏南环岛上，是一处园中园；主体占地1.5万平方米，建筑面积2800平方米，于乾隆十二年（1747）基本建成。；乾隆帝御书“思永斋”“横秀亭”“山色湖光共一楼”等匾，另见结春芳、迎步廊、抱清楼、小有天园等景物。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Siyong Zhai stands on a ring-moated island south-west of Hanjing Tang, a garden-within-garden of 1.5 ha with 2,800 m2 of buildings, basically completed in 1747. Qianlong inscribed plaques including Siyong Zhai, Hengxiu Ting and \"Mountain Colours and Lake Light in One Tower\"; other named features are Jiechun Fang, Yingbu Lang, Baoqing Lou and Xiaoyoutian Yuan. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "dequange",
+      "name": "得全阁",
+      "en": "Dequan Ge",
+      "garden": "长春园",
+      "category": "楼阁",
+      "x": 680,
+      "y": 302,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/dequange.webp",
+      "thumb": "/images/thumbs/dequange.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载复原图与平面图的建筑布局与园林形制，绘制清代长春园「得全阁」（天心水面）写实复原图。得全阁位于思永斋西侧稍南之对岸，由三座坐西朝东的临水楼阁组成，是一处小型风景园林群，建成于乾隆十二年（1747）。主楼得全阁为重檐正楼三间，两山接抱厦楼各一间，下檐前后接抱厦；绿色琉璃剪边、中心筒板瓦，朱红油漆彩画，木格窗；南北两座配楼，临水木平台、石驳岸、小码头；湖水开阔，岸边垂柳古松、远山淡淡。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/dequange.glb",
+        "hero": "/images/3d/dequange-hero.webp",
+        "views": [
+          "/images/3d/dequange-front.webp",
+          "/images/3d/dequange-side.webp",
+          "/images/3d/dequange-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：得全阁又名天心水面，位于思永斋西侧稍南之对岸，建成于乾隆十二年（1747），由三座坐西朝东的临水楼阁组成，是一处小型风景园林群。；得全阁为重檐正楼三间，两山接抱厦楼各一间，下檐前后接抱厦各一间；头停调正脊、安吻兽，瓦绿色琉璃剪边、中心布筒板瓦，朱红油漆彩画。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Dequan Ge, also named Tianxin Shuimian, stands on the opposite bank south-west of Siyong Zhai, completed in 1747 as three water-fronting pavilions facing east. The main building is a double-eaved three-bay tower with side annex towers and front/rear lean-tos; green glazed tile borders, tubular tiles, red lacquer and painted beams. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "zhuanxiangfan",
+      "name": "转香帆",
+      "en": "Zhuanxiang Fan",
+      "garden": "长春园",
+      "category": "楼阁",
+      "x": 885,
+      "y": 285,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/zhuanxiangfan.webp",
+      "thumb": "/images/thumbs/zhuanxiangfan.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代长春园「转香帆」（转湘帆）写实复原图。位于泽兰堂东侧高台地上，前俯巨湖，直北即为西洋楼线法山；占地约2000平方米，建筑面积约600平方米，乾隆御书匾额“平畴交远风”（素面木匾留白）。画面为高台地上的一组临湖小景：灰瓦歇山顶殿宇三间、临湖轩榭、方亭、回廊、粉墙，青砖高台与石阶，台前大湖水波，岸边垂柳、芦苇；远处北侧可见线法山与西洋楼轮廓，秋日开阔田园远景。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/zhuanxiangfan.glb",
+        "hero": "/images/3d/zhuanxiangfan-hero.webp",
+        "views": [
+          "/images/3d/zhuanxiangfan-front.webp",
+          "/images/3d/zhuanxiangfan-side.webp",
+          "/images/3d/zhuanxiangfan-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：转香帆（一作转湘帆）位于泽兰堂东侧高台地上，前俯巨湖，直北即为西洋楼线法山，占地2000平方米，建筑面积600平方米。；本景群于乾隆十二年（1747）基本建成，同年八月挂讫“平畴交远风”御笔匾。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Zhuanxiang Fan stands on a raised terrace east of Zelan Tang, overlooking the great lake with Perspective Hill of the Western Mansions directly north; it covers 2,000 m2 with 600 m2 of buildings. The group was basically completed in 1747, when the Qianlong plaque Pingchou Jiao Yuanfeng was hung. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "yingqingzhai",
+      "name": "映清斋",
+      "en": "Yingqing Zhai",
+      "garden": "长春园",
+      "category": "书斋",
+      "x": 815,
+      "y": 330,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/yingqingzhai.webp",
+      "thumb": "/images/thumbs/yingqingzhai.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代长春园「映清斋」写实复原图。映清斋位于玉玲珑馆之南，占地5000平方米、建筑面积约1100平方米，建于乾隆三十一年（1766）；东北斜向钟式书斋九间，外檐悬“映清斋”匾（素面留白）；三面临池，左右弓形游廊亦面水；临池重檐四方亭“昭旷亭”，另有晴望楼、益思堂、豁如室、六方亭及游廊五十间。水石驳岸、小桥、荷叶、垂柳、古松；灰瓦卷棚顶、朱红柱枋、木格窗。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/yingqingzhai.glb",
+        "hero": "/images/3d/yingqingzhai-hero.webp",
+        "views": [
+          "/images/3d/yingqingzhai-front.webp",
+          "/images/3d/yingqingzhai-side.webp",
+          "/images/3d/yingqingzhai-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：映清斋位于玉玲珑馆之南，占地5000平方米，建筑面积1100平方米，为乾隆三十一年（1766）新添建。；园区共有殿宇房间二十二间、楼一座五间、映清斋一座九间、重檐四方亭一座、六方亭一座、游廊五十间；另有昭旷亭、晴望楼、益思堂、豁如室等。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Yingqing Zhai lies south of Yulinglong Guan, covering 5,000 m2 with 1,100 m2 of buildings, added in 1766. The complex had 22 rooms, a five-bay tower, the nine-bay Yingqing Zhai, one double-eaved square pavilion, one hexagonal pavilion and fifty bays of corridors; other names include Zhaokuang Ting, Qingwang Lou, Yisi Tang and Huoru Shi. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "ruyuan",
+      "name": "如园",
+      "en": "Ruyuan Garden",
+      "garden": "长春园",
+      "category": "园林",
+      "x": 785,
+      "y": 355,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/ruyuan.webp",
+      "thumb": "/images/thumbs/ruyuan.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代长春园「如园」写实复原图。如园位于长春园宫门区东侧，是一处园中园，占地约1.9万平方米、建筑面积约2800平方米，仿江宁瞻园。园内假山叠石、曲池回廊、亭轩楼榭错落：正殿如园、新赏室、观云榭、含芳书屋、挹泉榭、敦素堂、静虚斋、明漪楼、深宁堂、合翠轩、写镜亭、冠霞阁等；灰瓦歇山/卷棚顶、朱红柱枋、白墙、木格窗、青砖台基；湖石假山为骨，池水环绕，游廊折转，松竹梅柳点缀，粉墙围合。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/ruyuan.glb",
+        "hero": "/images/3d/ruyuan-hero.webp",
+        "views": [
+          "/images/3d/ruyuan-front.webp",
+          "/images/3d/ruyuan-side.webp",
+          "/images/3d/ruyuan-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：如园位于长春园宫门区东侧，是一处园中园，占地1.9万平方米，建筑面积2800平方米，为乾隆三十二年（1767）基本建成，仿江宁瞻园。；乾隆御书匾文“如园”“新赏室”“观云榭”，另有含芳书屋、挹泉榭、敦素堂、静虚斋、明漪楼、深宁堂、合翠轩、写镜亭、冠霞阁等。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Ruyuan, a garden-within-garden east of Changchun Yuan's gate precinct, covers 1.9 ha with 2,800 m2 of buildings; basically completed in 1767, it imitates Zhan Garden in Jiangning (Nanjing). Qianlong inscribed Ruyuan, Xinshang Shi and Guanyun Xie; other named features include Hanfang Shuwu, Yiquan Xie, Dunse Tang, Jingxu Zhai, Mingyi Lou, Shenning Tang, Hecui Xuan, Xiejiang Ting and Guanxia Ge. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "jianyuan",
+      "name": "鉴园",
+      "en": "Jianyuan Garden",
+      "garden": "长春园",
+      "category": "园林",
+      "x": 825,
+      "y": 330,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, historic photographs and plan",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/jianyuan.webp",
+      "thumb": "/images/thumbs/jianyuan.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与历史照片，绘制清代长春园「鉴园」写实复原图。鉴园位于如园东北，西临长湖，东倚园墙，是一处园中园，占地约6000平方米、建筑面积约1900平方米，略仿扬州趣园。画面为临湖园景：西向临湖敞宇五间，悬素面匾“鉴园”（留白）；园内乐性斋、师善堂、开益轩、芳晖楼、漱琼斋、绿净榭等楼榭斋轩错落；灰瓦歇山顶与卷棚顶、朱红柱枋、白墙、木格窗、青砖台基；前临长湖碧水，石驳岸、临湖平台与石桥，园内假山叠石、曲廊、古松垂柳；粉墙围合，东倚园墙。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/jianyuan.glb",
+        "hero": "/images/3d/jianyuan-hero.webp",
+        "views": [
+          "/images/3d/jianyuan-front.webp",
+          "/images/3d/jianyuan-side.webp",
+          "/images/3d/jianyuan-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：鉴园位于如园东北，西临长湖，东倚园墙，是一处园中园，占地6000平方米，建筑面积1900平方米，于乾隆三十二年（1767）基本建成，略仿扬州趣园。；园内有乐性斋、师善堂、开益轩、芳晖楼、漱琼斋、绿净榭等，西向临湖敞宇五间，外檐悬“鉴园”额。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Jianyuan lies north-east of Ruyuan, west-facing the long lake and bounded by the garden wall on the east; a garden-within-garden of 6,000 m2 with 1,900 m2 of buildings, basically completed in 1767 in the manner of Qu Garden in Yangzhou. Named structures include Lexing Zhai, Shishan Tang, Kaiyi Xuan, Fanghui Lou, Shuqiong Zhai and Lujing Xie; a five-bay open hall facing west to the lake bore the Jianyuan plaque. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "jianbiting",
+      "name": "鉴碧亭",
+      "en": "Jianbi Ting",
+      "garden": "绮春园",
+      "category": "湖景",
+      "x": 686,
+      "y": 656,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/jianbiting.webp",
+      "thumb": "/images/thumbs/jianbiting.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代绮春园「鉴碧亭」写实复原图。位于绮春园宫门内西侧湖中，西邻正觉寺。鉴碧亭居巨池中方形小岛上，为重檐方亭，四面各显三间，四围有廊，外檐悬“鉴碧亭”匾（素面留白）；岛周石驳岸，荷塘绿叶、垂柳依依，东北一孔石券桥连岸；其北小岛外端为天心水面，南北向屋宇五间、前后有廊；远处湖岸殿宇与粉墙、远山；灰瓦攒尖顶、朱红柱枋、木格窗。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/jianbiting.glb",
+        "hero": "/images/3d/jianbiting-hero.webp",
+        "views": [
+          "/images/3d/jianbiting-front.webp",
+          "/images/3d/jianbiting-side.webp",
+          "/images/3d/jianbiting-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：鉴碧亭位于绮春园宫门内西侧湖中，西邻正觉寺；本景实为鉴碧亭、天心水面两个独立景点，连同南部水面总占地4万余平方米，建筑面积450平方米。；鉴碧亭居巨池中方形小岛上，为重檐方亭，四面各显三间，四围有廊，外檐悬“鉴碧亭”匾；东北一孔石券桥，为敷春堂西宫门外跨溪桥。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Jianbi Ting stands in the lake west of Qichun Yuan's main gate, west of Zhengjue Temple; the scene comprises Jianbi Ting and Tianxin Shuimian, covering over 40,000 m2 with 450 m2 of buildings. Jianbi Ting is a double-eaved square pavilion on a square islet in the great pond, three bays on each face with a surrounding veranda and its plaque; a single-arch stone bridge lies to the north-east. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "chunzezhai",
+      "name": "春泽斋",
+      "en": "Chunze Zhai",
+      "garden": "绮春园",
+      "category": "堂",
+      "x": 790,
+      "y": 540,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/chunzezhai.webp",
+      "thumb": "/images/thumbs/chunzezhai.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代绮春园「春泽斋」写实复原图。春泽斋在展诗应律紧西侧，北临后湖，南俯清池；东西宽125米、南北长70米，占地8500平方米、建筑面积约1800平方米。西侧主院正殿面阔七间，接三间前抱厦、五间后抱厦，悬“春泽斋”匾（素面留白），内额“十分春”；另有畅惠轩、香沜、水心榭、茂悦精舍等；殿宇55间、游廊105间，四方、六方、十字亭各一座；灰瓦歇山/卷棚顶、朱红柱枋、木格窗、青砖台基，前后池水与后湖，石岸垂柳古松、荷池。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/chunzezhai.glb",
+        "hero": "/images/3d/chunzezhai-hero.webp",
+        "views": [
+          "/images/3d/chunzezhai-front.webp",
+          "/images/3d/chunzezhai-side.webp",
+          "/images/3d/chunzezhai-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：春泽斋在展诗应律紧西侧，北临后湖、南俯清池；东西宽125米、南北长70米，占地8500平方米，建筑面积1800平方米。；西侧主院正殿面阔七间，接三间前抱厦、五间后抱厦，外檐悬“春泽斋”匾，内额“十分春”；殿宇55间、游廊105间，四方、六方、十字亭各一座。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Chunze Zhai lies immediately west of Zhanshi Yinglv, north of the rear lake and south over a clear pond; 125 m east-west by 70 m north-south (8,500 m2) with 1,800 m2 of buildings. The main hall is seven bays wide with a three-bay front porch and five-bay rear porch, bearing the Chunze Zhai plaque and inner plaque Shifen Chun; the complex had 55 rooms, 105 bays of corridors, and square, hexagonal and cross-shaped pavilions. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "shengdongshi",
+      "name": "生冬室",
+      "en": "Shengdong Shi",
+      "garden": "绮春园",
+      "category": "堂",
+      "x": 790,
+      "y": 575,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/shengdongshi.webp",
+      "thumb": "/images/thumbs/shengdongshi.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代绮春园「生冬室」写实复原图。生冬室位居春泽斋池南，连同南边卧云轩小岛，南北长115米、东西宽130米，陆地约8000平方米，建筑面积约1850平方米；为绮春园春、夏、秋、冬四序景观之一。园内殿宇、楼亭、游廊、房间共76座341间，含生冬室（含淳堂）、菡萏榭、卧云轩、明善堂等；灰瓦歇山/卷棚顶、朱红柱枋、白墙、木格窗、青砖台基；南临清池，湖石驳岸，小岛卧云轩以石桥相连，垂柳、荷花、古松，院落重重、游廊曲折。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/shengdongshi.glb",
+        "hero": "/images/3d/shengdongshi-hero.webp",
+        "views": [
+          "/images/3d/shengdongshi-front.webp",
+          "/images/3d/shengdongshi-side.webp",
+          "/images/3d/shengdongshi-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：生冬室位居春泽斋池南，连同南边卧云轩小岛，南北长115米、东西宽130米，陆地约8000平方米，建筑面积1850平方米，为绮春园四序景观之一。；园内殿宇、楼亭、游廊、房间共76座341间；生冬室之目始见于嘉庆十二年（1807），其前身可追溯到明善堂、含淳堂。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Shengdong Shi lies south of the Chunze Zhai pond together with the Woyun Xuan islet to the south; 115 m north-south by 130 m east-west (8,000 m2 of land) with 1,850 m2 of buildings, one of Qichun Yuan's four-season scenes. The precinct had 76 buildings and 341 rooms; the name Shengdong Shi appears in 1807, succeeding Mingshan Tang and Hanchun Tang. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "songfenglouyue",
+      "name": "松风萝月",
+      "en": "Songfeng Luoyue",
+      "garden": "绮春园",
+      "category": "湖景",
+      "x": 788,
+      "y": 434,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/songfenglouyue.webp",
+      "thumb": "/images/thumbs/songfenglouyue.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代绮春园「松风萝月」写实复原图。松风萝月位于绮春园后湖北岸西部，为临湖屋宇三间，建筑面积约500平方米，连同后湖总占地约17.5万平方米；含松风萝月堂、眺吟楼等临湖小景。画面为后湖北岸的开阔湖景：临湖三间灰瓦卷棚顶敞轩，朱红柱枋、木格窗，临水石台与码头；旁有眺吟楼二层小楼与游廊；岸边垂柳、古松成林，湖石驳岸，湖面广阔波光，远岸涵秋馆、展诗应律、春泽斋等殿宇隐约，远处西山。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/songfenglouyue.glb",
+        "hero": "/images/3d/songfenglouyue-hero.webp",
+        "views": [
+          "/images/3d/songfenglouyue-front.webp",
+          "/images/3d/songfenglouyue-side.webp",
+          "/images/3d/songfenglouyue-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：松风萝月位于绮春园后湖北岸西部，为临湖屋宇三间，建筑面积500平方米，连同后湖总占地17.5万平方米。；本景实指后湖北岸、西岸几个独立景物，含松风萝月与眺吟楼等。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Songfeng Luoyue stands on the west part of the north bank of Qichun Yuan's rear lake; three lakeside bays with 500 m2 of buildings, within a lake-and-shore area of about 17.5 ha. The scene denotes several independent features on the north and west banks, including Songfeng Luoyue and Tiaoyin Lou. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
+    },
+    {
+      "id": "zhanqingxuan",
+      "name": "湛清轩",
+      "en": "Zhanqing Xuan",
+      "garden": "绮春园",
+      "category": "湖景",
+      "x": 665,
+      "y": 515,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi, restoration painting by Zhang Baocheng",
+      "status": "done",
+      "tier": "B",
+      "image": "/images/restorations/zhanqingxuan.webp",
+      "thumb": "/images/thumbs/zhanqingxuan.webp",
+      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
+      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
+      "prompt": "依据《圆明园百景图志》所载平面图与复原图的建筑布局与园林形制，绘制清代绮春园「湛清轩」写实复原图。湛清轩位于澄心堂东北小岛上，为敞厅三间，四围廊，外檐悬“湛清轩”匾（素面留白），三间敞厅各面阔约3.20米、进深约4.48米，周围廊深约1.41米；处山石水木之间。小岛四周环水，湖石假山叠砌，敞厅灰瓦歇山顶、朱红柱枋、木格窗；东侧过河厅三间，滴远门砖门，南有库房与二层小楼；池中荷叶，岸边垂柳、古松，石桥连岸，远处澄心堂与后湖。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model3d": {
+        "glb": "/models/zhanqingxuan.glb",
+        "hero": "/images/3d/zhanqingxuan-hero.webp",
+        "views": [
+          "/images/3d/zhanqingxuan-front.webp",
+          "/images/3d/zhanqingxuan-side.webp",
+          "/images/3d/zhanqingxuan-oblique.webp"
+        ],
+        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
+        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：湛清轩位于澄心堂东北小岛上，为敞厅三间、四围廊，外檐悬“湛清轩”匾；三间敞厅皆面宽3.20米、进深4.48米，周围廊各深1.41米。；湛清轩于嘉庆十九年（1814）同期修建，二十年（1815）七月见御制诗。。细部形制与尺度为推演。",
+        "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Zhanqing Xuan stands on a small islet north-east of Chengxin Tang: a three-bay open hall with a surrounding veranda and its plaque; each bay is 3.20 m wide and 4.48 m deep, the veranda 1.41 m deep. Built around 1814, it entered imperial poetry in 1815. Details and dimensions are inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "300deg 65deg 130m",
+        "target": "0m 3m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     }
   ]
 }
