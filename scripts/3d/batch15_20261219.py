@@ -156,12 +156,14 @@ def bridge(x,y,L,w=3.2,rot=0):
         box('pier', px, py, 1.6, w*0.8, 1.2, 0.0, M('stone'), rot)
 
 def rockery(cx, cy, radius, n=14, hscale=1.0):
+    # boulders sized to the hill radius: ~1.5–5 m each, clustered into a low mound
+    base = max(0.9, (radius/10) ** 0.5)
     for i in range(n):
         a = random.random()*2*math.pi; r = random.random()*radius
         sx = cx + math.cos(a)*r; sy = cy + math.sin(a)*r
-        s = random.uniform(1.2, 3.2) * (radius/10) * 2
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1, location=(sx, sy, s*0.5*hscale))
-        o = bpy.context.object; o.scale = (s, s*random.uniform(0.7,1.2), s*random.uniform(0.7,1.4)*hscale)
+        s = random.uniform(1.0, 2.2) * base
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1, location=(sx, sy, s*0.45*hscale))
+        o = bpy.context.object; o.scale = (s, s*random.uniform(0.75,1.15), s*random.uniform(0.55,0.95)*hscale)
         o.rotation_euler = (random.random(), random.random(), random.random()*3)
         o.data.materials.append(M('rock'))
 
@@ -201,15 +203,16 @@ def scene(sid):
         cam_d=(0,-100,72)
     elif sid=='zibishanfang':
         box('ground',0,0,150,145,0.2,0,M('ground'))
-        water(60,-10,30,140); water(-40,58,120,24)
-        rockery(-25,10,34,34,2.2); rockery(20,30,26,26,2.0); rockery(-20,-30,24,22,1.8); rockery(35,-25,20,20,1.6)
-        building(0,0,26,12,7); building(-20,38,16,10,6); building(22,-10,14,10,5.5)
-        building(-38,-8,10,10,4.5,pavilion=True,roof='pyramid'); building(28,38,10,10,4.5,pavilion=True,roof='pyramid')
-        building(8,-42,12,9,5.5,roof='hip')
-        corridor(-15,10,-15,30); corridor(12,2,28,-6)
-        bridge(-10,-60,10,3.2); wall(-65,-60,-65,60); wall(65,-60,65,60)
-        scatter_trees((-60,-55,120,110),85,1.15,kinds=['leaf1','leaf1','leaf3','leaf2'])
-        cam_d=(20,-96,66)
+        water(58,-10,30,140); water(-40,60,120,22)
+        # 西北山地园林：山石低缓成丘，散布于殿宇四周，不遮挡中轴主殿
+        rockery(-44,18,17,26,1.25); rockery(40,26,15,22,1.2); rockery(-30,-28,12,16,1.05); rockery(38,-28,10,14,1.05)
+        building(0,4,26,12,7); building(-22,40,16,10,6); building(22,-10,14,10,5.5)
+        building(-36,-8,10,10,4.5,pavilion=True,roof='pyramid'); building(30,42,10,10,4.5,pavilion=True,roof='pyramid')
+        building(8,-46,12,9,5.5,roof='hip')
+        corridor(-15,12,-15,32); corridor(12,0,28,-6)
+        bridge(-10,-64,10,3.2); wall(-65,-60,-65,60); wall(65,-60,65,60)
+        scatter_trees((-60,-55,120,110),85,1.05,kinds=['leaf1','leaf1','leaf3','leaf2'])
+        cam_d=(15,-102,70)
     elif sid=='ruofanzhige':
         box('ground',0,0,80,70,0.2,0,M('ground'))
         water(0,-30,80,14)
