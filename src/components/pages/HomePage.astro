@@ -16,11 +16,14 @@ const fb = (p) => `this.onerror=null;this.src='${u(p)}'`;
 const lp = (p) => u((en ? 'en/' : '') + p);
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
+const doneReg = done.filter((s) => !s.supplement);
+const supplements = done.filter((s) => s.supplement);
 const open = scenes.scenes.filter((s) => s.status === 'open');
 const claims = claimsData.claims || {};
 const claimedScenes = open.filter((s) => claims[s.id]);
 const openLeft = open.length - claimedScenes.length;
-const pct = Math.round((done.length / scenes.scenes.length) * 100);
+const totalReg = doneReg.length + open.length;
+const pct = Math.round((doneReg.length / totalReg) * 100);
 const done3d = done.filter((s) => s.model3d).length;
 const complete = open.length === 0;
 const contributorCount = (Array.isArray(contributorsData) ? contributorsData : contributorsData.contributors || []).length;
@@ -34,8 +37,9 @@ const T = en
   ? {
       title: 'Yuanmingyuan Digital Restoration',
       heroAlt: 'Restored Great Fountain (Dashuifa)',
-      sub: 'All 77 scenes across the three gardens — rebuilt from the 1744 album, the 1786 Xiyang Lou copperplates, Yangshi Lei drawings and historic photographs. Complete, and every piece stays checkable and revisable.',
+      sub: `The 108-scene register of the three gardens — rebuilt from the 1744 album, the 1786 Xiyang Lou copperplates, Yangshi Lei drawings and historic photographs. Restored ${doneReg.length} of ${totalReg}${supplements.length ? ` (plus ${supplements.length} supplementary restored scenes)` : ''}; every piece stays checkable and revisable.`,
       statDone: 'restored',
+      statSupp: 'supplementary restored',
       statClaimed: 'in progress',
       statOpen: 'to claim',
       stat3d: 'with 3D',
@@ -43,25 +47,25 @@ const T = en
       statSrc: 'public-domain sources',
       scroll: 'Scroll',
       mileKicker: 'MILESTONE · 2026-12',
-      mileTitle: 'All 77 scenes, completed',
+      mileTitle: `All ${totalReg} scenes, completed`,
       mileDesc: 'Every scene now carries its sources, prompt, model note and a rotatable 3D massing model. The map is whole — and corrections stay open.',
       mileScenes: 'scenes restored',
       mile3d: 'with 3D models',
       milePeople: 'contributors',
       mileNote: 'Yuanming · Changchun · Qichun: the 1744 album, the Xiyang Lou copperplates, Yangshi Lei drawings and the ruins. Sources are cited; inferences are labelled.',
       premiseLead:
-        "The Yuanmingyuan left no photographs from before its destruction — only images: the 1744 silk album, the 1786 Xiyang Lou copperplates, the Yangshi Lei drawings and scale models. Scattered, yet exact. This project assembled those fragments into 77 restored scenes.",
+        `The Yuanmingyuan left no photographs from before its destruction — only images: the 1744 silk album, the 1786 Xiyang Lou copperplates, the Yangshi Lei drawings and scale models. Scattered, yet exact. This project is assembling them into the ${totalReg}-scene register: ${doneReg.length} restored and ${open.length} awaiting restoration.`,
       premiseSub:
         'Not imagining a garden: fix bays, materials, colours and orientation first, then keep the generation inside them. Every scene cites its sources; what is inference is labelled as inference.',
       quote:
         "“In the sea three isles were made, after the manner of Li Sixun's immortal mountains — towering, like five halls of gold and twelve towers of jade.”",
       quoteBy: '— Qianlong, preface to “Penglai Islet”, Forty Views of the Yuanmingyuan',
       progressLabel: complete ? 'Restoration complete' : 'Restoration progress',
-      progressTail: complete ? `${pct}% · all ${done.length} scenes restored` : `${pct}% · add the next piece`,
-      puzzleTitle: complete ? 'The completed map of the Three Gardens' : 'A map you can keep completing',
+      progressTail: complete ? `${pct}% · all ${totalReg} scenes restored` : `${pct}% · ${open.length} scenes still awaiting restoration`,
+      puzzleTitle: complete ? 'The completed map of the Three Gardens' : 'A 108-scene map still being pieced together',
       puzzleDesc: complete
         ? `Three gardens: Yuanming, Changchun, Qichun. All ${done.length} scenes are restored — solid marks a restored scene; select any for its sources and 3D model.`
-        : 'Three gardens: Yuanming, Changchun, Qichun. Solid = restored, translucent = in progress, hollow = to claim. Select any scene for its sources.',
+        : `Three gardens: Yuanming, Changchun, Qichun. ${doneReg.length} restored, ${open.length} awaiting restoration. Solid = restored, hollow = open to claim; select any scene for its sources.`,
       ruinBig: 'After three days of fire, only the stone outlines remained.',
       ruinNote:
         'In October 1860 Anglo-French forces burned the Yuanmingyuan. Timber was lost; carved stone survived. The “Great Fountain” visitors know today is only the backdrop of a much larger waterwork.',
@@ -72,7 +76,8 @@ const T = en
       ],
       selectedTitle: 'Restored',
       selectedDesc: 'From Baroque waterworks to the three isles in the Fu Hai.',
-      allScenes: `All ${done.length} scenes`,
+      allScenes: `All ${done.length} restored scenes`,
+      all108: 'The 108-scene register',
       methodTitle: 'Evidence first, then generation',
       methodDesc: 'Three core stages, none optional — see the full four-step workflow in Method.',
       steps: [
@@ -97,41 +102,42 @@ const T = en
       heroCtaMap: 'Map & 3D Sandbox',
       featuredBadge: 'FEATURED PLATE',
       swipeHint: 'Swipe to browse →',
-      ctaTitle: complete ? `All ${done.length} scenes restored — corrections stay open` : 'The next piece might be yours',
+      ctaTitle: complete ? `All ${totalReg} scenes restored — corrections stay open` : 'The next piece might be yours',
       ctaStyle: complete ? 'max-width:30ch' : 'max-width:22ch',
       ctaBtn: complete ? 'Corrections & contribution →' : 'Contribute →',
     }
   : {
       title: undefined,
       heroAlt: '大水法复原图',
-      sub: '以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片为据，逐景复原已毁的园林与建筑。77 景已全部完成——每一块都可核验、可讨论、可替换。',
+      sub: `以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片为据，按圆明三园 108 景体系逐景复原已毁的园林与建筑。已复原 ${doneReg.length} / ${totalReg}，还有 ${open.length} 景待修复${supplements.length ? `（另 ${supplements.length} 处补充景已复原）` : ''}——每一块都可核验、可讨论、可替换。`,
       statDone: '景已复原',
+      statSupp: '补充景已复原',
       statClaimed: '景认领中',
-      statOpen: '景待认领',
+      statOpen: '景待修复',
       stat3d: '景带三维',
       completeTag: '已全部复原',
       statSrc: '依据公有领域图像',
       scroll: '向下浏览',
       mileKicker: '竣工 · 2026-12',
-      mileTitle: '77 景，全部复原完成',
+      mileTitle: `${totalReg} 景，全部复原完成`,
       mileDesc: '每一景都有出处、提示词、生成模型与推断边界，并配可旋转的三维底模。地图整幅拼合，纠错与修订仍然敞开。',
       mileScenes: '景已复原',
       mile3d: '景带三维模型',
       milePeople: '位贡献者',
       mileNote: '圆明园 · 长春园 · 绮春园三园合璧：四十景图咏、西洋楼铜版画、样式雷图档与遗址实测；有据者标出处，无据者标推断。',
       premiseLead:
-        '1860 年焚毁前的圆明园没有留下照片，只留下一套图像：1744 年四十景绢本彩绘、1786 年二十幅西洋楼铜版画、样式雷的图纸与烫样。零散却精确——这个项目把它们重新拼成 77 景可以看见的画面。',
+        `1860 年焚毁前的圆明园没有留下照片，只留下一套图像：1744 年四十景绢本彩绘、1786 年二十幅西洋楼铜版画、样式雷的图纸与烫样。零散却精确——这个项目正把它们重新拼成 ${totalReg} 景可以看见的画面：已复原 ${doneReg.length} 景，还有 ${open.length} 景待修复。`,
       premiseSub:
         '不凭想象：先定开间、材料、色彩与朝向，再让图像生成回到这些约束里。每一景都标注参照文献，有据的写出出处，无据的标为推断。',
       quote:
         '“海中作大小三岛，仿李思训画意，为仙山楼阁之状。岧岧亭亭，望之若金堂五所、玉楼十二也。”',
       quoteBy: '—— 乾隆《圆明园四十景·蓬岛瑶台》诗序',
       progressLabel: complete ? '复原完成' : '复原进度',
-      progressTail: complete ? `${pct}% · ${done.length} 景全部复原` : `${pct}% · 欢迎补上下一块`,
-      puzzleTitle: complete ? '一幅完整拼合的圆明三园地图' : '一张可以继续拼完的地图',
+      progressTail: complete ? `${pct}% · ${totalReg} 景全部复原` : `${pct}% · 还有 ${open.length} 景待修复`,
+      puzzleTitle: complete ? '一幅完整拼合的圆明三园地图' : '一张还在拼的 108 景地图',
       puzzleDesc: complete
         ? `按圆明园、长春园、绮春园分区。${done.length} 景已全部复原——实心为已完成，点选任意景点，查看依据、三维模型与复原说明。`
-        : '按圆明园、长春园、绮春园分区。实心为已完成，半透明为认领中，空心为待认领。点选任意景点，查看依据与复原说明。',
+        : `按圆明园、长春园、绮春园分区：${doneReg.length} 景已复原、${open.length} 景待修复。实心为已复原，空心为待修复（可认领）；点选任意景点，查看依据与复原说明。`,
       ruinNote:
         '1860 年 10 月，英法联军焚烧圆明园。木构尽毁，石雕残存。今天人们熟悉的大水法，其实只是当年一座喷泉的背景墙。',
       ruinCols: [
@@ -142,6 +148,7 @@ const T = en
       selectedTitle: '已复原',
       selectedDesc: '从西洋楼的巴洛克水法，到福海中央的一池三山。',
       allScenes: `查看全部 ${done.length} 景`,
+      all108: '108 景总表',
       methodTitle: '先考据，再生成',
       methodDesc: '三大核心环节，缺一不可；详细四步规范见复原方法页。每一步产物都写进站点，供人复核。',
       steps: [
@@ -166,7 +173,7 @@ const T = en
       heroCtaMap: '三园地图与沙盘',
       featuredBadge: '精选展品',
       swipeHint: '左右滑动浏览 →',
-      ctaTitle: complete ? `${done.length} 景已全部复原 · 欢迎纠错与补充考据` : '下一块拼图，可能是你补的',
+      ctaTitle: complete ? `${totalReg} 景已全部复原 · 欢迎纠错与补充考据` : '下一块拼图，可能是你补的',
       ctaStyle: complete ? 'max-width:22em' : 'max-width:18em',
       ctaBtn: complete ? '纠错与参与 →' : '参与共建 →',
     };
@@ -192,7 +199,7 @@ const T = en
       </div>
       <div class="foot">
         <div class="stats">
-          <span><b>{done.length}</b> {T.statDone}</span>
+          <span><b>{doneReg.length}</b> {T.statDone}</span>
           {complete ? (
             <>
               <span><b>{done3d}</b> {T.stat3d}</span>
@@ -200,8 +207,9 @@ const T = en
             </>
           ) : (
             <>
-              <span><b>{claimedScenes.length}</b> {T.statClaimed}</span>
+              {claimedScenes.length > 0 && <span><b>{claimedScenes.length}</b> {T.statClaimed}</span>}
               <span><b>{openLeft}</b> {T.statOpen}</span>
+              {supplements.length > 0 && <span><b>{supplements.length}</b> {T.statSupp}</span>}
             </>
           )}
           <span class="src">{T.statSrc}</span>
@@ -225,7 +233,7 @@ const T = en
         </blockquote>
         <div class="progressline">
           <div class="small">{T.progressLabel}</div>
-          <div class="n">{done.length} <em>/ {scenes.scenes.length}</em></div>
+          <div class="n">{doneReg.length} <em>/ {totalReg}</em></div>
           <div class="bar"><i style={`width:${pct}%`}></i></div>
           <div class="small" style="margin-top:10px">{T.progressTail}</div>
         </div>
@@ -324,6 +332,7 @@ const T = en
           </div>
           <div class="feat-all">
             <a class="btn ghost" href={lp('gallery/')}>{T.allScenes} →</a>
+            <a class="btn ghost" href={lp('108/')}>{T.all108} →</a>
           </div>
         </div>
       </div>

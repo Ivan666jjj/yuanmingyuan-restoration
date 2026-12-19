@@ -1441,7 +1441,8 @@
       "refEn": "Surviving cloud columns + Yangshi Lei drawings",
       "sameSiteId": "hongciyonghu",
       "sameSiteNote": "与已复原「鸿慈永祜」同址，依据不同史料复原：本景依样式雷图样复原重檐黄琉璃庑殿形态，1744 年《四十景图咏》所绘重檐歇山形态另列于「鸿慈永祜」条目；屋顶差异是否源于实际改建，尚待考证。",
-      "sameSiteNoteEn": "Same site as restored Hongci Yonghu, reconstructed from different historical sources: this restoration follows Yangshi Lei drawings (double-eave yellow hip roof), while Hongci Yonghu follows the 1744 Forty Views (double-eave hip-and-gable roof); whether the roof difference reflects an actual rebuild remains to be verified."
+      "sameSiteNoteEn": "Same site as restored Hongci Yonghu, reconstructed from different historical sources: this restoration follows Yangshi Lei drawings (double-eave yellow hip roof), while Hongci Yonghu follows the 1744 Forty Views (double-eave hip-and-gable roof); whether the roof difference reflects an actual rebuild remains to be verified.",
+      "supplement": true
     },
     {
       "id": "wenyuange",
@@ -1621,7 +1622,8 @@
         "camera": "357deg 73deg 36m",
         "target": "0m 3.8m -4m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Nano Banana photoreal repaint",
+      "supplement": true
     },
     {
       "id": "fangwaiguan",
@@ -1859,7 +1861,8 @@
         "target": "0m 2.4m 0m",
         "basisEn": "Scaled proportionally from Plate 4 of Twenty Views of Xiyang Lou (1786, North Gate): ~4.0 m width, ~5.25 m height (using an assumed ~1.55 m eye-level horizon; exact scale unrecorded, widths may vary 3.5-4.7 m). Depth, ~0.6 m wall thickness, and column/lion offsets estimated; south facade mirrored from the north engraving; radial fanlight modeled as solid panel with radiating relief ribs; Ionic capitals inferred; monochrome engraving provides no color, so white marble, pink plaster, and bronze doors are inferred; 10 m side walls, north fan paving, simplified reliefs, and flat-shaded solid materials without textures; reproducible via scripts/3d/huayuanmen.py."
       },
-      "refEn": "Twenty Views of Xiyang Lou engravings · Garden Gate north facade"
+      "refEn": "Twenty Views of Xiyang Lou engravings · Garden Gate north facade",
+      "supplement": true
     },
     {
       "id": "xianfashan",
@@ -1927,7 +1930,8 @@
         "license": "CC BY-SA 4.0",
         "camera": "292deg 77deg 78m",
         "target": "8.0m 4.2m 0.0m"
-      }
+      },
+      "supplement": true
     },
     {
       "id": "fanghe",
@@ -1961,7 +1965,8 @@
         "license": "CC BY-SA 4.0",
         "camera": "304deg 72deg 92m",
         "target": "2.0m 1.8m 0.0m"
-      }
+      },
+      "supplement": true
     },
     {
       "id": "haiyuekaijin",
@@ -2061,7 +2066,8 @@
         "license": "CC BY-SA 4.0",
         "camera": "315deg 73deg 88m",
         "target": "0.0m 4.2m 0.0m"
-      }
+      },
+      "supplement": true
     },
     {
       "id": "shizilin",
@@ -2387,7 +2393,8 @@
         "target": "2.0m 4.5m -3.0m",
         "basisEn": "Archives, Tangyang & ruins: Originally an inner consort court east of Jiuzhou Qingyan; in 1873 during the Tongzhi reconstruction of Qichun (Wanchun) Garden, the central Fuchuntang compound was rebuilt and renamed Tiandi Yijia Chun for Empress Dowager Cixi (Note: reconstructs the post-1860 Tongzhi rebuild scheme of 1873). National Library Yangshi Lei drawings and Tangyang confirm multi-courtyard sequence: southern canal stone bridge, 3-bay inner gate, side halls with covered corridors, 5-bay front-and-rear linked Main Hall (\"Tiandi Yijia Chun\" plaque (inscribed right-to-left), twin bronze vats), 5-bay rear hall, Hou Hu pier, and lakeside Wenyue Tower wing. Inferred in 0.70 MB uncompressed GLB: ~21.6 m hall frontage, imperial-yellow main roof with grey-green side halls, 94 m x 104 m twin-island site, midspring crabapples and magnolias; reproducible via scripts/3d/tiandiyijiachun.py."
       },
-      "refEn": "Yangshi Lei drawings / site ruins"
+      "refEn": "Yangshi Lei drawings / site ruins",
+      "supplement": true
     },
     {
       "id": "yinghuidian",
@@ -2419,7 +2426,8 @@
         "basis": "迎晖殿为绮春园正宫门内正殿，嘉庆十四年（1809）建成，嘉庆时名勤政殿，道光即位后改额迎晖殿并御书匾。本景依国图藏样式雷绮春园宫门区图档及现存遗址台基推演：门内第一进为五开间正殿，四周外廊，前出月台丹陛，殿内置宝座，北隔土山为七间中和堂，再北接敷春堂。1860 年后木构无存，殿身举折、瓦色彩画与月台陈设依嘉庆朝正殿规制及基址补足，轮廓可靠而细节推演。",
         "basisEn": "Yinghui Dian was the main hall inside the principal gate of Qichun Yuan, completed in 1809 and called Qinzheng Dian in the Jiaqing reign; after his accession the Daoguang emperor renamed it Yinghui Dian and wrote its plaque in his own hand, using it for audiences and for the dowager's residence. The model follows the Yangshi Lei drawings of the Qichun Yuan gate quarter and the surviving platform footings: a five-bay main hall inside the gate with a surrounding outer corridor, a front terrace with steps, a throne within, the seven-bay Zhonghe Tang behind a mound, and Fuchun Tang beyond. With no timber surviving after 1860, roof pitch, tile colours, painting and terrace furnishings follow Jiaqing-period main-hall practice and the excavated footings.",
         "license": "CC BY-SA 4.0"
-      }
+      },
+      "supplement": true
     },
     {
       "id": "hanqiuguan",
@@ -3244,6 +3252,294 @@
           "Oblique view"
         ]
       }
+    },
+    {
+      "id": "shenliudushutang",
+      "name": "深柳读书堂",
+      "en": "Shenliu Dushu Tang",
+      "garden": "圆明园",
+      "category": "书屋",
+      "x": 298,
+      "y": 190,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "santanyinyue",
+      "name": "三潭印月",
+      "en": "Santan Yinyue",
+      "garden": "圆明园",
+      "category": "湖景",
+      "x": 458,
+      "y": 314,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "liuxiangzhu",
+      "name": "榴香渚",
+      "en": "Liuxiang Zhu",
+      "garden": "长春园",
+      "category": "湖景",
+      "x": 690,
+      "y": 226,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "xiaoyoutianyuan",
+      "name": "小有天园",
+      "en": "Xiaoyoutian Yuan",
+      "garden": "长春园",
+      "category": "园林",
+      "x": 706,
+      "y": 266,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "congfangxie",
+      "name": "丛芳榭",
+      "en": "Congfang Xie",
+      "garden": "长春园",
+      "category": "楼阁",
+      "x": 878,
+      "y": 298,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "luosipaifang",
+      "name": "螺丝牌坊",
+      "en": "Luosi Paifang",
+      "garden": "长春园",
+      "category": "西洋楼",
+      "x": 906,
+      "y": 222,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "xianfaqiang",
+      "name": "线法墙",
+      "en": "Xianfa Qiang",
+      "garden": "长春园",
+      "category": "西洋楼",
+      "x": 926,
+      "y": 126,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "zhonghetang",
+      "name": "中和堂",
+      "en": "Zhonghe Tang",
+      "garden": "绮春园",
+      "category": "堂",
+      "x": 726,
+      "y": 434,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "changhetang",
+      "name": "畅和堂",
+      "en": "Changhe Tang",
+      "garden": "绮春园",
+      "category": "堂",
+      "x": 762,
+      "y": 470,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "lvmanxuan",
+      "name": "绿满轩",
+      "en": "Lvman Xuan",
+      "garden": "绮春园",
+      "category": "楼阁",
+      "x": 782,
+      "y": 470,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "zhaoliangxie",
+      "name": "招凉榭",
+      "en": "Zhaoliang Xie",
+      "garden": "绮春园",
+      "category": "湖景",
+      "x": 802,
+      "y": 418,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "hanhuilou",
+      "name": "含晖楼",
+      "en": "Hanhui Lou",
+      "garden": "绮春园",
+      "category": "楼阁",
+      "x": 818,
+      "y": 538,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "yanshousi",
+      "name": "延寿寺",
+      "en": "Yanshou Si",
+      "garden": "绮春园",
+      "category": "寺庙",
+      "x": 618,
+      "y": 458,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "siyishuwu-qichun",
+      "name": "四宜书屋",
+      "en": "Siyi Shuwu (Qichun)",
+      "garden": "绮春园",
+      "category": "书屋",
+      "x": 658,
+      "y": 478,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "zhuangyanfajie",
+      "name": "庄严法界",
+      "en": "Zhuangyan Fajie",
+      "garden": "绮春园",
+      "category": "寺庙",
+      "x": 826,
+      "y": 570,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "tianxinshuimian",
+      "name": "天心水面",
+      "en": "Tianxin Shuimian",
+      "garden": "绮春园",
+      "category": "湖景",
+      "x": 742,
+      "y": 594,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "weizaotang",
+      "name": "蔚藻堂",
+      "en": "Weizao Tang",
+      "garden": "绮春园",
+      "category": "堂",
+      "x": 658,
+      "y": 598,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "pinxiangxie",
+      "name": "频香榭",
+      "en": "Pinxiang Xie",
+      "garden": "绮春园",
+      "category": "湖景",
+      "x": 818,
+      "y": 590,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "woyunxuan",
+      "name": "卧云轩",
+      "en": "Woyun Xuan",
+      "garden": "绮春园",
+      "category": "楼阁",
+      "x": 798,
+      "y": 618,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "handeyuan",
+      "name": "含德园",
+      "en": "Hande Yuan",
+      "garden": "绮春园",
+      "category": "园林",
+      "x": 806,
+      "y": 634,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "xiyushanfang",
+      "name": "喜雨山房",
+      "en": "Xiyu Shanfang",
+      "garden": "绮春园",
+      "category": "堂",
+      "x": 618,
+      "y": 498,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "huixinch",
+      "name": "会心处",
+      "en": "Huixin Chu",
+      "garden": "绮春园",
+      "category": "园林",
+      "x": 762,
+      "y": 642,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "xinjingxuan",
+      "name": "心镜轩",
+      "en": "Xinjing Xuan",
+      "garden": "绮春园",
+      "category": "堂",
+      "x": 738,
+      "y": 650,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
+    },
+    {
+      "id": "qichunyuan-gongmen",
+      "name": "绮春园宫门",
+      "en": "Qichunyuan Gate",
+      "garden": "绮春园",
+      "category": "正殿",
+      "x": 754,
+      "y": 646,
+      "ref": "《圆明园百景图志》（圆明园管理处编）",
+      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
+      "status": "open"
     }
   ]
 }

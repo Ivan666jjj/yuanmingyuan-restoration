@@ -44,7 +44,7 @@ const T = en
       title: 'Contribute · Yuanmingyuan Restoration',
       heading: 'Contribute',
       lead: complete
-        ? 'All 77 scenes are restored — nothing is left to claim. Corrections, new evidence, historic photographs and 3D refinements are always welcome.'
+        ? `All ${done.length} restored scenes in the register are complete — nothing is left to claim. Corrections, new evidence, historic photographs and 3D refinements are always welcome.`
         : 'No coding required. Any AI image tool will do: submit one image, one prompt, one source, and a scene returns to the map. Old photographs or on-site shots of the ruins are just as welcome — a photo is evidence in its own right.',
       tocAria: 'Contents',
       toc: [
@@ -52,7 +52,7 @@ const T = en
         ['spec', 'Checklist'],
         ['three-d', '3D'],
         ['photo', 'Photos'],
-        ['list', 'To claim'],
+        ['list', 'To restore'],
         ['claimed', 'In progress'],
         ['wall', 'Contributors'],
       ],
@@ -70,7 +70,7 @@ const T = en
       photoLeadPost: ' matter just as much: they calibrate form, ornament and scale, moving a restoration one step from “inferred” toward “documented”. A single 1870s photograph can outdo ten paragraphs of description.',
       photoLink: 'Submit photos →',
       photoLinkNote: "Accepted photos are cited in the scene's evidence",
-      listHeading: complete ? `Scenes to claim (0) — all ${done.length} restored` : `Scenes to claim (${available.length})`,
+      listHeading: complete ? `Scenes to restore (0) — all ${done.length} restored` : `Scenes to restore (${available.length})`,
       doneTitle: `All ${done.length} scenes are restored`,
       doneLead: 'Nothing is left unclaimed. Corrections, new evidence, photos and 3D refinements are always welcome.',
       fixLead: 'Pick the kind of fix you have in hand:',
@@ -103,7 +103,7 @@ const T = en
       title: '参与共建 · 圆明园数字复原计划',
       heading: '参与共建',
       lead: complete
-        ? '待认领清单已清零——77 景已全部复原完成。仍欢迎纠错、补充新证据与照片、修订三维模型。'
+        ? `待认领清单已清零——${done.length} 景已全部复原完成。仍欢迎纠错、补充新证据与照片、修订三维模型。`
         : '不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。手上有老照片或遗址实拍也一样欢迎——照片本身就能成为复原的考据依据。',
       tocAria: '本页目录',
       toc: [
@@ -111,7 +111,7 @@ const T = en
         ['spec', '提交清单'],
         ['three-d', '三维复原'],
         ['photo', '照片与影像'],
-        ['list', '待认领'],
+        ['list', '待修复'],
         ['claimed', '认领中'],
         ['wall', '贡献者'],
       ],
@@ -129,7 +129,7 @@ const T = en
       photoLeadPost: '都是同等重要的贡献：它们能校准形制、纹样和尺度，让复原从“推断”多走一步到“有据”。一张 1870 年代的老照片，可能胜过十段文字描述。',
       photoLink: '提交照片与影像 →',
       photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
-      listHeading: complete ? `待认领景点（0）· 已全部复原` : `待认领景点（${available.length}）`,
+      listHeading: complete ? `待修复景点（0）· 已全部复原` : `待修复景点（${available.length}）`,
       doneTitle: `全部 ${done.length} 景已复原完成`,
       doneLead: '没有待认领的景点了。欢迎纠错、补充新证据与照片，或修订三维模型。',
       fixLead: '按你手上的材料选择提交入口：',
