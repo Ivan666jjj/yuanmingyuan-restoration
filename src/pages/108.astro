@@ -1,0 +1,287 @@
+---
+import Base from '../layouts/Base.astro';
+import scenes from '../data/scenes.json';
+import scenes108 from '../data/scenes108.json';
+
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
+const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
+const groups = scenes108.groups.map((g) => ({
+  ...g,
+  items: g.scenes.map((it) => ({ ...it, scene: it.sceneId ? byId[it.sceneId] : null })),
+}));
+const all = groups.flatMap((g) => g.items);
+const total = all.length;
+const done = all.filter((x) => x.scene).length;
+const todo = total - done;
+const pct = Math.round((done / total) * 100);
+const extra = scenes.scenes.filter((s) => !all.some((x) => x.sceneId === s.id));
+const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+---
+<Base
+  lang="zh"
+  title="108 景总表 · 圆明园数字复原计划"
+  desc={`按白日新《圆明园盛世一百零八景图注》的 108 景体系整理圆明三园全部景区：已复原 ${done} 景，其余 ${todo} 景标为待修复，持续开放认领与补充。`}
+>
+  <section class="s108-hero">
+    <div class="wrap">
+      <p class="kicker">圆明三园 · 一百零八景</p>
+      <h1 class="display">108 景总表</h1>
+      <p class="lead">
+        以白日新《圆明园盛世一百零八景图注》的三园 108 景体系为总目录：圆明园 48 景、长春园 30 景、绮春园 30 景。
+        已复原的景点可直接进入图册；尚未复原的景点标为「待修复」，开放给所有贡献者认领补齐，后续将逐景录入图注。
+      </p>
+      <div class="s108-progress">
+        <div class="s108-bar"><i style={`width:${pct}%`}></i></div>
+        <div class="s108-nums">
+          <span><b>{done}</b> / {total} 已复原（{pct}%）</span>
+          <span class="todo-n"><b>{todo}</b> 景待修复</span>
+        </div>
+      </div>
+      <p class="small s108-note">
+        说明：108 景名录与分组暂据公开资料整理，图注内容待《圆明园盛世一百零八景图注》录入校准；另有 {extra.length} 处早期已复原的补充景点不在该 108 景体系内，列于页末。
+      </p>
+    </div>
+  </section>
+
+  <section class="s108-body">
+    <div class="wrap">
+      {groups.map((g) => {
+        const gd = g.items.filter((x) => x.scene).length;
+        const gid = g.en.toLowerCase().replace(/\s+/g, '-');
+        return (
+          <section class="s108-group" id={gid}>
+            <header class="s108-head">
+              <h2>{g.garden}</h2>
+              <span class="s108-cnt">已复原 {gd} / {g.count}</span>
+            </header>
+            <ol class="s108-grid">
+              {g.items.map((it) => (
+                <li class:list={['s108-card', it.scene ? 'done' : 'todo']}>
+                  {it.scene ? (
+                    <a href={u(`gallery/${it.scene.id}/`)}>
+                      <span class="no">{String(it.order).padStart(2, '0')}</span>
+                      <img
+                        src={cdn(it.scene.thumb)}
+                        onerror={`this.onerror=null;this.src='${u(it.scene.thumb)}'`}
+                        alt={it.name}
+                        loading="lazy"
+                      />
+                      <span class="nm">
+                        <b>{it.name}</b>
+                        {it.alias && <small>（{it.alias}）</small>}
+                      </span>
+                      <span class="st">已复原</span>
+                    </a>
+                  ) : (
+                    <a
+                      class="todo-link"
+                      href={`${repo}/issues/new?template=claim-scene.yml&title=${encodeURIComponent('认领：' + it.name)}`}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <span class="no">{String(it.order).padStart(2, '0')}</span>
+                      <span class="nm">
+                        <b>{it.name}</b>
+                        {it.alias && <small>（{it.alias}）</small>}
+                      </span>
+                      <span class="st todo">待修复</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
+
+      {extra.length > 0 && (
+        <section class="s108-group s108-extra">
+          <header class="s108-head">
+            <h2>补充景点</h2>
+            <span class="s108-cnt">{extra.length} 处已复原</span>
+          </header>
+          <p class="small">以下景点为已有复原成果，不在 108 景体系名录内，一并保留在图册中。</p>
+          <ul class="s108-extra-list">
+            {extra.map((s) => (
+              <li>
+                <a href={u(`gallery/${s.id}/`)}>{s.garden} · {s.name}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .s108-hero {
+    padding: calc(var(--header-h) + 56px) 0 44px;
+    border-bottom: 1px solid var(--line);
+  }
+  .s108-hero .display {
+    margin: 0 0 20px;
+  }
+  .s108-progress {
+    margin: 30px 0 18px;
+    max-width: 620px;
+  }
+  .s108-bar {
+    height: 6px;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .s108-bar i {
+    display: block;
+    height: 100%;
+    background: var(--red);
+  }
+  .s108-nums {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .s108-nums b {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .todo-n b {
+    color: var(--brass);
+  }
+  .s108-note {
+    max-width: 72ch;
+  }
+  .s108-body {
+    padding: 40px 0 80px;
+  }
+  .s108-group {
+    margin-bottom: 44px;
+  }
+  .s108-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .s108-head h2 {
+    font-size: clamp(24px, 3vw, 34px);
+  }
+  .s108-cnt {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .s108-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .s108-card a {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    height: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    background: var(--paper-card);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .s108-card a:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-plate);
+  }
+  .s108-card .no {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--brass);
+    letter-spacing: 0.06em;
+    align-self: start;
+    padding-top: 2px;
+  }
+  .s108-card img {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    order: 3;
+  }
+  .s108-card .nm {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .s108-card .nm b {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 16px;
+  }
+  .s108-card .nm small {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .s108-card .st {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .s108-card.todo a {
+    background: transparent;
+    border-style: dashed;
+    min-height: 62px;
+  }
+  .s108-card.todo .st.todo {
+    color: var(--brass);
+    border-color: var(--brass);
+  }
+  .s108-extra-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-family: var(--serif);
+    font-size: 14px;
+  }
+  .s108-extra-list a {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  @media (max-width: 1080px) {
+    .s108-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .s108-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .s108-hero { padding-top: calc(var(--header-h-mob) + 36px); }
+  }
+  @media (max-width: 460px) {
+    .s108-grid { grid-template-columns: 1fr; }
+  }
+</style>
