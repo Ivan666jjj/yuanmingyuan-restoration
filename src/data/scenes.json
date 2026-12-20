@@ -252,8 +252,8 @@
       "status": "done",
       "tier": "A",
       "ref": "《圆明园四十景图咏》绢本彩绘·上下天光",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园上下天光全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期秋日午后的圆明园上下天光——后湖北岸一湾碧水之上，面阔五间两层木构敞厅楼阁临水而立，青灰筒瓦歇山顶、正脊宝顶，上下两层皆设朱红檐柱与步步锦棂花敞窗，二层平座围以朱栏；楼前挑出临水平台，左右各有折线木曲桥与水上回廊接岸，檐下悬乾隆御书右起「天光下上」匾。岸边垂柳长条拂水，点缀太湖湖石与古松，近岸荷叶残绿，水面倒映楼阁与柳影，远接后湖烟波与淡黛京西西山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
+      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·上下天光》绢本彩绘原叶为严格构图与设色基准，延展为 3:2 横幅高清界画复原：完整保留后湖北岸两层敞厅观景楼阁（汉白玉绕廊栏板与中央朱红入水踏跺）、左右对称展开的曲折水上栈桥（左带方顶廊亭、右带朱柱六角亭与岸边小亭）、后山苍松掩映的白墙小院及左上孤峰小亭；水面淡染石绿、远谷氤氲暖雾，保留古绢质感，彻底去除原图印章、题诗与边框，无任何伪文字。",
       "image": "/images/restorations/shangxia.webp",
       "thumb": "/images/thumbs/shangxia.webp",
       "refEn": "Forty Views of the Yuanmingyuan · Shangxia Tianguang plate",
@@ -271,7 +271,7 @@
         "basisEn": "One of the Forty Views on the northern shore of Hou Hu; its centerpiece is an open 2-story viewing pavilion projecting over the water. Exact 2-story column heights, window latticework, under-eave polychrome painting, and water reflections inferred visually from the Forty Views of the Yuanmingyuan album plate.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
     },
     {
       "id": "xinghuachunguan",
@@ -416,8 +416,8 @@
       "image": "/images/restorations/wanfang.webp",
       "thumb": "/images/thumbs/wanfang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·万方安和",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园万方安和全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园万方安和——水池中央汉白玉石基之上，三十三间殿宇沿「卍」字四向折线相连，构成水中独一格的水殿，青灰筒瓦卷棚顶高低错落，四周通设朱红柱外廊与万字棂格窗，檐下悬御书右起「和安方万」匾；汉白玉台基环以雕栏望柱，石阶直入水中，四面皆水，水面清澈倒映殿影与廊柱；池岸环植垂柳古松，置太湖湖石，远接后湖岸线淡柳与京西淡黛远山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
+      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·万方安和》绢本彩绘原叶为严格构图与设色基准，延展为 3:2 横幅高清界画复原：完整保留水中汉白玉台基上的「卍」字形三十三间灰瓦殿宇与东侧单孔石拱桥、左下临水重檐小亭与垂柳桃花、右岸土堤朱栏木桥及远端山脚小院；四周层叠青绿矿物山水，水面淡染石绿以衬托白石基座，保留温润古绢与静穆清宫画意，彻底去除原图印章、题诗与边框，无任何伪文字。",
       "refEn": "Forty Views of the Yuanmingyuan · Wanfang Anhe plate",
       "model3d": {
         "glb": "/models/wanfang.glb",
@@ -433,7 +433,7 @@
         "basisEn": "Unique swastika-shaped (\"Wan\"-character) pavilion of the Forty Views standing entirely on a white marble terrace at the center of a pond. Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
     },
     {
       "id": "wulingchunse",
@@ -1057,8 +1057,8 @@
       "image": "/images/restorations/pengdao.webp",
       "thumb": "/images/thumbs/pengdao.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·蓬岛瑶台",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园蓬岛瑶台全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的福海中央蓬岛瑶台——仿东海三神山「一池三山」格局，大小三座岛屿浮于浩渺福海之上，中央大岛太湖石叠岸，主殿坐北朝南面阔五间，蓝琉璃瓦黄琉璃剪边歇山顶，朱柱彩画，檐下悬右起「台瑶岛蓬」匾；东侧小岛建六角亭，悬右起「山仙海瀛」匾；岛屿之间以朱红栏杆木曲桥曲折相连；岛上草木葱茏、古松垂柳掩映，山石错落，湖上水鸟低飞，晨雾薄笼水面，远岛淡黛、水天一色，北京秋日清晨 8.0° 柔和晨光薄雾写实古建纪实摄影质感。",
+      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
+      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·蓬岛瑶台》绢本彩绘原叶为严格构图与设色基准，延展为 3:2 横幅高清界画复原：保留福海中央「一池三山」格局，中央大岛重檐院落与前出汉白玉临水踏跺、东侧小岛垂柳桃花掩映的六角亭及朱栏木桥、西北后岛白墙庭院与曲桥相连；水面淡染石绿水波以凸显白石台基轮廓，保持温润古绢质感与静穆典雅的清宫画意，彻底去除原图印章、题诗与边框，无任何伪文字。",
       "refEn": "Forty Views of the Yuanmingyuan · Penglai Islet (Pengdao Yaotai) plate",
       "model3d": {
         "glb": "/models/pengdao.glb",
@@ -1074,7 +1074,7 @@
         "basisEn": "Set in the center of Fu Hai, recreating the \"One Pool, Three Immortal Isles\" triad; the main hall on the large central island features blue glazed tiles trimmed in yellow. Detailed timber joinery ratios, islet rock contours, and misty dawn atmosphere inferred directly from the Forty Views of the Yuanmingyuan album plate.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
     },
     {
       "id": "jiexiushanfang",
