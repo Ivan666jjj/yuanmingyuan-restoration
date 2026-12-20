@@ -6119,5 +6119,86 @@
       "wikidata": [],
       "method": "对照公开清代园史与样式雷文字资料核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
     }
+  },
+  "liuxiangzhu": {
+    "confirmed": [
+      "榴香渚（亦作「流香渚」）为长春园早期临水景致之一，与思永斋一带水景相望。",
+      "道光帝《泠然阁》诗有「解缆流香渚，青岚林在望」句，印证其水渚泊舟意象。"
+    ],
+    "inferred": [
+      "三间卷棚顶泊岸轩榭、西侧配屋、东南攒尖方亭及东北单孔石拱桥布局系依水渚地理特征与清代园林惯例推演。",
+      "太湖石叠石、荷叶分布、松柳及红花石榴树点位属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Liuxiang Zhu (also written as flowing-fragrance islet) was one of the early waterside scenes of Changchun Yuan, facing the waters near Siyong Zhai.",
+      "The Daoguang emperor's poem on Lingran Ge notes casting off by boat at Liuxiang Zhu with misty green hills in view."
+    ],
+    "inferredEn": [
+      "The 3-bay rolled-ridge landing hall, west wing, SE square pavilion and NE single-arch marble bridge follow Qing imperial waterside garden conventions.",
+      "Rockeries, lotus pads, pines, willows and flowering pomegranate trees are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》与 108 景名录（长春园 · 榴香渚）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi & 108-Scene Register (Changchun Yuan · Liuxiang Zhu)",
+        "note": "本景列入《圆明园盛世一百零八景图注》长春园序列，亦见道光御制诗题咏；具体图注页码与考古测绘待补。",
+        "noteEn": "Listed in the 108-scene register for Changchun Yuan and referenced in Daoguang imperial poetry; detailed gazetteer pages and archaeological survey pending."
+      }
+    ]
+  },
+  "xiaoyoutianyuan": {
+    "confirmed": [
+      "小有天园位于长春园思永斋景区内，为环岛水景院落中的独立园中园。",
+      "见《日下旧闻考》及思永斋平面图标注，列入 108 景体系。"
+    ],
+    "inferred": [
+      "白墙围合院落、三间卷棚顶书斋、西北假山高台方亭、东厢配房及南向单孔石桥属清代园中园常规形制推演。",
+      "院内太湖石峰、银杏、松柳与荷叶属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Xiaoyoutian Yuan sat inside the Siyong Zhai precinct of Changchun Yuan as a distinct walled garden-within-a-garden on an islet.",
+      "Recorded in the Rixia Jiuwen Kao, marked on the Siyong Zhai plan, and listed in the 108-scene register."
+    ],
+    "inferredEn": [
+      "The whitewashed courtyard wall, 3-bay rolled-ridge study hall, NW rockery pavilion, east annex and south marble bridge are inferred from Qing imperial garden conventions.",
+      "Taihu rock peaks, ginkgos, pines, willows and lotus pads are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《日下旧闻考》与 108 景名录（长春园 · 小有天园）",
+        "titleEn": "Rixia Jiuwen Kao & 108-Scene Register (Changchun Yuan · Xiaoyoutian Yuan)",
+        "note": "《圆明园盛世一百零八景图注》长春园名录及清代档案平面记载；具体志书页码待补。",
+        "noteEn": "Referenced in the 108-scene register and Qing archive plans for Siyong Zhai; detailed gazetteer page citations pending."
+      }
+    ]
+  },
+  "congfangxie": {
+    "confirmed": [
+      "丛芳榭为长春园早期景群之一，约建于乾隆十年前后。",
+      "列入《圆明园盛世一百零八景图注》长春园 108 景名录。"
+    ],
+    "inferred": [
+      "探入湖面的块石水台、五间开敞卷棚顶水榭、东西翼屋曲廊、后排五间正殿及前景西南花岛方亭与石桥依园林名义与清代水榭惯例推演。",
+      "牡丹花丛、太湖石、垂柳松柏与荷叶属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Congfang Xie belonged to the early scene groups of Changchun Yuan, built around the early Qianlong reign (c. 1745).",
+      "Listed in the 108-scene register for Changchun Yuan."
+    ],
+    "inferredEn": [
+      "The projecting stone terrace, 5-bay open lakeside water-pavilion, angled side wings with corridors, rear 5-bay hall and foreground islet pavilion are inferred from Qing waterside garden practice.",
+      "Peony terraces, rockeries, willows, pines and lotus pads are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》与 108 景名录（长春园 · 丛芳榭）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi & 108-Scene Register (Changchun Yuan · Congfang Xie)",
+        "note": "本景列入《圆明园盛世一百零八景图注》长春园早期景群；具体图注与页码待补。",
+        "noteEn": "Listed in the 108-scene register among early Changchun Yuan scene groups; detailed annotation and page citations pending."
+      }
+    ]
   }
 }
