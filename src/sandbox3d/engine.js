@@ -16,6 +16,7 @@ import {
   createLandscape,
   createSkyDome,
   createWaterSystem,
+  registerScenePads,
 } from './skyWater.js';
 import { buildScenes3D } from './architecture.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -134,6 +135,7 @@ export function createYuanmingyuanSandbox({
   const skyDome = createSkyDome();
   skyDome.userData.noGtao = true;
   scene.add(skyDome);
+  registerScenePads(scenes.map((s) => mapXZ(s.x, s.y)));
   const landscape = createLandscape(scene, SEASONS[seasonIdx], worldUniforms);
   const useLod = qualityMode === 'high';
   const arch = buildScenes3D(scene, scenes, claimMap, { lod: useLod });
