@@ -3263,9 +3263,29 @@
       "y": 190,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于澡身浴德景区望瀛洲之西，南向殿三间、前后出廊，外檐悬雍正帝御书「深柳读书堂」匾；其屋为康熙朝旧构，匾文雍正四年（1726）御题，原为廓然大公（双鹤斋）旧称。",
-      "annotationEn": "West of Wangying Zhou in the Zaoshen Yude area: a three-bay south-facing hall with front and rear verandas, bearing the Yongzheng imperial plaque “Shenliu Dushutang”; a Kangxi-era building, the plaque inscribed in 1726, formerly the old name of Kuoran Dagong."
+      "annotationEn": "West of Wangying Zhou in the Zaoshen Yude area: a three-bay south-facing hall with front and rear verandas, bearing the Yongzheng imperial plaque “Shenliu Dushutang”; a Kangxi-era building, the plaque inscribed in 1726, formerly the old name of Kuoran Dagong.",
+      "tier": "B",
+      "image": "/images/restorations/shenliudushutang.webp",
+      "thumb": "/images/thumbs/shenliudushutang.webp",
+      "model": "Blender 5.3.1 参数化三维底稿 + 同视角写实精绘 + 繁体右起匾额精修",
+      "modelEn": "Blender 5.3.1 parametric 3D massing + view-matched photoreal restoration + Traditional RTL plaque",
+      "prompt": "以 Blender 5.3.1 深柳读书堂三维渲染为严格同视角底稿精绘：西南高位俯瞰清康熙朝旧构、雍正四年（1726）御题匾额的澡身浴德西侧书屋院落——南向面阔三间青灰布瓦歇山顶正殿，前后出廊、翠绿琉璃剪边、朱漆木柱与隔扇门窗，檐下悬深蓝底金字右起「堂書讀柳深」匾；左右两翼二间配房与曲折游廊相属，粉墙灰瓦围合庭院，西岸临溪设四角观溪亭，南侧跨溪架单孔汉白玉石拱桥；垂柳依岸、太湖石叠嶂，墙外古松与秋日银杏掩映，远接淡烟京西西山。",
+      "model3d": {
+        "glb": "/models/shenliudushutang.glb",
+        "hero": "/images/3d/shenliudushutang-hero.webp",
+        "views": [
+          "/images/3d/shenliudushutang-front.webp",
+          "/images/3d/shenliudushutang-side.webp",
+          "/images/3d/shenliudushutang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "据公开史料记录（康熙朝旧构、雍正四年御题「深柳读书堂」匾，后为廓然大公前身）：南向三间前后出廊正殿、东西配房游廊、临溪方亭与单孔石拱桥，整体尺度与细部为参数化示意推演。",
+        "basisEn": "Based on public historical records (Kangxi-era building with Yongzheng 1726 imperial plaque, predecessor of Kuoran Dagong): three-bay south-facing hall with front and rear verandas, flanking wing rooms and corridors, lakeside square pavilion, and single-arch marble bridge; dimensions and details are parametric schematic reconstructions.",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "id": "santanyinyue",
@@ -3277,9 +3297,29 @@
       "y": 314,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于方壶胜境西侧，为福海北岸池月园林；乾隆九年《方壶胜境》诗序称「东为蕊珠宫，西则三潭印月，净渌空明，又辟一胜境矣」。",
-      "annotationEn": "West of Fanghu Shengjing on the north shore of Fu Hai: Qianlong's 1744 preface to “Fanghu Shengjing” records that “to the east is Ruizhu Palace, to the west Santan Yinyue, clear and bright, opening another realm of delight.”"
+      "annotationEn": "West of Fanghu Shengjing on the north shore of Fu Hai: Qianlong's 1744 preface to “Fanghu Shengjing” records that “to the east is Ruizhu Palace, to the west Santan Yinyue, clear and bright, opening another realm of delight.”",
+      "tier": "B",
+      "image": "/images/restorations/santanyinyue.webp",
+      "thumb": "/images/thumbs/santanyinyue.webp",
+      "model": "Blender 5.3.1 参数化三维底稿 + 同视角写实精绘 + 繁体右起匾额精修",
+      "modelEn": "Blender 5.3.1 parametric 3D massing + view-matched photoreal restoration + Traditional RTL plaque",
+      "prompt": "以 Blender 5.3.1 三潭印月三维渲染为严格同视角底稿精绘：西南高位俯瞰福海东北岸、方壶胜境西侧的仿西湖池月园林——清池中三座葫芦形石塔呈三角鼎立、倒影清晰，荷叶点缀；东岸临水石基上建翠绿琉璃攒尖方亭（赏月亭）与面阔三间青灰布瓦敞榭（檐下悬深蓝底金字右起「月印潭三」匾），东接游廊与二间配殿；南池架曲折汉白玉九曲石桥连通两岸，北岸叠太湖石假山（二仙洞意象），垂柳、古松与秋日银杏环抱，远眺福海烟波与京西西山。",
+      "model3d": {
+        "glb": "/models/santanyinyue.glb",
+        "hero": "/images/3d/santanyinyue-hero.webp",
+        "views": [
+          "/images/3d/santanyinyue-front.webp",
+          "/images/3d/santanyinyue-side.webp",
+          "/images/3d/santanyinyue-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "据乾隆九年《方壶胜境》诗序及公开园史资料：西池鼎立三座葫芦形石塔，东岸临水敞榭与攒尖赏月亭相接，配九曲石桥意象与北岸叠石。整体布局与细部为参数化示意推演。",
+        "basisEn": "Based on Qianlong's 1744 preface to Fanghu Shengjing and public garden history records: three gourd-shaped stone lantern pagodas in the western pool, east-shore open lakeside hall linked to a pyramid-roofed moon-viewing pavilion, zigzag marble bridge motif, and north-shore rockery; overall layout and details are parametric schematic reconstructions.",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "id": "liuxiangzhu",
