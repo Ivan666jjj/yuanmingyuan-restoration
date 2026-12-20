@@ -858,6 +858,15 @@ model-viewer.hide-hotspots .mhs{display:none}
 .claim-sep{opacity:.55}
 .claim-empty{margin:20px 0;color:var(--muted)}
 
+
+/* method: audio attribution table */
+.prose-table-wrap{overflow-x:auto;margin:14px 0 18px}
+.prose-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.7}
+.prose-table th,.prose-table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.prose-table th{font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.prose-table code{font-size:11.5px;word-break:break-all}
+
+/* summary */
 /* footer */
 footer.site{background:var(--night);color:rgba(240,233,219,.72);padding:64px 0 calc(48px + env(safe-area-inset-bottom));font-size:13px}
 footer .top{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);padding-bottom:40px;border-bottom:1px solid rgba(240,233,219,.16)}
@@ -1019,6 +1028,13 @@ html[data-theme="dark"] .tt-moon,.tt-sun{display:none}
 html[data-theme="dark"] .tt-sun{display:inline}
 .tt-moon{display:inline}
 .tt-sun{display:none}
+.audio-ctl-wrap{position:relative;display:inline-flex;align-items:center}
+.audio-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:5;display:flex;align-items:center;gap:10px;
+  padding:9px 13px;background:var(--paper-card);border:1px solid var(--line-strong);border-radius:var(--r-ctl);
+  box-shadow:var(--shadow-plate);white-space:nowrap}
+.audio-pop[hidden]{display:none}
+.audio-pop-lbl{font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.audio-pop .audio-vol{width:96px}
 .audio-vol{width:64px;accent-color:var(--red);cursor:pointer}
 .aud-ico{font-size:15px;line-height:1;opacity:.55;display:inline-block;transition:color .2s,opacity .2s}
 .audio-toggle.on .aud-ico{color:var(--red);opacity:1}
@@ -1028,9 +1044,11 @@ html[data-theme="dark"] .tt-sun{display:inline}
 @media (max-width:1180px){
   .hdr-ctl-lbl{display:none}
 }
-@media (max-width:1080px){
-  nav.main .audio-vol{display:none}
-}
+
+/* sandbox HUD fold (hide 时辰 / 四季 / 画质 rows to keep the view clear) */
+.sb-hud.is-hud-folded .sb-sunarc,
+.sb-hud.is-hud-folded .sb-controls{display:none}
+.sb-fold-btn{display:inline-flex;align-items:center;gap:4px}
 
 /* sandbox: 三园穿越 tour row + progress bar */
 .sb-tour-row{position:absolute;left:14px;bottom:74px;display:flex;flex-wrap:wrap;gap:2px 9px;pointer-events:none;max-width:60%}

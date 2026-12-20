@@ -380,12 +380,26 @@ async function main() {
       '主题按钮未能切回浅色',
     );
     assert((await deskPage.locator('#bgm').count()) === 1, '缺少背景音 audio 元素');
+    assert((await deskPage.locator('#bgm-night').count()) === 1, '缺少暮夜背景音轨 #bgm-night');
     assert((await deskPage.locator('.audio-toggle').count()) >= 1, '缺少背景音开关');
     assert(
       ((await deskPage.locator('#bgm').getAttribute('src')) || '').includes('audio/'),
       '背景音 audio 的 src 不正确',
     );
-    record('深浅色主题切换 + 背景音控件', true, 'data-theme 切换正常 · #bgm 与 .audio-toggle 存在');
+    assert(
+      ((await deskPage.locator('#bgm-night').getAttribute('src')) || '').includes('audio/'),
+      '暮夜背景音 audio 的 src 不正确',
+    );
+    const audioPop = deskPage.locator('#audio-pop');
+    assert(await audioPop.isHidden(), '音量滑杆默认应收在气泡里');
+    await deskPage.locator('#audio-toggle-hdr').click();
+    await audioPop.waitFor({ state: 'visible', timeout: 2000 });
+    assert((await audioPop.locator('.audio-vol').count()) === 1, '音量气泡里缺少滑杆');
+    await deskPage.keyboard.press('Escape');
+    assert(await audioPop.isHidden(), 'Esc 未收起音量气泡');
+    await deskPage.locator('#audio-toggle-hdr').click(); // 关闭背景音（再开一次会打开气泡）
+    await deskPage.keyboard.press('Escape');
+    record('深浅色主题切换 + 背景音控件', true, 'data-theme 切换正常 · 双轨音频 / ♪ 音量气泡可开合');
 
     // 2. Desktop 3D sandbox smoke check (1440x900)
     await deskPage.goto(`${origin}${BASE_PATH}/#sandbox`, { waitUntil: 'networkidle' });
@@ -409,6 +423,14 @@ async function main() {
     const deskOverflow = await deskPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert(!deskOverflow, '桌面沙盘进入后出现水平溢出');
 
+    const foldBtnDesk = deskPage.locator('.sb-fold-btn');
+    assert((await foldBtnDesk.count()) === 1, '缺少沙盘控件折叠按钮');
+    await foldBtnDesk.click();
+    assert((await deskPage.locator('.sb-hud.is-hud-folded').count()) === 1, '点击折叠后未加上 is-hud-folded');
+    assert(await deskPage.locator('.sb-sunarc').isHidden(), '折叠后时辰控件应隐藏');
+    await foldBtnDesk.click();
+    assert((await deskPage.locator('.sb-hud.is-hud-folded').count()) === 0, '再次点击未恢复展开');
+
     const arc = deskPage.locator('.sb-arc-svg');
     const beforeHour = await arc.getAttribute('aria-valuenow');
     await arc.focus();
@@ -425,6 +447,7 @@ async function main() {
     // 三园穿越（garden-crossing tour）
     await deskPage.locator('.sb-tour-btn[data-tour="all"]').click();
     await deskPage.locator('.sb-tourbar:not([hidden])').waitFor({ state: 'visible', timeout: 4000 });
+    await deskPage.locator('.sb-tourbar').evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const tourText = (await deskPage.locator('.sb-tour-text').textContent()) || '';
     assert(/\d+\s*\/\s*\d+/.test(tourText), `三园穿越进度文案异常：${tourText}`);
     await deskPage.locator('.sb-tour-exit').click();
@@ -514,6 +537,25 @@ async function main() {
       `${expectedDoneCount} 景 → 长春园+3D+A级 ${filteredCards} 景（${fCountText}）→ 重置 ${expectedDoneCount} 景`,
     );
 
+    // 2b-2. 108 scenes register filters (/108/)
+    await deskPage.goto(`${origin}${BASE_PATH}/108/`, { waitUntil: 'load' });
+    await deskPage.locator('.s108-tools').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    assert((await deskPage.locator('.s108-card:visible').count()) === 108, '108 总表初始应显示 108 张卡片');
+    const ccCnt = (await deskPage.locator('#changchun-yuan .s108-cnt').textContent())?.trim() || '';
+    const ccMatch = ccCnt.match(/(\d+)\s*\/\s*(\d+)/);
+    assert(ccMatch && Number(ccMatch[1]) < Number(ccMatch[2]), `分园计数未按已复原统计：${ccCnt}`);
+    await deskPage.locator('.s108-filter[data-filter="todo"]').click();
+    const todoVisible = await deskPage.locator('.s108-card:visible').count();
+    assert(todoVisible === openScenes.length, `待修复筛选应显示 ${openScenes.length} 景，实际 ${todoVisible}`);
+    assert(await deskPage.locator('#yuanmingyuan').isHidden(), '待修复筛选下已全部复原的圆明园分组应隐藏');
+    assert(await deskPage.locator('.s108-extra').isHidden(), '待修复筛选下补充景点应隐藏');
+    await deskPage.locator('.s108-filter[data-filter="done"]').click();
+    const doneVisible = await deskPage.locator('.s108-card:visible').count();
+    assert(doneVisible === 108 - openScenes.length, `已复原筛选应显示 ${108 - openScenes.length} 景，实际 ${doneVisible}`);
+    await deskPage.locator('.s108-filter[data-filter="all"]').click();
+    assert((await deskPage.locator('.s108-card:visible').count()) === 108, '重置筛选后应恢复 108 张');
+    record('108 总表状态筛选（/108/）', true, `108 → 待修复 ${todoVisible} → 已复原 ${doneVisible} → 重置 108（长春园计数 ${ccCnt}）`);
+
     // 2c. Scene detail page (/gallery/zhengdaguangming/)
     await deskPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
     assert((await deskPage.locator('.sd-ev-card.confirmed li').count()) >= 1, '详情页缺少确证条目');
@@ -541,9 +583,21 @@ async function main() {
     await deskPage.keyboard.press('ArrowRight');
     const cmpAfter = await cmpHandle.getAttribute('aria-valuenow');
     assert(cmpAfter !== cmpBefore, `底稿对照滑块未响应键盘 (${cmpBefore} -> ${cmpAfter})`);
+    const btnSrcMode = deskPage.locator('#sd-mode-source');
+    assert((await btnSrcMode.count()) === 1, '详情页有原作底图时应提供「原作对照」');
+    await btnSrcMode.click();
+    await deskPage.locator('#sd-compare').waitFor({ state: 'visible', timeout: 3000 });
+    const srcTagTxt = (await deskPage.locator('#sd-cmp-tag-left').textContent())?.trim();
+    assert(Boolean(srcTagTxt && srcTagTxt !== '三维几何底稿'), `原作对照左侧标签未切换：${srcTagTxt}`);
+    const cmpHandleSrc = deskPage.locator('#sd-cmp-handle');
+    const srcBefore = await cmpHandleSrc.getAttribute('aria-valuenow');
+    await cmpHandleSrc.focus();
+    await deskPage.keyboard.press('ArrowRight');
+    const srcAfter = await cmpHandleSrc.getAttribute('aria-valuenow');
+    assert(srcAfter !== srcBefore, `原作对照滑块未响应键盘 (${srcBefore} -> ${srcAfter})`);
     await deskPage.locator('#sd-mode-3d').click();
     await deskPage.locator('#sd-3d-wrap').waitFor({ state: 'visible', timeout: 5000 });
-    record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 卷帘 ${cmpBefore}%→${cmpAfter}% · #sd-3d-wrap 可见`);
+    record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 底稿卷帘 ${cmpBefore}%→${cmpAfter}% · 原作对照 ${srcBefore}%→${srcAfter}% · #sd-3d-wrap 可见`);
 
     // 2d. Contribute page — pending scenes or completion state (/contribute/)
     await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
@@ -617,6 +671,7 @@ async function main() {
 
     const mobStats = JSON.parse((await mobPage.locator('.sb-canvas').getAttribute('data-stats')) || '{}');
     assert(mobStats.qualityMode === 'medium', `移动端应自动进入流畅档位，实际 ${mobStats.qualityMode}`);
+    assert((await mobPage.locator('.sb-hud.is-hud-folded').count()) === 1, '移动端默认应收起沙盘时辰/画质控件');
     const mobOverflow = await mobPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert(!mobOverflow, '移动端 390×844 存在水平溢出');
 

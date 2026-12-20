@@ -44,6 +44,20 @@ const gardenLabel = tGarden(scene.garden, lang);
 const catLabel = tCategory(scene.category, lang);
 const tierInfo = tTier(scene.tier, lang);
 const ev = sceneEvidence[scene.id] || null;
+const sourceCmp = (() => {
+  const local = ((ev && ev.sources) || []).filter((x) => x.image && !/^https?:\/\//.test(x.image));
+  for (const t of ['painting', 'engraving', 'photo']) {
+    const hit = local.find((x) => x.type === t);
+    if (hit) return hit;
+  }
+  return null;
+})();
+const srcCmpLeft = sourceCmp
+  ? (lang === 'en'
+      ? { painting: '1744 Album', engraving: '1786 Engraving', photo: 'Historic Photo' }
+      : { painting: '1744 原作', engraving: '1786 铜版画', photo: '历史照片' })[sourceCmp.type] || (lang === 'en' ? 'Source' : '原作')
+  : '';
+const kbdExtra = sourceCmp ? (lang === 'en' ? ' · 4 source compare' : ' · 4 原作对照') : '';
 const hsList = modelHotspots[scene.id] || [];
 const pairedScene = scene.sameSiteId ? scenesData.scenes.find((x) => x.id === scene.sameSiteId) : null;
 const sUrl = scriptUrl(scene.id);
@@ -65,6 +79,7 @@ const T = en
       back: '← Back to gallery',
       modeImg: 'Photorealistic',
       modeCompare: 'Compare 3D',
+      modeSource: 'Compare source',
       mode3d: 'Rotate 3D',
       hsShow: 'Annotations',
       hsHide: 'Hide annotations',
@@ -78,6 +93,8 @@ const T = en
       cmpLeft: '3D massing',
       cmpRight: 'Photorealistic',
       cmpAria: 'Drag to compare 3D massing and photorealistic restoration',
+      cmpSrcRight: 'Restoration',
+      cmpSrcAria: 'Drag to compare the historical source image and the restoration',
       loading3d: 'Loading 3D model…',
       failed3d: 'Model failed to load — click Rotate 3D to retry',
       closeNote: 'Close annotation',
@@ -150,6 +167,7 @@ const T = en
       back: '← 返回复原图册',
       modeImg: '写实复原图',
       modeCompare: '底稿对照',
+      modeSource: '原作对照',
       mode3d: '三维模型',
       hsShow: '构件标注',
       hsHide: '隐藏标注',
@@ -163,6 +181,8 @@ const T = en
       cmpLeft: '三维几何底稿',
       cmpRight: '同视角写实精绘',
       cmpAria: '拖动对比三维几何底稿与写实精绘',
+      cmpSrcRight: '复原图',
+      cmpSrcAria: '拖动对比历史原作与复原图',
       loading3d: '三维模型加载中…',
       failed3d: '模型加载失败，可再次点击「三维模型」重试',
       closeNote: '关闭说明',
@@ -260,6 +280,7 @@ const T = en
         <div class="sd-modes" role="group" aria-label={en ? 'View mode' : '查看模式'}>
           <button type="button" class="sd-mode-btn" id="sd-mode-img" aria-pressed="true">{T.modeImg}</button>
           {hasCompare && <button type="button" class="sd-mode-btn" id="sd-mode-compare" aria-pressed="false">{T.modeCompare}</button>}
+          {hasCompare && sourceCmp && <button type="button" class="sd-mode-btn" id="sd-mode-source" aria-pressed="false">{T.modeSource}</button>}
           {has3d && <button type="button" class="sd-mode-btn" id="sd-mode-3d" aria-pressed="false">{T.mode3d}</button>}
           {has3d && hsList.length > 0 && (
             <button type="button" class="sd-mode-btn" id="sd-hs-toggle" hidden aria-pressed="true">{T.hsHide}</button>
@@ -281,7 +302,21 @@ const T = en
           </div>
 
           {hasCompare && (
-            <div class="sd-compare" id="sd-compare" hidden>
+            <div
+              class="sd-compare"
+              id="sd-compare"
+              hidden
+              data-cmp3d-src={cdn(m3d.hero)}
+              data-cmp3d-local={u(m3d.hero)}
+              data-cmp3d-left={T.cmpLeft}
+              data-cmp3d-right={T.cmpRight}
+              data-cmp3d-aria={T.cmpAria}
+              data-source-src={sourceCmp ? cdn(sourceCmp.image) : ''}
+              data-source-local={sourceCmp ? u(sourceCmp.image) : ''}
+              data-source-left={srcCmpLeft}
+              data-source-right={T.cmpSrcRight}
+              data-source-aria={T.cmpSrcAria}
+            >
               <img
                 class="sd-cmp-base"
                 id="sd-cmp-base"
@@ -298,8 +333,8 @@ const T = en
                 alt={`${sName} (${T.cmpLeft})`}
                 draggable="false"
               />
-              <span class="sd-cmp-tag left">{T.cmpLeft}</span>
-              <span class="sd-cmp-tag right">{T.cmpRight}</span>
+              <span class="sd-cmp-tag left" id="sd-cmp-tag-left">{T.cmpLeft}</span>
+              <span class="sd-cmp-tag right" id="sd-cmp-tag-right">{T.cmpRight}</span>
               <div class="sd-cmp-line" aria-hidden="true"></div>
               <div
                 class="sd-cmp-handle"
@@ -594,7 +629,7 @@ const T = en
           </a>
         ) : <span />}
       </div>
-      <p class="sd-kbd-hint">{T.kbdHint}</p>
+      <p class="sd-kbd-hint">{T.kbdHint}{kbdExtra}</p>
     </nav>
   )}
 
@@ -702,6 +737,7 @@ const T = en
 
     const btnImg = document.getElementById('sd-mode-img');
     const btnCmp = document.getElementById('sd-mode-compare');
+    const btnSrc = document.getElementById('sd-mode-source');
     const btn3d = document.getElementById('sd-mode-3d');
     const btnHs = document.getElementById('sd-hs-toggle');
     const openHsBtn = document.getElementById('sd-open-hs');
@@ -713,6 +749,8 @@ const T = en
     const cmpBase = document.getElementById('sd-cmp-base');
     const cmpTop = document.getElementById('sd-cmp-top');
     const cmpHandle = document.getElementById('sd-cmp-handle');
+    const cmpTagLeft = document.getElementById('sd-cmp-tag-left');
+    const cmpTagRight = document.getElementById('sd-cmp-tag-right');
     const view3d = document.getElementById('sd-3d-wrap');
     const mv = document.getElementById('sd-3d');
     const mhsCard = document.getElementById('sd-mhs-card');
@@ -730,6 +768,7 @@ const T = en
     const setPressed = (active) => {
       btnImg?.setAttribute('aria-pressed', String(active === 'img'));
       btnCmp?.setAttribute('aria-pressed', String(active === 'compare'));
+      btnSrc?.setAttribute('aria-pressed', String(active === 'source'));
       btn3d?.setAttribute('aria-pressed', String(active === '3d'));
     };
 
@@ -754,24 +793,36 @@ const T = en
       viewCmp.classList.toggle('hide-right', pos > 86);
     };
 
-    const showCompareMode = ({ syncHash = true } = {}) => {
+    let cmpKind = 'compare';
+    const loadCmpImg = (img, src, local) => {
+      if (!img || !src || img.dataset.cmpLoaded === src) return;
+      img.dataset.cmpLoaded = src;
+      img.onerror = () => { img.onerror = null; img.src = local || src; };
+      img.src = src;
+    };
+    const configureCompare = (kind) => {
+      const wantSource = kind === 'source' && Boolean(btnSrc) && Boolean(viewCmp?.dataset.sourceSrc);
+      cmpKind = wantSource ? 'source' : 'compare';
+      const ds = viewCmp.dataset;
+      const topSrc = wantSource ? ds.sourceSrc : ds.cmp3dSrc;
+      const topLocal = wantSource ? ds.sourceLocal : ds.cmp3dLocal;
+      loadCmpImg(cmpBase, cmpBase.dataset.src, cmpBase.dataset.local);
+      loadCmpImg(cmpTop, topSrc, topLocal);
+      if (cmpTagLeft) cmpTagLeft.textContent = (wantSource ? ds.sourceLeft : ds.cmp3dLeft) || '';
+      if (cmpTagRight) cmpTagRight.textContent = (wantSource ? ds.sourceRight : ds.cmp3dRight) || '';
+      if (cmpHandle) cmpHandle.setAttribute('aria-label', (wantSource ? ds.sourceAria : ds.cmp3dAria) || '');
+    };
+    const showCompareMode = ({ syncHash = true, kind = '3d' } = {}) => {
       if (!viewCmp || !cmpBase || !cmpTop) return;
-      if (!cmpBase.getAttribute('src')) {
-        cmpBase.onerror = () => { cmpBase.onerror = null; cmpBase.src = cmpBase.dataset.local || cmpBase.dataset.src; };
-        cmpBase.src = cmpBase.dataset.src;
-      }
-      if (!cmpTop.getAttribute('src')) {
-        cmpTop.onerror = () => { cmpTop.onerror = null; cmpTop.src = cmpTop.dataset.local || cmpTop.dataset.src; };
-        cmpTop.src = cmpTop.dataset.src;
-      }
+      configureCompare(kind);
       viewImg.hidden = true;
       viewCmp.hidden = false;
       if (view3d) view3d.hidden = true;
       if (btnHs) btnHs.hidden = true;
       hsCtrl?.clearActive();
       setPos(50);
-      setPressed('compare');
-      if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}#compare`);
+      setPressed(cmpKind === 'source' ? 'source' : 'compare');
+      if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}${cmpKind === 'source' ? '#source' : '#compare'}`);
     };
 
     const show3dMode = async ({ syncHash = true } = {}) => {
@@ -858,7 +909,8 @@ const T = en
     };
 
     btnImg?.addEventListener('click', () => showImgMode());
-    btnCmp?.addEventListener('click', () => showCompareMode());
+    btnCmp?.addEventListener('click', () => showCompareMode({ kind: '3d' }));
+    btnSrc?.addEventListener('click', () => showCompareMode({ kind: 'source' }));
     btn3d?.addEventListener('click', () => show3dMode());
     openHsBtn?.addEventListener('click', () => {
       show3dMode();
@@ -989,7 +1041,9 @@ const T = en
       } else if (e.key === '1') {
         showImgMode();
       } else if (e.key === '2' && btnCmp) {
-        showCompareMode();
+        showCompareMode({ kind: '3d' });
+      } else if (e.key === '4' && btnSrc) {
+        showCompareMode({ kind: 'source' });
       } else if (e.key === '3' && btn3d) {
         show3dMode();
       }
@@ -997,10 +1051,11 @@ const T = en
 
     const syncFromHash = () => {
       if (location.hash === '#3d' && btn3d) show3dMode({ syncHash: false });
-      else if (location.hash === '#compare' && btnCmp) showCompareMode({ syncHash: false });
+      else if (location.hash === '#compare' && btnCmp) showCompareMode({ kind: '3d', syncHash: false });
+      else if (location.hash === '#source' && btnSrc) showCompareMode({ kind: 'source', syncHash: false });
       else showImgMode({ syncHash: false });
     };
-    if (location.hash === '#3d' || location.hash === '#compare') syncFromHash();
+    if (location.hash === '#3d' || location.hash === '#compare' || location.hash === '#source') syncFromHash();
     addEventListener('hashchange', syncFromHash);
   </script>
 
