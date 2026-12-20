@@ -431,7 +431,7 @@ async function main() {
     assert(await deskPage.locator('.sb-tourbar').isHidden(), '退出穿越后进度条应隐藏');
 
     if (openScenes.length > 0) {
-      const openPinId = await deskPage.evaluate(() => {
+      const findClickableOpenPin = () => {
         const pins = [...document.querySelectorAll('.sb-pin.open')].filter((el) => {
           const cs = getComputedStyle(el);
           const r = el.getBoundingClientRect();
@@ -451,7 +451,34 @@ async function main() {
         const safePin = pins.find((el) => inSafeBox(el.getBoundingClientRect()));
         if (safePin) return safePin.dataset?.id || null;
         return pins[0]?.dataset?.id || null;
-      });
+      };
+
+      let openPinId = await deskPage.evaluate(findClickableOpenPin);
+      if (!openPinId) {
+        // 退出三园穿越时镜头可能仍停留在远距（c.dist >= 115 时开放基座标注隐藏），先切到含开放景点的预设视角再等待淡入
+        const openGardens = new Set(openScenes.map((s) => s.garden));
+        const targetPreset = openGardens.has('绮春园')
+          ? 'qichun'
+          : openGardens.has('长春园')
+            ? 'changchun'
+            : 'overview';
+        const presetBtn = deskPage.locator(`.sb-preset-btn[data-preset="${targetPreset}"]`);
+        if ((await presetBtn.count()) > 0) {
+          await presetBtn.click();
+        } else {
+          await deskPage.locator('.sb-preset-btn[data-preset="overview"]').click();
+        }
+        await deskPage.waitForFunction(
+          () => [...document.querySelectorAll('.sb-pin.open')].some((el) => {
+            const cs = getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            return parseFloat(cs.opacity) > 0 && cs.pointerEvents !== 'none' && r.width > 0 && r.height > 0;
+          }),
+          null,
+          { timeout: 6000 },
+        );
+        openPinId = await deskPage.evaluate(findClickableOpenPin);
+      }
       assert(Boolean(openPinId), '桌面沙盘未找到可点击的开放基座标注');
       await deskPage.locator(`.sb-pin.open[data-id="${openPinId}"]`).click();
       await deskPage.locator('.sb-claim-card').waitFor({ state: 'visible', timeout: 3000 });

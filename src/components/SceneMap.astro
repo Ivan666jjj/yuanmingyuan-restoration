@@ -313,11 +313,40 @@ const L = en ? {
     else setTimeout(warmEngine, 3000);
   }
 
-  const setMaximized = (on) => {
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const requestFs = () => {
+    const fn = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!fn || fsEl() === root) return;
+    try {
+      const ret = fn.call(root);
+      if (ret && typeof ret.catch === 'function') ret.catch(() => {});
+    } catch {}
+  };
+  const exitFs = () => {
+    if (fsEl() !== root) return;
+    const fn = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!fn) return;
+    try {
+      const ret = fn.call(document);
+      if (ret && typeof ret.catch === 'function') ret.catch(() => {});
+    } catch {}
+  };
+  const setMaximized = (on, opts = {}) => {
     root.classList.toggle('is-max', on);
     document.body.classList.toggle('sb-noscroll', on);
     sandboxCtrl?.setMaximizedState(on);
+    if (!opts.fromFs) {
+      if (on) requestFs();
+      else exitFs();
+    }
   };
+  const onFsChange = () => {
+    if (fsEl() !== root && root.classList.contains('is-max')) {
+      setMaximized(false, { fromFs: true });
+    }
+  };
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
 
   const fallbackToPoster = (msg) => {
     setMaximized(false);
@@ -336,7 +365,9 @@ const L = en ? {
   };
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && root.classList.contains('is-max')) setMaximized(false);
+    if (e.key !== 'Escape' || !root.classList.contains('is-max')) return;
+    if (fsEl() === root) exitFs();
+    else setMaximized(false);
   });
 
   sbLoad?.addEventListener('click', async () => {
@@ -396,3 +427,15 @@ const L = en ? {
     }, 80);
   }
 </script>
+<style is:global>
+  .mapwrap.is-max:fullscreen,
+  .mapwrap.is-max:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    inset: 0;
+  }
+  .mapwrap.is-max:fullscreen .sandbox-stage,
+  .mapwrap.is-max:-webkit-full-screen .sandbox-stage { height: 100%; }
+</style>
