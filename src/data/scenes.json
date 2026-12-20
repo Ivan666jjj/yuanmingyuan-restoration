@@ -3415,9 +3415,29 @@
       "y": 470,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于绿满轩之南岛，嘉庆十九年（1814）前后修葺改建；南向正殿五间、两卷悬山式大殿，外檐悬「畅和堂」匾，内额「写曙涵春」，建筑面积1450平方米。",
-      "annotationEn": "On the southern islet opposite Lüman Xuan, rebuilt around 1814; a five-bay south-facing double-rolled gable hall bearing the plaque Changhe Tang and inner plaques, with 1,450 m2 of buildings."
+      "annotationEn": "On the southern islet opposite Lüman Xuan, rebuilt around 1814; a five-bay south-facing double-rolled gable hall bearing the plaque Changhe Tang and inner plaques, with 1,450 m2 of buildings.",
+      "tier": "B",
+      "image": "/images/restorations/changhetang.webp",
+      "thumb": "/images/thumbs/changhetang.webp",
+      "model": "Blender 5.3.1 参数化三维底稿 + 同视角写实精绘 + 繁体右起匾额精修",
+      "modelEn": "Blender 5.3.1 parametric 3D massing + view-matched photoreal restoration + Traditional RTL plaque",
+      "prompt": "以 Blender 5.3.1 畅和堂三维渲染为严格同视角底稿精绘：西南高位俯瞰清嘉庆十九年（1814）前后修葺改建的绮春园绿满轩南岛水景院落——正中五间两卷灰瓦翠绿琉璃剪边大殿坐落汉白玉须弥座栏板台基，朱漆木柱与隔扇门窗，南檐悬深蓝底金字右起「堂和暢」匾；东西各配三间卷棚顶厢房与游廊，西角临水设灰瓦四角攒尖方亭；南侧清溪荷叶点缀，跨单孔汉白玉石拱桥连通两岸，太湖石叠嶂与垂柳苍松环抱，远眺湖波与淡烟京西西山。",
+      "model3d": {
+        "glb": "/models/changhetang.glb",
+        "hero": "/images/3d/changhetang-hero.webp",
+        "views": [
+          "/images/3d/changhetang-front.webp",
+          "/images/3d/changhetang-side.webp",
+          "/images/3d/changhetang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "据公开史料记录（绿满轩南岛、嘉庆十九年前后修葺、南向五间两卷大殿悬「畅和堂」匾）：前后两卷正殿、左右配房游廊、临水方亭与单孔石拱桥为参数化示意推演。",
+        "basisEn": "Based on public historical records (southern islet opposite Lüman Xuan, rebuilt around 1814 as a five-bay double-rolled gable hall inscribed Changhe Tang): layout and details are parametric schematic reconstructions.",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "id": "lvmanxuan",
@@ -3625,9 +3645,29 @@
       "y": 646,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "嘉庆十四年（1809）添建，俗称新宫门，位于正觉寺东，门殿额「勤政」；宫门区南北长200米、东西宽120米，占地2.4万平方米，建筑面积2050平方米。",
-      "annotationEn": "Added in 1809 and known as the New Palace Gate, east of Zhengjue Temple, its gate hall inscribed “Qinzheng”; the gate precinct measures 200 m north-south by 120 m east-west (2.4 ha) with 2,050 m2 of buildings."
+      "annotationEn": "Added in 1809 and known as the New Palace Gate, east of Zhengjue Temple, its gate hall inscribed “Qinzheng”; the gate precinct measures 200 m north-south by 120 m east-west (2.4 ha) with 2,050 m2 of buildings.",
+      "tier": "B",
+      "image": "/images/restorations/qichunyuan-gongmen.webp",
+      "thumb": "/images/thumbs/qichunyuan-gongmen.webp",
+      "model": "Blender 5.3.1 参数化三维底稿 + 同视角写实精绘 + 繁体右起匾额精修",
+      "modelEn": "Blender 5.3.1 parametric 3D massing + view-matched photoreal restoration + Traditional RTL plaque",
+      "prompt": "以 Blender 5.3.1 绮春园宫门三维渲染为严格同视角底稿精绘：西南高位俯瞰清嘉庆十四年（1809）添建的绮春园正门（新宫门）仪典前朝区——前出红墙灰瓦翠绿琉璃剪边大影壁，左右对称五间卷棚顶东西朝房围合石铺广场；正中五间宫门殿坐落汉白玉须弥座栏板台基，三门朱扉、青灰布瓦歇山顶翠绿琉璃剪边，檐下悬深蓝底金字右起「政勤」匾；两侧接朱红宫墙，门内月河横跨汉白玉单孔石拱桥，背景古松与初秋银杏掩映淡烟京西西山。",
+      "model3d": {
+        "glb": "/models/qichunyuan-gongmen.glb",
+        "hero": "/images/3d/qichunyuan-gongmen-hero.webp",
+        "views": [
+          "/images/3d/qichunyuan-gongmen-front.webp",
+          "/images/3d/qichunyuan-gongmen-side.webp",
+          "/images/3d/qichunyuan-gongmen-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "据公开史料记录（嘉庆十四年添建新宫门，额「勤政」，门外设影壁、东西朝房，门内有月河与石桥）：五间宫门殿、对称朝房、红墙影壁与内月河石桥尺度均为参数化示意推演。",
+        "basisEn": "Based on public historical records (the 1809 New Palace Gate inscribed Qinzheng, fronted by a screen wall and duty halls, backed by a crescent moat and stone bridge): dimensions and architectural details are parametric schematic reconstructions.",
+        "license": "CC BY-SA 4.0"
+      }
     }
   ]
 }

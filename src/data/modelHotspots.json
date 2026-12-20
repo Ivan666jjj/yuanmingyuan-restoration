@@ -5226,5 +5226,169 @@
       "note": "写意二仙洞青石假山群，与东岸建筑隔水呼应。",
       "noteEn": "Taihu limestone rockery mound evoking Erxian Cave across the pond from the halls."
     }
+  ],
+  "qichunyuan-gongmen": [
+    {
+      "pos": [
+        0.0,
+        6.8,
+        1.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五间宫门殿（新宫门）",
+      "labelEn": "Main Palace Gate Hall",
+      "note": "嘉庆十四年添建正门五间，青灰布瓦歇山顶翠绿琉璃剪边。",
+      "noteEn": "Five-bay imperial gate hall added in 1809 with grey tiles and emerald-glazed trim."
+    },
+    {
+      "pos": [
+        0.0,
+        4.7,
+        5.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "「勤政」御书匾",
+      "labelEn": "Qinzheng Plaque",
+      "note": "南檐正中悬深蓝底金字右起「政勤」匾。",
+      "noteEn": "Deep-indigo gold-lettered plaque under the south eave reading Qinzheng."
+    },
+    {
+      "pos": [
+        0.0,
+        2.8,
+        20.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "门前大影壁",
+      "labelEn": "Ceremonial Screen Wall",
+      "note": "宫门外广场正南红墙灰瓦影壁，石基坐落。",
+      "noteEn": "Red-brick screen wall with emerald-trimmed coping anchoring the southern plaza."
+    },
+    {
+      "pos": [
+        -15.8,
+        4.4,
+        11.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东西朝房",
+      "labelEn": "Flanking Duty Halls",
+      "note": "对称五间卷棚顶值更朝房围合仪典广场。",
+      "noteEn": "Symmetrical five-bay rolled-ridge duty halls framing the ceremonial courtyard."
+    },
+    {
+      "pos": [
+        0.0,
+        1.5,
+        -8.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "门内月河石桥",
+      "labelEn": "Inner Moat Marble Bridge",
+      "note": "跨内月河单孔汉白玉石拱桥，通往迎晖殿中轴。",
+      "noteEn": "Single-arch white-marble bridge spanning the inner crescent moat toward Yinghui Dian."
+    }
+  ],
+  "changhetang": [
+    {
+      "pos": [
+        0.0,
+        6.2,
+        -6.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "畅和堂两卷正殿",
+      "labelEn": "Double-Rolled Main Hall",
+      "note": "面阔五间前后两卷灰瓦绿剪边大殿，坐落汉白玉台基。",
+      "noteEn": "Five-bay double-rolled-ridge main hall seated on a white-marble Sumeru terrace."
+    },
+    {
+      "pos": [
+        0.0,
+        4.4,
+        -0.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "「畅和堂」御匾",
+      "labelEn": "Changhe Tang Plaque",
+      "note": "南檐悬深蓝底金字右起「堂和暢」匾。",
+      "noteEn": "Deep-indigo gold-lettered plaque under the south eave reading Changhe Tang."
+    },
+    {
+      "pos": [
+        0.0,
+        1.5,
+        12.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "单孔汉白玉石拱桥",
+      "labelEn": "Entrance Marble Bridge",
+      "note": "跨越荷溪衔接南岸石路与岛上庭院。",
+      "noteEn": "Single-arch white-marble bridge crossing the lotus creek into the courtyard."
+    },
+    {
+      "pos": [
+        -16.8,
+        4.3,
+        6.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西南临水方亭",
+      "labelEn": "Lakeside Square Pavilion",
+      "note": "灰瓦绿剪边四角攒尖小亭，俯瞰荷池与曲岸。",
+      "noteEn": "Square grey-tile pyramid-roofed pavilion overlooking the lotus pond."
+    },
+    {
+      "pos": [
+        -12.5,
+        4.2,
+        0.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东西配房与游廊",
+      "labelEn": "Side Wings and Corridors",
+      "note": "三间卷棚顶配殿借游廊连缀正殿，围合江南式水岛庭院。",
+      "noteEn": "Three-bay rolled-ridge wing halls linked by corridors to complete the islet courtyard."
+    }
   ]
 }
