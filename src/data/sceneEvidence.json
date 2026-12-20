@@ -556,7 +556,8 @@
       "后方九座楼阁以飞阁复道高低错落相连，屋面并用黄、绿、紫三色琉璃瓦，色彩极为富丽。"
     ],
     "inferred": [
-      "各楼阁具体开间尺寸、檐下彩画纹样与水上石基驳岸细节据《四十景图咏》仰视鸟瞰构图推演。"
+      "各楼阁具体开间尺寸、檐下彩画纹样与水上石基驳岸细节据《四十景图咏》仰视鸟瞰构图推演。",
+      "本版 2D 复原图按牵头人《四十景图咏》忠实画风样板要求重绘，保留 1744 年绢本界画构图、青绿山水设色与静穆氛围，仅横幅延展左右湖山并淡染石绿水色、隐去原件印章与题诗；小尺度屋檐匾额按原作留素净蓝金底，避免伪文字。"
     ],
     "sources": [
       {
@@ -565,7 +566,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Beautiful Scene of the Square Pot (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Beautiful_Scene_of_the_Square_Pot.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_Scene_of_the_Square_Pot.jpg?width=720",
+        "image": "/images/sources/fanghu-40views.webp",
         "note": "详尽描绘福海东北岸「山」字形临水三亭、九座楼阁与三色琉璃屋顶格局。",
         "noteEn": "Illustrates the triad of waterfront pavilions, nine elevated halls connected by skyways, and polychrome glazed roofs.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -587,7 +588,8 @@
       "Behind them, nine multi-story towers link via elevated skybridges at varied heights, roofed in a vivid palette of yellow, green, and purple glazed tiles."
     ],
     "inferredEn": [
-      "Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition."
+      "Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition.",
+      "This 2D restoration prototype follows the 1744 silk-album gongbi direction: preserving Tang Dai and Shen Yuan's composition, mineral blue-green palette, and tranquil courtly atmosphere while extending the flanking lake and misty hills to 3:2, adding a subtle celadon water wash, omitting seals and colophons, and keeping miniature eave plaques cleanly blank to avoid pseudo-text."
     ],
     "gazetteer": {
       "title": "圆明园百景图志",
