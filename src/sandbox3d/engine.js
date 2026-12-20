@@ -279,7 +279,7 @@ export function createYuanmingyuanSandbox({
   // ---- LOD 模型（Blender 底稿的轻量化版本）+ 近景多处完整 GLB 按需替换 ----
   const Y_BOOST = 1.12;
   const DETAIL_CACHE_LIMIT = 8;
-  const LOD_SHA = 'fb14da5cd2b82a09a7e759732e33acaf92a8e20a';
+  const LOD_SHA = 'a8201d4c25004638235fadb04432e92eb5a6189e';
   const loadAbortCtrl = new AbortController();
   const lodState = { total: arch.lodSlots ? arch.lodSlots.length : 0, loaded: 0, failed: 0, on: useLod };
 
