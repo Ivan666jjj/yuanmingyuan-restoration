@@ -6033,5 +6033,85 @@
       "wikidata": [],
       "method": "对照乾隆诗序等公开史料及遗址信息核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
     }
+  },
+  "qichunyuan-gongmen": {
+    "confirmed": [
+      "嘉庆十四年（1809）添建，俗称“新宫门”，位于正觉寺东，系今圆明园遗址公园南大门。",
+      "门外设大影壁、石铺广场及东西朝房；主殿面阔五间，悬「勤政」匾，门内有月河与石桥。"
+    ],
+    "inferred": [
+      "五间宫门殿屋顶举折、朝房开间尺度、影壁细部及月河三桥比例均为依据清代皇家宫门规制的参数化示意推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前未虚构页码或 Wikidata QID，未上传版权扫描图。"
+    ],
+    "confirmedEn": [
+      "Added in 1809 and known as the New Palace Gate east of Zhengjue Temple; today serves as the south main entrance to the Yuanmingyuan Ruins Park.",
+      "Fronted by a large screen wall, stone-paved plaza, and flanking duty halls; the five-bay main gate hall bears the Qinzheng plaque, backed by a crescent moat and stone bridge."
+    ],
+    "inferredEn": [
+      "Roof curvature, duty-hall bay dimensions, screen-wall ornament, and the three inner moat bridges are parametric schematic reconstructions following Qing imperial gate conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; no page numbers or Wikidata QIDs are fabricated, and no copyrighted scans are uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条未虚构具体页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). No specific page numbers are fabricated."
+      },
+      {
+        "type": "archive",
+        "title": "绮春园宫门（新宫门）公开沿革与遗址形制记载",
+        "titleEn": "Public historical and site records of Qichunyuan Palace Gate (New Palace Gate)",
+        "note": "记载嘉庆十四年添建新宫门、门外影壁与东西朝房、门内月河与迎晖殿序列。",
+        "noteEn": "Documents the 1809 construction, outer screen wall, flanking duty halls, and inner crescent moat leading toward Yinghui Dian."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照公开清代园史文献及遗址信息核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
+  },
+  "changhetang": {
+    "confirmed": [
+      "位于绮春园绿满轩之南岛，嘉庆十九年（1814）前后修葺改建。",
+      "南向正殿面阔五间、两卷式大殿（前后有廊），外檐悬“畅和堂”匾，内额“写曙涵春”。"
+    ],
+    "inferred": [
+      "两卷正殿与东西配房游廊、西角临水方亭、单孔石拱桥及太湖叠石细节为依据传统清代水岛园林形制的参数化示意推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前未虚构页码或 Wikidata QID，未上传版权扫描图。"
+    ],
+    "confirmedEn": [
+      "Located on the southern islet opposite Lüman Xuan in Qichun Yuan, renovated and rebuilt around 1814.",
+      "A five-bay south-facing double-rolled gable main hall with front and rear verandas, bearing the Changhe Tang outer plaque and inner plaques."
+    ],
+    "inferredEn": [
+      "The double-rolled main hall, side wing rooms, corridors, square lakeside pavilion, single-arch marble bridge, and Taihu rockeries are parametric schematic reconstructions following Qing garden conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; no page numbers or Wikidata QIDs are fabricated, and no copyrighted scans are uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条未虚构具体页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). No specific page numbers are fabricated."
+      },
+      {
+        "type": "archive",
+        "title": "绮春园畅和堂与绿满轩景群公开园史记载",
+        "titleEn": "Public garden history records for Changhe Tang and Lüman Xuan precinct",
+        "note": "记载两岛水景格局、五间两卷正殿与东西配殿游廊组合。",
+        "noteEn": "Records the twin-islet waterside layout, five-bay double-rolled main hall, and flanking wing halls with corridors."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照公开清代园史与样式雷文字资料核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
   }
 }
