@@ -8,10 +8,15 @@ const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
 const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
 const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
-const groups = scenes108.groups.map((g) => ({
-  ...g,
-  items: g.scenes.map((it) => ({ ...it, scene: it.sceneId ? byId[it.sceneId] : null })),
-}));
+const groups = scenes108.groups.map((g) => {
+  const items = g.scenes.map((it) => ({ ...it, scene: it.sceneId ? byId[it.sceneId] : null }));
+  return {
+    ...g,
+    gid: g.en.toLowerCase().replace(/\s+/g, '-'),
+    items,
+    gd: items.filter((x) => x.scene && x.scene.status === 'done').length,
+  };
+});
 const all = groups.flatMap((g) => g.items);
 const total = all.length;
 const done = all.filter((x) => x.scene && x.scene.status === 'done').length;
@@ -50,18 +55,30 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 
   <section class="s108-body">
     <div class="wrap">
+      <div class="s108-tools">
+        <div class="s108-filters" role="group" aria-label="Filter by status">
+          <button type="button" class="s108-filter" data-filter="all" aria-pressed="true">All <span>{total}</span></button>
+          <button type="button" class="s108-filter" data-filter="done" aria-pressed="false">Restored <span>{done}</span></button>
+          <button type="button" class="s108-filter" data-filter="todo" aria-pressed="false">Awaiting <span>{todo}</span></button>
+        </div>
+        <nav class="s108-jumps" aria-label="Jump to garden">
+          {groups.map((g) => <a href={`#${g.gid}`}>{g.en} {g.gd}/{g.count}</a>)}
+          {extra.length > 0 && <a href="#supplements">Supplementary {extra.length}</a>}
+        </nav>
+      </div>
       {groups.map((g) => {
-        const gd = g.items.filter((x) => x.scene).length;
-        const gid = g.en.toLowerCase().replace(/\s+/g, '-');
         return (
-          <section class="s108-group" id={gid}>
+          <section class="s108-group" id={g.gid} data-kind="garden">
             <header class="s108-head">
               <h2>{g.en}</h2>
-              <span class="s108-cnt">{gd} / {g.count} restored</span>
+              <span class="s108-cnt">{g.gd} / {g.count} restored</span>
             </header>
             <ol class="s108-grid">
               {g.items.map((it) => (
-                <li class:list={['s108-card', it.scene ? 'done' : 'todo']}>
+                <li
+                  class:list={['s108-card', it.scene && it.scene.status === 'done' ? 'done' : 'todo']}
+                  data-status={it.scene && it.scene.status === 'done' ? 'done' : 'todo'}
+                >
                   {it.scene && it.scene.status === 'done' ? (
                     <a href={u(`en/gallery/${it.scene.id}/`)}>
                       <span class="no">{String(it.order).padStart(2, '0')}</span>
@@ -95,7 +112,7 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
       })}
 
       {extra.length > 0 && (
-        <section class="s108-group s108-extra">
+        <section class="s108-group s108-extra" id="supplements" data-kind="extra">
           <header class="s108-head">
             <h2>Supplementary scenes</h2>
             <span class="s108-cnt">{extra.length} restored</span>
@@ -113,6 +130,30 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     </div>
   </section>
 </Base>
+
+<script>
+  const filterBtns = [...document.querySelectorAll('.s108-filter')];
+  const groups = [...document.querySelectorAll('.s108-group[data-kind="garden"]')];
+  const extra = document.querySelector('.s108-extra');
+  const applyFilter = (mode) => {
+    filterBtns.forEach((b) => {
+      const on = b.dataset.filter === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    groups.forEach((g) => {
+      let shown = 0;
+      g.querySelectorAll('.s108-card').forEach((card) => {
+        const show = mode === 'all' || card.dataset.status === mode;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      g.hidden = shown === 0;
+    });
+    if (extra) extra.hidden = mode === 'todo';
+  };
+  filterBtns.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+</script>
 
 <style>
   .s108-hero { padding: calc(var(--header-h) + 56px) 0 44px; border-bottom: 1px solid var(--line); }
@@ -158,4 +199,15 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     .s108-card .nm b { font-size: 15px; }
     .s108-head { flex-wrap: wrap; align-items: flex-start; }
   }
+
+  .s108-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .s108-filters { display: inline-flex; gap: 4px; padding: 4px; background: var(--paper-card); border: 1px solid var(--line-strong); border-radius: var(--r-ctl); }
+  .s108-filter { background: transparent; color: var(--ink-soft); border: 0; border-radius: var(--r-frame); padding: 7px 14px; min-height: 36px; font-family: var(--serif); font-size: 13px; cursor: pointer; transition: 0.18s; display: inline-flex; align-items: center; gap: 6px; }
+  .s108-filter:hover { color: var(--ink); background: rgba(var(--ink-rgb), 0.05); }
+  .s108-filter.active, .s108-filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .s108-filter span { font-family: var(--sans); font-size: 11px; opacity: 0.75; }
+  .s108-jumps { display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--serif); font-size: 12.5px; color: var(--muted); }
+  .s108-jumps a { color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+  .s108-jumps a:hover { color: var(--red); border-color: var(--red); }
+  .s108-card[hidden], .s108-group[hidden] { display: none; }
 </style>

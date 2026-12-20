@@ -107,6 +107,20 @@ const T = en
                 <h2 id="license">5 · License &amp; limits</h2>
         <p>Code MIT; images <b>CC BY-SA 4.0</b> — share and adapt with attribution and share-alike. Historical references are public domain, cited per scene.</p>
         <div class="note">Limit: these are AI-assisted scholarly reconstructions, not an archaeological survey; not for construction or academic citation. Form and color are sourced; ornament and proportion are not guaranteed inch-by-inch. The text and plates of <em>Yuanmingyuan Baijing Tuzhi</em> remain under copyright: cite book and page, and do not upload scans or plates to this site without permission. Public-domain album leaves and historic photographs sourced via Wikimedia Commons follow their own licence and attribution.</div>
+        <h3 id="audio">Audio credits</h3>
+        <p>All background audio on this site is original procedural synthesis written for the project — no recorded samples, no generative-audio model. It is generated with Python (numpy/scipy) by <code>scripts/audio/make_ambient.py</code> and released with the site under <b>CC BY-SA 4.0</b>. Sound is off by default, with no popup prompt; there are no UI sound effects.</p>
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr><th>File</th><th>Where used</th><th>Content</th><th>Source / author</th><th>Licence</th><th>AI-generated?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>public/audio/garden-day.mp3</code></td><td>Site default (home, gallery, 108 scenes, method, etc.)</td><td>Wind through pines, distant lapping water, sparse birds, very faint guqin and xiao</td><td>Original procedural synthesis by this project (<code>scripts/audio/make_ambient.py</code>)</td><td>CC BY-SA 4.0</td><td>No</td></tr>
+              <tr><td><code>public/audio/garden-night.mp3</code></td><td>3D sandbox at sunset / blue hour / night (before dawn)</td><td>Quieter wind and water, crickets, low xiao and a few low guqin notes</td><td>Same as above</td><td>CC BY-SA 4.0</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Both tracks are 84-second seamless loops; the 3D sandbox crossfades between them (about 1.2 s) as the hour passes 17:00 / 06:06. If any external recording is added later, its author, licence and source link will be listed in this table.</p>
       </div>
     ) : (
       <div class="prose">
@@ -151,6 +165,20 @@ const T = en
                 <h2 id="license">五、许可与边界</h2>
         <p>代码以 MIT 发布；复原图以 <b>CC BY-SA 4.0</b> 发布，欢迎转载与二次创作，须署名并以相同方式共享。历史参考图均为公有领域，来源在每景详情标注。</p>
         <div class="note">边界声明：本站图像为 AI 考据级复原，不是考古测绘，不能作为论文插图或修复施工依据。形制与配色力求有据，纹样、比例与细节不保证逐寸对应。《圆明园百景图志》正文与图版仍受版权保护：本站只引用文字与页码出处，不擅自上传书内图版；经 Wikimedia Commons 获取的公有领域绘本与历史影像，按其许可与署名要求使用。</div>
+        <h3 id="audio">音频来源与署名</h3>
+        <p>本站背景音为项目自制的程序化合成环境声：不采样任何录音，也未使用生成式 AI 音频模型。音频由 Python（numpy/scipy）脚本生成，脚本见 <code>scripts/audio/make_ambient.py</code>，随站点以 <b>CC BY-SA 4.0</b> 发布。背景音默认关闭、不弹窗提示；未设置界面事件音效。</p>
+        <div class="prose-table-wrap">
+          <table class="prose-table">
+            <thead>
+              <tr><th>文件</th><th>使用位置</th><th>声音内容</th><th>来源 / 作者</th><th>许可</th><th>是否 AI 生成</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>public/audio/garden-day.mp3</code></td><td>全站默认（首页、图册、108 景、方法等）</td><td>风过松竹、远水轻拍、稀疏鸟鸣，极淡的古琴散板与洞箫</td><td>本项目自制程序化合成（<code>scripts/audio/make_ambient.py</code>）</td><td>CC BY-SA 4.0</td><td>否</td></tr>
+              <tr><td><code>public/audio/garden-night.mp3</code></td><td>三维沙盘「落日 / 蓝调 / 入夜」及清晨前时段</td><td>更轻的风声水声、虫鸣、低音洞箫与少量低音古琴</td><td>同上</td><td>CC BY-SA 4.0</td><td>否</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">两段均为 84 秒无缝循环；三维沙盘按时辰（17:00 后或 06:06 前切至暮夜轨）以约 1.2 秒淡入淡出切换。如后续替换或新增外部录音，将在本表逐一注明作者、许可与原链接。</p>
       </div>
     )}
   </div>
