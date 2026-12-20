@@ -447,6 +447,7 @@ async function main() {
     // 三园穿越（garden-crossing tour）
     await deskPage.locator('.sb-tour-btn[data-tour="all"]').click();
     await deskPage.locator('.sb-tourbar:not([hidden])').waitFor({ state: 'visible', timeout: 4000 });
+    await deskPage.locator('.sb-tourbar').evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const tourText = (await deskPage.locator('.sb-tour-text').textContent()) || '';
     assert(/\d+\s*\/\s*\d+/.test(tourText), `三园穿越进度文案异常：${tourText}`);
     await deskPage.locator('.sb-tour-exit').click();
@@ -538,6 +539,7 @@ async function main() {
 
     // 2b-2. 108 scenes register filters (/108/)
     await deskPage.goto(`${origin}${BASE_PATH}/108/`, { waitUntil: 'load' });
+    await deskPage.locator('.s108-tools').evaluate((el) => el.scrollIntoView({ block: 'center' }));
     assert((await deskPage.locator('.s108-card:visible').count()) === 108, '108 总表初始应显示 108 张卡片');
     const ccCnt = (await deskPage.locator('#changchun-yuan .s108-cnt').textContent())?.trim() || '';
     const ccMatch = ccCnt.match(/(\d+)\s*\/\s*(\d+)/);
