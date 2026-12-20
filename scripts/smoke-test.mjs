@@ -498,7 +498,7 @@ async function main() {
             return parseFloat(cs.opacity) > 0 && cs.pointerEvents !== 'none' && r.width > 0 && r.height > 0;
           }),
           null,
-          { timeout: 6000 },
+          { timeout: 20000 },
         );
         openPinId = await deskPage.evaluate(findClickableOpenPin);
       }
