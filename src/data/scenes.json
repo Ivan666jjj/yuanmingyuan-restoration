@@ -961,8 +961,8 @@
       "image": "/images/restorations/fanghu.webp",
       "thumb": "/images/thumbs/fanghu.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·方壶胜境",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园方壶胜境全环境三维渲染为严格同视角底稿精绘：南偏东南高位鸟瞰清乾隆九年（1744）盛期的福海东北湾方壶胜境——三座重檐大亭呈「山」字形伸入湖中，檐角飞翘，黄、绿、紫三色琉璃瓦屋面富丽相映，朱柱彩画，檐下悬御书右起「境胜壶方」匾；亭后九座楼阁依山就势、高低错落，以飞阁复道相连，重檐层叠，屋脊走兽与琉璃宝顶泛光；汉白玉台基与临水石栏探入福海，湖面开阔如镜，倒映层楼彩瓦，岸畔古松垂柳与太湖石点缀，远接福海烟波与淡黛京西西山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
+      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·方壶胜境》绢本彩绘原作（法藏 BnF / Wikimedia Commons 公有领域扫描）为严格构图与设色基准，进行忠实原画风的 3:2 横幅高清界画复原：保留福海东北湾「山」字形汉白玉临水台基、前出黄琉璃重檐方亭（迎薰亭）与两侧宝蓝琉璃临水角亭、后方以飞阁复道相连的九座楼阁（黄、绿、宝蓝三色琉璃屋面相映）、东侧红墙寺院院落、西侧单孔石拱桥与曲折游廊、右上山谷小院及前景桃柳苍松；湖水改用淡石绿矿物青绿晕染以凸显白石台基轮廓，远山淡黛氤氲暖雾，保留温润古绢质感与静穆典雅的清代宫廷画意，彻底去除原图印章、题诗、边框与任何伪文字。",
       "refEn": "Forty Views of the Yuanmingyuan · Fanghu Shengjing plate",
       "model3d": {
         "glb": "/models/fanghu.glb",
@@ -978,7 +978,7 @@
         "basisEn": "Most sumptuous of the Forty Views on Fu Hai's northeast bay, evoking the Isle of Fanghu with three double-eave pavilions arranged in a \"Shan\"-character plan jutting into the lake. Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint"
+      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
     },
     {
       "id": "zaoshenyude",
