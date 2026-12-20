@@ -310,31 +310,168 @@ export function isIslandPoint(x, z) {
   return false;
 }
 
-export function terrainHeightAt(x, z) {
-  let h = 0.0;
+// ---- 园内岸线距离与景点平缓台地抑制 LUT（防山体穿水、防埋楼悬空、保持 O(1) 查询）----
+const LUT_MIN_X = -46;
+const LUT_MAX_X = 48;
+const LUT_MIN_Z = -32;
+const LUT_MAX_Z = 34;
+const LUT_STEP = 0.5;
+const LUT_NX = Math.round((LUT_MAX_X - LUT_MIN_X) / LUT_STEP) + 1;
+const LUT_NZ = Math.round((LUT_MAX_Z - LUT_MIN_Z) / LUT_STEP) + 1;
 
-  // Inside the Three Gardens base elevation
-  const inGarden = GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly));
-  if (inGarden) {
-    h = 0.46;
-    // 湖盆下挖：水面 0.505 之下到 0.30（岛面由岛网格覆盖）
-    if (!isIslandPoint(x, z) && isLakePoint(x, z)) h = 0.30;
-  } else {
-    // Gentle Haidian plain rolling earth outside walls
-    h = 0.26 + Math.sin(x * 0.035) * Math.cos(z * 0.04) * 0.12;
+let waterDistLut = null;
+let scenePadLut = null;
+let registeredScenePads = [];
+
+/** Registers scene (x, z) coordinates so terrain hills stay gently terraced beneath buildings. */
+export function registerScenePads(positionsXZ) {
+  registeredScenePads = Array.isArray(positionsXZ)
+    ? positionsXZ.filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.z))
+    : [];
+  scenePadLut = null;
+}
+
+function buildWaterDistLut() {
+  const n = LUT_NX * LUT_NZ;
+  const dist = new Float32Array(n);
+  const INF = 1e6;
+  for (let iz = 0; iz < LUT_NZ; iz++) {
+    const z = LUT_MIN_Z + iz * LUT_STEP;
+    const rowOff = iz * LUT_NX;
+    for (let ix = 0; ix < LUT_NX; ix++) {
+      const x = LUT_MIN_X + ix * LUT_STEP;
+      const wet = !isIslandPoint(x, z) && isWaterPoint(x, z);
+      dist[rowOff + ix] = wet ? 0 : INF;
+    }
   }
+  const diag = LUT_STEP * Math.SQRT2;
+  // Two-pass Chamfer Euclidean distance approximation
+  for (let iz = 0; iz < LUT_NZ; iz++) {
+    const rowOff = iz * LUT_NX;
+    for (let ix = 0; ix < LUT_NX; ix++) {
+      let d = dist[rowOff + ix];
+      if (d === 0) continue;
+      if (ix > 0) d = Math.min(d, dist[rowOff + ix - 1] + LUT_STEP);
+      if (iz > 0) {
+        const prev = rowOff - LUT_NX;
+        d = Math.min(d, dist[prev + ix] + LUT_STEP);
+        if (ix > 0) d = Math.min(d, dist[prev + ix - 1] + diag);
+        if (ix < LUT_NX - 1) d = Math.min(d, dist[prev + ix + 1] + diag);
+      }
+      dist[rowOff + ix] = d;
+    }
+  }
+  for (let iz = LUT_NZ - 1; iz >= 0; iz--) {
+    const rowOff = iz * LUT_NX;
+    for (let ix = LUT_NX - 1; ix >= 0; ix--) {
+      let d = dist[rowOff + ix];
+      if (d === 0) continue;
+      if (ix < LUT_NX - 1) d = Math.min(d, dist[rowOff + ix + 1] + LUT_STEP);
+      if (iz < LUT_NZ - 1) {
+        const next = rowOff + LUT_NX;
+        d = Math.min(d, dist[next + ix] + LUT_STEP);
+        if (ix > 0) d = Math.min(d, dist[next + ix - 1] + diag);
+        if (ix < LUT_NX - 1) d = Math.min(d, dist[next + ix + 1] + diag);
+      }
+      dist[rowOff + ix] = d;
+    }
+  }
+  return dist;
+}
 
-  // Organic hills inside & near garden edges
+function buildScenePadLut() {
+  const n = LUT_NX * LUT_NZ;
+  const pad = new Float32Array(n);
+  pad.fill(1.0);
+  if (!registeredScenePads.length) return pad;
+  const R_FLAT = 1.45;
+  const R_BLEND = 3.35;
+  const rCells = Math.ceil(R_BLEND / LUT_STEP) + 1;
+  for (let k = 0; k < registeredScenePads.length; k++) {
+    const sp = registeredScenePads[k];
+    const cx = Math.round((sp.x - LUT_MIN_X) / LUT_STEP);
+    const cz = Math.round((sp.z - LUT_MIN_Z) / LUT_STEP);
+    const ix0 = Math.max(0, cx - rCells);
+    const ix1 = Math.min(LUT_NX - 1, cx + rCells);
+    const iz0 = Math.max(0, cz - rCells);
+    const iz1 = Math.min(LUT_NZ - 1, cz + rCells);
+    for (let iz = iz0; iz <= iz1; iz++) {
+      const z = LUT_MIN_Z + iz * LUT_STEP;
+      const dz = z - sp.z;
+      const rowOff = iz * LUT_NX;
+      for (let ix = ix0; ix <= ix1; ix++) {
+        const x = LUT_MIN_X + ix * LUT_STEP;
+        const d = Math.hypot(x - sp.x, dz);
+        if (d < R_BLEND) {
+          const t = smoothstep(R_FLAT, R_BLEND, d);
+          const f = 0.06 + 0.94 * t;
+          if (f < pad[rowOff + ix]) pad[rowOff + ix] = f;
+        }
+      }
+    }
+  }
+  return pad;
+}
+
+function sampleLutBilinear(lut, x, z, fallback) {
+  if (x < LUT_MIN_X || x > LUT_MAX_X || z < LUT_MIN_Z || z > LUT_MAX_Z) return fallback;
+  const fx = (x - LUT_MIN_X) / LUT_STEP;
+  const fz = (z - LUT_MIN_Z) / LUT_STEP;
+  const ix = Math.min(LUT_NX - 2, Math.max(0, Math.floor(fx)));
+  const iz = Math.min(LUT_NZ - 2, Math.max(0, Math.floor(fz)));
+  const tx = fx - ix;
+  const tz = fz - iz;
+  const r0 = iz * LUT_NX + ix;
+  const r1 = r0 + LUT_NX;
+  const a = lut[r0] + (lut[r0 + 1] - lut[r0]) * tx;
+  const b = lut[r1] + (lut[r1 + 1] - lut[r1]) * tx;
+  return a + (b - a) * tz;
+}
+
+function evalHillDelta(x, z) {
+  let dh = 0;
   for (let i = 0; i < HILL_SPECS.length; i++) {
     const hs = HILL_SPECS[i];
     const dx = (x - hs.x) / hs.rx;
     const dz = (z - hs.z) / hs.rz;
     const d2 = dx * dx + dz * dz;
-    if (d2 < 1.35) {
-      const falloff = Math.exp(-d2 * 2.1);
-      const ridge = 1.0 + 0.14 * Math.sin(x * 0.8 + i) * Math.cos(z * 0.7 - i);
-      h += hs.h * falloff * ridge;
+    if (d2 < 1.8) {
+      const falloff = Math.exp(-d2 * 1.95);
+      const ridge = 1.0 + 0.16 * Math.sin(x * 0.72 + i * 1.3) * Math.cos(z * 0.68 - i * 0.9);
+      dh += hs.h * falloff * ridge;
     }
+  }
+  return dh;
+}
+
+export function terrainHeightAt(x, z) {
+  if (!waterDistLut) waterDistLut = buildWaterDistLut();
+  if (!scenePadLut) scenePadLut = buildScenePadLut();
+
+  let h = 0.0;
+
+  // Inside the Three Gardens base elevation
+  const inGarden = GARDEN_POLYS.some((poly) => pointInPoly(x, z, poly));
+  if (inGarden) {
+    // 湖盆与河道强制下挖：水面 0.505 之下到 0.30（岛面由岛网格覆盖），绝不被山体抬升穿水
+    if (!isIslandPoint(x, z) && isWaterPoint(x, z)) {
+      return 0.30;
+    }
+    h = 0.46;
+    const dh = evalHillDelta(x, z);
+    if (dh > 0) {
+      // Softly cap overlapping peaks so NW ridges stay proportional (~2.9–3.3) to palace scale
+      const dhCapped = 2.85 * Math.tanh(dh / 2.85);
+      const wDist = sampleLutBilinear(waterDistLut, x, z, 6.0);
+      const shoreFade = smoothstep(0.30, 1.45, wDist);
+      const padFade = sampleLutBilinear(scenePadLut, x, z, 1.0);
+      h += dhCapped * shoreFade * padFade;
+    }
+  } else {
+    // Gentle Haidian plain rolling earth outside walls
+    h = 0.26 + Math.sin(x * 0.035) * Math.cos(z * 0.04) * 0.12;
+    const dh = evalHillDelta(x, z);
+    if (dh > 0) h += dh;
   }
 
   // Distant layered West Hills (西山) along West & Northwest horizon
@@ -494,24 +631,45 @@ function makeRockeryGeo() {
 }
 
 function makeWindingPathGeos() {
-  // 真实园路：OSM 圆明园遗址公园步行路网（footway/path/track/service 等），按等级定宽
+  // 真实园路：OSM 圆明园遗址公园步行路网，按山体地形自动细分并贴坡铺设（单 draw call 合批）
   const geos = [];
+  const MAX_STEP = 1.0;
   for (const road of ROADS) {
     const { pts, w, bridge } = road;
     for (let i = 0; i < pts.length - 1; i++) {
-      const [x0, z0] = pts[i];
-      const [x1, z1] = pts[i + 1];
-      const dx = x1 - x0;
-      const dz = z1 - z0;
-      const len = Math.hypot(dx, dz);
-      if (len < 0.02) continue;
-      const mx = (x0 + x1) * 0.5;
-      const mz = (z0 + z1) * 0.5;
-      const wet = isWaterPoint(mx, mz);
-      if (wet && !bridge) continue;
-      const ang = Math.atan2(-dz, dx);
-      const base = bridge ? Math.max(0.548, terrainHeightAt(mx, mz) + 0.02) : Math.max(0.49, terrainHeightAt(mx, mz)) + 0.02;
-      geos.push(makeBoxPart(len + 0.06, bridge ? 0.05 : 0.035, w, mx, base, mz, ang, 0));
+      const [ax, az] = pts[i];
+      const [bx, bz] = pts[i + 1];
+      const totalLen = Math.hypot(bx - ax, bz - az);
+      if (totalLen < 0.02) continue;
+      const subs = bridge ? 1 : Math.max(1, Math.ceil(totalLen / MAX_STEP));
+      for (let s = 0; s < subs; s++) {
+        const t0 = s / subs;
+        const t1 = (s + 1) / subs;
+        const x0 = ax + (bx - ax) * t0;
+        const z0 = az + (bz - az) * t0;
+        const x1 = ax + (bx - ax) * t1;
+        const z1 = az + (bz - az) * t1;
+        const dx = x1 - x0;
+        const dz = z1 - z0;
+        const horizLen = Math.hypot(dx, dz);
+        if (horizLen < 0.02) continue;
+        const mx = (x0 + x1) * 0.5;
+        const mz = (z0 + z1) * 0.5;
+        const wet = isWaterPoint(mx, mz);
+        if (wet && !bridge) continue;
+        const ang = Math.atan2(-dz, dx);
+        if (bridge) {
+          const base = Math.max(0.548, terrainHeightAt(mx, mz) + 0.02);
+          geos.push(makeBoxPart(horizLen + 0.06, 0.05, w, mx, base, mz, ang, 0));
+        } else {
+          const y0 = Math.max(0.49, terrainHeightAt(x0, z0)) + 0.022;
+          const y1 = Math.max(0.49, terrainHeightAt(x1, z1)) + 0.022;
+          const dy = y1 - y0;
+          const segLen = Math.hypot(horizLen, dy);
+          const pitch = Math.atan2(dy, horizLen);
+          geos.push(makeBoxPart(segLen + 0.05, 0.036, w, mx, (y0 + y1) * 0.5, mz, ang, pitch));
+        }
+      }
     }
   }
   return geos;
@@ -524,9 +682,9 @@ export function createLandscape(scene, season, worldUniforms = null) {
   const group = new THREE.Group();
   group.name = 'ThreeGardens_Landscape';
 
-  // 1. Continuous subdivided terrain (760x760) with ~1-unit resolution in gardens & PBR detail
+  // 1. Continuous subdivided terrain (760x760) with ~0.78-unit resolution in gardens & PBR detail
   const size = 760;
-  const segs = 176;
+  const segs = 224;
   const terrainGeo = new THREE.PlaneGeometry(size, size, segs, segs);
   terrainGeo.rotateX(-Math.PI / 2);
 
@@ -755,8 +913,12 @@ export function createLandscape(scene, season, worldUniforms = null) {
 
   function updateSeason(nextSeason) {
     const colAttr = terrainGeo.attributes.color;
+    const normAttr = terrainGeo.attributes.normal;
     const cGarden = new THREE.Color(nextSeason.landGarden);
     const cHill = new THREE.Color(nextSeason.hillColor);
+    const cRidge = new THREE.Color(
+      nextSeason.id === 'winter' ? 0xd2dbe3 : nextSeason.id === 'autumn' ? 0x7a6544 : 0x5c6848,
+    );
     const cMtnLow = new THREE.Color(nextSeason.id === 'winter' ? 0x7e8792 : 0x454e3c);
     const cMtnHigh = new THREE.Color(nextSeason.id === 'winter' ? 0xd9e1e8 : 0x5c6252);
     const fieldCols = nextSeason.fieldColors.map((hx) => new THREE.Color(hx));
@@ -768,9 +930,11 @@ export function createLandscape(scene, season, worldUniforms = null) {
       const z = posAttr.getZ(i);
 
       if (inGardenFlag[i]) {
-        const hillT = smoothstep(0.55, 2.1, y);
+        const hillT = smoothstep(0.54, 1.95, y);
+        const ridgeT = smoothstep(1.55, 3.2, y);
+        const slope = normAttr ? 1.0 - Math.min(1.0, Math.max(0.0, normAttr.getY(i))) : 0;
         const micro = 0.5 + 0.5 * Math.sin(x * 0.19 + Math.cos(z * 0.17) * 1.4) * Math.cos(z * 0.21 - x * 0.08);
-        tmp.copy(cGarden).lerp(cHill, hillT);
+        tmp.copy(cGarden).lerp(cHill, hillT).lerp(cRidge, Math.min(0.65, ridgeT * 0.55 + slope * 0.45));
         tmp.offsetHSL((micro - 0.5) * 0.018, (micro - 0.5) * 0.05, (micro - 0.5) * 0.055);
       } else if (x < -72 || z < -135) {
         const mtnT = smoothstep(1.2, 22.0, y);
