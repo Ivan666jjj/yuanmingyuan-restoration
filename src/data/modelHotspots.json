@@ -5014,5 +5014,169 @@
       "note": "小岛四周荷池与连岸石桥。",
       "noteEn": "Lotus pond around the islet and the bridge to the shore."
     }
+  ],
+  "shenliudushutang": [
+    {
+      "pos": [
+        1.5,
+        6.2,
+        -5.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "深柳读书堂正殿",
+      "labelEn": "Main Study Hall",
+      "note": "南向三间前后出廊青灰布瓦歇山顶正殿，翠绿琉璃剪边。",
+      "noteEn": "Three-bay south-facing hip-and-gable hall with front and rear verandas and emerald-glazed roof trim."
+    },
+    {
+      "pos": [
+        1.5,
+        4.3,
+        -0.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "「深柳读书堂」御书匾",
+      "labelEn": "Imperial Plaque",
+      "note": "南檐下悬深蓝底金字右起「堂書讀柳深」匾（雍正四年御题）。",
+      "noteEn": "Deep-indigo gold-lettered plaque under the south eave (inscribed in 1726)."
+    },
+    {
+      "pos": [
+        1.5,
+        1.5,
+        13.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "单孔汉白玉石拱桥",
+      "labelEn": "Single-Arch Marble Bridge",
+      "note": "跨越南侧柳溪，连接庭院门厅与对岸石路。",
+      "noteEn": "Crosses the willow-lined southern stream linking the gate pavilion and opposite shore."
+    },
+    {
+      "pos": [
+        -16.2,
+        4.4,
+        5.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西岸观溪方亭",
+      "labelEn": "Lakeside Reading Pavilion",
+      "note": "西侧临水四角攒尖灰瓦方亭，俯瞰溪流与垂柳。",
+      "noteEn": "Square grey-tile pyramid-roofed pavilion overlooking the quiet western stream."
+    },
+    {
+      "pos": [
+        -9.8,
+        3.8,
+        0.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东西配房与曲廊",
+      "labelEn": "Side Wings and Corridors",
+      "note": "二间卷棚顶厢房借游廊与正殿相属，围合幽静书斋庭院。",
+      "noteEn": "Two-bay rolled-ridge wing rooms linked by covered corridors to form a secluded courtyard."
+    }
+  ],
+  "santanyinyue": [
+    {
+      "pos": [
+        -6.8,
+        2.2,
+        -4.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "三潭葫芦形石塔",
+      "labelEn": "Three Stone Pagodas",
+      "note": "仿杭州西湖形制，西池三角鼎立三座镂孔石灯塔。",
+      "noteEn": "Three carved stone gourd-shaped lantern pagodas modeled after West Lake standing in the western pond."
+    },
+    {
+      "pos": [
+        3.2,
+        4.8,
+        -7.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "赏月亭（翠绿攒尖顶）",
+      "labelEn": "Moon-Viewing Pavilion",
+      "note": "探入池中的汉白玉台基方亭，绿琉璃攒尖顶黄剪边。",
+      "noteEn": "Waterside square pavilion on a marble pier with an emerald-glazed pyramid roof and yellow trim."
+    },
+    {
+      "pos": [
+        12.2,
+        5.8,
+        -3.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "三潭印月敞榭与御匾",
+      "labelEn": "Main Open Hall and Plaque",
+      "note": "东岸面阔三间临水敞榭，南檐悬右起「月印潭三」匾。",
+      "noteEn": "Three-bay lakeside open hall bearing the right-to-left Santan Yinyue plaque."
+    },
+    {
+      "pos": [
+        -1.2,
+        0.9,
+        12.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "九曲汉白玉石桥",
+      "labelEn": "Zigzag Marble Bridge",
+      "note": "曲折跨水连结南岸与东侧敞榭平台，近观三塔倒影。",
+      "noteEn": "Winding white-marble bridge connecting the south landing to the east hall terrace."
+    },
+    {
+      "pos": [
+        -10.5,
+        2.4,
+        -16.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "北岸太湖石叠山",
+      "labelEn": "North-Shore Rockery",
+      "note": "写意二仙洞青石假山群，与东岸建筑隔水呼应。",
+      "noteEn": "Taihu limestone rockery mound evoking Erxian Cave across the pond from the halls."
+    }
   ]
 }

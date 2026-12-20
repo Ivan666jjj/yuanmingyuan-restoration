@@ -5951,5 +5951,87 @@
       "pagesEn": "pp. 510–513",
       "pdfPages": "575–578"
     }
+  },
+  "shenliudushutang": {
+    "confirmed": [
+      "位于澡身浴德景区望瀛洲之西，系康熙朝旧构，为后来廓然大公（双鹤斋）之旧称。",
+      "主体为南向三间书堂正殿、前后出廊，外檐悬雍正四年（1726）御题“深柳读书堂”匾。"
+    ],
+    "inferred": [
+      "东西配房、曲折游廊、临溪方亭、单孔石拱桥及太湖石叠山细节为依据传统清代园林形制的参数化示意推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前仅引用公开文献与本仓库条目摘要，未上传任何受版权保护扫描图版。"
+    ],
+    "confirmedEn": [
+      "Located west of Wangying Zhou in the Zaoshen Yude area, a Kangxi-era building formerly known as the earlier site of Kuoran Dagong (Shuanghe Zhai).",
+      "The main structure is a three-bay south-facing study hall with front and rear verandas, bearing Emperor Yongzheng's 1726 imperial plaque reading Shenliu Dushutang."
+    ],
+    "inferredEn": [
+      "Flanking wing rooms, covered corridors, lakeside square pavilion, single-arch marble bridge, and Taihu rockery details are parametric schematic reconstructions following Qing imperial garden conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; only public historical records and repository metadata are cited, with zero copyrighted scans uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条仅采信公开文献及既有标注，未虚构页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). Only public records and existing annotations are used without fabricating page numbers."
+      },
+      {
+        "type": "archive",
+        "title": "雍正帝《园景十二咏·深柳读书堂》及雍正四年御题匾额文献记载",
+        "titleEn": "Emperor Yongzheng's Twelve Poems on the Garden: Shenliu Dushutang and 1726 plaque record",
+        "note": "佐证景点得名源于唐代刘眘虚诗句“闲门向山路，深柳读书堂”，并确认为雍正早期书斋旧称。",
+        "noteEn": "Confirms the name derives from Tang poet Liu Shenxu's couplet and records its early use as Yongzheng's garden study hall."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照公开清代园史文献与本仓库条目核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
+  },
+  "santanyinyue": {
+    "confirmed": [
+      "位于福海东北岸、方壶胜境西侧，为写仿杭州西湖十景的池月园林。",
+      "乾隆九年（1744）《方壶胜境》诗序记载：“东为蕊珠宫，西则三潭印月，净渌空明，又辟一胜境矣。”",
+      "西侧池水中鼎立三座葫芦形石塔，东岸设临水敞榭与亭廊，悬乾隆御书“三潭印月”匾。"
+    ],
+    "inferred": [
+      "攒尖赏月亭、九曲石桥、二仙洞叠石及荷池垂柳细部依公开文献记载与传统江南写仿园林形制推演。",
+      "《圆明园百景图志》纸本具体页码待对照原书核补，当前未虚构页码或 Wikidata QID，未上传版权扫描图。"
+    ],
+    "confirmedEn": [
+      "Situated west of Fanghu Shengjing on the northeast shore of Fu Hai as a moonlit water garden modeled after West Lake's Ten Scenes in Hangzhou.",
+      "Emperor Qianlong's 1744 preface to Fanghu Shengjing notes Ruizhu Palace to the east and Santan Yinyue to the west, clear and bright.",
+      "Three gourd-shaped stone lantern pagodas stand in the western pond facing an east-shore open hall and pavilion bearing Qianlong's Santan Yinyue plaque."
+    ],
+    "inferredEn": [
+      "The emerald pyramid-roofed moon-viewing pavilion, zigzag marble bridge, Erxian Cave rockery motif, and lotus/willow plantings are inferred from public historical descriptions and Jiangnan-inspired Qing garden conventions.",
+      "Specific printed page numbers in Yuanmingyuan Baijing Tuzhi remain pending physical-book verification; no page numbers or Wikidata QIDs are fabricated, and no copyrighted scans are uploaded."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》条目索引（纸本页码待核）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi entry index (printed pages pending check)",
+        "note": "基准志书：圆明园管理处编，中国大百科全书出版社，2010年9月第1版（ISBN 978-7-5000-8403-7）。本条未虚构具体页码。",
+        "noteEn": "Baseline gazetteer: Yuanmingyuan Management Office (ed.), Encyclopaedia of China Publishing House, 1st ed., September 2010 (ISBN 978-7-5000-8403-7). No specific page numbers are fabricated."
+      },
+      {
+        "type": "archive",
+        "title": "乾隆九年（1744）《方壶胜境》诗序及三潭石塔遗址记载",
+        "titleEn": "Emperor Qianlong's 1744 preface to Fanghu Shengjing and Three Stone Pagodas site records",
+        "note": "记载三潭印月位于方壶胜境西侧，西池设三塔、东岸配临水敞榭与石桥。",
+        "noteEn": "Documents Santan Yinyue west of Fanghu Shengjing with three pond pagodas, east-shore open hall, and stone bridge."
+      }
+    ],
+    "crossValidation": {
+      "checkedOn": "2026-12-20",
+      "commons": [],
+      "wikidata": [],
+      "method": "对照乾隆诗序等公开史料及遗址信息核查；暂无已核验之独立 Wikimedia Commons 文件或 Wikidata QID。"
+    }
   }
 }
