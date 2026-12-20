@@ -2838,8 +2838,8 @@
           "/images/3d/dequange-side.webp",
           "/images/3d/dequange-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit refined parametric modeling",
         "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：得全阁又名天心水面，位于思永斋西侧稍南之对岸，建成于乾隆十二年（1747），由三座坐西朝东的临水楼阁组成，是一处小型风景园林群。；得全阁为重檐正楼三间，两山接抱厦楼各一间，下檐前后接抱厦各一间；头停调正脊、安吻兽，瓦绿色琉璃剪边、中心布筒板瓦，朱红油漆彩画。。细部形制与尺度为推演。",
         "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Dequan Ge, also named Tianxin Shuimian, stands on the opposite bank south-west of Siyong Zhai, completed in 1747 as three water-fronting pavilions facing east. The main building is a double-eaved three-bay tower with side annex towers and front/rear lean-tos; green glazed tile borders, tubular tiles, red lacquer and painted beams. Details and dimensions are inferred.",
         "license": "CC BY-SA 4.0",
@@ -3058,8 +3058,8 @@
           "/images/3d/jianbiting-side.webp",
           "/images/3d/jianbiting-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit refined parametric modeling",
         "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：鉴碧亭位于绮春园宫门内西侧湖中，西邻正觉寺；本景实为鉴碧亭、天心水面两个独立景点，连同南部水面总占地4万余平方米，建筑面积450平方米。；鉴碧亭居巨池中方形小岛上，为重檐方亭，四面各显三间，四围有廊，外檐悬“鉴碧亭”匾；东北一孔石券桥，为敷春堂西宫门外跨溪桥。。细部形制与尺度为推演。",
         "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Jianbi Ting stands in the lake west of Qichun Yuan's main gate, west of Zhengjue Temple; the scene comprises Jianbi Ting and Tianxin Shuimian, covering over 40,000 m2 with 450 m2 of buildings. Jianbi Ting is a double-eaved square pavilion on a square islet in the great pond, three bays on each face with a surrounding veranda and its plaque; a single-arch stone bridge lies to the north-east. Details and dimensions are inferred.",
         "license": "CC BY-SA 4.0",
@@ -3234,8 +3234,8 @@
           "/images/3d/zhanqingxuan-side.webp",
           "/images/3d/zhanqingxuan-oblique.webp"
         ],
-        "tool": "Blender 4.5.15 LTS 程序化体量建模（自动生成，低模示意）",
-        "toolEn": "Blender 4.5.15 LTS procedural massing (automated low-poly blockout)",
+        "tool": "Blender 5.3.1 · ymy_kit 参数化精修建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit refined parametric modeling",
         "basis": "依据《圆明园百景图志》本景条目文字与平面图作自动体量示意：湛清轩位于澄心堂东北小岛上，为敞厅三间、四围廊，外檐悬“湛清轩”匾；三间敞厅皆面宽3.20米、进深4.48米，周围廊各深1.41米。；湛清轩于嘉庆十九年（1814）同期修建，二十年（1815）七月见御制诗。。细部形制与尺度为推演。",
         "basisEn": "Automated massing blockout based on the gazetteer entry and plan: Zhanqing Xuan stands on a small islet north-east of Chengxin Tang: a three-bay open hall with a surrounding veranda and its plaque; each bay is 3.20 m wide and 4.48 m deep, the veranda 1.41 m deep. Built around 1814, it entered imperial poetry in 1815. Details and dimensions are inferred.",
         "license": "CC BY-SA 4.0",

@@ -4358,67 +4358,83 @@
   "dequange": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        0.0,
+        9.8,
+        -4.5
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "得全阁主楼",
-      "labelEn": "Dequan Ge main tower",
-      "note": "重檐正楼三间，绿色琉璃剪边，御书天心水面。",
-      "noteEn": "Double-eaved three-bay tower with green glazed tile borders."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "南北配楼",
-      "labelEn": "North and south side towers",
-      "note": "主楼两侧配楼，同为临水楼阁。",
-      "noteEn": "Waterfront side towers flanking the main building."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "临水平台与码头",
-      "labelEn": "Waterside deck and dock",
-      "note": "三座楼阁前临湖平台与石驳岸。",
-      "noteEn": "Lakeside deck and stone embankment before the pavilions."
+      "label": "得全阁重檐正楼",
+      "labelEn": "Dequan Ge Main Tower",
+      "note": "面阔三间重檐正楼，青灰筒瓦配翠绿琉璃剪边。",
+      "noteEn": "Three-bay double-eave main tower with grey tiles and emerald-glazed border trim."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        0.0,
+        8.9,
+        -1.2
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "思永斋对岸水道",
-      "labelEn": "Channel facing Siyong Zhai",
-      "note": "与思永斋隔水相望的开阔湖面。",
-      "noteEn": "The open water facing Siyong Zhai across the channel."
+      "label": "「天心水面」御匾",
+      "labelEn": "Tianxin Shuimian Plaque",
+      "note": "上檐正中悬深蓝底金字右起「面水心天」匾。",
+      "noteEn": "Upper-eave indigo gold-lettered plaque reading Tianxin Shuimian."
+    },
+    {
+      "pos": [
+        0.0,
+        4.5,
+        0.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "下檐前抱厦",
+      "labelEn": "Front Lean-to Porch",
+      "note": "正楼下檐前接抱厦一间，直面湖面与汉白玉台基。",
+      "noteEn": "Single-bay front lean-to portico projecting toward the lakeside terrace."
+    },
+    {
+      "pos": [
+        -11.8,
+        4.6,
+        -1.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "两侧配楼（抱厦楼）",
+      "labelEn": "Flanking Side Annex Halls",
+      "note": "左右两翼三间卷棚顶配楼借短廊与正楼相属。",
+      "noteEn": "Symmetrical three-bay rolled-ridge annex halls linked via short covered corridors."
+    },
+    {
+      "pos": [
+        -12.5,
+        0.5,
+        6.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "临水驳岸与木码头",
+      "labelEn": "Stone Embankment and Docks",
+      "note": "整砌石驳岸半岛与双木质阶梯码头入水，消除原方块贴水缺陷。",
+      "noteEn": "Dressed-stone waterfront embankment with twin stepped timber boat docks."
     }
   ],
   "zhuanxiangfan": [
@@ -4688,67 +4704,83 @@
   "jianbiting": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        0.0,
+        9.8,
+        1.0
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "鉴碧亭",
-      "labelEn": "Jianbi Ting",
-      "note": "巨池中方形小岛上的重檐方亭。",
-      "noteEn": "Double-eaved square pavilion on a square islet in the great pond."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "石券桥",
-      "labelEn": "Stone arch bridge",
-      "note": "鉴碧亭东北一孔石券桥，连接湖岸。",
-      "noteEn": "Single-arch stone bridge north-east of the pavilion, linking the shore."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "天心水面",
-      "labelEn": "Tianxin Shuimian",
-      "note": "北侧小岛外端南北向屋宇五间。",
-      "noteEn": "Five-bay north-south hall at the tip of the northern islet."
+      "label": "重檐方亭（鉴碧亭）",
+      "labelEn": "Double-Eave Square Pavilion",
+      "note": "四面各显三间、四围有廊，灰瓦绿琉璃剪边重檐攒尖顶。",
+      "noteEn": "Three bays per face with surrounding veranda under double-eave pyramid roofs."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        0.0,
+        4.4,
+        6.4
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "荷塘与垂柳",
-      "labelEn": "Lotus pond and willows",
-      "note": "巨池荷叶、垂柳与石驳岸。",
-      "noteEn": "Lotus leaves, willows and stone embankments around the great pond."
+      "label": "「鉴碧亭」御匾",
+      "labelEn": "Jianbi Ting Plaque",
+      "note": "南檐下悬深蓝底金字右起「亭碧鑑」匾。",
+      "noteEn": "Deep-indigo gold-lettered plaque under the south eave reading Jianbi Ting."
+    },
+    {
+      "pos": [
+        0.0,
+        1.3,
+        1.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "方形石台基与驳岸岛",
+      "labelEn": "Square Stone Islet",
+      "note": "汉白玉须弥座栏板与块石驳岸小岛取代原简化圆盘。",
+      "noteEn": "White-marble Sumeru terrace and stone-revetted islet replacing the former bare disc."
+    },
+    {
+      "pos": [
+        10.8,
+        1.4,
+        -3.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东北单孔石券桥",
+      "labelEn": "Northeast Single-Arch Bridge",
+      "note": "跨溪衔接方形小岛与东北湖岸，消除脱节浮板。",
+      "noteEn": "Arched white-marble bridge cleanly linking the islet to the northeast shore."
+    },
+    {
+      "pos": [
+        21.2,
+        4.8,
+        -13.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "北岸临水配宇（天心水面意象）",
+      "labelEn": "North-Shore Hall",
+      "note": "北岸三间卷棚顶临水屋宇，呼应鉴碧亭与天心水面格局。",
+      "noteEn": "Three-bay rolled-ridge shoreline hall echoing Tianxin Shuimian across the channel."
     }
   ],
   "chunzezhai": [
@@ -4952,67 +4984,83 @@
   "zhanqingxuan": [
     {
       "pos": [
-        -12,
-        4,
-        6
+        -4.0,
+        6.2,
+        -3.8
       ],
       "norm": [
         0,
-        0.6,
-        0.8
-      ],
-      "label": "湛清轩敞厅",
-      "labelEn": "Zhanqing Xuan open hall",
-      "note": "三间敞厅四围廊，悬湛清轩匾。",
-      "noteEn": "Three-bay open hall with surrounding veranda."
-    },
-    {
-      "pos": [
-        -4,
-        6,
-        3
-      ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "湖石假山",
-      "labelEn": "Rockery",
-      "note": "小岛上山石叠砌，围绕敞厅。",
-      "noteEn": "Rockery piled around the hall on the islet."
-    },
-    {
-      "pos": [
-        4,
-        8,
+        1,
         0
       ],
-      "norm": [
-        0,
-        0.6,
-        0.8
-      ],
-      "label": "滴远门与过河厅",
-      "labelEn": "Diyuan Gate and river hall",
-      "note": "岛东侧三间过河厅与南侧砖门。",
-      "noteEn": "Three-bay river hall east of the islet and brick gate to the south."
+      "label": "湛清轩主敞厅",
+      "labelEn": "Zhanqing Xuan Main Hall",
+      "note": "面阔三间、四围廊，明黄琉璃绿剪边歇山顶。",
+      "noteEn": "Three-bay open hall with surrounding veranda and yellow-glazed green-trimmed roof."
     },
     {
       "pos": [
-        12,
-        10,
-        -3
+        -4.0,
+        4.3,
+        0.3
       ],
       "norm": [
         0,
-        0.6,
-        0.8
+        1,
+        0
       ],
-      "label": "荷池与石桥",
-      "labelEn": "Lotus pond and stone bridge",
-      "note": "小岛四周荷池与连岸石桥。",
-      "noteEn": "Lotus pond around the islet and the bridge to the shore."
+      "label": "「湛清轩」御匾",
+      "labelEn": "Zhanqing Xuan Plaque",
+      "note": "南檐下悬深蓝底金字右起「軒清湛」匾。",
+      "noteEn": "Deep-indigo gold-lettered plaque under the south eave reading Zhanqing Xuan."
+    },
+    {
+      "pos": [
+        -4.0,
+        1.5,
+        10.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南入口单孔石拱桥",
+      "labelEn": "South Entrance Marble Bridge",
+      "note": "跨越荷池连接南岸路径与院门（滴远门意象）。",
+      "noteEn": "Single-arch marble bridge linking the southern path to the courtyard gate."
+    },
+    {
+      "pos": [
+        13.3,
+        4.6,
+        -3.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东侧三间过河厅",
+      "labelEn": "East Over-Water Hall",
+      "note": "跨窄水衔接主岛与东岸，形成完整庭院水陆动线。",
+      "noteEn": "Three-bay hall spanning the eastern channel to connect the islet and east bank."
+    },
+    {
+      "pos": [
+        7.4,
+        3.9,
+        3.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "角隅方亭与太湖叠石",
+      "labelEn": "Corner Pavilion and Rockery",
+      "note": "岛南侧四角攒尖小亭与岸畔叠石驳岸，取代原光秃绿盘。",
+      "noteEn": "Square corner pavilion and Taihu rockery replacing the former bare green disc."
     }
   ],
   "shenliudushutang": [
