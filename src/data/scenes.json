@@ -3331,9 +3331,41 @@
       "y": 226,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "长春园早期临水景点之一，亦作「流香渚」；道光帝《泠然阁》诗有「解缆流香渚，青岚林在望」句，与思永斋一带水景相望。",
-      "annotationEn": "One of the early waterside scenes of Changchun Yuan, also written Liuxiang Zhu; the Daoguang emperor's poem on Lingran Ge mentions “casting off at Liuxiang Zhu, green hills in view,” facing the waters around Siyong Zhai."
+      "annotationEn": "One of the early waterside scenes of Changchun Yuan, also written Liuxiang Zhu; the Daoguang emperor's poem on Lingran Ge mentions “casting off at Liuxiang Zhu, green hills in view,” facing the waters around Siyong Zhai.",
+      "tier": "B",
+      "image": "/images/restorations/liuxiangzhu.webp",
+      "thumb": "/images/thumbs/liuxiangzhu.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘长春园早期临水景点「榴香渚」（亦作流香渚）：块石驳岸小岛、深木色阶梯船坞码头、须弥座三间卷棚顶灰瓦绿琉璃剪边临水泊岸轩榭（悬繁体右起「渚香榴」金字御匾）、西侧配屋、东南攒尖方亭、东北单孔汉白玉石拱桥及太湖石、垂柳、红花石榴树。",
+      "model3d": {
+        "glb": "/models/liuxiangzhu.glb",
+        "hero": "/images/3d/liuxiangzhu-hero.webp",
+        "views": [
+          "/images/3d/liuxiangzhu-front.webp",
+          "/images/3d/liuxiangzhu-side.webp",
+          "/images/3d/liuxiangzhu-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目与道光帝《泠然阁》诗（「解缆流香渚，青岚林在望」）意象构建：块石水渚、阶梯木船码头、三间泊岸主轩（匾「渚香榴」）、西配屋、东南方亭与东北单孔石拱桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build based on the 108-scene register and the Daoguang emperor's poem on Lingran Ge: stone-revetted islet, stepped timber boat dock, 3-bay waterside landing hall (Liuxiang Zhu plaque), west wing, SE square pavilion, and NE arched marble bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 96m",
+        "target": "1m 2.6m -1.5m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "xiaoyoutianyuan",
@@ -3345,9 +3377,41 @@
       "y": 266,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "长春园思永斋景区内的一处园中园，见《日下旧闻考》与思永斋平面图标注，为环岛水景院落中的独立小景。",
-      "annotationEn": "A small garden-within-a-garden inside the Siyong Zhai precinct of Changchun Yuan, recorded in the Rixia Jiuwen Kao and marked on the Siyong Zhai plan as a distinct islet feature."
+      "annotationEn": "A small garden-within-a-garden inside the Siyong Zhai precinct of Changchun Yuan, recorded in the Rixia Jiuwen Kao and marked on the Siyong Zhai plan as a distinct islet feature.",
+      "tier": "B",
+      "image": "/images/restorations/xiaoyoutianyuan.webp",
+      "thumb": "/images/thumbs/xiaoyoutianyuan.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘长春园思永斋景区园中园「小有天园」：环水白墙小岛院落、单孔汉白玉石拱桥与红柱门楼、太湖石叠山、三间卷棚顶灰瓦绿琉璃剪边书斋主堂（悬繁体右起「園天有小」金字匾）、东侧配宇及西北叠石高台方亭与曲廊。",
+      "model3d": {
+        "glb": "/models/xiaoyoutianyuan.glb",
+        "hero": "/images/3d/xiaoyoutianyuan-hero.webp",
+        "views": [
+          "/images/3d/xiaoyoutianyuan-front.webp",
+          "/images/3d/xiaoyoutianyuan-side.webp",
+          "/images/3d/xiaoyoutianyuan-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目及《日下旧闻考》相关记载意象构建：环水围墙小岛、南向单孔石桥与门屋、三间卷棚顶书斋（匾「園天有小」）、东厢配房、西北假山高台方亭及太湖石峰。细部尺度为考据推演。",
+        "basisEn": "Parametric build based on the 108-scene register and Rixia Jiuwen Kao records: walled islet court inside Siyong Zhai, south marble entrance bridge and gate, 3-bay rolled-ridge study hall (Xiaoyoutian Yuan plaque), east annex, NW elevated rockery pavilion and Taihu peaks. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 62deg 98m",
+        "target": "0m 2.6m -2m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "congfangxie",
@@ -3359,9 +3423,41 @@
       "y": 298,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "长春园早期景群之一，约建于乾隆十年前后；见《圆明园盛世一百零八景图注》108 景名录，具体图注待补。",
-      "annotationEn": "One of the early scene groups of Changchun Yuan, built around the early Qianlong period; listed in the 108-scene register, full annotation pending."
+      "annotationEn": "One of the early scene groups of Changchun Yuan, built around the early Qianlong period; listed in the 108-scene register, full annotation pending.",
+      "tier": "B",
+      "image": "/images/restorations/congfangxie.webp",
+      "thumb": "/images/thumbs/congfangxie.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘长春园早期景群「丛芳榭」：探入湖面的块石水台与汉白玉望柱栏板、五间开敞卷棚顶灰瓦绿琉璃剪边临水花榭（悬繁体右起「榭芳叢」金字匾）、东西翼屋游廊、北侧牡丹庭院主殿、西南小岛方亭与单孔汉白玉石拱桥。",
+      "model3d": {
+        "glb": "/models/congfangxie.glb",
+        "hero": "/images/3d/congfangxie-hero.webp",
+        "views": [
+          "/images/3d/congfangxie-front.webp",
+          "/images/3d/congfangxie-side.webp",
+          "/images/3d/congfangxie-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（乾隆十年前后早期景群）意象构建：块石探湖水台、五间开敞水榭（匾「榭芳叢」）、左右翼屋曲廊、后排五间正殿及前景西南花岛方亭与石拱桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build based on the 108-scene register (early Qianlong scene group): projecting stone water terrace, 5-bay open lakeside pavilion (Congfang Xie plaque), flanking angled wings with corridors, rear 5-bay main hall, and foreground islet pavilion linked by an arched marble bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "216deg 63deg 102m",
+        "target": "0m 2.6m -0.5m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "luosipaifang",
