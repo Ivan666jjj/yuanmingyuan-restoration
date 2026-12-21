@@ -260,7 +260,6 @@ const T = en
         copyFailed: '复制失败',
       },
     };
----
 
 const isSilkRedraw = /绢本|界画/.test(scene.model || '');
 const imgModeLabel = isSilkRedraw ? (en ? 'Silk-painting redraw' : '绢本界画复原图') : T.modeImg;
@@ -274,6 +273,7 @@ const imgAltLabel = isSilkRedraw
 const imgLbTitle = isSilkRedraw
   ? `${sName} · ${en ? 'Silk-painting redraw' : '绢本界画复原图'}`
   : `${sName} · ${en ? 'Photorealistic restoration' : '写实复原图'}`;
+---
 
 <Base lang={lang} title={T.title} desc={T.desc} ogImage={scene.image}>
   <div class="sd-head">
