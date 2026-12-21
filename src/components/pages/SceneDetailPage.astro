@@ -57,7 +57,7 @@ const srcCmpLeft = sourceCmp
       ? { painting: '1744 Album', engraving: '1786 Engraving', photo: 'Historic Photo' }
       : { painting: '1744 原作', engraving: '1786 铜版画', photo: '历史照片' })[sourceCmp.type] || (lang === 'en' ? 'Source' : '原作')
   : '';
-const kbdExtra = sourceCmp ? (lang === 'en' ? ' · 4 source compare' : ' · 4 原作对照') : '';
+const kbdExtra = '';
 const hsList = modelHotspots[scene.id] || [];
 const pairedScene = scene.sameSiteId ? scenesData.scenes.find((x) => x.id === scene.sameSiteId) : null;
 const sUrl = scriptUrl(scene.id);
@@ -66,6 +66,15 @@ const m3d = scene.model3d || null;
 const hasCompare = Boolean(m3d?.hero);
 const has3d = Boolean(m3d?.glb);
 const viewLabels = en ? ['Front', 'Side', 'Oblique'] : ['正立面', '侧面', '斜俯视'];
+const modeKeys = (() => {
+  let n = 1;
+  const imgKey = String(n++);
+  const cmpKey = hasCompare ? String(n++) : '';
+  const srcKey = hasCompare && sourceCmp ? String(n++) : '';
+  const d3Key = has3d ? String(n++) : '';
+  return { imgKey, cmpKey, srcKey, d3Key, max: n - 1 };
+})();
+const kbdRange = modeKeys.max > 1 ? `1–${modeKeys.max}` : '1';
 
 const prevName = prev ? (en ? prev.en : prev.name) : '';
 const nextName = next ? (en ? next.en : next.name) : '';
@@ -144,7 +153,8 @@ const T = en
       prevLabel: 'Previous scene',
       nextLabel: 'Next scene',
       allScenes: 'All scenes',
-      kbdHint: 'Shortcuts: ← / → previous or next scene · 1 / 2 / 3 switch view',
+      kbdHint: `Shortcuts: ← / → previous or next scene · ${kbdRange} switch view`,
+      zoomMain: 'Enlarge',
       relatedHeading: `More in ${gardenLabel}`,
       client: {
         en: true,
@@ -232,7 +242,8 @@ const T = en
       prevLabel: '上一景',
       nextLabel: '下一景',
       allScenes: '全部复原景观',
-      kbdHint: '快捷键：← / → 切换上下景 · 1 / 2 / 3 切换视图',
+      kbdHint: `快捷键：← / → 切换上下景 · ${kbdRange} 切换视图`,
+      zoomMain: '放大看图',
       relatedHeading: `同属${gardenLabel}的其他已复原景观`,
       client: {
         en: false,
@@ -278,10 +289,10 @@ const T = en
     <div class="wrap">
       <div class="sd-stage-top">
         <div class="sd-modes" role="group" aria-label={en ? 'View mode' : '查看模式'}>
-          <button type="button" class="sd-mode-btn" id="sd-mode-img" aria-pressed="true">{T.modeImg}</button>
-          {hasCompare && <button type="button" class="sd-mode-btn" id="sd-mode-compare" aria-pressed="false">{T.modeCompare}</button>}
-          {hasCompare && sourceCmp && <button type="button" class="sd-mode-btn" id="sd-mode-source" aria-pressed="false">{T.modeSource}</button>}
-          {has3d && <button type="button" class="sd-mode-btn" id="sd-mode-3d" aria-pressed="false">{T.mode3d}</button>}
+          <button type="button" class="sd-mode-btn" id="sd-mode-img" aria-pressed="true"><kbd class="sd-key">{modeKeys.imgKey}</kbd>{T.modeImg}</button>
+          {hasCompare && <button type="button" class="sd-mode-btn" id="sd-mode-compare" aria-pressed="false"><kbd class="sd-key">{modeKeys.cmpKey}</kbd>{T.modeCompare}</button>}
+          {hasCompare && sourceCmp && <button type="button" class="sd-mode-btn" id="sd-mode-source" aria-pressed="false"><kbd class="sd-key">{modeKeys.srcKey}</kbd>{T.modeSource}</button>}
+          {has3d && <button type="button" class="sd-mode-btn" id="sd-mode-3d" aria-pressed="false"><kbd class="sd-key">{modeKeys.d3Key}</kbd>{T.mode3d}</button>}
           {has3d && hsList.length > 0 && (
             <button type="button" class="sd-mode-btn" id="sd-hs-toggle" hidden aria-pressed="true">{T.hsHide}</button>
           )}
@@ -296,9 +307,20 @@ const T = en
               src={cdn(scene.image)}
               onerror={fb(scene.image)}
               alt={en ? `${scene.en} restoration` : `${scene.name}复原图`}
+              data-lb-src={cdn(scene.image)}
+              data-lb-local={u(scene.image)}
+              data-lb-title={`${sName} · ${en ? 'Photorealistic restoration' : '写实复原图'}`}
+              data-lb-inst={`${gardenLabel} · ${catLabel}`}
+              data-lb-note={en ? (scene.refEn || scene.ref) : scene.ref}
+              data-lb-url={u(scene.image)}
+              data-lb-url-label={T.fullImg}
               fetchpriority="high"
               decoding="async"
             />
+            <button type="button" class="sd-zoom-btn" id="sd-zoom-main" aria-label={T.srcZoom} title={T.srcZoom}>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="20" y1="20" x2="16.2" y2="16.2" /><line x1="11" y1="8" x2="11" y2="14" /><line x1="8" y1="11" x2="14" y2="11" /></svg>
+              <span>{T.zoomMain}</span>
+            </button>
           </div>
 
           {hasCompare && (
@@ -527,18 +549,6 @@ const T = en
               <span>{T.srcCtaLead}</span>
               <a href={submitPhotoHref} target="_blank" rel="noopener">{T.srcCtaLink}</a>
             </div>
-            <dialog class="sd-lightbox" id="sd-lightbox" aria-labelledby="sd-lb-title">
-              <button type="button" class="sd-lb-close" id="sd-lb-close" aria-label={T.lbClose}>×</button>
-              <div class="sd-lb-stage">
-                <img id="sd-lb-img" alt="" />
-              </div>
-              <div class="sd-lb-meta">
-                <div class="sd-lb-title" id="sd-lb-title"></div>
-                <div class="sd-lb-inst" id="sd-lb-inst"></div>
-                <p class="sd-lb-note" id="sd-lb-note"></p>
-                <a class="sd-lb-orig" id="sd-lb-orig" target="_blank" rel="noopener" hidden>{T.lbOrig}</a>
-              </div>
-            </dialog>
           </div>
         ) : null}
 
@@ -549,7 +559,19 @@ const T = en
               {m3d.views.map((v, i) => {
                 const lbl = (en ? m3d.viewLabelsEn?.[i] : m3d.viewLabels?.[i]) || viewLabels[i] || `${en ? 'View' : '视角'} ${i + 1}`;
                 return (
-                  <a class="sd-view-card" href={u(v)} target="_blank" rel="noopener">
+                  <a
+                    class="sd-view-card"
+                    href={u(v)}
+                    target="_blank"
+                    rel="noopener"
+                    data-lb-src={cdn(v)}
+                    data-lb-local={u(v)}
+                    data-lb-title={`${sName} · ${lbl}`}
+                    data-lb-inst={en ? '3D orthographic / reference view' : '三维多视角底稿'}
+                    data-lb-note={en ? (m3d.toolEn || m3d.tool || '') : (m3d.tool || '')}
+                    data-lb-url={u(v)}
+                    data-lb-url-label={T.fullImg}
+                  >
                     <img src={cdn(v)} onerror={fb(v)} alt={`${sName} · ${lbl}`} loading="lazy" decoding="async" />
                     <span>{lbl} ↗</span>
                   </a>
@@ -661,6 +683,19 @@ const T = en
     </section>
   )}
 
+  <dialog class="sd-lightbox" id="sd-lightbox" aria-labelledby="sd-lb-title">
+    <button type="button" class="sd-lb-close" id="sd-lb-close" aria-label={T.lbClose}>×</button>
+    <div class="sd-lb-stage">
+      <img id="sd-lb-img" alt="" />
+    </div>
+    <div class="sd-lb-meta">
+      <div class="sd-lb-title" id="sd-lb-title"></div>
+      <div class="sd-lb-inst" id="sd-lb-inst"></div>
+      <p class="sd-lb-note" id="sd-lb-note"></p>
+      <a class="sd-lb-orig" id="sd-lb-orig" target="_blank" rel="noopener" hidden>{T.lbOrig}</a>
+    </div>
+  </dialog>
+
   <script type="application/json" id="sd-i18n" set:html={safeJson(T.client)}></script>
   <script type="application/json" id="sd-hotspots" set:html={safeJson(hsList)}></script>
   <script>
@@ -682,43 +717,60 @@ const T = en
     const lbOrig = document.getElementById('sd-lb-orig');
     const lbClose = document.getElementById('sd-lb-close');
 
-    document.querySelectorAll('.sd-src-thumb').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!lightbox || !lbImg) return;
-        const primary = btn.dataset.lbSrc || '';
-        const local = btn.dataset.lbLocal || primary;
-        const title = btn.dataset.lbTitle || '';
-        const inst = btn.dataset.lbInst || '';
-        const note = btn.dataset.lbNote || '';
-        const origUrl = btn.dataset.lbUrl || '';
+    const openLightbox = (el) => {
+      if (!lightbox || !lbImg || !el) return;
+      const primary = el.dataset.lbSrc || '';
+      const local = el.dataset.lbLocal || primary;
+      const title = el.dataset.lbTitle || '';
+      const inst = el.dataset.lbInst || '';
+      const note = el.dataset.lbNote || '';
+      const origUrl = el.dataset.lbUrl || '';
 
-        lbImg.onerror = () => {
-          if (local && lbImg.getAttribute('src') !== local) {
-            lbImg.setAttribute('src', local);
-          } else {
-            lbImg.onerror = null;
-          }
-        };
-        lbImg.setAttribute('src', primary);
-        lbImg.setAttribute('alt', title);
-        if (lbTitle) lbTitle.textContent = title;
-        if (lbInst) {
-          lbInst.textContent = inst;
-          lbInst.hidden = !inst;
+      lbImg.onerror = () => {
+        if (local && lbImg.getAttribute('src') !== local) {
+          lbImg.setAttribute('src', local);
+        } else {
+          lbImg.onerror = null;
         }
-        if (lbNote) {
-          lbNote.textContent = note;
-          lbNote.hidden = !note;
+      };
+      lbImg.setAttribute('src', primary);
+      lbImg.setAttribute('alt', title);
+      if (lbTitle) lbTitle.textContent = title;
+      if (lbInst) {
+        lbInst.textContent = inst;
+        lbInst.hidden = !inst;
+      }
+      if (lbNote) {
+        lbNote.textContent = note;
+        lbNote.hidden = !note;
+      }
+      if (lbOrig) {
+        if (origUrl) {
+          lbOrig.setAttribute('href', origUrl);
+          if (!lbOrig.dataset.defaultLabel) lbOrig.dataset.defaultLabel = lbOrig.textContent || '';
+          lbOrig.textContent = el.dataset.lbUrlLabel || lbOrig.dataset.defaultLabel;
+          lbOrig.hidden = false;
+        } else {
+          lbOrig.hidden = true;
         }
-        if (lbOrig) {
-          if (origUrl) {
-            lbOrig.setAttribute('href', origUrl);
-            lbOrig.hidden = false;
-          } else {
-            lbOrig.hidden = true;
-          }
-        }
-        lightbox.showModal();
+      }
+      lightbox.showModal();
+    };
+
+    document.querySelectorAll('.sd-src-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => openLightbox(btn));
+    });
+
+    const mainImg = document.getElementById('sd-img');
+    const zoomMainBtn = document.getElementById('sd-zoom-main');
+    mainImg?.addEventListener('click', () => openLightbox(mainImg));
+    zoomMainBtn?.addEventListener('click', () => openLightbox(mainImg));
+
+    document.querySelectorAll('.sd-view-card[data-lb-src]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openLightbox(card);
       });
     });
 
@@ -1038,14 +1090,10 @@ const T = en
       } else if (e.key === 'ArrowRight') {
         const nextHref = document.querySelector('.sd-pager-link.next')?.getAttribute('href');
         if (nextHref) location.href = nextHref;
-      } else if (e.key === '1') {
-        showImgMode();
-      } else if (e.key === '2' && btnCmp) {
-        showCompareMode({ kind: '3d' });
-      } else if (e.key === '4' && btnSrc) {
-        showCompareMode({ kind: 'source' });
-      } else if (e.key === '3' && btn3d) {
-        show3dMode();
+      } else if (/^[1-4]$/.test(e.key)) {
+        const modeBtns = [btnImg, btnCmp, btnSrc, btn3d].filter(Boolean);
+        const pick = modeBtns[Number(e.key) - 1];
+        if (pick) pick.click();
       }
     });
 
