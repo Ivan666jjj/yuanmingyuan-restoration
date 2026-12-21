@@ -3561,9 +3561,41 @@
       "y": 434,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于绮春园宫门区迎晖殿之北、寿山之前；迎晖殿景区南起宫门前影壁，北至中和堂后边寿山。",
-      "annotationEn": "North of Yinghui Hall in the Qichun Yuan gate precinct and south of Shoushan Hill; the Yinghui Hall scene runs from the screen wall before the gate north to Shoushan beyond Zhonghe Tang."
+      "annotationEn": "North of Yinghui Hall in the Qichun Yuan gate precinct and south of Shoushan Hill; the Yinghui Hall scene runs from the screen wall before the gate north to Shoushan beyond Zhonghe Tang.",
+      "tier": "B",
+      "image": "/images/restorations/zhonghetang.webp",
+      "thumb": "/images/thumbs/zhonghetang.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园宫门区核心礼仪殿堂「中和堂」：五间歇山顶灰瓦绿琉璃剪边主殿（高耸汉白玉须弥座台基、悬繁体右起「堂和中」金字蓝底匾额，檐下无楹联）、东西三间卷棚配殿、南向三间二门垂花门楼、抄手游廊围合庭院，以及北倚寿山叠石峰巅上的攒尖方亭与松树秋杏。",
+      "model3d": {
+        "glb": "/models/zhonghetang.glb",
+        "hero": "/images/3d/zhonghetang-hero.webp",
+        "views": [
+          "/images/3d/zhonghetang-front.webp",
+          "/images/3d/zhonghetang-side.webp",
+          "/images/3d/zhonghetang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（绮春园宫门区迎晖殿北、寿山南）及清代宫廷院落形制构建：须弥座五间歇山顶主殿（匾「堂和中」）、东西配殿、南二门、抄手游廊及北侧寿山顶观景方亭。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (north of Yinghui Hall, south of Shoushan in Qichun Yuan) and Qing palace courtyard conventions: Xumizuo 5-bay main hall (Zhonghe Tang plaque), flanking side halls, south gatehouse, covered corridors and Shoushan summit pavilion. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 86m",
+        "target": "0m 3.6m -2m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "changhetang",
@@ -3609,9 +3641,41 @@
       "y": 470,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于含辉楼南侧曲溪南岛（与畅和堂南北相对）；两景共有殿宇51间、游廊48间，四方亭、方胜亭各一座，建筑面积1950平方米。",
-      "annotationEn": "On the southern islet of the winding stream south of Hanhui Lou, facing Changhe Tang across the water; the two scenes share 51 rooms, 48 bays of corridors, a square and a lozenge pavilion, 1,950 m2 in all."
+      "annotationEn": "On the southern islet of the winding stream south of Hanhui Lou, facing Changhe Tang across the water; the two scenes share 51 rooms, 48 bays of corridors, a square and a lozenge pavilion, 1,950 m2 in all.",
+      "tier": "B",
+      "image": "/images/restorations/lvmanxuan.webp",
+      "thumb": "/images/thumbs/lvmanxuan.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园含辉楼南侧曲溪南岛「绿满轩」：五间卷棚顶灰瓦绿琉璃剪边临水主轩（悬繁体右起「軒滿綠」金字蓝底匾额，红柱素净无楹联）、两侧曲折游廊通向西南四方亭与东南重檐方胜亭、北侧三间卷棚后殿，以及南向单孔汉白玉石拱桥、环岛荷塘与垂柳青松。",
+      "model3d": {
+        "glb": "/models/lvmanxuan.glb",
+        "hero": "/images/3d/lvmanxuan-hero.webp",
+        "views": [
+          "/images/3d/lvmanxuan-front.webp",
+          "/images/3d/lvmanxuan-side.webp",
+          "/images/3d/lvmanxuan-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（含辉楼南曲溪南岛、与畅和堂相对，共有四方亭、方胜亭各一）意象构建：五间卷棚顶主轩（匾「軒滿綠」）、曲折游廊、西南四方亭、东南重檐方胜亭示意、后排书斋及南向单孔石桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (southern islet facing Changhe Tang, with square and lozenge pavilions): 5-bay rolled-ridge main hall (Lvman Xuan plaque), curved corridors, SW square pavilion, SE double-eave lozenge-echo pavilion, rear study and south marble bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 62deg 82m",
+        "target": "0m 2.8m -1m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "zhaoliangxie",
@@ -3623,9 +3687,41 @@
       "y": 418,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于含辉楼景区内，与含辉楼同为嘉庆朝御制诗题咏之景；含辉楼景区南北长200米、东西宽310米，占地5万余平方米。",
-      "annotationEn": "Within the Hanhui Lou scene, and like it celebrated in Jiaqing's poems; the precinct measures 200 m north-south by 310 m east-west, over 5 ha."
+      "annotationEn": "Within the Hanhui Lou scene, and like it celebrated in Jiaqing's poems; the precinct measures 200 m north-south by 310 m east-west, over 5 ha.",
+      "tier": "B",
+      "image": "/images/restorations/zhaoliangxie.webp",
+      "thumb": "/images/thumbs/zhaoliangxie.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园含辉楼景区临水水榭「招凉榭」：三间卷棚顶灰瓦绿琉璃剪边临湖水榭（汉白玉须弥座望柱栏板，悬繁体右起「榭涼招」金字蓝底匾额）、南探荷塘的木质层级船埠码头、西北三间书斋与转角游廊、东侧攒尖观景方亭与单孔汉白玉石拱桥，以及环岸垂柳、太湖石峰与莲叶水面。",
+      "model3d": {
+        "glb": "/models/zhaoliangxie.glb",
+        "hero": "/images/3d/zhaoliangxie-hero.webp",
+        "views": [
+          "/images/3d/zhaoliangxie-front.webp",
+          "/images/3d/zhaoliangxie-side.webp",
+          "/images/3d/zhaoliangxie-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（含辉楼景区内嘉庆朝御制诗题咏之景）意象构建：三间卷棚顶临水水榭（匾「榭涼招」）、南向木构船埠码头、西北书斋、东侧方亭、游廊及东岸单孔汉白玉石拱桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (waterside pavilion within Hanhui Lou celebrated in Jiaqing's poetry): 3-bay rolled-ridge pavilion (Zhaoliang Xie plaque), south stepped timber dock, NW study, east square pavilion, corridors and east marble bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "216deg 62deg 74m",
+        "target": "0m 2.8m -2.5m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "hanhuilou",
