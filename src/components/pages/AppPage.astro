@@ -3,78 +3,90 @@ import Base from '../../layouts/Base.astro';
 
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const asset = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 
 const REPO = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
-const RELEASE_TAG = 'app-v1.1';
+const RELEASE_TAG = 'app-v1.3';
 const RELEASE_URL = `${REPO}/releases/tag/${RELEASE_TAG}`;
-const APK_URL = `${REPO}/releases/download/${RELEASE_TAG}/yuanmingyuan-android-v1.1.apk`;
-const MAC_URL = `${REPO}/releases/download/${RELEASE_TAG}/yuanmingyuan-macos-v1.1.zip`;
+const APK_URL = `${REPO}/releases/download/${RELEASE_TAG}/yuanmingyuan-android-v1.3.apk`;
+const MAC_URL = `${REPO}/releases/download/${RELEASE_TAG}/yuanmingyuan-macos-v1.2.zip`;
 const ISSUES_URL = `${REPO}/issues`;
+
+const SCREENSHOTS = [
+  { file: 'images/app/mac-3d-gallery.webp', zh: 'macOS 1.2 · 原生三维模型图鉴（107 景，可筛选）', en: 'macOS 1.2 · native 3D gallery (107 scenes, filterable)' },
+  { file: 'images/app/mac-home.webp', zh: 'macOS 1.2 · 导览首页与顶栏', en: 'macOS 1.2 · home and top bar' },
+  { file: 'images/app/mac-ask.webp', zh: 'macOS 1.2 · 问小园与景点考据上下文', en: 'macOS 1.2 · Ask Xiaoyuan with scene evidence' },
+  { file: 'images/app/mac-settings.webp', zh: 'macOS 1.2 · 卡片式设置与隐私说明', en: 'macOS 1.2 · card-style settings and privacy notes' },
+];
 
 const T = en
   ? {
       title: 'Apps · Yuanmingyuan Restoration',
-      desc: 'Prototype Android and macOS clients for the Yuanmingyuan Restoration site: thin native shells that load the live site, with the "Ask Xiaoyuan" DeepSeek AI guide. Personal prototypes, not on any app store.',
+      desc: 'Prototype Android 1.3 and macOS 1.2 clients for the Yuanmingyuan Restoration site: native home, gallery, scene detail and 3D gallery, with the "Ask Xiaoyuan" DeepSeek AI guide grounded in scene evidence. Experimental prototypes, not on any app store.',
       kicker: 'APPS',
       heading: 'Apps',
-      lead: 'Experimental native shells for phone and desktop that load the live project. Following community feedback in Issue #287, the website / PWA remains the primary experience; the clients are for tinkerers.',
+      lead: 'Android 1.3 now has native home, gallery, scene detail and a 3D gallery (single-scene GLB loads on selection). macOS 1.2 adds a native 3D gallery and fade transitions. Following feedback in Issue #287, the website / PWA remains the primary experience; the clients are experimental.',
       tocAria: 'Contents',
       toc: [
         ['download', 'Download'],
+        ['screenshots', 'Screenshots'],
         ['ai', 'AI guide & API key'],
         ['notes', 'Notes & feedback'],
       ],
       bannerBold: 'Experimental prototypes · unofficial · not on any app store',
-      bannerText: 'The website is the primary experience; both clients are experimental shells around the live site. Your API key is never bundled and stays on your device.',
+      bannerText: 'The website / PWA is the primary experience; both clients are experimental prototypes. Your API key is never bundled and stays on your device.',
       downloadHeading: 'Download',
       cards: [
         {
           id: 'android',
-          idx: 'ANDROID · v1.1 · ~58 KB',
+          idx: 'ANDROID · v1.3 · ~338 KB',
           name: 'Android APK',
-          lead: 'An experimental WebView shell around the live site — web updates need no reinstall. Still feels web-like; use the website for everyday browsing.',
+          lead: 'Native home, gallery, scene detail and 3D gallery with light transitions; WebView is used only for single-scene 3D and the original page.',
           points: [
-            'Native bottom bar with vector icons and a vermilion indicator: Tour / Gallery / 3D / Me',
-            '“Ask Xiaoyuan” AI guide: page-evidence aware; bring your own DeepSeek API key (Keystore-encrypted on device)',
-            'Android 7.0+; allow “install unknown apps” when prompted',
+            'Native home / gallery / scene detail / 3D gallery (107 scenes with hero3d cards; single-scene GLB loads on selection)',
+            'Lightweight fade transitions, staged startup data and image cache; “Ask Xiaoyuan” reads the current scene’s confirmed / inferred evidence and sources',
+            'Bring your own DeepSeek API key (stored with Android Keystore AES-256-GCM); Android 7.0+; allow “install unknown apps”',
           ],
-          cta: 'Download Android APK (v1.1)',
+          cta: 'Download Android APK (v1.3)',
           href: APK_URL,
-          file: 'yuanmingyuan-android-v1.1.apk · ~58 KB · debug-signed',
+          file: 'yuanmingyuan-android-v1.3.apk · 346,161 bytes · debug-signed',
           primary: true,
         },
         {
           id: 'macos',
-          idx: 'MACOS · v1.1 · UNIVERSAL (INTEL + APPLE SILICON)',
+          idx: 'MACOS · v1.2 · UNIVERSAL (INTEL + APPLE SILICON)',
           name: 'macOS app',
-          lead: 'A native WKWebView shell around the live site, redesigned in the site’s paper / vermilion / Songti language.',
+          lead: 'A native WKWebView shell plus a native 3D gallery (107 scenes, filterable); pick a card to enter single-scene 3D.',
           points: [
-            '44 pt top bar: page title, text tabs with vermilion underline, vermilion “Ask Xiaoyuan” capsule',
-            'Bubble-style “Ask Xiaoyuan”: scene evidence from the current page, copy / stop / retry; your own DeepSeek API key stored in the system Keychain',
+            'Native 3D gallery: 4-column card grid, 107 scenes, garden filters; selecting a scene opens its 3D model with hotspot labels',
+            'Fade-in page / gallery transitions; bubble “Ask Xiaoyuan” reads scene evidence with copy / stop / retry; API key stored in the system Keychain',
             'macOS 13+; not notarized — on first launch, right-click the app and choose Open',
           ],
-          cta: 'Download macOS app (v1.1)',
+          cta: 'Download macOS app (v1.2)',
           href: MAC_URL,
-          file: 'yuanmingyuan-macos-v1.1.zip · ~580 KB · universal binary',
+          file: 'yuanmingyuan-macos-v1.2.zip · 651,102 bytes · universal binary',
           primary: false,
         },
       ],
       releasePre: 'Both installers are attached to the GitHub Release ',
-      releaseLink: 'app-v1.1',
-      releasePost: '. Both assets are uploaded under the same release; refresh the release page if the page has not updated yet.',
+      releaseLink: 'app-v1.3',
+      releasePost: ' (Android 1.3 + macOS 1.2).',
+      screenshotsHeading: 'Screenshots',
+      screenshotsLead: 'macOS 1.2 screenshots (self-rendered / live). Android 1.3 screenshots are not available yet.',
       aiHeading: 'Ask Xiaoyuan & your API key',
       aiLead: '“Ask Xiaoyuan” is the optional AI guide built into the clients, powered by DeepSeek. To use it, paste your own DeepSeek API key in the client’s settings; skipping it leaves everything else working.',
       aiPoints: [
         'The API key is never bundled with the installers and is never sent to this project’s servers; on macOS it is stored in the system Keychain, on Android encrypted with the Android Keystore; you can clear it at any time.',
-        'The key is used only by the AI guide, which calls DeepSeek (api.deepseek.com) directly from your device. When you ask a question, the question, current page title / URL, page-evidence summary and recent conversation are sent to DeepSeek to generate the answer.',
+        'The key is used only by the AI guide, which calls DeepSeek (api.deepseek.com) directly from your device. When you ask a question, the question, current page title / URL, scene-evidence summary and recent conversation are sent to DeepSeek to generate the answer.',
         'Without a key the AI guide is simply unavailable — browsing is unaffected.',
       ],
       notesHeading: 'Notes & feedback',
-      notesLead: 'Both clients are experimental personal prototypes, not official app-store releases; they are not listed in any app store and do not speak for the project officially. Following feedback in Issue #287, the website / PWA is the primary experience; the clients are experimental shells around the live website, so page content is identical to the site and new or revised scenes appear without reinstalling.',
+      notesLead: 'Both clients are experimental personal prototypes, not official app-store releases; they are not listed in any app store and do not speak for the project officially. Following feedback in Issue #287, the website / PWA is the primary experience. Android 1.3 and macOS 1.2 add native browsing and 3D galleries, but the clients remain experimental; website updates need no reinstall.',
       notesPoints: [
         'The web version is always available — no client required.',
-        'The Android APK is debug-signed and intended for personal sideloading; no real-device test was performed on the build machine.',
-        'Installers, release notes and updates all live under the GitHub Release app-v1.1.',
+        'The Android APK is debug-signed for personal sideloading; the macOS app is ad-hoc signed and not notarized.',
+        'Installers, release notes and updates all live under the GitHub Release app-v1.3.',
       ],
       feedbackPre: 'Found a bug or have a suggestion? Please open an issue on ',
       feedbackLink: 'GitHub Issues',
@@ -82,54 +94,57 @@ const T = en
     }
   : {
       title: '客户端下载 · 圆明园数字复原计划',
-      desc: '圆明园数字复原计划 Android / macOS 客户端 1.1 原型下载：实时加载线上站点，内置「问小园」DeepSeek AI 导游。实验性外壳，按社区反馈主推网页版 / PWA；非官方应用商店版本。',
+      desc: '圆明园数字复原计划客户端下载：Android 1.3（原生首页 / 图册 / 景点详情 / 三维图鉴）与 macOS 1.2（原生三维图鉴 + 气泡问小园）。实验性原型，按社区反馈主推网页版 / PWA；非官方应用商店版本。',
       kicker: 'APPS',
       heading: '客户端下载',
-      lead: '手机和桌面上的实验性外壳：实时加载线上站点，网页更新即刻同步。按社区反馈（Issue #287），主推网页版 / PWA；客户端定位为极客尝鲜。',
+      lead: 'Android 1.3 改为原生首页、图册、景点详情与三维图鉴（点选后才加载单景 3D）；macOS 1.2 新增原生三维图鉴与淡入过渡。按社区反馈（Issue #287），网页版 / PWA 仍是主体验，客户端定位为实验性尝鲜。',
       tocAria: '本页目录',
       toc: [
         ['download', '下载'],
+        ['screenshots', '软件截图'],
         ['ai', '问小园与 API key'],
         ['notes', '说明与反馈'],
       ],
       bannerBold: '实验性原型 · 非官方 · 暂未上架应用商店',
-      bannerText: '网页版始终是主体验；两个客户端为实验性外壳，API key 不随包分发、只存本机，反馈请走 GitHub Issues。',
+      bannerText: '网页版 / PWA 始终是主体验；两个客户端为实验性原型，API key 不随包分发、只存本机，反馈请走 GitHub Issues。',
       downloadHeading: '下载',
       cards: [
         {
           id: 'android',
-          idx: 'ANDROID · v1.1 · 约 58 KB',
+          idx: 'ANDROID · v1.3 · 约 338 KB',
           name: 'Android APK',
-          lead: 'WebView 实时加载线上站点，网站更新后无需重装；仍是网页外壳，日常浏览建议直接用网站。',
+          lead: '原生首页 / 图册 / 景点详情 / 三维图鉴，轻量淡入过渡；WebView 只用于单景 3D 与原页。',
           points: [
-            '原生底栏（矢量图标 + 朱红指示条）：导览 / 图册 / 3D / 我的；「问小园」气泡抽屉，自动读取景点页考据',
-            '纸色设计令牌、卡片式设置页、加载与错误页；模型仅 deepseek-flash / deepseek-v4-pro，历史保留 16 条',
-            '「问小园」需自备 DeepSeek API key，Keystore AES-GCM 加密只存本机；Android 7.0+，安装时需允许「未知来源」',
+            '原生首页、图册、景点详情与三维图鉴（107 景 hero3d 卡片，点选后才加载该景 GLB）',
+            '淡入过渡、分阶段加载与图片缓存；「问小园」直接读取当前景点的确证 / 推断 / 来源 / 构件标注',
+            '「问小园」需自备 DeepSeek API key（Android Keystore AES-256-GCM 加密）；Android 7.0+，安装时需允许「未知来源」',
           ],
-          cta: '下载 Android APK（v1.1）',
+          cta: '下载 Android APK（v1.3）',
           href: APK_URL,
-          file: 'yuanmingyuan-android-v1.1.apk · 约 58 KB · 调试证书签名',
+          file: 'yuanmingyuan-android-v1.3.apk · 346,161 字节 · 调试证书签名',
           primary: true,
         },
         {
           id: 'macos',
-          idx: 'MACOS · v1.1 · 通用二进制（INTEL + APPLE 芯片）',
+          idx: 'MACOS · v1.2 · 通用二进制（INTEL + APPLE 芯片）',
           name: 'macOS 客户端',
-          lead: '原生 WKWebView 外壳，按站点纸色 / 朱红 / 宋体语言重设计。',
+          lead: '原生 WKWebView 外壳 + 原生三维模型图鉴（107 景，可筛选）；点选卡片进入单景三维模型。',
           points: [
-            '44pt 顶栏：宋体页面标题、文字下划线「导览 / 图册 / 三维」、朱红胶囊「问小园」',
-            '气泡式「问小园」：读取当前景点页考据，支持复制 / 停止 / 失败重试；「问小园」需自备 DeepSeek API key，存系统钥匙串',
+            '原生 3D 图鉴：4 列卡片网格、107 景、三园筛选；点选进入单景 3D 并显示构件热点',
+            '页面 / 图鉴淡入过渡；气泡式「问小园」读取景点考据，支持复制 / 停止 / 失败重试；Key 存系统钥匙串',
             'macOS 13+；未公证：首次打开需右键点按 App → 打开',
           ],
-          cta: '下载 macOS 客户端（v1.1）',
+          cta: '下载 macOS 客户端（v1.2）',
           href: MAC_URL,
-          file: 'yuanmingyuan-macos-v1.1.zip · 约 580 KB · 通用二进制',
+          file: 'yuanmingyuan-macos-v1.2.zip · 651,102 字节 · 通用二进制',
           primary: false,
         },
       ],
       releasePre: '两个安装包都挂在 GitHub Release ',
-      releaseLink: 'app-v1.1',
-      releasePost: ' 下；两个安装包已同时上传，若暂未看到可稍后刷新 Release 页面。',
+      releaseLink: 'app-v1.3',
+      releasePost: ' 下（Android 1.3 + macOS 1.2）。',
+      screenshotsHeading: '软件截图',
+      screenshotsLead: 'macOS 1.2 实机自渲染 / 实机截图；Android 1.3 暂无真机截图。',
       aiHeading: '关于「问小园」与 API key',
       aiLead: '「问小园」是客户端内置的 AI 导游，由 DeepSeek 模型驱动。使用前在客户端设置中填写自己的 DeepSeek API key 即可；不填也不影响其余功能。',
       aiPoints: [
@@ -138,11 +153,11 @@ const T = en
         '没有填写 key 时，只是 AI 导游不可用，浏览其余内容不受影响。',
       ],
       notesHeading: '说明与反馈',
-      notesLead: '两个客户端都是实验性个人原型，不是官方应用商店版本，暂未上架任何应用商店，也不代表项目官方立场。按 Issue #287 的社区反馈，主推网页版 / PWA；客户端只是线上站点的实验性外壳，页面内容与线上站点一致，新增或修订的景观无需重新安装即可看到。',
+      notesLead: '两个客户端都是实验性个人原型，不是官方应用商店版本，暂未上架任何应用商店，也不代表项目官方立场。按 Issue #287 的社区反馈，主推网页版 / PWA；Android 1.3 与 macOS 1.2 增加了原生浏览与三维图鉴，但仍属实验性客户端，网站更新无需重新安装。',
       notesPoints: [
         '网页版始终可用，无需安装任何客户端。',
-        'Android 安装包使用调试证书签名，仅适合个人侧载安装；本机构建环境未做真机验证。',
-        '安装包、版本说明与后续更新都在 GitHub Release 的 app-v1.1 下。',
+        'Android 安装包使用调试证书签名，仅适合个人侧载；macOS 包为 ad-hoc 签名、未公证。',
+        '安装包、版本说明与后续更新都在 GitHub Release 的 app-v1.3 下。',
       ],
       feedbackPre: '发现问题或有建议？请到 ',
       feedbackLink: 'GitHub Issues',
@@ -187,6 +202,17 @@ const T = en
         {T.releasePre}<a class="app-link" href={RELEASE_URL} target="_blank" rel="noopener">{T.releaseLink}</a>{T.releasePost}
       </p>
 
+      <h2 id="screenshots">{T.screenshotsHeading}</h2>
+      <p>{T.screenshotsLead}</p>
+      <div class="app-shots">
+        {SCREENSHOTS.map((shot) => (
+          <figure class="app-shot">
+            <img src={asset(shot.file)} alt={en ? shot.en : shot.zh} loading="lazy" decoding="async" />
+            <figcaption>{en ? shot.en : shot.zh}</figcaption>
+          </figure>
+        ))}
+      </div>
+
       <h2 id="ai">{T.aiHeading}</h2>
       <p>{T.aiLead}</p>
       <ul>
@@ -218,4 +244,11 @@ const T = en
   .app-release{margin:14px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
   .app-link{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px;transition:color .2s,border-color .2s}
   .app-link:hover{color:var(--red);border-color:var(--red)}
+  .app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 8px}
+  .app-shot{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+  .app-shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+  .app-shot figcaption{padding:10px 12px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  @media (max-width: 640px) {
+    .app-shots{grid-template-columns:1fr}
+  }
 </style>
