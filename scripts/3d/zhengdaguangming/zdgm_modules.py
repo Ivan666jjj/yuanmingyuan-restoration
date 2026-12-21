@@ -31,10 +31,19 @@ def _load_img(fname, colorspace="sRGB"):
 
 
 def build_zdgm_materials():
-    """Create complete Qing imperial main-hall PBR material suite using bespoke textures."""
+    """Create complete glTF-native Qing imperial PBR material suite (UV + Normal + Roughness)."""
     mats = {}
 
-    def tex_mat(name, img_file, rough=0.65, metallic=0.0, bump_file=None, bump_dist=0.04, scale=(1.0, 1.0, 1.0), box_map=False):
+    def tex_mat(
+        name,
+        img_file,
+        rough=0.65,
+        metallic=0.0,
+        normal_file=None,
+        normal_strength=1.0,
+        rough_file=None,
+        scale=(1.0, 1.0, 1.0),
+    ):
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
         m.use_nodes = True
         nt = m.node_tree
@@ -48,28 +57,31 @@ def build_zdgm_materials():
         tc = nt.nodes.new("ShaderNodeTexCoord")
         mp = nt.nodes.new("ShaderNodeMapping")
         mp.inputs["Scale"].default_value = scale
-        nt.links.new(tc.outputs["Object" if box_map else "UV"], mp.inputs["Vector"])
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
 
         tex = nt.nodes.new("ShaderNodeTexImage")
         tex.image = _load_img(img_file, "sRGB")
-        if box_map:
-            tex.projection = 'BOX'
-            tex.projection_blend = 0.2
+        tex.extension = 'REPEAT'
         nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
 
-        if bump_file:
-            btex = nt.nodes.new("ShaderNodeTexImage")
-            btex.image = _load_img(bump_file, "Non-Color")
-            if box_map:
-                btex.projection = 'BOX'
-                btex.projection_blend = 0.2
-            nt.links.new(mp.outputs["Vector"], btex.inputs["Vector"])
-            bmp = nt.nodes.new("ShaderNodeBump")
-            bmp.inputs["Strength"].default_value = 0.85
-            bmp.inputs["Distance"].default_value = bump_dist
-            nt.links.new(btex.outputs["Color"], bmp.inputs["Height"])
-            nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+        if rough_file and os.path.exists(os.path.join(TEX_DIR, rough_file)):
+            rtex = nt.nodes.new("ShaderNodeTexImage")
+            rtex.image = _load_img(rough_file, "Non-Color")
+            rtex.extension = 'REPEAT'
+            nt.links.new(mp.outputs["Vector"], rtex.inputs["Vector"])
+            nt.links.new(rtex.outputs["Color"], bsdf.inputs["Roughness"])
+
+        if normal_file and os.path.exists(os.path.join(TEX_DIR, normal_file)):
+            ntex = nt.nodes.new("ShaderNodeTexImage")
+            ntex.image = _load_img(normal_file, "Non-Color")
+            ntex.extension = 'REPEAT'
+            nt.links.new(mp.outputs["Vector"], ntex.inputs["Vector"])
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nmap.space = 'TANGENT'
+            nmap.inputs["Strength"].default_value = normal_strength
+            nt.links.new(ntex.outputs["Color"], nmap.inputs["Color"])
+            nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
         return m
 
     def solid_mat(name, color, rough=0.55, metallic=0.0, coat=0.0):
@@ -83,27 +95,36 @@ def build_zdgm_materials():
             bsdf.inputs["Coat Weight"].default_value = coat
         return m
 
-    mats["plaque"]   = tex_mat("匾额_正大光明",       "plaque_zdgm.png",      rough=0.34, metallic=0.22)
-    mats["hexi"]     = tex_mat("彩画_金龙和玺额枋",   "hexi_beam_band.png",   rough=0.48, metallic=0.10)
-    mats["danbi"]    = tex_mat("汉白玉_丹陛御路",     "danbi_yulu.png",       rough=0.46, bump_file="danbi_yulu_bump.png", bump_dist=0.055)
-    mats["marble"]   = tex_mat("房山汉白玉_须弥座",   "xumizuo_marble.png",   rough=0.50, scale=(0.45, 0.45, 0.45), box_map=True)
-    mats["brick"]    = tex_mat("干摆磨砖灰墙",        "gray_brick_wall.png",  rough=0.84, scale=(0.55, 0.55, 0.55), box_map=True)
-    mats["tile"]     = tex_mat("官式青灰筒瓦",        "qing_tile_glaze.png",  rough=0.62, scale=(0.35, 0.35, 0.35), box_map=True)
+    mats["plaque"]      = tex_mat("匾额_正大光明",     "plaque_zdgm.png",     rough=0.34, metallic=0.22)
+    mats["plaque_crxl"] = tex_mat("匾额_出入贤良门",   "plaque_crxl.png",     rough=0.34, metallic=0.22)
+    mats["hexi"]        = tex_mat("彩画_金龙和玺额枋", "hexi_beam_band.png",  rough=0.46, metallic=0.10)
+    mats["danbi"]       = tex_mat("汉白玉_丹陛御路",   "danbi_yulu.png",      rough=0.46, normal_file="danbi_yulu_normal.png", normal_strength=1.45)
 
-    mats["crimson"]  = solid_mat("正殿朱红漆柱木构",  (0.24, 0.022, 0.018), rough=0.34, coat=0.28)
+    mats["marble"]      = tex_mat("房山汉白玉_须弥座", "xumizuo_marble.png",  rough=0.46, normal_file="xumizuo_marble_normal.png", normal_strength=0.95, rough_file="xumizuo_marble_rough.png")
+    mats["brick"]       = tex_mat("干摆磨砖灰墙",      "gray_brick_wall.png", rough=0.80, normal_file="gray_brick_wall_normal.png", normal_strength=1.05, rough_file="gray_brick_wall_rough.png")
+    mats["tile"]        = tex_mat("官式青灰筒瓦",      "qing_tile_glaze.png", rough=0.48, normal_file="qing_tile_glaze_normal.png", normal_strength=1.35, rough_file="qing_tile_glaze_rough.png")
+
+    mats["pave"]        = tex_mat("前朝青砖墁地",      "courtyard_brick.png", rough=0.82, normal_file="courtyard_brick_normal.png", normal_strength=1.15, rough_file="courtyard_brick_rough.png")
+    mats["road"]        = tex_mat("前朝青石御道",      "imperial_road.png",   rough=0.66, normal_file="imperial_road_normal.png",   normal_strength=1.05, rough_file="imperial_road_rough.png")
+    mats["red_wall"]    = tex_mat("宫廷朱红粉墙",      "palace_wall_red.png", rough=0.80, normal_file="palace_wall_red_normal.png", normal_strength=0.85, rough_file="palace_wall_red_rough.png")
+    mats["crimson"]     = tex_mat("正殿朱红漆柱木构",  "crimson_lacquer.png", rough=0.34, normal_file="crimson_lacquer_normal.png", normal_strength=0.55, rough_file="crimson_lacquer_rough.png")
+    mats["bark"]        = tex_mat("庭院古松树干",      "pine_bark.png",       rough=0.92, normal_file="pine_bark_normal.png",       normal_strength=1.40)
+    mats["pine"]        = tex_mat("庭院墨绿松冠",      "pine_foliage.png",    rough=0.88, normal_file="pine_foliage_normal.png",    normal_strength=1.20)
+
     mats["jujube"]   = solid_mat("隔扇深枣红木棂",    (0.14, 0.020, 0.016), rough=0.40, coat=0.18)
-    mats["gold"]     = solid_mat("正殿贴金沥粉",      (0.74, 0.50, 0.11),   rough=0.24, metallic=0.90)
+    mats["gold"]     = solid_mat("正殿贴金沥粉",      (0.76, 0.52, 0.12),   rough=0.24, metallic=0.90)
     mats["dg_green"] = solid_mat("斗栱石绿彩饰",      (0.055, 0.19, 0.13),  rough=0.52)
     mats["dg_blue"]  = solid_mat("斗栱石青彩饰",      (0.045, 0.10, 0.20),  rough=0.52)
-    mats["paper"]    = solid_mat("糊窗高丽素纸",      (0.66, 0.62, 0.53),   rough=0.84)
-    mats["dark_in"]  = solid_mat("殿内深影",          (0.035, 0.030, 0.028), rough=0.94)
+    mats["paper"]    = solid_mat("糊窗高丽素纸",      (0.68, 0.64, 0.54),   rough=0.84)
+    mats["dark_in"]  = solid_mat("殿内深影",          (0.032, 0.028, 0.026), rough=0.94)
     mats["rafter"]   = solid_mat("檐下青绿椽飞",      (0.08, 0.16, 0.13),   rough=0.58)
     return mats
 
 
 class Batch:
-    def __init__(self, name, col, mat, smooth=False):
+    def __init__(self, name, col, mat, smooth=False, uv_scale=0.35):
         self.name = name; self.col = col; self.mat = mat; self.smooth = smooth
+        self.uv_scale = uv_scale
         self.bm = bmesh.new()
         self.uv_layer = self.bm.loops.layers.uv.new("UVMap")
 
@@ -158,6 +179,22 @@ class Batch:
 
     def finalize(self):
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
+        # Auto world-space box-projection UVs for every face lacking explicit uv_quad mapping
+        s = self.uv_scale
+        for f in self.bm.faces:
+            has_uv = any(abs(loop[self.uv_layer].uv.x) > 1e-5 or abs(loop[self.uv_layer].uv.y) > 1e-5 for loop in f.loops)
+            if has_uv:
+                continue
+            n = f.normal
+            ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+            for loop in f.loops:
+                co = loop.vert.co
+                if az >= ax and az >= ay:
+                    loop[self.uv_layer].uv = (co.x * s, co.y * s)
+                elif ay >= ax:
+                    loop[self.uv_layer].uv = (co.x * s, co.z * s)
+                else:
+                    loop[self.uv_layer].uv = (co.y * s, co.z * s)
         m = bpy.data.meshes.new(self.name)
         self.bm.to_mesh(m)
         self.bm.free()
