@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import scenesData from '../data/scenes.json';
+import { tGarden, tCategory } from '../data/i18n.js';
+import { safeJson } from '../utils/cdn.js';
 
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
@@ -7,12 +10,12 @@ const { lang = 'zh', title, desc, ogImage: ogImageProp } = Astro.props;
 const en = lang === 'en';
 const T = en ? {
   brand: 'Yuanmingyuan Restoration', sub: '圆明园数字复原计划',
-  nav: [['', 'Home'], ['gallery', 'Gallery'], ['108', '108 Scenes'], ['3d', '3D Models'], ['method', 'Method'], ['contribute', 'Contribute']],
+  nav: [['', 'Home'], ['gallery', 'Gallery'], ['108', '108 Scenes'], ['3d', '3D Models'], ['method', 'Method'], ['contribute', 'Contribute'], ['app', 'App']],
   defaultTitle: 'Yuanmingyuan Digital Restoration',
   defaultDesc: 'Rebuilding the pre-1860 Yuanmingyuan scene by scene from public-domain albums, engravings, Yangshi Lei drawings, and historic photographs — open for anyone to complete.',
   footerAbout: 'An open, individual-led restoration project: reconstructing the pre-1860 Yuanmingyuan from public-domain imagery, publishing the method, prompts and sources alongside every image.',
   links: 'Explore', links2: 'Project',
-  gallery: 'Gallery', models3d: '3D Models', method: 'Method', contribute: 'Contribute',
+  gallery: 'Gallery', models3d: '3D Models', method: 'Method', contribute: 'Contribute', app: 'App',
   repo: 'GitHub repo ↗', issues: 'Claims & discussion ↗',
   copy: '© 2026 Yan Yuhuan',
   disclaimer: 'Images are AI-assisted scholarly reconstructions, not an archaeological survey; not for restoration or academic citation.',
@@ -22,14 +25,26 @@ const T = en ? {
   menuClose: 'Close navigation menu',
   menuTitle: 'Exhibition Guide',
   navAria: 'Primary navigation',
+  skipToContent: 'Skip to content',
+  backTop: 'Top',
+  backTopAria: 'Back to top',
+  searchLabel: 'Quick scene search',
+  searchBtn: 'Search',
+  searchPlaceholder: 'Search 116 scenes by name, garden, type, tier…',
+  searchEmpty: 'No matching scenes found.',
+  searchCount: (n, total) => `${n} / ${total} scenes`,
+  statusDone: 'Restored',
+  statusOpen: 'Open',
+  cmdkHint: '↑↓ navigate · Enter open · Esc close',
+  cmdkClose: 'Close search',
 } : {
   brand: '圆明园数字复原计划', sub: 'Yuanmingyuan Restoration',
-  nav: [['', '首页'], ['gallery', '复原图册'], ['108', '108景'], ['3d', '三维模型'], ['method', '复原方法'], ['contribute', '参与共建']],
+  nav: [['', '首页'], ['gallery', '复原图册'], ['108', '108景'], ['3d', '三维模型'], ['method', '复原方法'], ['contribute', '参与共建'], ['app', '客户端']],
   defaultTitle: '圆明园数字复原计划',
   defaultDesc: '以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片等公有领域资料为据，逐景复原 1860 年前的圆明园，并开放给所有人共同拼完。',
   footerAbout: '一个个人发起的开放复原项目：以公有领域图像为据，逐景重建 1860 年前的圆明园，并把方法、提示词与出处一并公开。',
   links: '浏览', links2: '项目',
-  gallery: '复原图册', models3d: '三维模型', method: '复原方法', contribute: '参与共建',
+  gallery: '复原图册', models3d: '三维模型', method: '复原方法', contribute: '参与共建', app: '客户端',
   repo: 'GitHub 仓库 ↗', issues: '认领与讨论 ↗',
   copy: '© 2026 严毓焕 / Yan Yuhuan',
   disclaimer: '本站图像为 AI 考据级复原，非考古测绘，不可作为修复或论文依据。',
@@ -39,6 +54,53 @@ const T = en ? {
   menuClose: '关闭导航菜单',
   menuTitle: '展厅导览',
   navAria: '主导航',
+  skipToContent: '跳至正文',
+  backTop: '回顶',
+  backTopAria: '返回顶部',
+  searchLabel: '全站景观速查',
+  searchBtn: '速查',
+  searchPlaceholder: '搜索 116 景景名、拼音、园林、类型、A/B 级…',
+  searchEmpty: '未找到匹配的景观。',
+  searchCount: (n, total) => `匹配 ${n} / ${total} 景`,
+  statusDone: '已复原',
+  statusOpen: '待修复',
+  cmdkHint: '↑↓ 选择 · Enter 打开 · Esc 关闭',
+  cmdkClose: '关闭速查',
+};
+const cmdkItems = scenesData.scenes.map((s) =>
+  en
+    ? {
+        id: s.id,
+        name: s.en,
+        sub: '',
+        garden: tGarden(s.garden, 'en'),
+        cat: tCategory(s.category, 'en'),
+        status: s.status,
+        tier: s.tier || '',
+        has3d: Boolean(s.model3d),
+        href: u(s.status === 'done' ? `en/gallery/${s.id}/` : `en/#${s.id}`),
+      }
+    : {
+        id: s.id,
+        name: s.name,
+        sub: s.en,
+        garden: s.garden,
+        cat: s.category,
+        status: s.status,
+        tier: s.tier || '',
+        has3d: Boolean(s.model3d),
+        href: u(s.status === 'done' ? `gallery/${s.id}/` : `#${s.id}`),
+      }
+);
+const cmdkI18n = {
+  en,
+  total: cmdkItems.length,
+  empty: T.searchEmpty,
+  statusDone: T.statusDone,
+  statusOpen: T.statusOpen,
+  tierSuffix: en ? '' : ' 级',
+  tierPrefix: en ? 'Tier ' : '',
+  countFmt: en ? '{n} / {t} scenes' : '匹配 {n} / {t} 景',
 };
 const path = Astro.url.pathname.replace(base, '').replace(/^\/|\/$/g, '');
 const is404 = path === '404';
@@ -144,6 +206,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
     )}
   </head>
   <body>
+    <a class="skip-link" href="#main-content">{T.skipToContent}</a>
     <header class="site">
       <div class="wrap">
         <a class="brand" href={u(en ? 'en/' : '')} aria-label={T.brand}>
@@ -152,6 +215,11 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
         </a>
         <nav class="main" aria-label={T.navAria}>
           {T.nav.map(([href, label]) => <a href={u((en ? 'en/' : '') + href)} aria-current={isNavActive(href) ? 'page' : undefined}>{label}</a>)}
+          <button type="button" class="gh hdr-ctl cmdk-trigger" id="cmdk-open" aria-label={T.searchLabel} title={`${T.searchLabel} (⌘K / Ctrl+K)`} aria-haspopup="dialog" aria-controls="cmdk-modal">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="20" y1="20" x2="16.2" y2="16.2" /></svg>
+            <span class="hdr-ctl-lbl">{T.searchBtn}</span>
+            <kbd class="cmdk-kbd" aria-hidden="true">⌘K</kbd>
+          </button>
           <a class="gh" href={switchHref} data-lang-switch={targetLangOnSwitch}>{T.switch}</a>
           <button type="button" class="gh hdr-ctl theme-toggle" aria-label={T.themeAria} title={T.themeAria}>
             <span class="tt-moon" aria-hidden="true">☾</span><span class="tt-sun" aria-hidden="true">☀</span><span class="hdr-ctl-lbl">{T.theme}</span>
@@ -167,6 +235,9 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
           </span>
         </nav>
         <div class="header-mob-actions">
+          <button type="button" class="gh hdr-ctl cmdk-trigger-mob" id="cmdk-open-mob" aria-label={T.searchLabel} title={T.searchLabel} aria-haspopup="dialog" aria-controls="cmdk-modal">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="20" y1="20" x2="16.2" y2="16.2" /></svg>
+          </button>
           <button type="button" class="gh hdr-ctl theme-toggle" aria-label={T.themeAria} title={T.themeAria}>
             <span class="tt-moon" aria-hidden="true">☾</span><span class="tt-sun" aria-hidden="true">☀</span>
           </button>
@@ -186,6 +257,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
           </button>
         </div>
       </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <div
@@ -234,7 +306,29 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       </div>
     </div>
 
-    <main><slot /></main>
+    <main id="main-content" tabindex="-1"><slot /></main>
+
+    <div class="cmdk-modal" id="cmdk-modal" role="dialog" aria-modal="true" aria-label={T.searchLabel} hidden>
+      <div class="cmdk-panel">
+        <div class="cmdk-top">
+          <svg class="cmdk-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="20" y1="20" x2="16.2" y2="16.2" /></svg>
+          <input type="search" id="cmdk-input" class="cmdk-input" placeholder={T.searchPlaceholder} aria-label={T.searchLabel} autocomplete="off" spellcheck="false" />
+          <button type="button" class="cmdk-close" id="cmdk-close" aria-label={T.cmdkClose}>Esc</button>
+        </div>
+        <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label={T.searchLabel}></div>
+        <div class="cmdk-foot">
+          <span id="cmdk-count" aria-live="polite">{T.searchCount(cmdkItems.length, cmdkItems.length)}</span>
+          <span class="cmdk-hint">{T.cmdkHint}</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="back-top" id="site-back-top" aria-label={T.backTopAria} hidden>
+      <span aria-hidden="true">↑</span> {T.backTop}
+    </button>
+
+    <script type="application/json" id="cmdk-data" set:html={safeJson(cmdkItems)}></script>
+    <script type="application/json" id="cmdk-i18n" set:html={safeJson(cmdkI18n)}></script>
 
     <footer class="site">
       <div class="wrap">
@@ -245,6 +339,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
             <a href={u((en ? 'en/' : '') + '3d')}>{T.models3d}</a>
             <a href={u((en ? 'en/' : '') + 'method')}>{T.method}</a>
             <a href={u((en ? 'en/' : '') + 'contribute')}>{T.contribute}</a>
+            <a href={u((en ? 'en/' : '') + 'app')}>{T.app}</a>
           </div>
           <div class="links2">
             <a href={repo} target="_blank" rel="noopener">{T.repo}</a>
@@ -267,9 +362,34 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
       const header = document.querySelector('header.site');
-      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-      onScroll();
+      const progressBar = document.getElementById('scroll-progress');
+      const backTopBtn = document.getElementById('site-back-top');
+      let scrollRaf = 0;
+      const updateScrollUI = () => {
+        scrollRaf = 0;
+        const y = window.scrollY || 0;
+        header?.classList.toggle('scrolled', y > 8);
+        if (progressBar) {
+          const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+        if (backTopBtn) {
+          const show = y > 480;
+          backTopBtn.hidden = !show;
+          backTopBtn.classList.toggle('show', show);
+        }
+      };
+      const onScroll = () => {
+        if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollUI);
+      };
+      updateScrollUI();
       addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      backTopBtn?.addEventListener('click', () => {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
 
       // ---- Theme (dark / light) ----
       const rootEl = document.documentElement;
@@ -427,14 +547,27 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       const mobDrawer = document.getElementById('mobile-drawer');
       const setDrawerOpen = (open, restoreFocus = false) => {
         if (!mobDrawer || !navToggle) return;
-        mobDrawer.hidden = !open;
-        mobDrawer.setAttribute('aria-hidden', String(!open));
-        navToggle.setAttribute('aria-expanded', String(open));
-        document.body.classList.toggle('nav-open', open);
         if (open) {
+          mobDrawer.hidden = false;
+          mobDrawer.setAttribute('aria-hidden', 'false');
+          navToggle.setAttribute('aria-expanded', 'true');
+          document.body.classList.add('nav-open');
+          requestAnimationFrame(() => mobDrawer.classList.add('open'));
           navClose?.focus();
-        } else if (restoreFocus) {
-          navToggle.focus();
+        } else {
+          mobDrawer.classList.remove('open');
+          mobDrawer.setAttribute('aria-hidden', 'true');
+          navToggle.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('nav-open');
+          const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+          if (reduced) {
+            mobDrawer.hidden = true;
+          } else {
+            setTimeout(() => {
+              if (!mobDrawer.classList.contains('open')) mobDrawer.hidden = true;
+            }, 220);
+          }
+          if (restoreFocus) navToggle.focus();
         }
       };
       navToggle?.addEventListener('click', () => {
@@ -496,6 +629,126 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
           a.remove();
         }
       };
+      // ---- Quick Scene Search / Command Palette (Cmd/Ctrl + K) ----
+      const cmdkModal = document.getElementById('cmdk-modal');
+      const cmdkInput = document.getElementById('cmdk-input');
+      const cmdkList = document.getElementById('cmdk-list');
+      const cmdkCount = document.getElementById('cmdk-count');
+      const cmdkClose = document.getElementById('cmdk-close');
+      const cmdkOpenBtns = [document.getElementById('cmdk-open'), document.getElementById('cmdk-open-mob')].filter(Boolean);
+      let cmdkData = [];
+      let cmdkI18n = { total: 0, empty: '', statusDone: '', statusOpen: '', tierPrefix: '', tierSuffix: '', countFmt: '{n}/{t}' };
+      try { cmdkData = JSON.parse(document.getElementById('cmdk-data')?.textContent || '[]'); } catch {}
+      try { cmdkI18n = JSON.parse(document.getElementById('cmdk-i18n')?.textContent || '{}'); } catch {}
+      let cmdkActive = 0;
+      let cmdkLastFocus = null;
+      let cmdkMatches = [];
+
+      const escHtml = (str) => String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const renderCmdk = () => {
+        if (!cmdkList) return;
+        const q = (cmdkInput?.value || '').trim().toLowerCase();
+        cmdkMatches = q
+          ? cmdkData.filter((it) => {
+              const hay = `${it.id} ${it.name} ${it.sub} ${it.garden} ${it.cat} ${it.tier ? cmdkI18n.tierPrefix + it.tier + cmdkI18n.tierSuffix : ''} ${it.has3d ? '3d' : ''} ${it.status === 'done' ? cmdkI18n.statusDone : cmdkI18n.statusOpen}`.toLowerCase();
+              return hay.includes(q);
+            })
+          : cmdkData.slice(0, 12);
+        const totalMatched = q ? cmdkMatches.length : cmdkData.length;
+        if (cmdkCount) {
+          cmdkCount.textContent = (cmdkI18n.countFmt || '{n}/{t}').replace('{n}', String(totalMatched)).replace('{t}', String(cmdkData.length));
+        }
+        if (!cmdkMatches.length) {
+          cmdkList.innerHTML = `<div class="cmdk-empty">${escHtml(cmdkI18n.empty)}</div>`;
+          cmdkActive = -1;
+          return;
+        }
+        if (cmdkActive >= cmdkMatches.length) cmdkActive = 0;
+        if (cmdkActive < 0) cmdkActive = 0;
+        cmdkList.innerHTML = cmdkMatches
+          .slice(0, 24)
+          .map((it, idx) => {
+            const tierBadge = it.tier ? `<span class="cmdk-tag cmdk-tier">${escHtml(cmdkI18n.tierPrefix + it.tier + cmdkI18n.tierSuffix)}</span>` : '';
+            const badge3d = it.has3d ? '<span class="cmdk-tag cmdk-3d">3D</span>' : '';
+            const stCls = it.status === 'done' ? 'cmdk-st done' : 'cmdk-st open';
+            const stTxt = it.status === 'done' ? cmdkI18n.statusDone : cmdkI18n.statusOpen;
+            return `<a class="cmdk-item${idx === cmdkActive ? ' active' : ''}" role="option" aria-selected="${idx === cmdkActive}" data-idx="${idx}" href="${escHtml(it.href)}">
+              <div class="cmdk-item-main">
+                <b>${escHtml(it.name)}</b>
+                ${it.sub ? `<span class="cmdk-sub">${escHtml(it.sub)}</span>` : ''}
+                <span class="cmdk-meta">${escHtml(it.garden)} · ${escHtml(it.cat)}</span>
+              </div>
+              <div class="cmdk-item-tags">${tierBadge}${badge3d}<span class="${stCls}">${escHtml(stTxt)}</span></div>
+            </a>`;
+          })
+          .join('');
+      };
+
+      const syncCmdkActive = () => {
+        if (!cmdkList) return;
+        const nodes = [...cmdkList.querySelectorAll('.cmdk-item')];
+        nodes.forEach((n, i) => {
+          const on = i === cmdkActive;
+          n.classList.toggle('active', on);
+          n.setAttribute('aria-selected', String(on));
+          if (on) n.scrollIntoView({ block: 'nearest' });
+        });
+      };
+
+      const setCmdkOpen = (open) => {
+        if (!cmdkModal) return;
+        if (open) {
+          cmdkLastFocus = document.activeElement;
+          cmdkModal.hidden = false;
+          document.body.classList.add('cmdk-open');
+          cmdkActive = 0;
+          renderCmdk();
+          requestAnimationFrame(() => cmdkInput?.focus());
+        } else {
+          cmdkModal.hidden = true;
+          document.body.classList.remove('cmdk-open');
+          if (cmdkLastFocus instanceof HTMLElement) cmdkLastFocus.focus();
+          cmdkLastFocus = null;
+        }
+      };
+
+      cmdkOpenBtns.forEach((b) => b.addEventListener('click', () => setCmdkOpen(true)));
+      cmdkClose?.addEventListener('click', () => setCmdkOpen(false));
+      cmdkModal?.addEventListener('click', (e) => {
+        if (e.target === cmdkModal) setCmdkOpen(false);
+        else if (e.target instanceof Element && e.target.closest('a.cmdk-item')) setCmdkOpen(false);
+      });
+      cmdkInput?.addEventListener('input', () => {
+        cmdkActive = 0;
+        renderCmdk();
+      });
+      cmdkInput?.addEventListener('keydown', (e) => {
+        const rendered = Math.min(cmdkMatches.length, 24);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (rendered > 0) { cmdkActive = (cmdkActive + 1) % rendered; syncCmdkActive(); }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (rendered > 0) { cmdkActive = (cmdkActive - 1 + rendered) % rendered; syncCmdkActive(); }
+        } else if (e.key === 'Enter' && cmdkActive >= 0 && cmdkMatches[cmdkActive]) {
+          e.preventDefault();
+          location.href = cmdkMatches[cmdkActive].href;
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          setCmdkOpen(Boolean(cmdkModal?.hidden));
+          return;
+        }
+        if (e.key === 'Escape' && cmdkModal && !cmdkModal.hidden) {
+          e.preventDefault();
+          e.stopPropagation();
+          setCmdkOpen(false);
+        }
+      });
+
       document.addEventListener('click', (e) => {
         const langLink = e.target.closest('a[data-lang-switch]');
         if (langLink) {

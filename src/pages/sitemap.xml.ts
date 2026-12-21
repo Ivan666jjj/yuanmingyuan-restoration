@@ -7,8 +7,8 @@ const BASE = '/yuanmingyuan-restoration';
 export const GET: APIRoute = () => {
   const done = scenes.scenes.filter((s) => s.status === 'done');
   const paths = [
-    '/', '/gallery/', '/108/', '/3d/', '/method/', '/contribute/',
-    '/en/', '/en/gallery/', '/en/108/', '/en/3d/', '/en/method/', '/en/contribute/',
+    '/', '/gallery/', '/108/', '/3d/', '/method/', '/contribute/', '/app/',
+    '/en/', '/en/gallery/', '/en/108/', '/en/3d/', '/en/method/', '/en/contribute/', '/en/app/',
     ...done.map((s) => `/gallery/${s.id}/`),
     ...done.map((s) => `/en/gallery/${s.id}/`),
   ];

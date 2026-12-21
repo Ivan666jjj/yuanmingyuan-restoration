@@ -35,6 +35,20 @@ const side = ['dashuifa', 'haiyantang', 'pengdao', 'wanfang'].map((id) =>
   scenes.scenes.find((s) => s.id === id),
 );
 const sName = (s) => (en ? s.en : s.name);
+const gardenOrder = ['圆明园', '长春园', '绮春园'];
+const gardenStats = gardenOrder.map((g) => {
+  const reg = scenes.scenes.filter((s) => s.garden === g && !s.supplement);
+  const gDone = reg.filter((s) => s.status === 'done').length;
+  const gTotal = reg.length;
+  return {
+    key: g,
+    label: tGarden(g, lang),
+    done: gDone,
+    total: gTotal,
+    pct: gTotal ? Math.round((gDone / gTotal) * 100) : 0,
+    href: lp(`gallery/?garden=${encodeURIComponent(g)}`),
+  };
+});
 
 const T = en
   ? {
@@ -193,7 +207,7 @@ const T = en
       {en ? (
         <h1>Piecing the pre-1860 Yuanmingyuan back together</h1>
       ) : (
-        <h1>把 1860 年前的<span class="nw">圆明园</span>，<br />一块一块拼回来</h1>
+        <h1>把 1860 年前<span class="nw">的圆明园，</span><br />一块一块拼回来</h1>
       )}
       <p class="sub">{T.sub}</p>
       <div class="hero-actions">
@@ -239,6 +253,14 @@ const T = en
           <div class="n">{doneReg.length} <em>/ {totalReg}</em></div>
           <div class="bar"><i style={`width:${pct}%`}></i></div>
           <div class="small" style="margin-top:10px">{T.progressTail}</div>
+          <div class="garden-bars" aria-label={en ? 'Progress by garden' : '分园复原进度'}>
+            {gardenStats.map((g) => (
+              <a class="gb-item" href={g.href}>
+                <span class="gb-top"><b>{g.label}</b><span>{g.done}/{g.total}</span></span>
+                <span class="gb-track"><i style={`width:${g.pct}%`}></i></span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>
