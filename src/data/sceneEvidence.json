@@ -695,7 +695,7 @@
         "titleEn": "Forty Views of the Yuanmingyuan: Market Street at Sitting Rocks and Winding Stream (1744)",
         "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Market_Street_at_Sitting_Rocks_and_Winding_Stream.jpg",
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Market_Street_at_Sitting_Rocks_and_Winding_Stream.jpg?width=720",
+        "image": "/images/sources/zuoshilinliu-40views.webp",
         "note": "记录曲水流觞溪石、重檐亭榭、抱朴草堂与修竹古松的山水格局。",
         "noteEn": "Shows the winding stone stream, octagonal pavilion, Baopu Studio, and waterfall rocks.",
         "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
@@ -3683,10 +3683,15 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·武陵春色》（1744 年绢本彩绘）",
         "titleEn": "Forty Views of the Yuanmingyuan: Wuling Chunse (1744 silk album)",
-        "institution": "原件藏法国国家图书馆（BnF）",
-        "institutionEn": "Original in Bibliotheque nationale de France (BnF)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
         "note": "确证土山围合、桃花溪夹岸、山口石洞与村落台地布局。",
-        "noteEn": "Establishes the hill enclosure, peach-lined stream, cave entrance and terraced village layout."
+        "noteEn": "Establishes the hill enclosure, peach-lined stream, cave entrance and terraced village layout.",
+        "url": "https://commons.wikimedia.org/wiki/File:Spring_Color_at_Wuling.jpg",
+        "image": "/images/sources/wulingchunse-40views.webp",
+        "commonsFile": "File:Spring Color at Wuling.jpg",
+        "commonsLicense": "CC BY-SA 3.0",
+        "commonsAuthor": "Shen Yuan, Tangdai, Wang Youdun"
       },
       {
         "type": "archive",
@@ -4268,10 +4273,15 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·平湖秋月》（1744 年绢本彩绘）",
         "titleEn": "Forty Views of the Yuanmingyuan: Pinghu Qiuyue (1744, ink and colour on silk)",
-        "institution": "原件藏法国国家图书馆（BnF）",
-        "institutionEn": "Original in Bibliotheque nationale de France (BnF)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
         "note": "绘福海西北隅三楹临湖敞轩、板桥曲廊与远山湖光，为布局与借景的主要图像依据。",
-        "noteEn": "Shows the three-bay lakeside hall, the wooden bridges and galleries and the distant hills, the main pictorial evidence for layout and borrowed scenery."
+        "noteEn": "Shows the three-bay lakeside hall, the wooden bridges and galleries and the distant hills, the main pictorial evidence for layout and borrowed scenery.",
+        "url": "https://commons.wikimedia.org/wiki/File:Calm_Lake_Under_the_Autumn_Moon.jpg",
+        "image": "/images/sources/pinghuqiuyue-40views.webp",
+        "commonsFile": "File:Calm Lake Under the Autumn Moon.jpg",
+        "commonsLicense": "CC BY-SA 3.0",
+        "commonsAuthor": "Shen Yuan, Tangdai, Wang Youdun"
       },
       {
         "type": "archive",
