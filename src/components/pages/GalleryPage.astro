@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import scenes from '../../data/scenes.json';
+import sceneEvidence from '../../data/sceneEvidence.json';
 import { tGarden, tCategory, tTier } from '../../data/i18n.js';
 import { cdnUrl, imgFallback, safeJson } from '../../utils/cdn.js';
 
@@ -17,6 +18,14 @@ const gardenOrder = ['圆明园', '长春园', '绮春园'];
 const gardens = gardenOrder.filter((g) => done.some((s) => s.garden === g));
 const catKeys = [...new Set(done.map((s) => s.category))];
 const has3d = done.filter((s) => s.model3d).length;
+const hasSourceId = new Set(
+  done
+    .filter((s) => {
+      const ev = sceneEvidence[s.id];
+      return Boolean(ev?.sources?.some((x) => x.image && !/^https?:\/\//.test(x.image)));
+    })
+    .map((s) => s.id)
+);
 
 const T = en
   ? {
@@ -27,6 +36,8 @@ const T = en
       allGardens: 'All gardens',
       quickAria: 'Quick filters',
       only3d: '3D only',
+      onlySrc: 'With source',
+      srcBadge: 'Orig',
       tierA: 'Tier A',
       tierB: 'Tier B',
       catAria: 'Filter by architecture type',
@@ -34,11 +45,14 @@ const T = en
       searchPlaceholder: 'Search scene or source…',
       searchAria: 'Search restored scenes',
       reset: 'Reset',
+      colsAria: 'Grid columns',
+      cols2Title: '2-column gallery view',
+      cols3Title: '3-column compact view',
+      scrollLeftAria: 'Scroll types left',
+      scrollRightAria: 'Scroll types right',
       emptyMsg: 'No restored scenes match the current filters.',
       emptyReset: 'Reset all filters',
       modelPrefix: 'Model: ',
-      backTop: 'Top ↑',
-      backTopAria: 'Back to top',
       client: {
         countUnit: '',
       },
@@ -51,6 +65,8 @@ const T = en
       allGardens: '三园全部',
       quickAria: '快捷筛选',
       only3d: '仅看 3D',
+      onlySrc: '原作对照',
+      srcBadge: '原作',
       tierA: 'A 级',
       tierB: 'B 级',
       catAria: '按建筑类型筛选',
@@ -58,11 +74,14 @@ const T = en
       searchPlaceholder: '搜索景名或文献…',
       searchAria: '搜索已复原景点',
       reset: '重置',
+      colsAria: '网格列数',
+      cols2Title: '两列大图视图',
+      cols3Title: '三列紧凑视图',
+      scrollLeftAria: '向左滚动建筑类型',
+      scrollRightAria: '向右滚动建筑类型',
       emptyMsg: '当前筛选条件下暂无已复原景点。',
       emptyReset: '重置全部筛选',
       modelPrefix: '生成模型：',
-      backTop: '回顶 ↑',
-      backTopAria: '返回顶部',
       client: {
         countUnit: ' 景',
       },
@@ -75,7 +94,7 @@ const T = en
         <p class="kicker">GALLERY</p>
         <h1>{T.heading}</h1>
       </div>
-      <p>{T.lead} <a class="link-arrow" href={u((en ? 'en/' : '') + '108/')}>{en ? '108-scene register →' : '108 景总表 →'}</a></p>
+      <p>{T.lead} <a class="link-arrow" href={u((en ? 'en/' : '') + '108/')}>{en ? '108-scene register' : '108 景总表'}</a></p>
     </div>
   </div>
 
@@ -88,20 +107,36 @@ const T = en
       <span class="fsep" aria-hidden="true"></span>
       <div class="fgroup" role="group" aria-label={T.quickAria}>
         <button type="button" class="chip ftoggle" id="f-3d" aria-pressed="false">{T.only3d}</button>
+        <button type="button" class="chip ftoggle" id="f-src" aria-pressed="false">{T.onlySrc}</button>
         <button type="button" class="chip ftoggle" data-ftier="A" aria-pressed="false">{T.tierA}</button>
         <button type="button" class="chip ftoggle" data-ftier="B" aria-pressed="false">{T.tierB}</button>
       </div>
       <span class="fsep" aria-hidden="true"></span>
-      <input type="search" class="fsearch" id="f-search" placeholder={T.searchPlaceholder} aria-label={T.searchAria} autocomplete="off" />
+      <div class="fsearch-wrap">
+        <input type="search" class="fsearch" id="f-search" placeholder={T.searchPlaceholder} aria-label={T.searchAria} autocomplete="off" />
+        <kbd class="fsearch-kbd" aria-hidden="true">/</kbd>
+      </div>
       <span class="fcount" id="f-count" aria-live="polite">{`${done.length}${T.client.countUnit}`}</span>
       <button type="button" class="freset" id="f-reset" hidden>{T.reset}</button>
+      <div class="fcols" role="group" aria-label={T.colsAria}>
+        <button type="button" class="fcol-btn" data-cols="2" aria-pressed="true" title={T.cols2Title} aria-label={T.cols2Title}>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="6" height="5" rx="1"/><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="1" y="9" width="6" height="5" rx="1"/><rect x="9" y="9" width="6" height="5" rx="1"/></svg>
+        </button>
+        <button type="button" class="fcol-btn" data-cols="3" aria-pressed="false" title={T.cols3Title} aria-label={T.cols3Title}>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="3.8" height="5" rx="1"/><rect x="6.1" y="2" width="3.8" height="5" rx="1"/><rect x="11.2" y="2" width="3.8" height="5" rx="1"/><rect x="1" y="9" width="3.8" height="5" rx="1"/><rect x="6.1" y="9" width="3.8" height="5" rx="1"/><rect x="11.2" y="9" width="3.8" height="5" rx="1"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
   <div class="subfilters">
-    <div class="wrap" role="group" aria-label={T.catAria}>
-      <button type="button" class="schip" data-cat="__all__" aria-pressed="true">{T.allCats}</button>
-      {catKeys.map((c) => <button type="button" class="schip" data-cat={c} aria-pressed="false">{tCategory(c, lang)}</button>)}
+    <div class="wrap subfilters-rail">
+      <button type="button" class="subf-nav prev" id="subf-prev" aria-label={T.scrollLeftAria} hidden>‹</button>
+      <div class="subfilters-scroll" id="subfilters-scroll" role="group" aria-label={T.catAria}>
+        <button type="button" class="schip" data-cat="__all__" aria-pressed="true">{T.allCats}</button>
+        {catKeys.map((c) => <button type="button" class="schip" data-cat={c} aria-pressed="false">{tCategory(c, lang)}</button>)}
+      </div>
+      <button type="button" class="subf-nav next" id="subf-next" aria-label={T.scrollRightAria} hidden>›</button>
     </div>
   </div>
 
@@ -114,6 +149,7 @@ const T = en
           const catLabel = tCategory(s.category, lang);
           const tierInfo = tTier(s.tier, lang);
           const detailHref = u((en ? 'en/gallery/' : 'gallery/') + s.id + '/');
+          const hasSrc = hasSourceId.has(s.id);
           return (
             <a
               class="g-card"
@@ -122,6 +158,7 @@ const T = en
               data-garden={s.garden}
               data-cat={s.category}
               data-has3d={s.model3d ? '1' : '0'}
+              data-hassrc={hasSrc ? '1' : '0'}
               data-tier={s.tier}
               data-search={[s.name, s.en, s.id, s.garden, gardenLabel, s.category, catLabel, s.ref, s.refEn || '', s.model, s.modelEn || '', s.sameSiteNote || '', s.sameSiteNoteEn || ''].join(' ').toLowerCase()}
               aria-label={en ? `View ${s.en} detail page` : `查看${s.name}详情页`}
@@ -129,7 +166,12 @@ const T = en
               <figure class="g">
                 <div class="ph">
                   <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" decoding="async" />
-                  {s.model3d && <span class="badge-3d">3D</span>}
+                  {(s.model3d || hasSrc) && (
+                    <div class="ph-badges">
+                      {s.model3d && <span class="badge-3d">3D</span>}
+                      {hasSrc && <span class="badge-src">{T.srcBadge}</span>}
+                    </div>
+                  )}
                 </div>
                 <figcaption>
                   <div class="g-head">
@@ -155,20 +197,21 @@ const T = en
     </div>
   </section>
 
-  <button type="button" class="back-top" id="gallery-back-top" hidden aria-label={T.backTopAria}>{T.backTop}</button>
-
   <script type="application/json" id="gallery-i18n" set:html={safeJson(T.client)}></script>
   <script>
     const GL = JSON.parse(document.getElementById('gallery-i18n').textContent);
     const gardenBtns = [...document.querySelectorAll('[data-garden]')];
     const catBtns = [...document.querySelectorAll('[data-cat].schip')];
     const btn3d = document.getElementById('f-3d');
+    const btnSrc = document.getElementById('f-src');
     const tierBtns = [...document.querySelectorAll('[data-ftier]')];
     const searchInput = document.getElementById('f-search');
     const countEl = document.getElementById('f-count');
     const resetBtn = document.getElementById('f-reset');
     const emptyEl = document.getElementById('gallery-empty');
     const emptyResetBtn = document.getElementById('gallery-empty-reset');
+    const gridEl = document.getElementById('grid');
+    const colBtns = [...document.querySelectorAll('.fcol-btn')];
     const cards = [...document.querySelectorAll('.g-card')];
 
     const redirectFromHash = () => {
@@ -184,13 +227,15 @@ const T = en
     let activeGarden = '__all__';
     let activeCat = '__all__';
     let only3d = false;
+    let onlySrc = false;
     let activeTier = '__all__';
     let activeQuery = '';
 
     const syncButtons = () => {
       gardenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.garden === activeGarden)));
       catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === activeCat)));
-      btn3d.setAttribute('aria-pressed', String(only3d));
+      btn3d?.setAttribute('aria-pressed', String(only3d));
+      btnSrc?.setAttribute('aria-pressed', String(onlySrc));
       tierBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ftier === activeTier)));
     };
 
@@ -199,6 +244,7 @@ const T = en
       if (activeGarden !== '__all__') sp.set('garden', activeGarden);
       if (activeCat !== '__all__') sp.set('cat', activeCat);
       if (only3d) sp.set('3d', '1');
+      if (onlySrc) sp.set('src', '1');
       if (activeTier !== '__all__') sp.set('tier', activeTier);
       if (activeQuery) sp.set('q', searchInput.value.trim());
       const q = sp.toString();
@@ -215,13 +261,14 @@ const T = en
           (activeGarden === '__all__' || d.garden === activeGarden) &&
           (activeCat === '__all__' || d.cat === activeCat) &&
           (!only3d || d.has3d === '1') &&
+          (!onlySrc || d.hassrc === '1') &&
           (activeTier === '__all__' || d.tier === activeTier) &&
           (!activeQuery || (d.search || '').includes(activeQuery));
         card.style.display = match ? '' : 'none';
         if (match) shown++;
       });
       countEl.textContent = `${shown}/${cards.length}${GL.countUnit}`;
-      const dirty = activeGarden !== '__all__' || activeCat !== '__all__' || only3d || activeTier !== '__all__' || Boolean(activeQuery);
+      const dirty = activeGarden !== '__all__' || activeCat !== '__all__' || only3d || onlySrc || activeTier !== '__all__' || Boolean(activeQuery);
       resetBtn.hidden = !dirty;
       emptyEl.hidden = shown > 0;
       if (syncUrl) syncQuery();
@@ -232,11 +279,13 @@ const T = en
       const g = sp.get('garden');
       const c = sp.get('cat');
       const m3 = sp.get('3d');
+      const ms = sp.get('src');
       const t = sp.get('tier');
       const q = sp.get('q');
       if (g && gardenBtns.some((b) => b.dataset.garden === g)) activeGarden = g;
       if (c && catBtns.some((b) => b.dataset.cat === c)) activeCat = c;
       if (m3 === '1') only3d = true;
+      if (ms === '1') onlySrc = true;
       if (t && tierBtns.some((b) => b.dataset.ftier === t)) activeTier = t;
       if (q && searchInput) {
         searchInput.value = q;
@@ -251,6 +300,7 @@ const T = en
       activeGarden = '__all__';
       activeCat = '__all__';
       only3d = false;
+      onlySrc = false;
       activeTier = '__all__';
       activeQuery = '';
       if (searchInput) searchInput.value = '';
@@ -268,8 +318,13 @@ const T = en
       syncButtons();
       applyFilters();
     }));
-    btn3d.addEventListener('click', () => {
+    btn3d?.addEventListener('click', () => {
       only3d = !only3d;
+      syncButtons();
+      applyFilters();
+    });
+    btnSrc?.addEventListener('click', () => {
+      onlySrc = !onlySrc;
       syncButtons();
       applyFilters();
     });
@@ -295,23 +350,61 @@ const T = en
 
     initFromQuery();
 
-    const backTopBtn = document.getElementById('gallery-back-top');
-    const syncBackTop = () => {
-      if (backTopBtn) backTopBtn.hidden = window.scrollY <= 600;
-    };
-    syncBackTop();
-    addEventListener('scroll', syncBackTop, { passive: true });
-    backTopBtn?.addEventListener('click', () => {
-      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    // Keyboard '/' focuses gallery search when not typing elsewhere
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || !searchInput) return;
+      const t = e.target;
+      if (t instanceof HTMLElement && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      const cmdk = document.getElementById('cmdk-modal');
+      if (cmdk && !cmdk.hidden) return;
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
     });
+
+    // Desktop 2-col / 3-col view switcher
+    const applyCols = (n) => {
+      const cols = n === '3' ? '3' : '2';
+      gridEl?.classList.toggle('cols-3', cols === '3');
+      colBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cols === cols)));
+      try { localStorage.setItem('ymy_gal_cols', cols); } catch {}
+    };
+    try {
+      const savedCols = localStorage.getItem('ymy_gal_cols');
+      if (savedCols === '3') applyCols('3');
+    } catch {}
+    colBtns.forEach((b) => b.addEventListener('click', () => applyCols(b.dataset.cols)));
+
+    // Single-row subfilters scroll chevrons
+    const subScroll = document.getElementById('subfilters-scroll');
+    const subPrev = document.getElementById('subf-prev');
+    const subNext = document.getElementById('subf-next');
+    const syncSubNav = () => {
+      if (!subScroll || !subPrev || !subNext) return;
+      const max = subScroll.scrollWidth - subScroll.clientWidth;
+      subPrev.hidden = max <= 4 || subScroll.scrollLeft <= 2;
+      subNext.hidden = max <= 4 || subScroll.scrollLeft >= max - 2;
+      subScroll.classList.toggle('has-right-fade', max > 4 && subScroll.scrollLeft < max - 2);
+      subScroll.classList.toggle('has-left-fade', max > 4 && subScroll.scrollLeft > 2);
+    };
+    subPrev?.addEventListener('click', () => subScroll?.scrollBy({ left: -260, behavior: 'smooth' }));
+    subNext?.addEventListener('click', () => subScroll?.scrollBy({ left: 260, behavior: 'smooth' }));
+    subScroll?.addEventListener('scroll', syncSubNav, { passive: true });
+    addEventListener('resize', syncSubNav, { passive: true });
+    syncSubNav();
   </script>
 
   <style>
+    .fsearch-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
     .fsearch {
       width: min(210px, 100%);
       min-width: 0;
-      padding: 6px 12px;
+      padding: 6px 28px 6px 12px;
       min-height: 34px;
       background: var(--paper-card);
       border: 1px solid var(--line-strong);
@@ -320,17 +413,43 @@ const T = en
       font-size: 13px;
       border-radius: var(--r-ctl);
     }
+    .fsearch-kbd {
+      position: absolute;
+      right: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      background: var(--paper);
+      pointer-events: none;
+    }
     .fsearch:focus {
       outline: 1px solid var(--ink);
       border-color: var(--ink);
       background: var(--paper);
     }
+    .fsearch:focus + .fsearch-kbd,
+    .fsearch:not(:placeholder-shown) + .fsearch-kbd {
+      opacity: 0;
+    }
     @media (max-width: 860px) {
+      .fsearch-wrap {
+        order: -1;
+        flex: 1 1 100%;
+        width: 100%;
+      }
       .fsearch {
         flex: 1 1 100%;
         width: 100%;
+        padding-right: 12px;
         font-size: 16px;
         min-height: 42px;
+      }
+      .fsearch-kbd {
+        display: none;
       }
     }
   </style>
