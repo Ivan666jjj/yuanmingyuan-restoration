@@ -550,12 +550,13 @@ body.sb-noscroll{overflow:hidden}
 .g-card:hover .g,.g-card:focus-visible .g{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--line-strong)}
 .g .ph{overflow:hidden;background:var(--paper-deep);position:relative}
 .ph-badges{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;pointer-events:none}
-.g .ph-badges .badge-3d,.g .badge-3d,.feat-card .badge-3d,.badge-src{font-size:10px;letter-spacing:.14em;
+.g .ph-badges .badge-3d,.g .badge-3d,.feat-card .badge-3d,.badge-src,.badge-silk{font-size:10px;letter-spacing:.14em;
   background:rgba(12,11,9,.64);color:#f2ecdf;padding:4px 9px 3px;border-radius:var(--r-pill);
   font-family:var(--serif);pointer-events:none;border:1px solid rgba(255,255,255,.28);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);line-height:1.2}
 .feat-card .badge-3d,.g .ph > .badge-3d{position:absolute;top:10px;left:10px}
 .badge-src{background:rgba(165,42,32,.78);border-color:rgba(255,255,255,.32);letter-spacing:.08em}
+.badge-silk{background:rgba(120,86,38,.82);border-color:rgba(255,255,255,.32);letter-spacing:.08em}
 .g img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .g:hover img,.g-card:focus-visible .g img{transform:scale(1.03)}
 .g figcaption{padding:14px 18px 16px;border-top:1px solid var(--line-soft)}
