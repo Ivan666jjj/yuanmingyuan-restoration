@@ -6238,5 +6238,251 @@
       "note": "单孔汉白玉拱桥衔接东岸堤道。",
       "noteEn": "Single-arch white-marble bridge connecting the east bank."
     }
+  ],
+  "hanhuilou": [
+    {
+      "pos": [
+        0.0,
+        9.5,
+        -3.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五间重檐含晖楼",
+      "labelEn": "Two-Story Hanhui Lou Tower",
+      "note": "坐北朝南五间二层重檐歇山顶高楼，立于汉白玉须弥座上。",
+      "noteEn": "Five-bay double-eave tower on a white-marble Xumizuo platform."
+    },
+    {
+      "pos": [
+        0.0,
+        4.46,
+        1.32
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「樓暉含」金字匾",
+      "labelEn": "Hanhui Lou Plaque",
+      "note": "底层檐下蓝底金字繁体右起「樓暉含」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the ground-floor eaves."
+    },
+    {
+      "pos": [
+        -15.5,
+        4.6,
+        2.5
+      ],
+      "norm": [
+        -1,
+        1,
+        0
+      ],
+      "label": "西侧卷棚配殿",
+      "labelEn": "West Wing Hall",
+      "note": "三间卷棚顶配殿，经游廊与主楼相连。",
+      "noteEn": "Three-bay rolled-ridge side hall linked to the main tower by corridor."
+    },
+    {
+      "pos": [
+        15.5,
+        4.6,
+        2.5
+      ],
+      "norm": [
+        1,
+        1,
+        0
+      ],
+      "label": "东侧卷棚配殿",
+      "labelEn": "East Wing Hall",
+      "note": "与西配殿对称围合南向临水前院。",
+      "noteEn": "Symmetrical east wing enclosing the south waterfront forecourt."
+    },
+    {
+      "pos": [
+        0.0,
+        1.8,
+        15.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南向单孔石拱桥",
+      "labelEn": "South Marble Arch Bridge",
+      "note": "跨越荷池连接南岸堤道。",
+      "noteEn": "Single-arch white-marble bridge spanning the south lotus pond."
+    }
+  ],
+  "yanshousi": [
+    {
+      "pos": [
+        0.0,
+        6.2,
+        -4.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五间歇山顶大殿",
+      "labelEn": "Five-Bay Main Temple Hall",
+      "note": "坐落汉白玉须弥座台基上的灰瓦绿剪边皇家佛殿。",
+      "noteEn": "Five-bay hip-and-gable Buddhist hall on a marble Xumizuo terrace."
+    },
+    {
+      "pos": [
+        0.0,
+        4.77,
+        0.02
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「寺壽延」金字匾",
+      "labelEn": "Yanshou Si Plaque",
+      "note": "大殿檐下蓝底金字繁体右起「寺壽延」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left under the main eaves."
+    },
+    {
+      "pos": [
+        0.0,
+        1.8,
+        5.8
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "中庭鎏金青铜香炉",
+      "labelEn": "Bronze Incense Burner",
+      "note": "位于大殿前中轴石台上的祭祀香炉。",
+      "noteEn": "Gilded bronze incense burner centered on the marble axial axis."
+    },
+    {
+      "pos": [
+        10.2,
+        4.5,
+        12.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "钟鼓攒尖方亭",
+      "labelEn": "Bell & Drum Pavilions",
+      "note": "前院东西对称的攒尖方亭。",
+      "noteEn": "Symmetric square pyramid-roof bell and drum pavilions."
+    },
+    {
+      "pos": [
+        -24.5,
+        4.8,
+        8.5
+      ],
+      "norm": [
+        -1,
+        1,
+        0
+      ],
+      "label": "墙外修竹林",
+      "labelEn": "Exterior Bamboo Groves",
+      "note": "呼应延寿寺别称「竹林院」的茂密翠竹。",
+      "noteEn": "Dense bamboo groves echoing the temple's Zhulin Yuan title."
+    }
+  ],
+  "zhuangyanfajie": [
+    {
+      "pos": [
+        0.0,
+        4.8,
+        9.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "方亭式山门",
+      "labelEn": "Square-Pavilion Mountain Gate",
+      "note": "见方约 3.52 米的攒尖方亭式寺门，扼南向中轴。",
+      "noteEn": "Distinctive 3.52 m square-pavilion gate anchoring the south axis."
+    },
+    {
+      "pos": [
+        0.0,
+        3.94,
+        11.35
+      ],
+      "norm": [
+        0,
+        0,
+        1
+      ],
+      "label": "「界法嚴莊」金字匾",
+      "labelEn": "Zhuangyan Fajie Plaque",
+      "note": "山门额悬蓝底金字繁体右起「界法嚴莊」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left above the gate entrance."
+    },
+    {
+      "pos": [
+        0.0,
+        6.2,
+        -5.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "内院三间佛殿",
+      "labelEn": "Inner Three-Bay Hall",
+      "note": "坐北朝南红墙合院中的核心佛殿。",
+      "noteEn": "Three-bay Buddhist main hall inside the red-walled courtyard."
+    },
+    {
+      "pos": [
+        8.8,
+        4.2,
+        1.8
+      ],
+      "norm": [
+        1,
+        1,
+        0
+      ],
+      "label": "东西卷棚配殿",
+      "labelEn": "Flanking Side Wings",
+      "note": "面向中庭青铜香炉对称布局的东西厢房。",
+      "noteEn": "Symmetrical side wings facing inward across the courtyard burner."
+    },
+    {
+      "pos": [
+        0.0,
+        1.6,
+        16.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南向单孔石拱桥",
+      "labelEn": "South Marble Bridge",
+      "note": "跨三面环绕的荷池直通方亭山门。",
+      "noteEn": "Single-arch white-marble bridge crossing the south lotus pond to the gate."
+    }
   ]
 }

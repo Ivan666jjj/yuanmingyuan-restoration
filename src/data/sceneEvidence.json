@@ -6377,5 +6377,86 @@
         "noteEn": "Scene context grounded in the 108-scene register (within Hanhui Lou, celebrated in Jiaqing's poetry); specific gazetteer page numbers and surveyed dimensions pending."
       }
     ]
+  },
+  "hanhuilou": {
+    "confirmed": [
+      "含晖楼位于绮春园西路、北邻延英论道，园址旧称含晖园。",
+      "据仓库 108 景名录记载，嘉庆十六年（1811）重归绮春园后嘉庆帝命就地建楼，景区由含晖楼与招凉榭组成，建筑面积 1800 平方米。"
+    ],
+    "inferred": [
+      "五间重檐歇山顶二层高楼、东西三间卷棚配殿、连廊、北墙及南向单孔汉白玉石拱桥属清代临水楼阁常规形制推演。",
+      "庭院秋杏、松柳与荷塘莲叶属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Hanhui Lou stood in the west precinct of Qichun Yuan just south of Yanying Lundao, on the former Hanhui Garden site.",
+      "Per the 108-scene register, after reverting to Qichun Yuan in 1811, Emperor Jiaqing ordered the hall built; together with Zhaoliang Xie it totaled 1,800 m2."
+    ],
+    "inferredEn": [
+      "The two-story 5-bay double-eave tower, flanking rolled-ridge wings, corridors, north wall and south marble bridge are inferred from Qing waterside tower conventions.",
+      "Autumn ginkgos, pines, willows and lotus pads are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "108 景名录与《圆明园百景图志》（绮春园 · 含晖楼）",
+        "titleEn": "108-Scene Register & Yuanmingyuan Baijing Tuzhi (Qichun Yuan · Hanhui Lou)",
+        "note": "依据仓库 108 景条目（嘉庆十六年建楼与招凉榭合景记载）构建；具体志书页码与原址勘测尺寸待补。",
+        "noteEn": "Grounded in the 108-scene register (1811 construction and pairing with Zhaoliang Xie); detailed gazetteer page numbers and surveyed dimensions pending."
+      }
+    ]
+  },
+  "yanshousi": {
+    "confirmed": [
+      "延寿寺位于绮春园西路，亦称竹林院，与清夏斋东西并列，建筑面积 1500 平方米。",
+      "据仓库 108 景名录记载，其北山门额「竹林院」、东城关额「环秀」。"
+    ],
+    "inferred": [
+      "朱红围墙寺院、南向三间山门、青铜香炉、钟鼓双亭、东西配殿及五间歇山顶大殿属清代皇家佛寺常规形制推演。",
+      "墙外茂密修竹与古松属呼应「竹林院」题名的环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Yanshou Si stood in west Qichun Yuan, also known as Zhulin Yuan (Bamboo Grove Temple), paired with Qingxia Zhai across 1,500 m2.",
+      "Per the 108-scene register, its north gate bore 'Zhulin Yuan' and its east pass gate bore 'Huanxiu'."
+    ],
+    "inferredEn": [
+      "The red-walled precinct, 3-bay south gate, bronze incense burner, twin bell/drum pavilions, side halls and 5-bay main hall are inferred from Qing imperial temple conventions.",
+      "Dense bamboo groves outside the enclosure walls echo the temple's Bamboo Grove title."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "108 景名录与《圆明园百景图志》（绮春园 · 延寿寺）",
+        "titleEn": "108-Scene Register & Yuanmingyuan Baijing Tuzhi (Qichun Yuan · Yanshou Si)",
+        "note": "依据仓库 108 景条目（竹林院别称与建筑面积记载）构建；具体志书页码与原址勘测尺寸待补。",
+        "noteEn": "Grounded in the 108-scene register (Zhulin Yuan name and building area); detailed gazetteer page citations and surveyed dimensions pending."
+      }
+    ]
+  },
+  "zhuangyanfajie": {
+    "confirmed": [
+      "庄严法界位于展诗应律南侧，东、南、北三面临池，为一处小型寺庙园林，占地 3200 平方米、建筑面积 560 平方米。",
+      "据仓库 108 景名录记载，南向方亭式山门悬「庄严法界」匾，门殿见方 3.52 米。"
+    ],
+    "inferred": [
+      "三面荷池驳岸、南向单孔石拱桥、内院三间佛殿、东西卷棚配殿及青铜香炉属清代小型皇家佛苑常规形制推演。",
+      "环岸垂柳与松石属环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Zhuangyan Fajie stood south of Zhanshi Yinglv, bordered by ponds on the east, south, and north across 3,200 m2 (560 m2 built area).",
+      "Per the 108-scene register, its distinctive south square-pavilion mountain gate measured 3.52 m square and bore the 'Zhuangyan Fajie' plaque."
+    ],
+    "inferredEn": [
+      "The three-sided lotus pond embankments, south marble arch bridge, inner 3-bay Buddhist hall, side wings and incense burner are inferred from Qing waterside temple conventions.",
+      "Shoreline willows, pines and rocks are environmental imagery supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "108 景名录与《圆明园百景图志》（绮春园 · 庄严法界）",
+        "titleEn": "108-Scene Register & Yuanmingyuan Baijing Tuzhi (Qichun Yuan · Zhuangyan Fajie)",
+        "note": "依据仓库 108 景条目（三面临池及方亭式山门 3.52 米记载）构建；具体志书页码与内殿详测待补。",
+        "noteEn": "Grounded in the 108-scene register (three-sided pond setting and 3.52 m square-pavilion gate); detailed gazetteer pages and inner-hall measurements pending."
+      }
+    ]
   }
 }
