@@ -1,0 +1,221 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+
+const REPO = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+const RELEASE_TAG = 'app-v1.0';
+const RELEASE_URL = `${REPO}/releases/tag/${RELEASE_TAG}`;
+const APK_URL = `${REPO}/releases/download/${RELEASE_TAG}/yuanmingyuan-android-v1.0.apk`;
+const MAC_URL = `${REPO}/releases/download/${RELEASE_TAG}/yuanmingyuan-macos-v1.0.zip`;
+const ISSUES_URL = `${REPO}/issues`;
+
+const T = en
+  ? {
+      title: 'Apps · Yuanmingyuan Restoration',
+      desc: 'Prototype Android and macOS clients for the Yuanmingyuan Restoration site: thin native shells that load the live site, with the "Ask Xiaoyuan" DeepSeek AI guide. Personal prototypes, not on any app store.',
+      kicker: 'APPS',
+      heading: 'Apps',
+      lead: 'The site in your pocket and on your desktop — two thin native shells that load the live project, so every web update arrives the moment it is published.',
+      tocAria: 'Contents',
+      toc: [
+        ['download', 'Download'],
+        ['ai', 'AI guide & API key'],
+        ['notes', 'Notes & feedback'],
+      ],
+      bannerBold: 'Personal prototypes · unofficial · not on any app store',
+      bannerText: 'Both clients load the live site inside a native shell; your API key is never bundled and stays on your device.',
+      downloadHeading: 'Download',
+      cards: [
+        {
+          id: 'android',
+          idx: 'ANDROID · v1.0 · ~37 KB',
+          name: 'Android APK',
+          lead: 'A WebView shell around the live site — web updates need no reinstall.',
+          points: [
+            'Native bottom bar: Tour / Gallery / 3D / Me',
+            '“Ask Xiaoyuan” AI guide: bring your own DeepSeek API key, stored only on this device',
+            'Android 7.0+; allow “install unknown apps” when prompted',
+          ],
+          cta: 'Download Android APK (v1.0)',
+          href: APK_URL,
+          file: 'yuanmingyuan-android-v1.0.apk · ~37 KB · debug-signed',
+          primary: true,
+        },
+        {
+          id: 'macos',
+          idx: 'MACOS · v1.0 · APPLE SILICON',
+          name: 'macOS app',
+          lead: 'A native WKWebView shell around the live site.',
+          points: [
+            'Browses the live site in its own window — no browser needed',
+            '“Ask Xiaoyuan” AI guide: bring your own DeepSeek API key, stored only on this device',
+            'Not notarized: on first launch, right-click the app and choose Open',
+          ],
+          cta: 'Download macOS app (v1.0)',
+          href: MAC_URL,
+          file: 'yuanmingyuan-macos-v1.0.zip · Apple silicon',
+          primary: false,
+        },
+      ],
+      releasePre: 'Both installers are attached to the GitHub Release ',
+      releaseLink: 'app-v1.0',
+      releasePost: '. The macOS package may land a few minutes after the Android one — refresh the release page if you do not see it yet.',
+      aiHeading: 'Ask Xiaoyuan & your API key',
+      aiLead: '“Ask Xiaoyuan” is the optional AI guide built into the clients, powered by DeepSeek. To use it, paste your own DeepSeek API key in the client’s settings; skipping it leaves everything else working.',
+      aiPoints: [
+        'The API key is never bundled with the installers and is never sent to this project’s servers; it is stored only on your device and can be cleared at any time.',
+        'The key is used only by the AI guide, which calls DeepSeek (api.deepseek.com) directly from your device.',
+        'Without a key the AI guide is simply unavailable — browsing is unaffected.',
+      ],
+      notesHeading: 'Notes & feedback',
+      notesLead: 'Both clients are personal prototypes, not official app-store releases; they are not listed in any app store and do not speak for the project officially. They are native shells around the live website, so page content is identical to the site and new or revised scenes appear without reinstalling.',
+      notesPoints: [
+        'The web version is always available — no client required.',
+        'The Android APK is debug-signed and intended for personal sideloading.',
+        'Installers, release notes and updates all live under the GitHub Release app-v1.0.',
+      ],
+      feedbackPre: 'Found a bug or have a suggestion? Please open an issue on ',
+      feedbackLink: 'GitHub Issues',
+      feedbackPost: '.',
+    }
+  : {
+      title: '客户端下载 · 圆明园数字复原计划',
+      desc: '圆明园数字复原计划 Android / macOS 客户端原型下载：实时加载线上站点，内置「问小园」DeepSeek AI 导游。个人自用原型，非官方应用商店版本。',
+      kicker: 'APPS',
+      heading: '客户端下载',
+      lead: '把网站装进手机和桌面：两个客户端都只是轻量外壳，实时加载线上站点，网页更新即刻同步。',
+      tocAria: '本页目录',
+      toc: [
+        ['download', '下载'],
+        ['ai', '问小园与 API key'],
+        ['notes', '说明与反馈'],
+      ],
+      bannerBold: '个人自用原型 · 非官方 · 暂未上架应用商店',
+      bannerText: '两个客户端均实时加载线上站点；API key 不随包分发、只存本机，反馈请走 GitHub Issues。',
+      downloadHeading: '下载',
+      cards: [
+        {
+          id: 'android',
+          idx: 'ANDROID · v1.0 · 约 37 KB',
+          name: 'Android APK',
+          lead: 'WebView 实时加载线上站点，网站更新后无需重装。',
+          points: [
+            '原生底栏：导览 / 图册 / 3D / 我的',
+            '「问小园」AI 导游：需自备 DeepSeek API key，只存本机',
+            'Android 7.0+；安装时需允许「未知来源」安装',
+          ],
+          cta: '下载 Android APK（v1.0）',
+          href: APK_URL,
+          file: 'yuanmingyuan-android-v1.0.apk · 约 37 KB · 调试证书签名',
+          primary: true,
+        },
+        {
+          id: 'macos',
+          idx: 'MACOS · v1.0 · APPLE 芯片',
+          name: 'macOS 客户端',
+          lead: '原生 WKWebView 外壳，实时加载线上站点。',
+          points: [
+            '在独立窗口里直接浏览线上站点，无需另开浏览器',
+            '「问小园」AI 导游：需自备 DeepSeek API key，只存本机',
+            '未公证：首次打开需右键点按 App → 打开',
+          ],
+          cta: '下载 macOS 客户端（v1.0）',
+          href: MAC_URL,
+          file: 'yuanmingyuan-macos-v1.0.zip · Apple 芯片',
+          primary: false,
+        },
+      ],
+      releasePre: '两个安装包都挂在 GitHub Release ',
+      releaseLink: 'app-v1.0',
+      releasePost: ' 下；macOS 包可能比 Android 包稍晚几分钟上传，若暂未看到可稍后刷新 Release 页面。',
+      aiHeading: '关于「问小园」与 API key',
+      aiLead: '「问小园」是客户端内置的 AI 导游，由 DeepSeek 模型驱动。使用前在客户端设置中填写自己的 DeepSeek API key 即可；不填也不影响其余功能。',
+      aiPoints: [
+        'API key 不随安装包分发，也不会上传到本项目服务器；只保存在本机（客户端本地存储），可随时清除。',
+        'key 只供 AI 导游使用：由你的设备直接调用 DeepSeek（api.deepseek.com），不经过本项目的中转服务器。',
+        '没有填写 key 时，只是 AI 导游不可用，浏览其余内容不受影响。',
+      ],
+      notesHeading: '说明与反馈',
+      notesLead: '两个客户端都是个人自用原型，不是官方应用商店版本，暂未上架任何应用商店，也不代表项目官方立场。它们只是原生外壳，页面内容与线上站点一致，新增或修订的景观无需重新安装即可看到。',
+      notesPoints: [
+        '网页版始终可用，无需安装任何客户端。',
+        'Android 安装包使用调试证书签名，仅适合个人侧载安装。',
+        '安装包、版本说明与后续更新都在 GitHub Release 的 app-v1.0 下。',
+      ],
+      feedbackPre: '发现问题或有建议？请到 ',
+      feedbackLink: 'GitHub Issues',
+      feedbackPost: ' 反馈。',
+    };
+---
+<Base lang={lang} title={T.title} desc={T.desc}>
+  <div class="page-head">
+    <div class="wrap row">
+      <div><p class="kicker">APPS</p><h1>{T.heading}</h1></div>
+      <p>{T.lead}</p>
+    </div>
+  </div>
+
+  <div class="wrap article">
+    <div class="complete-banner" role="status">
+      <b>{T.bannerBold}</b>
+      <span>{T.bannerText}</span>
+    </div>
+
+    <nav class="toc" aria-label={T.tocAria}>
+      {T.toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <div class="prose">
+      <h2 id="download">{T.downloadHeading}</h2>
+      <div class="steps4 app-dl">
+        {T.cards.map((c) => (
+          <div class="s app-card" id={c.id}>
+            <div class="idx">{c.idx}</div>
+            <h3>{c.name}</h3>
+            <p>{c.lead}</p>
+            <ul>
+              {c.points.map((pt) => <li>{pt}</li>)}
+            </ul>
+            <a class={c.primary ? 'btn red app-cta' : 'btn app-cta'} href={c.href} target="_blank" rel="noopener">{c.cta}</a>
+            <p class="app-file">{c.file}</p>
+          </div>
+        ))}
+      </div>
+      <p class="app-release">
+        {T.releasePre}<a class="app-link" href={RELEASE_URL} target="_blank" rel="noopener">{T.releaseLink}</a>{T.releasePost}
+      </p>
+
+      <h2 id="ai">{T.aiHeading}</h2>
+      <p>{T.aiLead}</p>
+      <ul>
+        {T.aiPoints.map((pt) => <li>{pt}</li>)}
+      </ul>
+
+      <h2 id="notes">{T.notesHeading}</h2>
+      <p>{T.notesLead}</p>
+      <ul>
+        {T.notesPoints.map((pt) => <li>{pt}</li>)}
+      </ul>
+      <div class="note">
+        {T.feedbackPre}<a class="app-link" href={ISSUES_URL} target="_blank" rel="noopener">{T.feedbackLink}</a>{T.feedbackPost}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .app-dl{gap:24px var(--gut);margin:22px 0 10px}
+  .app-card{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .app-card .idx{margin:0}
+  .app-card h3{margin:2px 0 0}
+  .app-card p{margin:0}
+  .app-card ul{margin:2px 0 8px;padding-left:18px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+  .app-card li{margin:3px 0}
+  .app-card .app-cta{margin-top:auto;align-self:flex-start}
+  .app-file{font-size:12px;line-height:1.6;letter-spacing:.02em;color:var(--muted);overflow-wrap:anywhere}
+  .app-release{margin:14px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
+  .app-link{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px;transition:color .2s,border-color .2s}
+  .app-link:hover{color:var(--red);border-color:var(--red)}
+</style>
