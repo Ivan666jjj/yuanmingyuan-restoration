@@ -5732,5 +5732,169 @@
       "note": "连接前景花岛与主水台西岸。",
       "noteEn": "Arched white-marble bridge joining the west flower islet to the main terrace."
     }
+  ],
+  "luosipaifang": [
+    {
+      "pos": [
+        0.0,
+        6.4,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "中央凯旋门主券",
+      "labelEn": "Central Triumphal Arch",
+      "note": "高大汉白玉圆券洞与拱心石构造，贯通东西主石道。",
+      "noteEn": "Tall carved white-marble semicircular central arch with projecting keystone."
+    },
+    {
+      "pos": [
+        -2.65,
+        3.8,
+        0.6
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "旋卷浮雕壁柱",
+      "labelEn": "Spiral Relief Pilaster",
+      "note": "双侧壁柱饰螺旋缠绕带状浮雕，呼应「螺丝牌坊」俗称。",
+      "noteEn": "Paired pilasters accented with helical relief ribs echoing the gateway's colloquial name."
+    },
+    {
+      "pos": [
+        0.0,
+        10.2,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "扇形贝壳冠饰",
+      "labelEn": "Carved Scallop-Shell Crest",
+      "note": "顶部巴洛克卷涡山花中央饰立体放射状汉白玉贝壳浮雕。",
+      "noteEn": "Radiating three-dimensional marble scallop-shell ornament crowning the Baroque attic."
+    },
+    {
+      "pos": [
+        6.65,
+        6.0,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "柱顶石刻花瓶",
+      "labelEn": "Baroque Stone Urn Finial",
+      "note": "各墩柱顶均置巴洛克式汉白玉瓶颈宝顶装饰。",
+      "noteEn": "Carved marble Baroque urn/vase finials crowning the gateway piers."
+    },
+    {
+      "pos": [
+        11.2,
+        0.5,
+        12.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "对称荷花池",
+      "labelEn": "Flanking Lotus Pool",
+      "note": "门前石道两侧对称布置汉白玉池沿荷花水池。",
+      "noteEn": "Symmetrical marble-rimmed lotus ponds flanking the approach avenue."
+    }
+  ],
+  "xianfaqiang": [
+    {
+      "pos": [
+        -16.2,
+        8.6,
+        -10.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "首排八字透视墙",
+      "labelEn": "First Pair of Splayed Walls",
+      "note": "共七对左右对称八字形断墙的第一排，向西张开导入视线。",
+      "noteEn": "First of seven symmetrical pairs of splayed masonry viewing walls."
+    },
+    {
+      "pos": [
+        0.6,
+        5.2,
+        9.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "外侧砖砌扶壁",
+      "labelEn": "Exterior Brick Buttresses",
+      "note": "南侧背立面展示清代红灰砖墙体与竖向扶壁支撑结构。",
+      "noteEn": "Vertical masonry buttresses reinforcing the rear side of the screen walls."
+    },
+    {
+      "pos": [
+        7.8,
+        5.0,
+        -7.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "欧式街景油画屏",
+      "labelEn": "Perspective Street Mural Panel",
+      "note": "内壁嵌无文字欧式古典拱廊立面彩绘，形成焦点透视纵深。",
+      "noteEn": "Text-free painted classical European facade panel facing the central corridor."
+    },
+    {
+      "pos": [
+        33.5,
+        8.5,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东端封口大墙",
+      "labelEn": "Rear Closing Backdrop Wall",
+      "note": "高大收口壁面绘远方穹顶教堂与柱廊通景，完成空间错觉。",
+      "noteEn": "Tall closing facade painted with a distant domed basilica and receding colonnade."
+    },
+    {
+      "pos": [
+        -22.6,
+        0.8,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "方河驳岸与石阶",
+      "labelEn": "Fanghe Quay & Viewing Steps",
+      "note": "西临方河汉白玉驳岸与望柱石阶，呼应隔水东望线法画视角。",
+      "noteEn": "White-marble quay wall and steps descending to the Square River canal."
+    }
   ]
 }

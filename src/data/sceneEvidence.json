@@ -6200,5 +6200,73 @@
         "noteEn": "Listed in the 108-scene register among early Changchun Yuan scene groups; detailed annotation and page citations pending."
       }
     ]
+  },
+  "luosipaifang": {
+    "confirmed": [
+      "螺丝牌坊（又称「螺蛳牌楼」「线法山东门」）位于长春园西洋楼景区东部、线法山东侧，见录于乾隆五十一年（1786）《圆明园西洋楼二十景》铜版画第十九图「线法山东门」。",
+      "采用三券凯旋门式巴洛克石牌坊形制，中券高大、左右侧券略低，券额、壁柱与翼墙饰西洋贝壳、番草、卷涡、花瓶及缠绕葡萄藤叶浮雕，门内外设对称荷花池。"
+    ],
+    "inferred": [
+      "牌坊通宽（约 15 m）、中券净高（约 6.35 m）、旋卷壁柱节律、顶部扇形贝壳冠饰及绿黄与孔雀蓝琉璃压顶配色系据铜版画比例与西洋楼现存石构惯例推演。",
+      "两侧对称荷花池径幅、砖石翼墙坡降与规整柏篱配植属环境复原推演，无中文匾额及铭文。"
+    ],
+    "confirmedEn": [
+      "Luosi Paifang (also called the Spiral Archway or East Gate of Xianfa Shan) stood east of Xianfa Shan in Changchun Yuan's Xiyang Lou, depicted in Plate 19 of the 1786 Twenty Views of Xiyang Lou copperplates.",
+      "Built as a triple-arch Baroque marble triumphal gateway with a tall central arch and lower flanking arches, richly carved with shells, scrollwork, urns, and spiral floral vine pilasters, bordered by symmetrical lotus pools."
+    ],
+    "inferredEn": [
+      "Overall span (~15 m), central arch height (~6.35 m), spiral pilaster banding, radiating shell crest, and green/yellow/turquoise glazed copings are inferred from copperplate proportions and surviving Xiyang Lou stonework.",
+      "Pond radii, wing-wall stepping, and clipped cypress hedges are contextual reconstructions, with zero plaques or inscriptions."
+    ],
+    "sources": [
+      {
+        "type": "engraving",
+        "title": "《西洋楼二十景》铜版画 · 第十九图「线法山东门」（1786 年）",
+        "titleEn": "Twenty Views of Xiyang Lou Copperplates, Plate 19: East Gate of Xianfa Shan (1786)",
+        "note": "记录线法山东门三券凯旋门式巴洛克石牌坊、卷涡山花、石刻花瓶与周边园林轴线关系。",
+        "noteEn": "Documents the triple-arch Baroque stone gateway, scrolled crest, carved urns, and formal garden axis."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》与 108 景名录（长春园 · 螺丝牌坊）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi & 108-Scene Register (Changchun Yuan · Luosi Paifang)",
+        "note": "列入《圆明园盛世一百零八景图注》长春园西洋楼序列；具体志书页码与遗址测绘数据待后续核补。",
+        "noteEn": "Listed in the 108-scene register under Changchun Yuan's Xiyang Lou; detailed gazetteer pages and archaeological survey pending."
+      }
+    ]
+  },
+  "xianfaqiang": {
+    "confirmed": [
+      "线法墙位于长春园西洋楼景区最东端方河（方湖）东岸，与线法山隔河相望，为乾隆五十一年（1786）《圆明园西洋楼二十景》铜版画第二十图「湖东线法画」的实体屏风构造。",
+      "据站点 108 景条目与公开考据，方河东岸设有七道左右对称的八字形断墙，墙面张挂西方景物油画，借焦点透视原理在西岸望去呈现纵深欧洲街景。"
+    ],
+    "inferred": [
+      "七对八字形断墙由西向东逐排拉大的间距、墙长 5.2–7.6 m 递增与高度微降（8.2–6.6 m）、外背侧砖砌扶壁结构及东端封口大墙（22 m × 10.4 m）比例系依铜版画透视几何推演。",
+      "内壁无文字欧式古典街景与穹顶教堂油画画屏、翡翠绿/明黄/孔雀蓝琉璃压顶及柏篱松林配植属视觉复原推演。"
+    ],
+    "confirmedEn": [
+      "Xianfa Qiang stands on the east bank of Fanghe (Square Lake) at the eastern end of Xiyang Lou, forming the physical perspective-wall array depicted in Plate 20 (Lake-East Perspective Painting) of the 1786 copperplates.",
+      "Recorded as seven symmetrical pairs of splayed brick-and-stone viewing walls hung with Western perspective paintings, creating a deep European street illusion when viewed across the lake from Xianfa Shan."
+    ],
+    "inferredEn": [
+      "Eastward spacing expansion across the seven splayed pairs, wall lengths (5.2–7.6 m) and height taper (8.2–6.6 m), rear brick buttresses, and the 22 m × 10.4 m closing backdrop wall are inferred from one-point perspective geometry.",
+      "Text-free European colonnade and domed-basilica murals, glazed tile copings, and perimeter cypress hedges are visual reconstructions."
+    ],
+    "sources": [
+      {
+        "type": "engraving",
+        "title": "《西洋楼二十景》铜版画 · 第二十图「湖东线法画」（1786 年）",
+        "titleEn": "Twenty Views of Xiyang Lou Copperplates, Plate 20: Lake-East Perspective Painting (1786)",
+        "note": "确证方河东岸八字形透视屏风断墙序列、收口大墙与西岸隔水观景轴线。",
+        "noteEn": "Documents the splayed perspective wall array, closing facade, and cross-canal viewing axis."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》与 108 景名录（长春园 · 线法墙）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi & 108-Scene Register (Changchun Yuan · Xianfa Qiang)",
+        "note": "列入《圆明园盛世一百零八景图注》长春园西洋楼序列（与「线法画」互为构造与景观视角）；具体志书页码与测绘待补。",
+        "noteEn": "Listed in the 108-scene register for Changchun Yuan as the architectural companion to Xianfa Hua; detailed gazetteer pages pending."
+      }
+    ]
   }
 }
