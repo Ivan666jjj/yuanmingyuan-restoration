@@ -2725,10 +2725,16 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·勤政亲贤》（1744 年绢本彩绘）",
         "titleEn": "Forty Views of the Yuanmingyuan: Diligent in State Affairs and Befriending Worthies (1744)",
-        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / 公有领域档案",
-        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Public domain archive",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
         "note": "确证五间卷棚灰瓦正殿、勤政门、东西配殿、东翼连廊飞云轩及东侧水池桥梁格局。",
-        "noteEn": "Establishes the 5-bay grey-tile rolled-ridge main hall, Qinzheng Gate, side halls, eastern gallery to Feiyun Xuan, and garden pond."
+        "noteEn": "Establishes the 5-bay grey-tile rolled-ridge main hall, Qinzheng Gate, side halls, eastern gallery to Feiyun Xuan, and garden pond.",
+        "url": "https://commons.wikimedia.org/wiki/File:Hall_of_Diligent_Government.jpg",
+        "image": "/images/sources/qinzhengqinxian-40views.webp",
+        "commonsFile": "File:Hall of Diligent Government.jpg",
+        "commonsLicense": "CC BY-SA 3.0",
+        "commonsAuthor": "Shen Yuan, Tangdai, Wang Youdun",
+        "commonsDate": "2011-12-20 07:54:57"
       },
       {
         "type": "archive",
@@ -2839,10 +2845,16 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·镂月开云》（1744 年绢本彩绘）",
         "titleEn": "Forty Views of the Yuanmingyuan: Open Cloud and Carved Moon / Peony Terrace (1744)",
-        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / 公有领域档案",
-        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Public domain archive",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
         "note": "详尽呈现楠木素雅主殿、殿前层叠牡丹花台、西向曲廊小轩、单孔石桥及后湖竹石风貌。",
-        "noteEn": "Depicts the unpainted nanmu hall, tiered front peony beds, western waterside gallery pavilion, stone arch bridge, and bamboo shore."
+        "noteEn": "Depicts the unpainted nanmu hall, tiered front peony beds, western waterside gallery pavilion, stone arch bridge, and bamboo shore.",
+        "url": "https://commons.wikimedia.org/wiki/File:Peony_Terrace.jpg",
+        "image": "/images/sources/louyuekaiyun-40views.webp",
+        "commonsFile": "File:Peony Terrace.jpg",
+        "commonsLicense": "CC BY-SA 3.0",
+        "commonsAuthor": "Shen Yuan, Tangdai, Wang Youdun",
+        "commonsDate": "2011-12-20 07:55:01"
       },
       {
         "type": "archive",
@@ -3565,10 +3577,16 @@
         "type": "painting",
         "title": "《圆明园四十景图咏·杏花春馆》（1744 年绢本彩绘）",
         "titleEn": "Forty Views of the Yuanmingyuan: Xinghua Chunguan (1744 silk album)",
-        "institution": "原件藏法国国家图书馆（BnF）",
-        "institutionEn": "Original in Bibliotheque nationale de France (BnF)",
+        "institution": "原件藏法国国家图书馆（BnF）· MIT Visualizing Cultures / Wikimedia Commons",
+        "institutionEn": "Original in Bibliothèque nationale de France (BnF) · MIT Visualizing Cultures / Wikimedia Commons",
         "note": "确证四面环山、矮屋疏篱、菜圃与环植文杏的村野布局。",
-        "noteEn": "Establishes the hill-enclosed village layout of low cottages, sparse fences, vegetable plot and apricot planting."
+        "noteEn": "Establishes the hill-enclosed village layout of low cottages, sparse fences, vegetable plot and apricot planting.",
+        "url": "https://commons.wikimedia.org/wiki/File:Apricot_Blossom_Spring_Villa.jpg",
+        "image": "/images/sources/xinghuachunguan-40views.webp",
+        "commonsFile": "File:Apricot Blossom Spring Villa.jpg",
+        "commonsLicense": "Public domain",
+        "commonsAuthor": "Shen Yuan, Tangdai, Wang Youdun",
+        "commonsDate": "circa 1744date QS:P,+1744-00-00T00:00:00Z/9,P1480,Q5727902"
       },
       {
         "type": "site",
