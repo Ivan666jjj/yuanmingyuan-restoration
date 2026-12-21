@@ -3467,11 +3467,43 @@
       "category": "西洋楼",
       "x": 906,
       "y": 222,
-      "ref": "《圆明园百景图志》（圆明园管理处编）",
-      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
-      "annotation": "西洋楼景区建筑之一，列入《圆明园盛世一百零八景图注》108 景体系；具体图注待补。",
-      "annotationEn": "One of the structures of the Western Mansions (Xiyang Lou), listed in the 108-scene register; full annotation pending."
+      "ref": "1786《西洋楼二十景》第十九图「线法山东门」",
+      "refEn": "Twenty Views of Xiyang Lou (1786), Plate 19: East Gate of Xianfa Shan",
+      "status": "done",
+      "annotation": "即西洋楼景区线法山东门（俗称螺蛳牌楼），为中西合璧的三券凯旋门式巴洛克石牌坊，券额与柱身浮雕贝壳、番草与缠绕葡萄藤叶，门前配对称荷花池。",
+      "annotationEn": "The east gate of Xianfa Shan in Xiyang Lou (known as the Spiral Archway), a three-arch Baroque marble triumphal gateway carved with shells, acanthus scrollwork, and spiral vine pilasters, flanked by symmetrical lotus ponds.",
+      "tier": "B",
+      "image": "/images/restorations/luosipaifang.webp",
+      "thumb": "/images/thumbs/luosipaifang.webp",
+      "model": "Blender 5.3.1 三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 3D base + Gemini photorealistic restoration",
+      "prompt": "依据 1786 年《圆明园西洋楼二十景》第十九图「线法山东门」及三维底稿视角，绘制清代长春园西洋楼「螺丝牌坊」（螺蛳牌楼）写实复原图：三券凯旋门式汉白玉巴洛克石牌坊（中券高大、两侧券略低），旋卷缠枝浮雕壁柱、贝壳与卷涡山花顶饰、石刻花瓶柱顶、孔雀蓝/翡翠绿/明黄琉璃压顶与两侧低矮赤陶砖石翼墙；前铺石道，两侧对称汉白玉池沿荷花池倒映牌坊与晴空；规整柏篱与古松环绕，北京秋日午后暖阳，自然光影。牌坊匾额处保持素面浮雕留白，画面无任何文字、印章、水印与现代设施。",
+      "model3d": {
+        "glb": "/models/luosipaifang.glb",
+        "hero": "/images/3d/luosipaifang-hero.webp",
+        "views": [
+          "/images/3d/luosipaifang-front.webp",
+          "/images/3d/luosipaifang-side.webp",
+          "/images/3d/luosipaifang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据 1786 年《西洋楼二十景》铜版画第十九图「线法山东门」与公开文献形制以 ymy_kit 参数化建模：三券凯旋门式汉白玉巴洛克石牌坊、旋卷涡纹壁柱、扇形贝壳冠饰、六座石刻花瓶、绿黄与孔雀蓝琉璃压顶、对称荷花池与规整柏篱；全程无中文匾额及文字，具体尺幅为推演示意。",
+        "basisEn": "Parametrically modeled in Blender 5.3.1 ymy_kit from Plate 19 (East Gate of Xianfa Shan) of the 1786 Twenty Views copperplates and published descriptions: triple-arch Baroque marble gateway, spiral-ribbed pilasters, radiating scallop-shell crest, six carved stone urns, glazed ceramic trim, flanking lotus pools, and clipped cypress hedges; zero text or plaques, dimensions inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "328deg 70deg 34m",
+        "target": "0m 4.2m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "xianfaqiang",
@@ -3481,11 +3513,43 @@
       "category": "西洋楼",
       "x": 926,
       "y": 126,
-      "ref": "《圆明园百景图志》（圆明园管理处编）",
-      "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "ref": "1786《西洋楼二十景》第二十图「湖东线法画」",
+      "refEn": "Twenty Views of Xiyang Lou (1786), Plate 20: Lake-East Perspective Painting",
+      "status": "done",
       "annotation": "即线法画景区方湖东岸的七道左右对称八字形断墙，墙面悬挂西方景物油画；从方湖西岸线法山上东眺形成透视深远的西方街市街景，铜版图标名「湖东线法画」。",
-      "annotationEn": "The seven symmetrical splayed viewing walls on the east bank of the square lake at Xianfa Hua, hung with Western scene paintings; seen from Xianfa Shan on the west bank they create a deep perspective of a Western street, labelled “Lake-East Perspective Painting” on the copperplate."
+      "annotationEn": "The seven symmetrical splayed viewing walls on the east bank of the square lake at Xianfa Hua, hung with Western scene paintings; seen from Xianfa Shan on the west bank they create a deep perspective of a Western street, labelled “Lake-East Perspective Painting” on the copperplate.",
+      "tier": "B",
+      "image": "/images/restorations/xianfaqiang.webp",
+      "thumb": "/images/thumbs/xianfaqiang.webp",
+      "model": "Blender 5.3.1 三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 3D base + Gemini photorealistic restoration",
+      "prompt": "依据 1786 年《圆明园西洋楼二十景》第二十图「湖东线法画」及高位三分之四建筑构造底稿，绘制清代长春园西洋楼「线法墙」写实复原图：方河东岸汉白玉驳岸与石阶台上，严格排列七道左右对称、由西向东渐宽间距的八字形砖石透视屏风断墙，外背侧呈现清代暖红与青灰混砌砖墙及竖向砖扶壁，白石壁柱与翡翠绿/明黄琉璃压顶饰石瓶；内侧朝中轴悬挂无文字的欧式古典街景焦点透视油画画屏，东端矗立高大巴洛克封口大墙（绘远方穹顶教堂与柱廊通景）；两侧柏篱与苍松环抱，北京秋日午后斜阳，画面无任何文字、字母、印章、水印或现代设施。",
+      "model3d": {
+        "glb": "/models/xianfaqiang.glb",
+        "hero": "/images/3d/xianfaqiang-hero.webp",
+        "views": [
+          "/images/3d/xianfaqiang-front.webp",
+          "/images/3d/xianfaqiang-side.webp",
+          "/images/3d/xianfaqiang-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据 1786 年《西洋楼二十景》铜版画第二十图「湖东线法画」与 108 景条目说明以 ymy_kit 建构高位构造模型（与「线法画」远眺视角互补）：方河东岸石阶台上排列七道左右对称八字形砖石透视屏风断墙及东端封口大墙，内侧嵌无文字欧式古典街景与穹顶教堂透视画屏，外侧设清代砖砌扶壁与白石壁柱，顶饰绿黄/孔雀蓝琉璃压顶；细部尺度与画幅比例为推演示意。",
+        "basisEn": "Parametrically modeled in Blender 5.3.1 ymy_kit from Plate 20 (Lake-East Perspective Painting) of the 1786 copperplates as an elevated construction study complementing Xianfa Hua: seven symmetrical pairs of splayed brick-and-marble perspective screen walls on the east terrace of Fanghe leading to a tall closing backdrop wall, inner text-free European colonnade/dome perspective murals, outer masonry buttresses, marble pilasters, and glazed ceramic copings; dimensions inferred.",
+        "license": "CC BY-SA 4.0",
+        "camera": "312deg 64deg 64m",
+        "target": "8m 3.8m 0m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "zhonghetang",
