@@ -6278,5 +6278,86 @@
         "noteEn": "Listed in the 108-scene register for Changchun Yuan as the architectural companion to Xianfa Hua; detailed gazetteer pages pending."
       }
     ]
+  },
+  "zhonghetang": {
+    "confirmed": [
+      "中和堂位于绮春园宫门区迎晖殿之北、寿山之前，属绮春园迎晖殿景区核心建筑。",
+      "见《圆明园百景图志》与 108 景名录记载，迎晖殿景区南起宫门前影壁，北至中和堂后寿山。"
+    ],
+    "inferred": [
+      "五间歇山顶灰瓦绿琉璃剪边主殿、东西三间配殿、南向二门、抄手游廊及寿山峰巅攒尖方亭属清代宫门区院落形制推演。",
+      "庭院松树、秋日银杏及汉白玉须弥座栏板属环境意象与礼制细节补充。"
+    ],
+    "confirmedEn": [
+      "Zhonghe Tang stood north of Yinghui Hall and south of Shoushan Hill as a core hall in the Qichun Yuan palace-gate precinct.",
+      "Recorded in Yuanmingyuan Baijing Tuzhi and the 108-scene register, with the Yinghui Hall precinct spanning from the south screen wall to Shoushan behind Zhonghe Tang."
+    ],
+    "inferredEn": [
+      "The 5-bay hip-and-gable main hall with green-glazed trim, flanking 3-bay side halls, south gatehouse, corridors and Shoushan summit pavilion are inferred from Qing palace-court conventions.",
+      "Courtyard pines, autumn ginkgos and carved white-marble Xumizuo balustrades are environmental and ritual-detail supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "108 景名录与《圆明园百景图志》（绮春园 · 中和堂）",
+        "titleEn": "108-Scene Register & Yuanmingyuan Baijing Tuzhi (Qichun Yuan · Zhonghe Tang)",
+        "note": "依据仓库 108 景条目（迎晖殿之北、寿山之前）建立空间关系；具体志书页码与原址勘测尺寸待补。",
+        "noteEn": "Spatial context grounded in the 108-scene register (north of Yinghui Hall, south of Shoushan); detailed gazetteer page numbers and surveyed dimensions pending."
+      }
+    ]
+  },
+  "lvmanxuan": {
+    "confirmed": [
+      "绿满轩位于绮春园含辉楼南侧曲溪南岛，与畅和堂隔水南北相对。",
+      "据仓库 108 景名录记载，绿满轩与畅和堂两景共有殿宇 51 间、游廊 48 间，四方亭、方胜亭各一座。"
+    ],
+    "inferred": [
+      "五间卷棚顶临水主轩、东西曲折游廊、西南四方亭、东南重檐方胜亭示意、后排书斋与南向单孔汉白玉石拱桥属清代水岛院落形制推演。",
+      "环岛垂柳、荷叶池面与太湖石峰属呼应「绿满」题名的景观意象补充。"
+    ],
+    "confirmedEn": [
+      "Lvman Xuan stood on the southern islet of the winding stream south of Hanhui Lou in Qichun Yuan, facing Changhe Tang across the water.",
+      "Per the 108-scene register, Lvman Xuan and Changhe Tang together comprised 51 hall bays, 48 corridor bays, one square pavilion and one lozenge pavilion."
+    ],
+    "inferredEn": [
+      "The 5-bay rolled-ridge main hall, sweeping corridors, SW square pavilion, SE double-eave lozenge-echo pavilion, rear study and south marble bridge are inferred from Qing water-islet garden conventions.",
+      "Surrounding weeping willows, lotus pads and Taihu rockeries supplement the verdant imagery implied by the hall's name."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "108 景名录与《圆明园百景图志》（绮春园 · 绿满轩）",
+        "titleEn": "108-Scene Register & Yuanmingyuan Baijing Tuzhi (Qichun Yuan · Lvman Xuan)",
+        "note": "依据仓库 108 景条目（曲溪南岛、与畅和堂合建形制记载）构建布局；具体志书页码与方胜亭细部平面待补。",
+        "noteEn": "Layout grounded in the 108-scene register (southern islet facing Changhe Tang, combined room/pavilion counts); specific gazetteer page citations and detailed lozenge-pavilion plan pending."
+      }
+    ]
+  },
+  "zhaoliangxie": {
+    "confirmed": [
+      "招凉榭位于绮春园含辉楼景区内，与含辉楼同为嘉庆朝御制诗题咏之景。",
+      "据仓库 108 景名录记载，含辉楼景区南北长 200 米、东西宽 310 米，占地 5 万余平方米。"
+    ],
+    "inferred": [
+      "三间卷棚顶临湖水榭、南探水面的木构层级船埠码头、西北书斋、东侧攒尖方亭、游廊与东岸单孔汉白玉石拱桥属清代临水纳凉建筑常规推演。",
+      "环岸垂柳、荷塘莲叶与太湖石堆叠属夏景意象补充。"
+    ],
+    "confirmedEn": [
+      "Zhaoliang Xie stood inside the Hanhui Lou precinct of Qichun Yuan and was celebrated alongside Hanhui Lou in Emperor Jiaqing's imperial poetry.",
+      "Per the 108-scene register, the Hanhui Lou precinct spanned 200 m north-south by 310 m east-west (over 5 ha)."
+    ],
+    "inferredEn": [
+      "The 3-bay rolled-ridge waterside pavilion, stepped timber boat dock, NW study, east square pavilion, covered veranda and east marble arch bridge are inferred from Qing waterside-cooling pavilion conventions.",
+      "Weeping willows, lotus pads and Taihu rockeries supplement the summer waterside atmosphere."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "108 景名录与嘉庆御制诗题咏记载（绮春园 · 招凉榭）",
+        "titleEn": "108-Scene Register & Jiaqing Imperial Poetry Records (Qichun Yuan · Zhaoliang Xie)",
+        "note": "依据仓库 108 景条目（含辉楼景区内嘉庆朝题咏之景）建立场景意象；具体志书页码与原址勘测尺度待补。",
+        "noteEn": "Scene context grounded in the 108-scene register (within Hanhui Lou, celebrated in Jiaqing's poetry); specific gazetteer page numbers and surveyed dimensions pending."
+      }
+    ]
   }
 }
