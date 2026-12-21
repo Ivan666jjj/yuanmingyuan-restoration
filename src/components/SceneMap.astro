@@ -233,6 +233,12 @@ const L = en ? {
       sandboxCtrl.selectScene(s.id, { fly: false });
     }
     render(s);
+    const p = document.getElementById('panel');
+    if (p) {
+      p.classList.remove('is-swap');
+      void p.offsetWidth;
+      p.classList.add('is-swap');
+    }
   };
   document.querySelectorAll('.mk').forEach((el) => {
     const s = byId[el.dataset.id];

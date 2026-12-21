@@ -15,6 +15,13 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 
 const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
 const items = scenes.scenes.filter((s) => s.model3d);
+const gardenOrder = ['圆明园', '长春园', '绮春园'];
+const gardenTabs = [
+  { key: '__all__', label: en ? 'All gardens' : '全部', count: items.length },
+  ...gardenOrder
+    .map((g) => ({ key: g, label: tGarden(g, lang), count: items.filter((s) => s.garden === g).length }))
+    .filter((t) => t.count > 0),
+];
 const viewLabel = en ? ['front', 'side', 'oblique'] : ['正立面', '侧面', '斜俯视'];
 
 const authorRows = STANDARD_AUTHORS.map((a) => {
@@ -53,6 +60,14 @@ const T = en
       detailPage: 'Detail page →',
       submitVer: 'Submit your version →',
       empty: 'No 3D entries yet. Use the “submit 3D” template to contribute one.',
+      stdSummary: 'View 3D restoration standards & reference examples',
+      filterGardenAria: 'Filter 3D models by garden',
+      filterHotspots: 'With annotations',
+      searchPlaceholder: 'Search 3D model, tool or basis…',
+      searchAria: 'Search 3D models',
+      reset: 'Reset',
+      noMatch: 'No 3D models match the current filter.',
+      unit: ' models',
       hsMetaUnit: ' annotations',
       client: {
         en: true,
@@ -88,6 +103,14 @@ const T = en
       detailPage: '详情页 →',
       submitVer: '提交你的版本 →',
       empty: '还没有三维条目。欢迎用「提交三维复原」模板投稿。',
+      stdSummary: '展开三维复原标准与示范图（正大光明 · 文源阁）',
+      filterGardenAria: '按园林筛选三维模型',
+      filterHotspots: '带构件标注',
+      searchPlaceholder: '搜索景名、工具或几何依据…',
+      searchAria: '搜索三维模型',
+      reset: '重置',
+      noMatch: '当前筛选条件下暂无匹配的三维模型。',
+      unit: ' 景',
       hsMetaUnit: ' 处构件标注',
       client: {
         en: false,
@@ -108,48 +131,69 @@ const T = en
     </div>
   </div>
 
-  <section class="std-sec">
+  <section class="std-sec std-sec-compact">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div class="k"><p class="kicker">STANDARD</p></div>
-        <div class="t">
-          <h2 class="h2">{T.stdHeading}</h2>
-          <p>{T.stdDesc}</p>
-          <p class="small" style="margin-top:10px;max-width:80ch">{T.stdBasis}</p>
+      <details class="d3-std-details">
+        <summary class="d3-std-summary">
+          <span class="kicker" style="margin:0">STANDARD</span>
+          <b>{T.stdHeading}</b>
+          <span class="d3-std-sum-hint">{T.stdSummary}</span>
+        </summary>
+        <div class="d3-std-body">
+          <p class="d3-std-desc">{T.stdDesc}</p>
+          <p class="small" style="margin:8px 0 20px;max-width:80ch">{T.stdBasis}</p>
+          <div class="std-grid">
+            <figure class="std-card">
+              <img src={cdn('images/thumbs/zhengdaguangming.webp')} onerror={fb('images/thumbs/zhengdaguangming.webp')} alt={T.stdCard1Alt} loading="lazy" decoding="async" />
+              <figcaption>
+                <span class="std-name">{T.stdCard1Name}</span><span class="std-tag">{T.stdCard1Tag}</span>
+                <p>{T.stdCard1Desc}</p>
+              </figcaption>
+            </figure>
+            <figure class="std-card">
+              <img src={cdn('images/thumbs/wenyuange.webp')} onerror={fb('images/thumbs/wenyuange.webp')} alt={T.stdCard2Alt} loading="lazy" decoding="async" />
+              <figcaption>
+                <span class="std-name">{T.stdCard2Name}</span><span class="std-tag">{T.stdCard2Tag}</span>
+                <p>{T.stdCard2Desc}</p>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="std-thanks">
+            {en ? 'Thanks to the authors who put the new standard into practice first: ' : '感谢率先落实新标准的作者：'}
+            {authorRows.map((a, idx) => (
+              <>
+                {idx > 0 && (en && idx === authorRows.length - 1 ? ' and ' : en ? ', ' : '、')}
+                <a href={a.url} target="_blank" rel="noopener"><b>{a.name}</b></a>{en ? ` (${a.listText})` : `（${a.listText}）`}
+              </>
+            ))}
+            {en ? ' — and to everyone adding the next piece.' : '。也谢谢每一位正在补上下一块的人。'}
+          </p>
         </div>
-      </div>
-      <div class="std-grid" data-reveal>
-        <figure class="std-card">
-          <img src={cdn('images/thumbs/zhengdaguangming.webp')} onerror={fb('images/thumbs/zhengdaguangming.webp')} alt={T.stdCard1Alt} loading="lazy" decoding="async" />
-          <figcaption>
-            <span class="std-name">{T.stdCard1Name}</span><span class="std-tag">{T.stdCard1Tag}</span>
-            <p>{T.stdCard1Desc}</p>
-          </figcaption>
-        </figure>
-        <figure class="std-card">
-          <img src={cdn('images/thumbs/wenyuange.webp')} onerror={fb('images/thumbs/wenyuange.webp')} alt={T.stdCard2Alt} loading="lazy" decoding="async" />
-          <figcaption>
-            <span class="std-name">{T.stdCard2Name}</span><span class="std-tag">{T.stdCard2Tag}</span>
-            <p>{T.stdCard2Desc}</p>
-          </figcaption>
-        </figure>
-      </div>
-      <p class="std-thanks" data-reveal>
-        {en ? 'Thanks to the authors who put the new standard into practice first: ' : '感谢率先落实新标准的作者：'}
-        {authorRows.map((a, idx) => (
-          <>
-            {idx > 0 && (en && idx === authorRows.length - 1 ? ' and ' : en ? ', ' : '、')}
-            <a href={a.url} target="_blank" rel="noopener"><b>{a.name}</b></a>{en ? ` (${a.listText})` : `（${a.listText}）`}
-          </>
-        ))}
-        {en ? ' — and to everyone adding the next piece.' : '。也谢谢每一位正在补上下一块的人。'}
-      </p>
+      </details>
     </div>
   </section>
 
-  <section class="tight">
+  <div class="d3-toolbar">
+    <div class="wrap d3-toolbar-in">
+      <div class="d3-filters" role="group" aria-label={T.filterGardenAria}>
+        {gardenTabs.map((t, i) => (
+          <button type="button" class="chip ftoggle d3-gbtn" data-garden={t.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {t.label} <span class="d3-gcnt">{t.count}</span>
+          </button>
+        ))}
+        <button type="button" class="chip ftoggle" id="d3-hs-only" aria-pressed="false">{T.filterHotspots}</button>
+      </div>
+      <div class="d3-search-row">
+        <input type="search" id="d3-search" class="d3-search" placeholder={T.searchPlaceholder} aria-label={T.searchAria} autocomplete="off" />
+        <span class="d3-count" id="d3-count" aria-live="polite">{`${items.length}${T.unit}`}</span>
+        <button type="button" class="freset" id="d3-reset" hidden>{T.reset}</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="tight" style="padding-top:24px">
     <div class="wrap">
-      <div class="note">{T.readNote}</div>
+      <div class="note" style="margin-top:0">{T.readNote}</div>
 
       {items.map((s) => {
         const title = en ? s.en : s.name;
@@ -157,8 +201,11 @@ const T = en
         const dlPrefix = en ? `Yuanmingyuan-${s.en}` : `圆明园-${s.name}`;
         const hsList = modelHotspots[s.id];
         const sep = en ? ' · ' : '　·　';
+        const searchText = en
+          ? [s.en, s.id, tGarden(s.garden, 'en'), tCategory(s.category, 'en'), s.model3d.toolEn || '', s.model3d.basisEn || ''].join(' ').toLowerCase()
+          : [s.name, s.en, s.id, s.garden, s.category, s.model3d.tool || '', s.model3d.basis || ''].join(' ').toLowerCase();
         return (
-          <article class="d3-item">
+          <article class="d3-item" data-garden={s.garden} data-hashs={hsList?.length ? '1' : '0'} data-search={searchText}>
             <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? u(s.model3d.glb) : undefined} data-sky={u('images/3d/sky.jpg')} data-camera={s.model3d.camera} data-target={s.model3d.target} data-title={`${title} · ${en ? '3D model' : '三维模型'}`}>
               <img src={s.thumb ? cdn(s.thumb) : u(s.model3d.hero || s.image)} onerror={fb(s.thumb || s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D model' : '三维模型'}`} loading="lazy" decoding="async" />
               <button type="button" class="d3-load">{T.loadBtn}</button>
@@ -189,6 +236,10 @@ const T = en
       })}
 
       {items.length === 0 && <p class="small">{T.empty}</p>}
+      <div class="gallery-empty" id="d3-empty" hidden>
+        <p>{T.noMatch}</p>
+        <button type="button" class="btn ghost" id="d3-empty-reset">{T.reset}</button>
+      </div>
     </div>
   </section>
 
@@ -200,6 +251,59 @@ const T = en
     const D3 = JSON.parse(document.getElementById('d3-i18n').textContent);
     const HOTSPOTS = JSON.parse(document.getElementById('d3-hotspots').textContent);
     const loadMV = () => loadModelViewer();
+
+    // Filter & search 3D models without removing items from DOM
+    const d3Items = [...document.querySelectorAll('.d3-item')];
+    const d3GBtns = [...document.querySelectorAll('.d3-gbtn')];
+    const d3HsBtn = document.getElementById('d3-hs-only');
+    const d3Search = document.getElementById('d3-search');
+    const d3Count = document.getElementById('d3-count');
+    const d3Reset = document.getElementById('d3-reset');
+    const d3Empty = document.getElementById('d3-empty');
+    const d3EmptyReset = document.getElementById('d3-empty-reset');
+    let d3Garden = '__all__';
+    let d3HsOnly = false;
+    const applyD3Filter = () => {
+      const q = (d3Search?.value || '').trim().toLowerCase();
+      let shown = 0;
+      d3Items.forEach((el) => {
+        const gOk = d3Garden === '__all__' || el.dataset.garden === d3Garden;
+        const hOk = !d3HsOnly || el.dataset.hashs === '1';
+        const qOk = !q || (el.dataset.search || '').includes(q);
+        const show = gOk && hOk && qOk;
+        el.hidden = !show;
+        if (show) shown++;
+      });
+      if (d3Count) {
+        d3Count.textContent = D3.en ? `${shown}/${d3Items.length}` : `${shown}/${d3Items.length} 景`;
+      }
+      const dirty = d3Garden !== '__all__' || d3HsOnly || Boolean(q);
+      if (d3Reset) d3Reset.hidden = !dirty;
+      if (d3Empty) d3Empty.hidden = shown > 0;
+    };
+    const resetD3 = () => {
+      d3Garden = '__all__';
+      d3HsOnly = false;
+      if (d3Search) d3Search.value = '';
+      d3GBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.garden === '__all__')));
+      d3HsBtn?.setAttribute('aria-pressed', 'false');
+      applyD3Filter();
+    };
+    d3GBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        d3Garden = b.dataset.garden || '__all__';
+        d3GBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        applyD3Filter();
+      }),
+    );
+    d3HsBtn?.addEventListener('click', () => {
+      d3HsOnly = !d3HsOnly;
+      d3HsBtn.setAttribute('aria-pressed', String(d3HsOnly));
+      applyD3Filter();
+    });
+    d3Search?.addEventListener('input', applyD3Filter);
+    d3Reset?.addEventListener('click', resetD3);
+    d3EmptyReset?.addEventListener('click', resetD3);
 
     // 空闲预取 model-viewer（约 980 KB）：首次点击加载按钮时不再等脚本下载
     const warmMV = () => { loadMV().catch(() => {}); };

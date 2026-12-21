@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import scenes from '../data/scenes.json';
 import scenes108 from '../data/scenes108.json';
+import { cdnUrl, imgFallback } from '../utils/cdn.js';
 
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-const CDN = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public';
-const cdn = (p) => CDN + (p.startsWith('/') ? p : '/' + p);
+const cdn = cdnUrl;
+const fb = (p) => imgFallback(u(p));
 const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
 const groups = scenes108.groups.map((g) => {
   const items = g.scenes.map((it) => ({ ...it, scene: it.sceneId ? byId[it.sceneId] : null }));
@@ -54,15 +55,28 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   <section class="s108-body">
     <div class="wrap">
       <div class="s108-tools">
-        <div class="s108-filters" role="group" aria-label="按状态筛选">
-          <button type="button" class="s108-filter" data-filter="all" aria-pressed="true">全部 <span>{total}</span></button>
-          <button type="button" class="s108-filter" data-filter="done" aria-pressed="false">已复原 <span>{done}</span></button>
-          <button type="button" class="s108-filter" data-filter="todo" aria-pressed="false">待修复 <span>{todo}</span></button>
+        <div class="s108-tools-left">
+          <div class="s108-filters" role="group" aria-label="按状态筛选">
+            <button type="button" class="s108-filter" data-filter="all" aria-pressed="true">全部 <span>{total}</span></button>
+            <button type="button" class="s108-filter" data-filter="done" aria-pressed="false">已复原 <span>{done}</span></button>
+            <button type="button" class="s108-filter" data-filter="todo" aria-pressed="false">待修复 <span>{todo}</span></button>
+          </div>
+          <input type="search" class="s108-search" id="s108-search" placeholder="搜索序号、景名或别名…" aria-label="搜索 108 景" autocomplete="off" />
+          <span class="s108-match" id="s108-match" aria-live="polite">{total} 景</span>
         </div>
         <nav class="s108-jumps" aria-label="分园跳转">
-          {groups.map((g) => <a href={`#${g.gid}`}>{g.garden} {g.gd}/{g.count}</a>)}
-          {extra.length > 0 && <a href="#supplements">补充景点 {extra.length}</a>}
+          {groups.map((g) => (
+            <a href={`#${g.gid}`} class="s108-jump">
+              <span class="s108-jump-txt">{g.garden} {g.gd}/{g.count}</span>
+              <span class="s108-jump-bar"><i style={`width:${Math.round((g.gd / g.count) * 100)}%`}></i></span>
+            </a>
+          ))}
+          {extra.length > 0 && <a href="#supplements" class="s108-jump"><span class="s108-jump-txt">补充 {extra.length}</span></a>}
         </nav>
+      </div>
+      <div class="s108-empty" id="s108-empty" hidden>
+        <p>没有找到匹配的景点。</p>
+        <button type="button" class="btn ghost" id="s108-reset">重置筛选</button>
       </div>
       {groups.map((g) => {
         return (
@@ -76,13 +90,14 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
                 <li
                   class:list={['s108-card', it.scene && it.scene.status === 'done' ? 'done' : 'todo']}
                   data-status={it.scene && it.scene.status === 'done' ? 'done' : 'todo'}
+                  data-q={`${String(it.order).padStart(2, '0')} ${it.name} ${it.alias || ''} ${it.en || ''} ${g.garden} ${it.scene?.annotation || ''}`.toLowerCase()}
                 >
                   {it.scene && it.scene.status === 'done' ? (
                     <a href={u(`gallery/${it.scene.id}/`)}>
                       <span class="no">{String(it.order).padStart(2, '0')}</span>
                       <img
                         src={cdn(it.scene.thumb)}
-                        onerror={`this.onerror=null;this.src='${u(it.scene.thumb)}'`}
+                        onerror={fb(it.scene.thumb)}
                         alt={it.name}
                         loading="lazy" decoding="async"
                       />
@@ -139,29 +154,48 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   const filterBtns = [...document.querySelectorAll('.s108-filter')];
   const groups = [...document.querySelectorAll('.s108-group[data-kind="garden"]')];
   const extra = document.querySelector('.s108-extra');
-  const applyFilter = (mode) => {
+  const searchEl = document.getElementById('s108-search');
+  const matchEl = document.getElementById('s108-match');
+  const emptyEl = document.getElementById('s108-empty');
+  const resetBtn = document.getElementById('s108-reset');
+  let activeMode = 'all';
+
+  const applyFilter = (mode = activeMode) => {
+    activeMode = mode;
+    const q = (searchEl?.value || '').trim().toLowerCase();
     filterBtns.forEach((b) => {
       const on = b.dataset.filter === mode;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', String(on));
     });
+    let totalShown = 0;
     groups.forEach((g) => {
       let shown = 0;
       g.querySelectorAll('.s108-card').forEach((card) => {
-        const show = mode === 'all' || card.dataset.status === mode;
+        const statusOk = mode === 'all' || card.dataset.status === mode;
+        const qOk = !q || (card.dataset.q || '').includes(q);
+        const show = statusOk && qOk;
         card.hidden = !show;
         if (show) shown++;
       });
       g.hidden = shown === 0;
+      totalShown += shown;
     });
-    if (extra) extra.hidden = mode === 'todo';
+    if (extra) extra.hidden = mode === 'todo' || Boolean(q);
+    if (matchEl) matchEl.textContent = `${totalShown} 景`;
+    if (emptyEl) emptyEl.hidden = totalShown > 0;
   };
   filterBtns.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+  searchEl?.addEventListener('input', () => applyFilter());
+  resetBtn?.addEventListener('click', () => {
+    if (searchEl) searchEl.value = '';
+    applyFilter('all');
+  });
 </script>
 
 <style>
   .s108-hero {
-    padding: calc(var(--header-h) + 56px) 0 44px;
+    padding: 36px 0 28px;
     border-bottom: 1px solid var(--line);
   }
   .s108-hero .display {
@@ -209,18 +243,62 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
     overflow-wrap: anywhere;
   }
   .s108-body {
-    padding: 40px 0 80px;
+    padding: 0 0 80px;
   }
   .s108-tools {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 25;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px 24px;
+    gap: 12px 20px;
     flex-wrap: wrap;
     margin-bottom: 28px;
-    padding-bottom: 14px;
+    padding: 12px 0;
+    background: rgba(var(--paper-rgb), 0.92);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
     border-bottom: 1px solid var(--line);
   }
+  .s108-tools-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    min-width: 0;
+  }
+  .s108-search {
+    width: min(210px, 100%);
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 12px;
+    background: var(--paper-card);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-ctl);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+  }
+  .s108-search:focus {
+    outline: 1px solid var(--ink);
+    border-color: var(--ink);
+    background: var(--paper);
+  }
+  .s108-match {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .s108-empty {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  .s108-empty[hidden] { display: none; }
+  .s108-empty p { margin: 0 0 14px; font-family: var(--serif); }
   .s108-filters {
     display: inline-flex;
     gap: 4px;
@@ -248,9 +326,12 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   .s108-filter:hover { color: var(--ink); background: rgba(var(--ink-rgb), 0.05); }
   .s108-filter.active, .s108-filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .s108-filter span { font-family: var(--sans); font-size: 11px; opacity: 0.75; letter-spacing: 0.02em; }
-  .s108-jumps { display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--serif); font-size: 12.5px; color: var(--muted); }
-  .s108-jumps a { color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 1px; }
-  .s108-jumps a:hover { color: var(--red); border-color: var(--red); }
+  .s108-jumps { display: flex; flex-wrap: wrap; gap: 6px 10px; font-family: var(--serif); font-size: 12px; color: var(--muted); }
+  .s108-jump { display: inline-flex; flex-direction: column; gap: 3px; padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--paper-card); color: var(--ink-soft); transition: border-color .18s, color .18s; }
+  .s108-jump:hover { color: var(--red); border-color: var(--red); }
+  .s108-jump-txt { white-space: nowrap; line-height: 1.2; }
+  .s108-jump-bar { display: block; height: 2px; background: var(--line); overflow: hidden; }
+  .s108-jump-bar i { display: block; height: 100%; background: var(--red); }
   .s108-card[hidden], .s108-group[hidden] { display: none; }
   .s108-group {
     margin-bottom: 44px;
@@ -392,10 +473,12 @@ const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
   }
   @media (max-width: 760px) {
     .s108-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .s108-hero { padding-top: calc(var(--header-h-mob) + 36px); }
+    .s108-hero { padding: 28px 0 24px; }
+    .s108-tools { position: static; }
+    .s108-search { flex: 1 1 100%; width: 100%; font-size: 16px; min-height: 42px; }
   }
   @media (max-width: 620px) {
-    .s108-hero { padding: calc(var(--header-h-mob) + 28px) 0 30px; }
+    .s108-hero { padding: 24px 0 20px; }
     .s108-hero .display { font-size: clamp(32px, 12vw, 52px); }
     .s108-grid { grid-template-columns: minmax(0, 1fr); }
     .s108-card a { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 10px; column-gap: 8px; }
