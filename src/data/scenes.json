@@ -3733,9 +3733,41 @@
       "y": 538,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于绮春园西路、北邻延英论道。园址旧称含晖园，嘉庆十六年（1811）庄敬和硕公主病逝后重归绮春园，嘉庆帝命就地建楼；景区由含辉楼与招凉榭组成，建筑面积1800平方米。",
-      "annotationEn": "On the west side of Qichun Yuan, north of Yanying Lundao. The site was formerly Hanhui Yuan; after the death of Princess Zhuangjing in 1811 it returned to Qichun Yuan and Jiaqing ordered the tower built there; the scene comprises Hanhui Lou and Zhaoliang Xie, 1,800 m2."
+      "annotationEn": "On the west side of Qichun Yuan, north of Yanying Lundao. The site was formerly Hanhui Yuan; after the death of Princess Zhuangjing in 1811 it returned to Qichun Yuan and Jiaqing ordered the tower built there; the scene comprises Hanhui Lou and Zhaoliang Xie, 1,800 m2.",
+      "tier": "B",
+      "image": "/images/restorations/hanhuilou.webp",
+      "thumb": "/images/thumbs/hanhuilou.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园西路二层主楼「含晖楼」：汉白玉须弥座台基上的五间重檐歇山顶灰瓦绿琉璃剪边高楼（底层檐下悬繁体右起「樓暉含」金字蓝底匾额，红柱素净无楹联）、两侧三间卷棚配殿与游廊、北侧白墙、南向单孔汉白玉石拱桥与荷塘，点缀松柳与秋日金黄银杏。",
+      "model3d": {
+        "glb": "/models/hanhuilou.glb",
+        "hero": "/images/3d/hanhuilou-hero.webp",
+        "views": [
+          "/images/3d/hanhuilou-front.webp",
+          "/images/3d/hanhuilou-side.webp",
+          "/images/3d/hanhuilou-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（绮春园西路、嘉庆十六年建楼）意象构建：五间重檐歇山顶二层楼宇（匾「樓暉含」）、东西配殿游廊、白墙与南向单孔汉白玉石拱桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (west Qichun Yuan, built 1811): two-story 5-bay double-eave tower (Hanhui Lou plaque), flanking wings, corridors, north wall and south marble arch bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 94m",
+        "target": "0m 4.4m -2m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "yanshousi",
@@ -3747,9 +3779,41 @@
       "y": 458,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于绮春园西路，亦称竹林院，与清夏斋东西并列；东为寺庙园林延寿寺（建筑面积1500平方米），北山门额「竹林院」，东城关额「环秀」。",
-      "annotationEn": "On the west side of Qichun Yuan, also called Zhulin Yuan, paired east-west with Qingxia Zhai; a temple garden of 1,500 m2 with the north gate inscribed “Zhulin Yuan” and the east gate “Huanxiu.”"
+      "annotationEn": "On the west side of Qichun Yuan, also called Zhulin Yuan, paired east-west with Qingxia Zhai; a temple garden of 1,500 m2 with the north gate inscribed “Zhulin Yuan” and the east gate “Huanxiu.”",
+      "tier": "B",
+      "image": "/images/restorations/yanshousi.webp",
+      "thumb": "/images/thumbs/yanshousi.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园西路寺庙园林「延寿寺（竹林院）」：朱红宫墙围合院落、南向三间灰瓦山门与白石御道、中庭鎏金青铜香炉与对称钟鼓攒尖方亭、东西配殿、五间歇山顶灰瓦绿剪边大殿（悬繁体右起「寺壽延」金字蓝底匾额，无楹联），墙外环绕茂密修竹与古松。",
+      "model3d": {
+        "glb": "/models/yanshousi.glb",
+        "hero": "/images/3d/yanshousi-hero.webp",
+        "views": [
+          "/images/3d/yanshousi-front.webp",
+          "/images/3d/yanshousi-side.webp",
+          "/images/3d/yanshousi-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（绮春园西路亦称竹林院，寺庙园林）意象构建：红墙合院、三间山门、青铜香炉、钟鼓双亭、东西配殿、五间主殿（匾「寺壽延」）与墙外修竹林。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (Yanshou Si / Bamboo Grove Temple in west Qichun Yuan): red-walled temple court, south gate, bronze incense burner, twin bell/drum pavilions, flanking halls, 5-bay main hall (Yanshou Si plaque) and bamboo groves. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 94m",
+        "target": "0m 3.8m -0.5m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "siyishuwu-qichun",
@@ -3775,9 +3839,41 @@
       "y": 570,
       "ref": "《圆明园百景图志》（圆明园管理处编）",
       "refEn": "Yuanmingyuan Baijing Tuzhi (Yuanmingyuan Management Office, ed.)",
-      "status": "open",
+      "status": "done",
       "annotation": "位于展诗应律南侧，东、南、北三面临池，是一处小型寺庙园林；占地3200平方米，建筑面积560平方米，南向方亭式山门悬「庄严法界」匾，门殿见方3.52米。",
-      "annotationEn": "South of Zhanshi Yinglv, a small temple garden surrounded by ponds on three sides; 3,200 m2 with 560 m2 of buildings, its south-facing square-pavilion gate bearing the plaque “Zhuangyan Fajie,” 3.52 m square."
+      "annotationEn": "South of Zhanshi Yinglv, a small temple garden surrounded by ponds on three sides; 3,200 m2 with 560 m2 of buildings, its south-facing square-pavilion gate bearing the plaque “Zhuangyan Fajie,” 3.52 m square.",
+      "tier": "B",
+      "image": "/images/restorations/zhuangyanfajie.webp",
+      "thumb": "/images/thumbs/zhuangyanfajie.webp",
+      "model": "Blender 5.3.1 ymy_kit 三维底稿 + Gemini 同视角写实精绘 + PIL 精修匾额",
+      "modelEn": "Blender 5.3.1 ymy_kit 3D base + view-matched Gemini restoration + PIL plaque inlay",
+      "prompt": "按 Blender 5.3.1 参数化三维底稿同视角精绘绮春园临水寺庙园林「庄严法界」：东、南、北三面荷池环绕的红墙寺院、南向单孔汉白玉石拱桥直通标志性方亭式山门（门上悬繁体右起「界法嚴莊」金字蓝底匾额，红柱素净无楹联），院内三间佛殿、青铜香炉与东西卷棚配殿，环岸垂柳青松。",
+      "model3d": {
+        "glb": "/models/zhuangyanfajie.glb",
+        "hero": "/images/3d/zhuangyanfajie-hero.webp",
+        "views": [
+          "/images/3d/zhuangyanfajie-front.webp",
+          "/images/3d/zhuangyanfajie-side.webp",
+          "/images/3d/zhuangyanfajie-oblique.webp"
+        ],
+        "tool": "Blender 5.3.1 · ymy_kit 参数化建模",
+        "toolEn": "Blender 5.3.1 · ymy_kit parametric modeling",
+        "basis": "依据仓库 108 景条目（展诗应律南侧，东、南、北三面临池，南向方亭式山门悬「庄严法界」匾）意象构建：三面荷池红墙寺院、方亭山门（匾「界法嚴莊」）、内院三间佛殿、东西配殿及南向单孔石拱桥。细部尺度为考据推演。",
+        "basisEn": "Parametric build from the 108-scene register (south of Zhanshi Yinglv, surrounded on three sides by ponds, with square-pavilion mountain gate): waterside red-walled temple court, square-pavilion gate (Zhuangyan Fajie plaque), 3-bay Buddhist main hall, flanking wings and south marble arch bridge. Fine details are scholarly inference.",
+        "license": "CC BY-SA 4.0",
+        "camera": "214deg 64deg 86m",
+        "target": "0m 3.6m 1m",
+        "viewLabels": [
+          "正立面",
+          "侧立面",
+          "斜俯视"
+        ],
+        "viewLabelsEn": [
+          "Front elevation",
+          "Side elevation",
+          "Oblique view"
+        ]
+      }
     },
     {
       "id": "tianxinshuimian",
