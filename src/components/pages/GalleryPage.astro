@@ -38,6 +38,7 @@ const T = en
       only3d: '3D only',
       onlySrc: 'With source',
       srcBadge: 'Orig',
+      silkBadge: 'Silk redraw',
       tierA: 'Tier A',
       tierB: 'Tier B',
       catAria: 'Filter by architecture type',
@@ -67,6 +68,7 @@ const T = en
       only3d: '仅看 3D',
       onlySrc: '原作对照',
       srcBadge: '原作',
+      silkBadge: '绢本界画',
       tierA: 'A 级',
       tierB: 'B 级',
       catAria: '按建筑类型筛选',
@@ -150,6 +152,7 @@ const T = en
           const tierInfo = tTier(s.tier, lang);
           const detailHref = u((en ? 'en/gallery/' : 'gallery/') + s.id + '/');
           const hasSrc = hasSourceId.has(s.id);
+          const isSilk = /绢本|界画/.test(s.model || '');
           return (
             <a
               class="g-card"
@@ -166,10 +169,11 @@ const T = en
               <figure class="g">
                 <div class="ph">
                   <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" decoding="async" />
-                  {(s.model3d || hasSrc) && (
+                  {(s.model3d || hasSrc || isSilk) && (
                     <div class="ph-badges">
                       {s.model3d && <span class="badge-3d">3D</span>}
                       {hasSrc && <span class="badge-src">{T.srcBadge}</span>}
+                      {isSilk && <span class="badge-silk">{T.silkBadge}</span>}
                     </div>
                   )}
                 </div>

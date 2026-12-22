@@ -260,7 +260,21 @@ const T = en
         copyFailed: '复制失败',
       },
     };
+
+const isSilkRedraw = /绢本|界画/.test(scene.model || '');
+const imgModeLabel = isSilkRedraw ? (en ? 'Silk-painting redraw' : '绢本界画复原图') : T.modeImg;
+const cmpRightLabel = isSilkRedraw ? (en ? 'Silk-painting redraw' : '同视角绢本界画重绘') : T.cmpRight;
+const cmpAriaLabel = isSilkRedraw
+  ? (en ? 'Drag to compare 3D massing and the silk-painting redraw' : '拖动对比三维几何底稿与绢本界画重绘')
+  : T.cmpAria;
+const imgAltLabel = isSilkRedraw
+  ? (en ? `${scene.en} silk-painting redraw` : `${scene.name}绢本界画复原图`)
+  : (en ? `${scene.en} restoration` : `${scene.name}复原图`);
+const imgLbTitle = isSilkRedraw
+  ? `${sName} · ${en ? 'Silk-painting redraw' : '绢本界画复原图'}`
+  : `${sName} · ${en ? 'Photorealistic restoration' : '写实复原图'}`;
 ---
+
 <Base lang={lang} title={T.title} desc={T.desc} ogImage={scene.image}>
   <div class="sd-head">
     <div class="wrap">
@@ -289,7 +303,7 @@ const T = en
     <div class="wrap">
       <div class="sd-stage-top">
         <div class="sd-modes" role="group" aria-label={en ? 'View mode' : '查看模式'}>
-          <button type="button" class="sd-mode-btn" id="sd-mode-img" aria-pressed="true"><kbd class="sd-key">{modeKeys.imgKey}</kbd>{T.modeImg}</button>
+          <button type="button" class="sd-mode-btn" id="sd-mode-img" aria-pressed="true"><kbd class="sd-key">{modeKeys.imgKey}</kbd>{imgModeLabel}</button>
           {hasCompare && <button type="button" class="sd-mode-btn" id="sd-mode-compare" aria-pressed="false"><kbd class="sd-key">{modeKeys.cmpKey}</kbd>{T.modeCompare}</button>}
           {hasCompare && sourceCmp && <button type="button" class="sd-mode-btn" id="sd-mode-source" aria-pressed="false"><kbd class="sd-key">{modeKeys.srcKey}</kbd>{T.modeSource}</button>}
           {has3d && <button type="button" class="sd-mode-btn" id="sd-mode-3d" aria-pressed="false"><kbd class="sd-key">{modeKeys.d3Key}</kbd>{T.mode3d}</button>}
@@ -306,10 +320,10 @@ const T = en
               id="sd-img"
               src={cdn(scene.image)}
               onerror={fb(scene.image)}
-              alt={en ? `${scene.en} restoration` : `${scene.name}复原图`}
+              alt={imgAltLabel}
               data-lb-src={cdn(scene.image)}
               data-lb-local={u(scene.image)}
-              data-lb-title={`${sName} · ${en ? 'Photorealistic restoration' : '写实复原图'}`}
+              data-lb-title={imgLbTitle}
               data-lb-inst={`${gardenLabel} · ${catLabel}`}
               data-lb-note={en ? (scene.refEn || scene.ref) : scene.ref}
               data-lb-url={u(scene.image)}
@@ -331,8 +345,8 @@ const T = en
               data-cmp3d-src={cdn(m3d.hero)}
               data-cmp3d-local={u(m3d.hero)}
               data-cmp3d-left={T.cmpLeft}
-              data-cmp3d-right={T.cmpRight}
-              data-cmp3d-aria={T.cmpAria}
+              data-cmp3d-right={cmpRightLabel}
+              data-cmp3d-aria={cmpAriaLabel}
               data-source-src={sourceCmp ? cdn(sourceCmp.image) : ''}
               data-source-local={sourceCmp ? u(sourceCmp.image) : ''}
               data-source-left={srcCmpLeft}
@@ -344,7 +358,7 @@ const T = en
                 id="sd-cmp-base"
                 data-src={cdn(scene.image)}
                 data-local={u(scene.image)}
-                alt={`${sName} (${T.cmpRight})`}
+                alt={`${sName} (${cmpRightLabel})`}
                 draggable="false"
               />
               <img
@@ -356,14 +370,14 @@ const T = en
                 draggable="false"
               />
               <span class="sd-cmp-tag left" id="sd-cmp-tag-left">{T.cmpLeft}</span>
-              <span class="sd-cmp-tag right" id="sd-cmp-tag-right">{T.cmpRight}</span>
+              <span class="sd-cmp-tag right" id="sd-cmp-tag-right">{cmpRightLabel}</span>
               <div class="sd-cmp-line" aria-hidden="true"></div>
               <div
                 class="sd-cmp-handle"
                 id="sd-cmp-handle"
                 role="slider"
                 tabindex="0"
-                aria-label={T.cmpAria}
+                aria-label={cmpAriaLabel}
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="50"
