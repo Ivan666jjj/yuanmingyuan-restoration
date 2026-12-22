@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BASE_PATH = '/yuanmingyuan-restoration';
-const CDN_PREFIX = 'https://testingcf.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/';
+const CDN_RE = /^https:\/\/testingcf\.jsdelivr\.net\/gh\/Ivan666jjj\/yuanmingyuan-restoration@[^/]+\/public\//;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -162,8 +162,8 @@ async function setupContextRoutes(context, origin) {
       await route.continue();
       return;
     }
-    if (url.startsWith(CDN_PREFIX)) {
-      const rel = url.slice(CDN_PREFIX.length);
+    if (CDN_RE.test(url)) {
+      const rel = url.replace(CDN_RE, '');
       const localFile = (await resolveStaticFile(DIST_DIR, rel)) || (await resolveStaticFile(PUBLIC_DIR, rel));
       if (localFile) {
         const ext = path.extname(localFile).toLowerCase();
@@ -606,7 +606,31 @@ async function main() {
     assert(srcAfter !== srcBefore, `原作对照滑块未响应键盘 (${srcBefore} -> ${srcAfter})`);
     await deskPage.locator('#sd-mode-3d').click();
     await deskPage.locator('#sd-3d-wrap').waitFor({ state: 'visible', timeout: 5000 });
-    record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 底稿卷帘 ${cmpBefore}%→${cmpAfter}% · 原作对照 ${srcBefore}%→${srcAfter}% · #sd-3d-wrap 可见`);
+    await deskPage.locator('#sd-3d .tv-canvas').waitFor({ state: 'visible', timeout: 15000 });
+    await deskPage.waitForFunction(() => document.getElementById('sd-3d')?.__threeViewer?.isReady?.(), null, { timeout: 30000 });
+    const s3dBox = await deskPage.locator('#sd-3d').boundingBox();
+    const s3dBefore = await deskPage.evaluate(() => document.getElementById('sd-3d').__threeViewer.getCameraState());
+    if (s3dBox) {
+      const cx = s3dBox.x + s3dBox.width / 2;
+      const cy = s3dBox.y + s3dBox.height / 2;
+      await deskPage.mouse.move(cx, cy);
+      await deskPage.mouse.down();
+      await deskPage.mouse.move(cx, cy + 160, { steps: 5 });
+      await deskPage.mouse.up();
+      await deskPage.mouse.move(cx, cy);
+      await deskPage.mouse.down();
+      await deskPage.mouse.move(cx, cy - 160, { steps: 5 });
+      await deskPage.mouse.up();
+      const s3dAfterV = await deskPage.evaluate(() => document.getElementById('sd-3d').__threeViewer.getCameraState());
+      assert(Math.abs(s3dAfterV.polarRad - s3dBefore.polarRad) < 0.002, `Three.js 视角未锁死地平线（polar ${s3dBefore.polarRad} -> ${s3dAfterV.polarRad}）`);
+      await deskPage.mouse.move(cx, cy);
+      await deskPage.mouse.down();
+      await deskPage.mouse.move(cx + 180, cy, { steps: 5 });
+      await deskPage.mouse.up();
+      const s3dAfterH = await deskPage.evaluate(() => document.getElementById('sd-3d').__threeViewer.getCameraState());
+      assert(Math.abs(s3dAfterH.azimuthRad - s3dAfterV.azimuthRad) > 0.1, 'Three.js 水平旋转未响应');
+    }
+    record('单景详情页（考据/引述/灯箱/3D）', true, `引述 ${quoteCount} 条 · 灯箱加载正常 · 底稿卷帘 ${cmpBefore}%→${cmpAfter}% · 原作对照 ${srcBefore}%→${srcAfter}% · Three.js 锁死地平线`);
 
     // 2d. Contribute page — pending scenes or completion state (/contribute/)
     await deskPage.goto(`${origin}${BASE_PATH}/contribute/`, { waitUntil: 'load' });
@@ -638,10 +662,10 @@ async function main() {
     const tdCard = deskPage.locator('.d3-view[data-id="tiandiyijiachun"]');
     await tdCard.scrollIntoViewIfNeeded();
     await tdCard.locator('.d3-load').click();
-    await tdCard.locator('model-viewer').waitFor({ state: 'attached', timeout: 8000 });
-    await tdCard.locator('model-viewer .mhs').first().waitFor({ state: 'attached', timeout: 8000 });
-    const hsCount = await tdCard.locator('model-viewer .mhs').count();
-    record('三维底稿页（/3d/）', true, `${d3Count} 景卡片 · 天地一家春 GLB 与 ${hsCount} 处热点挂载`);
+    await tdCard.locator('.tv-canvas').waitFor({ state: 'visible', timeout: 15000 });
+    await tdCard.locator('.tv-mhs').first().waitFor({ state: 'attached', timeout: 15000 });
+    const hsCount = await tdCard.locator('.tv-mhs').count();
+    record('三维底稿页（/3d/）', true, `${d3Count} 景卡片 · 天地一家春 Three.js GLB 与 ${hsCount} 处热点挂载`);
 
     assert(deskErrors.length === 0, `桌面端存在控制台错误: ${deskErrors.join('; ')}`);
     await deskCtx.close();
@@ -746,7 +770,7 @@ async function main() {
           await route.continue();
           return;
         }
-        if (url.startsWith(CDN_PREFIX)) {
+        if (CDN_RE.test(url)) {
           await route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
           return;
         }

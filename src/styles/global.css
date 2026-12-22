@@ -644,8 +644,37 @@ a.tier-pill:hover{border-color:currentColor}
 .sd-compare.hide-left .sd-cmp-tag.left,
 .sd-compare.hide-right .sd-cmp-tag.right{opacity:0}
 
-.sd-3d-wrap{position:relative;width:100%;height:clamp(340px,62vh,660px);background:var(--paper-deep)}
-.sd-3d-wrap model-viewer{width:100%;height:100%;background:var(--paper-deep);--poster-color:transparent}
+.sd-3d-wrap{position:relative;width:100%;height:clamp(340px,62vh,660px);background:var(--paper-deep);overflow:hidden}
+.sd-3d-stage,.d3-tv-stage{position:relative;width:100%;height:100%;background:var(--paper-deep);overflow:hidden}
+.tv-root{position:relative;width:100%;height:100%;overflow:hidden}
+.tv-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.tv-canvas:active{cursor:grabbing}
+.tv-toolbar{position:absolute;top:12px;right:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center;z-index:12;max-width:calc(100% - 24px)}
+.tv-pill-group{display:inline-flex;padding:3px;border-radius:999px;background:rgba(20,18,16,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);gap:2px}
+.tv-pill{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.9);font-family:var(--serif);font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;cursor:pointer;transition:background .16s ease,color .16s ease;white-space:nowrap}
+.tv-pill:hover{background:rgba(255,255,255,.16);color:#fff}
+.tv-pill[aria-pressed="true"]{background:rgba(246,240,228,.95);color:#221b14;font-weight:600}
+.tv-pill-solo{background:rgba(20,18,16,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);padding:7px 12px}
+.tv-pill-solo[aria-pressed="true"]{background:rgba(165,42,32,.9);color:#fff;border-color:rgba(255,255,255,.28)}
+.tv-compact .tv-toolbar{top:8px;right:8px;gap:4px}
+.tv-compact .tv-pill-group{padding:2px}
+.tv-compact .tv-pill{font-size:11px;padding:4px 8px}
+.tv-compact .tv-pill-solo{padding:5px 9px}
+.tv-hint{position:absolute;left:12px;bottom:10px;padding:4px 10px;border-radius:999px;font-size:11px;color:rgba(255,255,255,.92);background:rgba(20,18,16,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;z-index:10;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-compact .tv-hint{left:8px;bottom:8px;font-size:10.5px;padding:3px 8px}
+.tv-hotspots{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.tv-hotspots[hidden]{display:none}
+.tv-mhs{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .15s ease,transform .16s ease,background .16s ease}
+.tv-mhs:hover,.tv-mhs:focus-visible,.tv-mhs.active{transform:translate(-50%,-50%) scale(1.16)}
+.tv-root.hide-hotspots .tv-mhs{display:none}
+.tv-hs-card{position:absolute;left:14px;bottom:42px;z-index:14}
+.tv-loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--ink);background:rgba(var(--paper-rgb),.78);z-index:20}
+@media (max-width:640px){
+  .tv-toolbar{top:8px;right:8px;gap:4px}
+  .tv-pill{font-size:11px;padding:4px 8px}
+  .tv-pill-solo{padding:5px 9px}
+  .tv-hint{display:none}
+}
 .sd-3d-status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;
   padding:8px 16px;border-radius:var(--r-pill);background:rgba(12,11,9,.78);color:#f2ecdf;font-size:12.5px;letter-spacing:.08em;z-index:5}
 .sd-3d-status[hidden]{display:none}
@@ -774,7 +803,7 @@ a.tier-pill:hover{border-color:currentColor}
 .d3-view{grid-column:1/8;position:relative;aspect-ratio:8/5;background:var(--paper-deep);overflow:hidden}
 .d3-view img{width:100%;height:100%;object-fit:cover;display:block}
 .d3-view.loaded img{display:none}
-.d3-view model-viewer{width:100%;height:100%;background:var(--paper-deep);--poster-color:transparent}
+.d3-view .d3-tv-stage{width:100%;height:100%}
 .d3-load{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
   background:rgba(12,11,9,.55);color:#e9e1d2;border:1px solid rgba(255,255,255,.26);
   padding:10px 20px;font-size:12.5px;letter-spacing:.14em;cursor:pointer;font-family:var(--serif);

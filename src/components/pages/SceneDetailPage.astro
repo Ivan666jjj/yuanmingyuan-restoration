@@ -392,28 +392,17 @@ const imgLbTitle = isSilkRedraw
 
           {has3d && (
             <div class="sd-3d-wrap" id="sd-3d-wrap" hidden>
-              <model-viewer
+              <div
+                class="sd-3d-stage"
                 id="sd-3d"
-                loading="eager"
-                min-camera-orbit="auto auto 20m"
-                max-camera-orbit="auto auto 260m"
-                autoplay
-                camera-controls
-                auto-rotate
-                touch-action="pan-y"
-                ar
-                ar-modes="webxr scene-viewer quick-look"
-                shadow-intensity="1.25"
-                exposure="1.06"
-                tone-mapping="agx"
-                alt={`${sName} · ${en ? '3D model' : '三维模型'}`}
+                role="region"
+                aria-label={`${sName} · ${en ? '3D model' : '三维模型'}`}
                 data-glb={cdn(m3d.glb)}
                 data-glb-local={u(m3d.glb)}
-                data-sky={u('images/3d/sky.jpg')}
                 data-camera={m3d.camera || '195deg 62deg auto'}
                 data-target={m3d.target || ''}
-              ></model-viewer>
-              <div class="mhs-card" id="sd-mhs-card" hidden></div>
+                data-ground-y={scene.id === 'zhengdaguangming' ? '-0.05' : ''}
+              ></div>
               <p class="sd-3d-status" id="sd-3d-status" role="status" aria-live="polite" hidden></p>
             </div>
           )}
@@ -714,9 +703,6 @@ const imgLbTitle = isSilkRedraw
   <script type="application/json" id="sd-i18n" set:html={safeJson(T.client)}></script>
   <script type="application/json" id="sd-hotspots" set:html={safeJson(hsList)}></script>
   <script>
-    import { mountModelHotspots } from '../../utils/modelHotspots.js';
-    import { loadModelViewer } from '../../utils/modelViewer.js';
-
     const SD = JSON.parse(document.getElementById('sd-i18n').textContent);
     const HOTSPOTS = JSON.parse(document.getElementById('sd-hotspots').textContent);
 
@@ -819,18 +805,14 @@ const imgLbTitle = isSilkRedraw
     const cmpTagLeft = document.getElementById('sd-cmp-tag-left');
     const cmpTagRight = document.getElementById('sd-cmp-tag-right');
     const view3d = document.getElementById('sd-3d-wrap');
-    const mv = document.getElementById('sd-3d');
-    const mhsCard = document.getElementById('sd-mhs-card');
+    const stage3d = document.getElementById('sd-3d');
     const status3d = document.getElementById('sd-3d-status');
 
+    let viewer3d = null;
     let modelLoaded = false;
-    let modelFailed = false;
-    let mvListenersBound = false;
-    let hsCtrl = null;
+    let hsVisible = true;
     let pos = 50;
     let dragging = false;
-
-    const loadMV = () => loadModelViewer();
 
     const setPressed = (active) => {
       btnImg?.setAttribute('aria-pressed', String(active === 'img'));
@@ -844,7 +826,7 @@ const imgLbTitle = isSilkRedraw
       if (viewCmp) viewCmp.hidden = true;
       if (view3d) view3d.hidden = true;
       if (btnHs) btnHs.hidden = true;
-      hsCtrl?.clearActive();
+      viewer3d?.clearActiveHotspot?.();
       setPressed('img');
       if (syncHash && location.hash) {
         history.replaceState(null, '', location.pathname + location.search);
@@ -886,22 +868,23 @@ const imgLbTitle = isSilkRedraw
       viewCmp.hidden = false;
       if (view3d) view3d.hidden = true;
       if (btnHs) btnHs.hidden = true;
-      hsCtrl?.clearActive();
+      viewer3d?.clearActiveHotspot?.();
       setPos(50);
       setPressed(cmpKind === 'source' ? 'source' : 'compare');
       if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}${cmpKind === 'source' ? '#source' : '#compare'}`);
     };
 
     const show3dMode = async ({ syncHash = true } = {}) => {
-      if (!view3d || !mv) return;
+      if (!view3d || !stage3d) return;
       viewImg.hidden = true;
       if (viewCmp) viewCmp.hidden = true;
       view3d.hidden = false;
       setPressed('3d');
       if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}#3d`);
 
-      if (modelLoaded) {
-        if (btnHs && hsCtrl?.count) btnHs.hidden = false;
+      if (viewer3d && modelLoaded) {
+        viewer3d.renderOnce();
+        if (btnHs && viewer3d.hotspotCount) btnHs.hidden = false;
         return;
       }
 
@@ -912,61 +895,49 @@ const imgLbTitle = isSilkRedraw
       if (btn3d) btn3d.disabled = true;
 
       try {
-        await loadMV();
-        if (!mvListenersBound) {
-          mvListenersBound = true;
-          mv.addEventListener('error', () => {
-            const local = mv.dataset.glbLocal;
-            if (!mv.dataset.fb && local && mv.getAttribute('src') !== local) {
-              mv.dataset.fb = '1';
-              mv.setAttribute('src', local);
-            } else {
-              modelFailed = true;
-              if (status3d) {
-                status3d.textContent = SD.failed3d;
-                status3d.hidden = false;
-              }
-            }
-          });
-          mv.addEventListener('load', () => {
+        const { mountThreeViewer } = await import('../../utils/threeViewer.js');
+        if (viewer3d) {
+          viewer3d.dispose();
+          viewer3d = null;
+        }
+        const gRaw = stage3d.dataset.groundY;
+        viewer3d = mountThreeViewer(stage3d, {
+          glbUrl: stage3d.dataset.glb,
+          fallbackUrl: stage3d.dataset.glbLocal,
+          hotspots: HOTSPOTS,
+          en: SD.en,
+          cameraSpec: stage3d.dataset.camera || '195deg 62deg auto',
+          targetSpec: stage3d.dataset.target || '',
+          groundY: gRaw !== undefined && gRaw !== '' ? Number(gRaw) : null,
+          initialElevation: 'oblique',
+          initialLight: 'afternoon',
+          showControls: true,
+          showHotspotToggle: false,
+          onLoad: () => {
             modelLoaded = true;
-            modelFailed = false;
             if (status3d) status3d.hidden = true;
-            const kick = (n) => {
-              try { if (!mv.availableAnimations.length) return; mv.play(); } catch { return; }
-              if (mv.paused && n < 10) setTimeout(() => kick(n + 1), 150);
-            };
-            kick(0);
-          });
-        }
-
-        if (modelFailed) {
-          modelFailed = false;
-          delete mv.dataset.fb;
-          mv.removeAttribute('src');
-          mv.setAttribute('src', mv.dataset.glbLocal || mv.dataset.glb);
-        } else if (!mv.getAttribute('src')) {
-          mv.setAttribute('src', mv.dataset.glb);
-        }
-        if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
-        mv.setAttribute('environment-image', 'neutral');
-        mv.setAttribute('tone-mapping', 'agx');
-        mv.setAttribute('shadow-softness', '0.75');
-        mv.setAttribute('field-of-view', '30deg');
-        mv.setAttribute('camera-orbit', mv.dataset.camera || '195deg 62deg auto');
-        if (mv.dataset.target) mv.setAttribute('camera-target', mv.dataset.target);
-
-        if (!hsCtrl) {
-          hsCtrl = mountModelHotspots(mv, mhsCard, HOTSPOTS, { en: SD.en, closeLabel: SD.closeNote });
-        }
-        mv.classList.remove('hide-hotspots');
+            if (btnHs) {
+              btnHs.hidden = (viewer3d?.hotspotCount || 0) === 0;
+              btnHs.setAttribute('aria-pressed', String(hsVisible));
+              btnHs.textContent = hsVisible ? SD.hsHide : SD.hsShow;
+            }
+          },
+          onError: () => {
+            modelLoaded = false;
+            if (status3d) {
+              status3d.textContent = SD.failed3d;
+              status3d.hidden = false;
+            }
+          },
+        });
+        hsVisible = true;
         if (btnHs) {
-          btnHs.hidden = hsCtrl.count === 0;
+          btnHs.hidden = (viewer3d.hotspotCount || 0) === 0;
           btnHs.setAttribute('aria-pressed', 'true');
           btnHs.textContent = SD.hsHide;
         }
       } catch {
-        modelFailed = true;
+        modelLoaded = false;
         if (status3d) {
           status3d.textContent = SD.failed3d;
           status3d.hidden = false;
@@ -986,12 +957,11 @@ const imgLbTitle = isSilkRedraw
     });
 
     btnHs?.addEventListener('click', () => {
-      if (!mv) return;
-      const hide = !mv.classList.contains('hide-hotspots');
-      mv.classList.toggle('hide-hotspots', hide);
-      btnHs.setAttribute('aria-pressed', String(!hide));
-      btnHs.textContent = hide ? SD.hsShow : SD.hsHide;
-      if (hide) hsCtrl?.clearActive();
+      if (!viewer3d) return;
+      hsVisible = !hsVisible;
+      viewer3d.setHotspotsVisible(hsVisible);
+      btnHs.setAttribute('aria-pressed', String(hsVisible));
+      btnHs.textContent = hsVisible ? SD.hsHide : SD.hsShow;
     });
 
     if (viewCmp && cmpHandle) {
