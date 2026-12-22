@@ -7,9 +7,9 @@
 
 把 1860 年前的圆明园，一块一块拼回来。
 
-> **进度（2026-12-19）：92 / 108 景已复原** —— 已建立 108 景总表（见 `/108/`）；新增 15 景为自动流水线初版（Qwen-Image 3 + Blender 体量），待社区复核，其余 24 景待修复。
+> **进度（2026-12-22）：116 景开放 —— 107 景已复原 / 9 景待修复；107 景带可旋转 3D 模型**（数据见 `src/data/scenes.json`）。按圆明三园 108 景体系持续扩充；每一景公开参考图出处、提示词、生成模型与考据依据；图片标注「AI 考据级复原，非考古测绘」。
 
-> **Piecing the Yuanmingyuan back together, before 1860.** An open, checkable restoration atlas: 92 scenes across the three gardens (of the 108-scene register), rebuilt from the 1744 silk album, the 1786 copperplates and Lei-family drawings. Every image publishes its source, prompt and model. [English site](https://ivan666jjj.github.io/yuanmingyuan-restoration/en/) · [纠错与考据补充](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=revise-scene.yml)
+> **Piecing the Yuanmingyuan back together, before 1860.** An open, checkable restoration atlas: 116 scenes listed, 107 restored and 9 open (107 with rotatable 3D models), continually expanding from the 108-scene register and rebuilt from the 1744 silk album, the 1786 copperplates and Lei-family drawings. Every image publishes its source, prompt and model. [English site](https://ivan666jjj.github.io/yuanmingyuan-restoration/en/) · [Corrections](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=revise-scene.yml)
 
 <p align="center">
   <img src="public/images/restorations/dashuifa.webp" width="49%" />
@@ -29,6 +29,9 @@
 - 三维：`/3d`
 - 方法：`/method`
 - 参与：`/contribute`
+
+**许可**：代码 MIT（`LICENSE`）· 复原图与三维内容 CC BY-SA 4.0（`LICENSE-IMAGES`）· 历史参考图为公有领域（每景详情标注来源）。
+
 
 ## 勘误记录
 
