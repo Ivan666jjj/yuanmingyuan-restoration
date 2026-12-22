@@ -6326,35 +6326,55 @@
   },
   "lvmanxuan": {
     "confirmed": [
-      "绿满轩位于绮春园含辉楼南侧曲溪南岛，与畅和堂隔水南北相对。",
-      "据仓库 108 景名录记载，绿满轩与畅和堂两景共有殿宇 51 间、游廊 48 间，四方亭、方胜亭各一座。"
+      "绿满轩位于含晖楼南湖之北岛（与南岛畅和堂隔水相对）；两岛共占地约 1.1 万平方米，共有大小房间 51 间、游廊 48 间。",
+      "正殿绿满轩殿为转角殿五间（建于嘉庆年间）；东北为坐北朝南敞厅三间，外檐悬「皎镜涵空」匾；西北建双连亭「袭矩亭」（样式雷图作「袭炬亭」）。",
+      "袭矩亭西北有木桥与北岸相接，过木桥即可望见含晖楼「排青幌」城关。",
+      "咸丰十年（1860）绿满轩等少量建筑幸存，光绪二十六年（1900）毁于八国联军乱兵。"
     ],
     "inferred": [
-      "五间卷棚顶临水主轩、东西曲折游廊、西南四方亭、东南重檐方胜亭示意、后排书斋与南向单孔汉白玉石拱桥属清代水岛院落形制推演。",
-      "环岛垂柳、荷叶池面与太湖石峰属呼应「绿满」题名的景观意象补充。"
+      "五间转角殿拆分为南向三间折北转二间之卷棚灰瓦绿琉璃剪边组合、敞厅美人靠栏板细部、双连亭攒尖屋面尺度及木桥排架构造属清代水岛园林常规推演。",
+      "环岛垂柳、荷池莲叶与太湖石堆叠呼应「绿满」园景意象。"
     ],
     "confirmedEn": [
-      "Lvman Xuan stood on the southern islet of the winding stream south of Hanhui Lou in Qichun Yuan, facing Changhe Tang across the water.",
-      "Per the 108-scene register, Lvman Xuan and Changhe Tang together comprised 51 hall bays, 48 corridor bays, one square pavilion and one lozenge pavilion."
+      "Lvman Xuan stood on the North Island of the lake south of Hanhui Lou (facing Changhe Tang on the South Island). Together the two islets spanned 1.1 ha with 51 rooms and 48 corridor bays.",
+      "The main Lvman Xuan hall was a 5-bay L-shaped corner-turning hall built in the Jiaqing reign. To its northeast stood a 3-bay south-facing open hall inscribed Jiaojing Hankong; to its northwest stood the twin-linked pavilion Xiju Ting.",
+      "A timber bridge northwest of Xiju Ting linked the island to the north bank, directly facing Hanhui Lou’s Paiqinghuang pass gate.",
+      "Survived the 1860 destruction; lost during the 1900 Boxer/Eight-Nation Alliance upheaval."
     ],
     "inferredEn": [
-      "The 5-bay rolled-ridge main hall, sweeping corridors, SW square pavilion, SE double-eave lozenge-echo pavilion, rear study and south marble bridge are inferred from Qing water-islet garden conventions.",
-      "Surrounding weeping willows, lotus pads and Taihu rockeries supplement the verdant imagery implied by the hall's name."
+      "The exact 3-plus-2-bay corner articulation, rolled-ridge gray-tile green-trim roofs, open-hall seating rails, twin pyramidal pavilion proportions, and timber bridge pier bents follow Qing water-islet garden conventions.",
+      "Shoreline weeping willows, lotus pads, and Taihu rockeries evoke the verdant mood implied by the hall’s name."
     ],
     "sources": [
+      {
+        "type": "plan",
+        "title": "样式雷《圆明园、绮春园、长春园三园河道地盘全图》（同治十三年 1874）考释",
+        "titleEn": "Yangshi Lei Three Gardens Waterways Plan (1874) Commentary",
+        "note": "故宫博物院刊第 96 页考释明确记载：「湖中有二岛，南岛上为畅和堂……北岛上为皎镜涵空，其西袭炬亭，亭南为绿满轩」。",
+        "noteEn": "Palace Museum Journal p. 96 records two islands in the west lake: Changhe Tang on the south island; Jiaojing Hankong on the north island, Xiju Ting to its west, and Lvman Xuan south of the pavilion."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园大宫门区历史文脉调查研究》（2017 年 3 月）",
+        "titleEn": "Historical Context Survey of the Yuanmingyuan Grand Palace Gate Area (Mar 2017)",
+        "institution": "圆明园考古遗址公园管理处 · 北京勺海堂文化科技有限责任公司",
+        "institutionEn": "Yuanmingyuan Archaeological Park Office & Beijing Shaohaitang Cultural Technology",
+        "note": "pp. 163–164（PDF pp. 169–170）详记北岛岛位、转角殿五间、东北敞厅三间「皎镜涵空」、西北双连亭「袭矩亭」、西北木桥及 1860 幸存 / 1900 被毁史实。仅引文字考据。",
+        "noteEn": "Pages 163-164 (PDF pp. 169-170) detail the North Island site, 5-bay corner-turning hall, NE 3-bay open hall Jiaojing Hankong, NW twin-linked pavilion Xiju Ting, NW timber bridge, and 1860 survival / 1900 loss. Textual citations only."
+      },
       {
         "type": "archive",
         "title": "108 景名录与《圆明园百景图志》（绮春园 · 绿满轩）",
         "titleEn": "108-Scene Register & Yuanmingyuan Baijing Tuzhi (Qichun Yuan · Lvman Xuan)",
-        "note": "依据仓库 108 景条目（曲溪南岛、与畅和堂合建形制记载）构建布局；具体志书页码与方胜亭细部平面待补。",
-        "noteEn": "Layout grounded in the 108-scene register (southern islet facing Changhe Tang, combined room/pavilion counts); specific gazetteer page citations and detailed lozenge-pavilion plan pending."
+        "note": "交叉核对两岛总面积与殿宇游廊总间数；已纠正旧版误作「含辉楼」「南岛」之偏差。",
+        "noteEn": "Cross-checked for combined island area and room/corridor totals; earlier typo and south-island errors corrected."
       }
     ]
   },
   "zhaoliangxie": {
     "confirmed": [
-      "招凉榭位于绮春园含辉楼景区内，与含辉楼同为嘉庆朝御制诗题咏之景。",
-      "据仓库 108 景名录记载，含辉楼景区南北长 200 米、东西宽 310 米，占地 5 万余平方米。"
+      "招凉榭位于绮春园含晖楼景区内，与含晖楼同为嘉庆朝御制诗题咏之景。",
+      "据仓库 108 景名录记载，含晖楼景区南北长 200 米、东西宽 310 米，占地 5 万余平方米。"
     ],
     "inferred": [
       "三间卷棚顶临湖水榭、南探水面的木构层级船埠码头、西北书斋、东侧攒尖方亭、游廊与东岸单孔汉白玉石拱桥属清代临水纳凉建筑常规推演。",
@@ -6373,35 +6393,55 @@
         "type": "archive",
         "title": "108 景名录与嘉庆御制诗题咏记载（绮春园 · 招凉榭）",
         "titleEn": "108-Scene Register & Jiaqing Imperial Poetry Records (Qichun Yuan · Zhaoliang Xie)",
-        "note": "依据仓库 108 景条目（含辉楼景区内嘉庆朝题咏之景）建立场景意象；具体志书页码与原址勘测尺度待补。",
+        "note": "依据仓库 108 景条目（含晖楼景区内嘉庆朝题咏之景）建立场景意象；具体志书页码与原址勘测尺度待补。",
         "noteEn": "Scene context grounded in the 108-scene register (within Hanhui Lou, celebrated in Jiaqing's poetry); specific gazetteer page numbers and surveyed dimensions pending."
       }
     ]
   },
   "hanhuilou": {
     "confirmed": [
-      "含晖楼位于绮春园西路、北邻延英论道，园址旧称含晖园。",
-      "据仓库 108 景名录记载，嘉庆十六年（1811）重归绮春园后嘉庆帝命就地建楼，景区由含晖楼与招凉榭组成，建筑面积 1800 平方米。"
+      "含晖楼位于绮春园西路、延英论道之南（旧址历经萼辉园、交辉园、含晖园），嘉庆十六年（1811）并归绮春园后移建并定名「含晖楼」。",
+      "主体含晖楼坐北朝南，上下各七间；楼前设月台与撒马道（射圃），为嘉庆、道光、咸丰三朝皇帝骑射及元宵观灯赐宴之处（道光三年御制诗有「疏柳清池仍此地」句）。",
+      "后院设东、西配殿各五间；景区四周建有围墙，东门为「环翠门」，南门为砖石城关（北面石匾「排青幌」、南面石匾「护松扉」，皆嘉庆御书），城关南过桥通往南湖各景。",
+      "咸丰十年（1860）毁于英法联军。"
     ],
     "inferred": [
-      "五间重檐歇山顶二层高楼、东西三间卷棚配殿、连廊、北墙及南向单孔汉白玉石拱桥属清代临水楼阁常规形制推演。",
-      "庭院秋杏、松柳与荷塘莲叶属环境意象补充。"
+      "主楼重檐歇山灰瓦绿琉璃剪边屋顶、后院五间卷棚配殿连廊细节、城关上三间门楼歇山顶及单孔汉白玉石拱桥栏板细部属清代皇家园林常规推演。",
+      "院内古松、秋杏、池岸疏柳与荷叶属诗意环境补充。"
     ],
     "confirmedEn": [
-      "Hanhui Lou stood in the west precinct of Qichun Yuan just south of Yanying Lundao, on the former Hanhui Garden site.",
-      "Per the 108-scene register, after reverting to Qichun Yuan in 1811, Emperor Jiaqing ordered the hall built; together with Zhaoliang Xie it totaled 1,800 m2."
+      "Hanhui Lou stood in western Qichun Yuan south of Yanying Lundao (on the former Ehui Yuan / Jiaohui Yuan / Hanhui Yuan site); it was relocated and renamed Hanhui Lou after reverting to Qichun Yuan in 1811.",
+      "The south-facing main tower rose two stories with 7 bays on both floors, fronted by a moon terrace and imperial archery ground (Samadao) used by Emperors Jiaqing, Daoguang, and Xianfeng for horseback archery and Lantern Festival banquets (Daoguang 1823 poem).",
+      "The rear courtyard contained 5-bay east and west side halls. Perimeter walls surrounded the precinct with East Huancui Gate and a South Pass Gate carrying Jiaqing-inscribed stone plaques (Paiqinghuang north, Husongfei south), leading south across a bridge toward the lake.",
+      "Destroyed by Anglo-French forces in 1860."
     ],
     "inferredEn": [
-      "The two-story 5-bay double-eave tower, flanking rolled-ridge wings, corridors, north wall and south marble bridge are inferred from Qing waterside tower conventions.",
-      "Autumn ginkgos, pines, willows and lotus pads are environmental imagery supplements."
+      "The double-eave hip-and-gable gray-tile roof with emerald-green trim, rear rolled-ridge corridor details, 3-bay gatehouse atop the pass gate, and marble bridge balustrade details follow Qing imperial garden conventions.",
+      "Pines, ginkgos, sparse shoreline willows, and lotus pads supplement the poetic lakeside setting."
     ],
     "sources": [
+      {
+        "type": "plan",
+        "title": "样式雷《圆明园、绮春园、长春园三园河道地盘全图》（同治十三年 1874）考释",
+        "titleEn": "Yangshi Lei Three Gardens Waterways Plan (1874) Commentary",
+        "note": "故宫博物院刊第 96 页考释明确记载：「湖北过桥为撒马道，又北为含晖楼，再北延英论道，其西为西爽村门，东为清夏斋」。",
+        "noteEn": "Palace Museum Journal p. 96 records: north across the bridge lies the Samadao archery ground, further north Hanhui Lou, then Yanying Lundao, flanked by Xishuangcun Gate (west) and Qingxiazhai (east)."
+      },
+      {
+        "type": "archive",
+        "title": "《圆明园大宫门区历史文脉调查研究》（2017 年 3 月）",
+        "titleEn": "Historical Context Survey of the Yuanmingyuan Grand Palace Gate Area (Mar 2017)",
+        "institution": "圆明园考古遗址公园管理处 · 北京勺海堂文化科技有限责任公司",
+        "institutionEn": "Yuanmingyuan Archaeological Park Office & Beijing Shaohaitang Cultural Technology",
+        "note": "pp. 161–163（PDF pp. 167–169）及图 6-5 详记上下各七间、后院东西配殿各五间、月台、围墙、「环翠门」与城关石匾「排青幌 / 护松扉」及道光元宵诗。仅引文字考据，不复用出版物扫描插图。",
+        "noteEn": "Pages 161-163 (PDF pp. 167-169) document the 7-bay two-story tower, rear 5-bay wings, moon terrace, enclosure walls, Huancui Gate, pass-gate plaques (Paiqinghuang / Husongfei), and Daoguang lantern poem. Textual citations only; no book plates reproduced."
+      },
       {
         "type": "archive",
         "title": "108 景名录与《圆明园百景图志》（绮春园 · 含晖楼）",
         "titleEn": "108-Scene Register & Yuanmingyuan Baijing Tuzhi (Qichun Yuan · Hanhui Lou)",
-        "note": "依据仓库 108 景条目（嘉庆十六年建楼与招凉榭合景记载）构建；具体志书页码与原址勘测尺寸待补。",
-        "noteEn": "Grounded in the 108-scene register (1811 construction and pairing with Zhaoliang Xie); detailed gazetteer page numbers and surveyed dimensions pending."
+        "note": "参照嘉庆十六年（1811）建楼与招凉榭同属一景区之总面积记载。",
+        "noteEn": "Cross-referenced for the 1811 construction date and precinct area paired with Zhaoliang Xie."
       }
     ]
   },

@@ -6078,25 +6078,25 @@
   "lvmanxuan": [
     {
       "pos": [
-        -1.0,
+        -1.8,
         5.8,
-        -2.0
+        3.5
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "绿满轩卷棚主轩",
-      "labelEn": "Lvman Xuan Main Hall",
-      "note": "五间临水主轩，与北岸畅和堂隔曲溪南北相对。",
-      "noteEn": "Five-bay rolled-ridge hall facing Changhe Tang across the winding stream."
+      "label": "转角殿五间绿满轩",
+      "labelEn": "5-Bay Corner-Turning Hall",
+      "note": "北岛正殿为 L 形转角殿五间（南向三间折北转二间），灰瓦绿琉璃剪边卷棚顶。",
+      "noteEn": "L-shaped 5-bay corner-turning main hall (3 south bays turning north into 2 bays) with rolled-ridge emerald-trimmed roof."
     },
     {
       "pos": [
-        -1.0,
-        4.18,
-        1.72
+        -0.5,
+        3.86,
+        8.25
       ],
       "norm": [
         0,
@@ -6105,56 +6105,56 @@
       ],
       "label": "「軒滿綠」金字匾",
       "labelEn": "Lvman Xuan Plaque",
-      "note": "檐下蓝底金字繁体右起「軒滿綠」匾额。",
-      "noteEn": "Gilded indigo plaque inscribed right-to-left under the main eaves."
+      "note": "南向主檐下悬蓝底金字繁体右起「軒滿綠」匾额。",
+      "noteEn": "Gilded indigo plaque inscribed right-to-left beneath the south eaves."
     },
     {
       "pos": [
-        -12.5,
+        9.8,
+        4.9,
+        -8.2
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东北三间敞厅「皎镜涵空」",
+      "labelEn": "NE Open Hall Jiaojing Hankong",
+      "note": "坐北朝南通透三间敞厅，外檐悬「空涵鏡皎」匾，与主殿经东侧游廊相连。",
+      "noteEn": "Airy 3-bay open-sided pavilion hall inscribed Jiaojing Hankong, linked to the main hall by the east veranda."
+    },
+    {
+      "pos": [
+        -10.8,
         4.5,
-        9.2
+        -8.8
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "西南四方亭",
-      "labelEn": "SW Square Pavilion",
-      "note": "曲折游廊西端水际攒尖方亭。",
-      "noteEn": "Waterside square pavilion anchoring the west corridor arm."
+      "label": "西北双连亭「袭矩亭」",
+      "labelEn": "NW Twin-Linked Xiju Ting",
+      "note": "双座攒尖顶相连之「袭矩亭」（样式雷图作「袭炬亭」），西连主殿北翼游廊。",
+      "noteEn": "Double-square twin-linked pyramidal pavilion (Xiju Ting) connected to the main hall’s north wing."
     },
     {
       "pos": [
-        11.5,
-        5.2,
-        9.2
+        -14.5,
+        1.5,
+        -19.4
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "东南重檐方胜亭示意",
-      "labelEn": "SE Double-Eave Pavilion",
-      "note": "呼应文献记载中的方胜亭形制意象。",
-      "noteEn": "Double-eave pavilion echoing the lozenge pavilion recorded for this precinct."
-    },
-    {
-      "pos": [
-        0.0,
-        1.6,
-        17.6
-      ],
-      "norm": [
-        0,
-        1,
-        0
-      ],
-      "label": "南向汉白玉石拱桥",
-      "labelEn": "South Marble Arch Bridge",
-      "note": "单孔石桥跨越荷塘曲溪连接南岸。",
-      "noteEn": "Single-arch white-marble bridge linking the islet to the south bank."
+      "label": "西北木桥",
+      "labelEn": "NW Timber Bridge",
+      "note": "自袭矩亭西北跨北侧水道通北岸，过桥可望含晖楼「排青幌」城关。",
+      "noteEn": "Dark-timber pier bridge with red railings spanning the north channel toward Hanhui Lou’s Paiqinghuang gate."
     }
   ],
   "zhaoliangxie": [
@@ -6243,24 +6243,24 @@
     {
       "pos": [
         0.0,
-        9.5,
-        -3.2
+        10.6,
+        -8.6
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "五间重檐含晖楼",
-      "labelEn": "Two-Story Hanhui Lou Tower",
-      "note": "坐北朝南五间二层重檐歇山顶高楼，立于汉白玉须弥座上。",
-      "noteEn": "Five-bay double-eave tower on a white-marble Xumizuo platform."
+      "label": "上下各七间含晖楼",
+      "labelEn": "7-Bay Two-Story Hanhui Lou",
+      "note": "据 2017 文脉研究重构：坐北朝南上下各七间二层重檐歇山顶主楼，立于汉白玉须弥座之上。",
+      "noteEn": "Rebuilt per the 2017 survey: south-facing double-eave tower with 7 bays on both floors above a marble Xumizuo plinth."
     },
     {
       "pos": [
         0.0,
-        4.46,
-        1.32
+        4.44,
+        -4.14
       ],
       "norm": [
         0,
@@ -6274,51 +6274,67 @@
     },
     {
       "pos": [
-        -15.5,
-        4.6,
-        2.5
-      ],
-      "norm": [
-        -1,
-        1,
-        0
-      ],
-      "label": "西侧卷棚配殿",
-      "labelEn": "West Wing Hall",
-      "note": "三间卷棚顶配殿，经游廊与主楼相连。",
-      "noteEn": "Three-bay rolled-ridge side hall linked to the main tower by corridor."
-    },
-    {
-      "pos": [
-        15.5,
-        4.6,
-        2.5
-      ],
-      "norm": [
-        1,
-        1,
-        0
-      ],
-      "label": "东侧卷棚配殿",
-      "labelEn": "East Wing Hall",
-      "note": "与西配殿对称围合南向临水前院。",
-      "noteEn": "Symmetrical east wing enclosing the south waterfront forecourt."
-    },
-    {
-      "pos": [
         0.0,
-        1.8,
-        15.4
+        1.3,
+        4.2
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "南向单孔石拱桥",
-      "labelEn": "South Marble Arch Bridge",
-      "note": "跨越荷池连接南岸堤道。",
-      "noteEn": "Single-arch white-marble bridge spanning the south lotus pond."
+      "label": "月台与撒马道",
+      "labelEn": "Moon Terrace & Samadao",
+      "note": "楼前宽阔月台与撒马道射圃，嘉庆、道光、咸丰三朝骑射与元宵观灯之地。",
+      "noteEn": "Broad moon terrace and Samadao archery ground used for imperial riding, archery, and Lantern Festival banquets."
+    },
+    {
+      "pos": [
+        -16.8,
+        4.6,
+        -22.0
+      ],
+      "norm": [
+        -1,
+        1,
+        0
+      ],
+      "label": "后院五间西配殿",
+      "labelEn": "Rear 5-Bay West Wing",
+      "note": "后院东西配殿各五间（卷棚顶），经连廊与主楼北侧相通。",
+      "noteEn": "One of the symmetrical 5-bay rolled-ridge wings framing the rear courtyard."
+    },
+    {
+      "pos": [
+        0.0,
+        5.6,
+        10.8
+      ],
+      "norm": [
+        0,
+        1,
+        1
+      ],
+      "label": "南城关「排青幌 / 护松扉」",
+      "labelEn": "South Pass Gate (Husongfei)",
+      "note": "砖石城关上建三间歇山门楼；北面石匾「排青幌」、南面石匾「护松扉」，均为嘉庆御书。",
+      "noteEn": "Masonry pass gate topped by a 3-bay pavilion with Jiaqing-inscribed stone plaques facing north (Paiqinghuang) and south (Husongfei)."
+    },
+    {
+      "pos": [
+        24.5,
+        3.6,
+        -11.0
+      ],
+      "norm": [
+        1,
+        1,
+        0
+      ],
+      "label": "东向「环翠门」",
+      "labelEn": "East Huancui Gate",
+      "note": "嵌于东侧围墙的一间门楼，文献载东门名「环翠门」。",
+      "noteEn": "Single-bay gate piercing the east enclosure wall, historically recorded as Huancui Gate."
     }
   ],
   "yanshousi": [
