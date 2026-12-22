@@ -423,55 +423,331 @@ def gen_qing_tile():
 
 
 # ==============================================================================
-# 7. CONTACT SHEET FOR VISUAL QA
+# 7. v0.5 glTF-NATIVE PBR TEXTURE SUITE (Albedo + Normal + Roughness, seamless)
 # ==============================================================================
-def build_contact_sheet(paths):
-    W, H = 2000, 1320
-    cv = Image.new("RGB", (W, H), (245, 243, 238))
-    dr = ImageDraw.Draw(cv)
-    ft = ImageFont.truetype(FONT_SANS_BOLD, 34, index=2)
-    fl = ImageFont.truetype(FONT_SANS_BOLD, 20, index=2)
-    fs = ImageFont.truetype(FONT_SANS_REG,  17, index=2)
+def _tileable_grid(size, freq, seed):
+    rng = random.Random(seed)
+    g = [[rng.random() for _ in range(freq)] for _ in range(freq)]
+    im = Image.new("F", (freq, freq))
+    im.putdata([v for row in g for v in row])
+    # Wrap-pad by 1 pixel on each side for seamless bicubic upsampling
+    pad = Image.new("F", (freq + 2, freq + 2))
+    for y in range(freq + 2):
+        for x in range(freq + 2):
+            pad.putpixel((x, y), g[(y - 1) % freq][(x - 1) % freq])
+    up = pad.resize((int(size * (freq + 2) / freq), int(size * (freq + 2) / freq)), Image.Resampling.BICUBIC)
+    off = int(round(size / freq))
+    return up.crop((off, off, off + size, off + size))
 
-    dr.text((56, 34), "正大光明 · 主殿 v0.3 自绘核心贴图资产库（纯程序化绘制）", font=ft, fill=(34, 32, 28))
-    dr.text((56, 80), "零第三方素材 · 贴图与尺寸参数完全解耦 · 许可：CC BY-SA 4.0（图）/ MIT（脚本）", font=fs, fill=(108, 102, 92))
-    dr.line([(56, 114), (W - 56, 114)], fill=(205, 199, 188), width=2)
 
-    slots = [
-        ("01 雍正御书「正大光明」匾额 (1600×720)", paths["plaque"], (56, 136, 940, 480)),
-        ("02 正殿金龙和玺青绿彩画额枋 (2048×512 无缝)", paths["hexi"], (980, 136, 1944, 480)),
-        ("03 汉白玉丹陛御路浮雕 (1024×1536)", paths["danbi"], (56, 512, 490, 1264)),
-        ("04 丹陛御路凹凸高度图 (1024×1536)", paths["danbi_bump"], (518, 512, 952, 1264)),
-        ("05 房山汉白玉须弥座石纹 (1024²)", paths["marble"], (980, 512, 1448, 874)),
-        ("06 清式干摆磨砖对缝灰墙 (1024²)", paths["brick"], (1476, 512, 1944, 874)),
-        ("07 官式青灰筒瓦窑变肌理 (1024²)", paths["tile"], (980, 902, 1448, 1264)),
-    ]
-    for title, p, (x0, y0, x1, y1) in slots:
-        dr.rounded_rectangle([x0, y0, x1, y1], radius=8, fill=(252, 251, 248), outline=(205, 199, 188), width=2)
-        dr.text((x0 + 16, y0 + 12), title, font=fl, fill=(34, 32, 28))
-        im = Image.open(p).convert("RGB")
-        bw, bh = (x1 - x0) - 32, (y1 - y0) - 56
-        sc = min(bw / im.width, bh / im.height)
-        im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.Resampling.LANCZOS)
-        cv.paste(im, (x0 + 16 + (bw - im.width) // 2, y0 + 44 + (bh - im.height) // 2))
+def tileable_fbm(size, base_freq=4, octaves=4, seed=1725):
+    acc = [0.0] * (size * size)
+    amp = 0.5
+    norm = 0.0
+    for o in range(octaves):
+        f = base_freq * (2 ** o)
+        if f > size // 2:
+            break
+        layer = list(_tileable_grid(size, f, seed + o * 97).getdata())
+        for i in range(size * size):
+            acc[i] += layer[i] * amp
+        norm += amp
+        amp *= 0.5
+    return [v / norm for v in acc]
 
-    # Info card in bottom-right slot
-    bx0, by0, bx1, by1 = 1476, 902, 1944, 1264
-    dr.rounded_rectangle([bx0, by0, bx1, by1], radius=8, fill=(252, 251, 248), outline=(205, 199, 188), width=2)
-    dr.text((bx0 + 18, by0 + 16), "设计要点与复核说明", font=fl, fill=(146, 56, 38))
-    notes = [
-        "• 匾额依清宫旧制右起书写「明光大正」",
-        "• 额枋采用正殿级石青枋心金龙和玺彩画",
-        "• 丹陛御路配高反差法线/凹凸双图雕刻感",
-        "• 汉白玉、磨砖、筒瓦均支持 UV 无缝平铺",
-        "• 等 Issue #75 确认比例后直接挂载全殿",
-    ]
-    for i, line in enumerate(notes):
-        dr.text((bx0 + 18, by0 + 66 + i * 52), line, font=fs, fill=(72, 68, 60))
 
-    sheet = os.path.join(OUT_DIR, "texture_preview_sheet.png")
-    cv.save(sheet, "PNG", optimize=True)
-    return sheet
+def height_to_normal(height_img, strength=2.4):
+    """Convert grayscale L height map into seamless OpenGL/glTF tangent-space RGB normal map."""
+    h = height_img.convert("L")
+    w, hh = h.size
+    src = list(h.getdata())
+    out = []
+    scale = strength / 255.0
+    for y in range(hh):
+        ym = ((y - 1) % hh) * w
+        yc = y * w
+        yp = ((y + 1) % hh) * w
+        for x in range(w):
+            xm = (x - 1) % w
+            xp = (x + 1) % w
+            dx = (src[yc + xp] - src[yc + xm]) * scale
+            dy = (src[yp + x] - src[ym + x]) * scale
+            nx = -dx
+            ny = dy
+            nz = 1.0
+            inv = 1.0 / math.sqrt(nx * nx + ny * ny + nz * nz)
+            out.append((
+                max(0, min(255, int(128 + 127 * nx * inv))),
+                max(0, min(255, int(128 + 127 * ny * inv))),
+                max(0, min(255, int(128 + 127 * nz * inv))),
+            ))
+    nm = Image.new("RGB", (w, hh))
+    nm.putdata(out)
+    return nm
+
+
+def _clamp_u8(v):
+    return max(0, min(255, int(v)))
+
+
+def gen_plaque_crxl():
+    """Generate imperial plaque for 出入贤良门 (RTL: 門 良 賢 入 出, 1024x384)."""
+    W, H = 1024, 384
+    img = Image.new("RGB", (W, H), (18, 30, 56))
+    dr = ImageDraw.Draw(img)
+    gold_hi = (228, 188, 96)
+    gold_mid = (192, 148, 60)
+    gold_dk = (118, 86, 30)
+    for y in range(H):
+        t = abs(y - H * 0.45) / (H * 0.55)
+        dr.line([(0, y), (W, y)], fill=(int(18 + 8 * (1 - t)), int(28 + 10 * (1 - t)), int(54 + 16 * (1 - t))))
+    dr.rectangle([0, 0, W - 1, H - 1], outline=gold_mid, width=20)
+    dr.rectangle([20, 20, W - 21, H - 21], outline=gold_dk, width=5)
+    dr.rectangle([30, 30, W - 31, H - 31], outline=gold_hi, width=6)
+    font = ImageFont.truetype(FONT_SERIF_BOLD, 168, index=3)
+    chars = ["門", "良", "賢", "入", "出"]
+    pad = 126
+    span = W - 2 * pad
+    cy = H // 2 + 8
+    for i, ch in enumerate(chars):
+        cx = pad + span * i / (len(chars) - 1)
+        bb = dr.textbbox((0, 0), ch, font=font, stroke_width=2)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        dr.text((cx - tw / 2 - bb[0] + 3, cy - th / 2 - bb[1] + 4), ch, font=font, fill=(10, 14, 24), stroke_width=2)
+        dr.text((cx - tw / 2 - bb[0], cy - th / 2 - bb[1]), ch, font=font, fill=(242, 206, 114), stroke_width=2, stroke_fill=gold_mid)
+    sc = W // 2
+    dr.rectangle([sc - 18, 38, sc + 18, 74], fill=(172, 34, 26))
+    p = os.path.join(OUT_DIR, "plaque_crxl.png")
+    img.save(p, "PNG", optimize=True)
+    return p
+
+
+def gen_pbr_extras():
+    """Generate 512x512 seamless Albedo + Normal + Roughness PBR maps for full glTF fidelity."""
+    S = 512
+    made = {}
+
+    # 1. Danbi relief normal map (from existing danbi_yulu_bump.png, 512x768)
+    bump_p = os.path.join(OUT_DIR, "danbi_yulu_bump.png")
+    if os.path.exists(bump_p):
+        b_im = Image.open(bump_p).convert("L").resize((512, 768), Image.Resampling.LANCZOS)
+        height_to_normal(b_im, strength=4.2).save(os.path.join(OUT_DIR, "danbi_yulu_normal.png"), "PNG", optimize=True)
+
+    # 2. Xumizuo marble PBR (downscale albedo to 512 + add subtle block seams + normal + rough)
+    m_src = Image.open(os.path.join(OUT_DIR, "xumizuo_marble.png")).convert("RGB").resize((S, S), Image.Resampling.LANCZOS)
+    fbm_m = tileable_fbm(S, base_freq=6, octaves=4, seed=1801)
+    mp = list(m_src.getdata())
+    m_alb, m_h, m_r = [], [], []
+    for y in range(S):
+        seam_y = 1.0 if (y % 128 < 2) else 0.0
+        row_off = 256 if ((y // 128) % 2 == 1) else 0
+        for x in range(S):
+            i = y * S + x
+            seam_x = 1.0 if ((x + row_off) % 256 < 2) else 0.0
+            seam = max(seam_y, seam_x)
+            n = fbm_m[i]
+            cr, cg, cb = mp[i]
+            tint = 0.90 + 0.16 * n - 0.18 * seam
+            m_alb.append((_clamp_u8(cr * tint), _clamp_u8(cg * tint), _clamp_u8(cb * tint)))
+            m_h.append(_clamp_u8(168 + 62 * n - 125 * seam))
+            m_r.append(_clamp_u8(94 + 58 * (1.0 - n * 0.6) + 52 * seam))
+    for suffix, mode, data in [("", "RGB", m_alb), ("_rough", "L", m_r)]:
+        im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"xumizuo_marble{suffix}.png"), "PNG", optimize=True)
+    mh_im = Image.new("L", (S, S)); mh_im.putdata(m_h)
+    height_to_normal(mh_im, strength=2.6).save(os.path.join(OUT_DIR, "xumizuo_marble_normal.png"), "PNG", optimize=True)
+
+    # 3. Qing cylindrical clay roof tile PBR (strong ribbed barrel-tile normal + kiln roughness!)
+    fbm_t = tileable_fbm(S, base_freq=8, octaves=4, seed=1802)
+    rng_t = random.Random(1802)
+    n_ribs = 16
+    rw = S // n_ribs
+    rib_shift = [rng_t.randint(-7, 7) for _ in range(n_ribs)]
+    t_alb, t_h, t_r = [], [], []
+    for y in range(S):
+        lap_y = y % 32
+        lap_dark = 0.66 if lap_y < 2 else (1.08 if lap_y == 2 else 1.0)
+        lap_h = -58 if lap_y < 2 else (16 if lap_y < 6 else 0)
+        course_f = (lap_y / 32.0) * 18.0
+        for x in range(S):
+            i = y * S + x
+            ri = x // rw
+            u = (x % rw) / float(rw)
+            cyl = math.sin(u * math.pi)
+            shade = (0.72 + 0.38 * cyl) * lap_dark
+            n = fbm_t[i]
+            base = 64 + rib_shift[ri] + int((n - 0.5) * 18)
+            t_alb.append((_clamp_u8(base * shade * 0.96), _clamp_u8((base + 5) * shade), _clamp_u8((base + 11) * shade)))
+            t_h.append(_clamp_u8(60 + 165 * cyl + course_f + lap_h + (n - 0.5) * 16))
+            t_r.append(_clamp_u8(98 + 68 * (1.0 - cyl * 0.55) + (n - 0.5) * 34))
+    for suffix, mode, data in [("", "RGB", t_alb), ("_rough", "L", t_r)]:
+        im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"qing_tile_glaze{suffix}.png"), "PNG", optimize=True)
+    th_im = Image.new("L", (S, S)); th_im.putdata(t_h)
+    height_to_normal(th_im, strength=4.0).save(os.path.join(OUT_DIR, "qing_tile_glaze_normal.png"), "PNG", optimize=True)
+
+    # 4. Gray dressed brick wall PBR (干摆磨砖)
+    b_fbm = tileable_fbm(S, base_freq=8, octaves=4, seed=1803)
+    rng_b = random.Random(1803)
+    rows, cols = 16, 4
+    rh, cw = S // rows, S // cols
+    b_shift = {(r, c): rng_b.randint(-12, 12) for r in range(rows) for c in range(cols + 1)}
+    b_alb, b_h, b_r = [], [], []
+    for y in range(S):
+        r = y // rh
+        ry = y % rh
+        off = (cw // 2) if (r % 2 == 1) else 0
+        sy = 1.0 if ry < 2 else 0.0
+        for x in range(S):
+            i = y * S + x
+            xx = (x + off) % S
+            c = xx // cw
+            rx = xx % cw
+            sx = 1.0 if rx < 2 else 0.0
+            seam = max(sy, sx)
+            n = b_fbm[i]
+            v = 132 + b_shift[(r, c)] + int((n - 0.5) * 18)
+            if seam > 0.5:
+                b_alb.append((162, 159, 152))
+                b_h.append(48)
+                b_r.append(228)
+            else:
+                b_alb.append((_clamp_u8(v), _clamp_u8(v + 2), _clamp_u8(v + 6)))
+                b_h.append(_clamp_u8(168 + (n - 0.5) * 42))
+                b_r.append(_clamp_u8(192 + (n - 0.5) * 38))
+    for suffix, mode, data in [("", "RGB", b_alb), ("_rough", "L", b_r)]:
+        im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"gray_brick_wall{suffix}.png"), "PNG", optimize=True)
+    bh_im = Image.new("L", (S, S)); bh_im.putdata(b_h)
+    height_to_normal(bh_im, strength=2.8).save(os.path.join(OUT_DIR, "gray_brick_wall_normal.png"), "PNG", optimize=True)
+
+    # 5. Courtyard square gray bricks (青砖墁地, 8x8 staggered square bricks)
+    c_fbm = tileable_fbm(S, base_freq=6, octaves=4, seed=1804)
+    rng_c = random.Random(1804)
+    gn = 8
+    gs = S // gn
+    c_shift = {(r, c): rng_c.randint(-14, 14) for r in range(gn) for c in range(gn)}
+    c_alb, c_h, c_r = [], [], []
+    for y in range(S):
+        r = y // gs
+        ry = y % gs
+        off = (gs // 2) if (r % 2 == 1) else 0
+        for x in range(S):
+            i = y * S + x
+            xx = (x + off) % S
+            c = xx // gs
+            rx = xx % gs
+            joint = 1.0 if (ry < 3 or rx < 3) else 0.0
+            n = c_fbm[i]
+            if joint > 0.5:
+                c_alb.append((_clamp_u8(64 + n * 18), _clamp_u8(66 + n * 16), _clamp_u8(64 + n * 14)))
+                c_h.append(35)
+                c_r.append(240)
+            else:
+                v = 96 + c_shift[(r, c)] + int((n - 0.5) * 28)
+                c_alb.append((_clamp_u8(v * 0.98), _clamp_u8(v + 2), _clamp_u8(v + 7)))
+                c_h.append(_clamp_u8(165 + (n - 0.5) * 48))
+                c_r.append(_clamp_u8(178 + (1.0 - n) * 56))
+    for suffix, mode, data in [("", "RGB", c_alb), ("_rough", "L", c_r)]:
+        im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"courtyard_brick{suffix}.png"), "PNG", optimize=True)
+    ch_im = Image.new("L", (S, S)); ch_im.putdata(c_h)
+    height_to_normal(ch_im, strength=3.4).save(os.path.join(OUT_DIR, "courtyard_brick_normal.png"), "PNG", optimize=True)
+
+    # 6. Imperial cut-stone ceremonial road (青石御道, large dressed slabs)
+    r_fbm = tileable_fbm(S, base_freq=5, octaves=4, seed=1805)
+    rng_r = random.Random(1805)
+    rn, cn = 4, 2
+    rrh, rcw = S // rn, S // cn
+    r_shift = {(r, c): rng_r.randint(-10, 12) for r in range(rn) for c in range(cn)}
+    r_alb, r_h, r_r = [], [], []
+    for y in range(S):
+        r = y // rrh
+        ry = y % rrh
+        off = (rcw // 2) if (r % 2 == 1) else 0
+        for x in range(S):
+            i = y * S + x
+            xx = (x + off) % S
+            c = xx // rcw
+            rx = xx % rcw
+            bevel = 1.0 if (ry < 4 or rx < 4 or ry > rrh - 3 or rx > rcw - 3) else 0.0
+            n = r_fbm[i]
+            if bevel > 0.5:
+                r_alb.append((98, 96, 91))
+                r_h.append(60)
+                r_r.append(222)
+            else:
+                v = 148 + r_shift[(r, c)] + int((n - 0.5) * 26)
+                r_alb.append((_clamp_u8(v + 3), _clamp_u8(v + 1), _clamp_u8(v - 4)))
+                r_h.append(_clamp_u8(172 + (n - 0.5) * 38))
+                r_r.append(_clamp_u8(138 + (1.0 - n) * 58))
+    for suffix, mode, data in [("", "RGB", r_alb), ("_rough", "L", r_r)]:
+        im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"imperial_road{suffix}.png"), "PNG", optimize=True)
+    rh_im = Image.new("L", (S, S)); rh_im.putdata(r_h)
+    height_to_normal(rh_im, strength=3.0).save(os.path.join(OUT_DIR, "imperial_road_normal.png"), "PNG", optimize=True)
+
+    # 7. Imperial cinnabar palace wall plaster (宫廷朱红粉墙)
+    w_fbm = tileable_fbm(S, base_freq=6, octaves=4, seed=1806)
+    w_fine = tileable_fbm(S, base_freq=24, octaves=2, seed=1807)
+    w_alb, w_h, w_r = [], [], []
+    for y in range(S):
+        for x in range(S):
+            i = y * S + x
+            n = w_fbm[i]
+            nf = w_fine[i]
+            streak = 0.90 + 0.14 * math.sin(x * 2.0 * math.pi / 128.0 + n * 2.0) * 0.4 + 0.12 * n
+            w_alb.append((_clamp_u8(126 * streak + (nf - 0.5) * 14), _clamp_u8(34 * streak + (nf - 0.5) * 6), _clamp_u8(26 * streak + (nf - 0.5) * 5)))
+            w_h.append(_clamp_u8(128 + (n - 0.5) * 44 + (nf - 0.5) * 48))
+            w_r.append(_clamp_u8(186 + (1.0 - n) * 42))
+    for suffix, mode, data in [("", "RGB", w_alb), ("_rough", "L", w_r)]:
+        im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"palace_wall_red{suffix}.png"), "PNG", optimize=True)
+    wh_im = Image.new("L", (S, S)); wh_im.putdata(w_h)
+    height_to_normal(wh_im, strength=2.2).save(os.path.join(OUT_DIR, "palace_wall_red_normal.png"), "PNG", optimize=True)
+
+    # 8. Antique vermilion lacquered timber (朱红漆柱木构, vertical wood grain)
+    l_fbm = tileable_fbm(S, base_freq=8, octaves=3, seed=1808)
+    l_alb, l_h, l_r = [], [], []
+    for y in range(S):
+        for x in range(S):
+            i = y * S + x
+            grain = 0.5 + 0.5 * math.sin(x * 0.22 + l_fbm[i] * 5.2 + y * 0.012)
+            n = l_fbm[i]
+            l_alb.append((_clamp_u8(122 + 24 * grain - 16 * n), _clamp_u8(24 + 8 * grain), _clamp_u8(19 + 6 * grain)))
+            l_h.append(_clamp_u8(128 + 38 * grain))
+            l_r.append(_clamp_u8(74 + 44 * (1.0 - grain * 0.6)))
+    for suffix, mode, data in [("", "RGB", l_alb), ("_rough", "L", l_r)]:
+        im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"crimson_lacquer{suffix}.png"), "PNG", optimize=True)
+    lh_im = Image.new("L", (S, S)); lh_im.putdata(l_h)
+    height_to_normal(lh_im, strength=1.6).save(os.path.join(OUT_DIR, "crimson_lacquer_normal.png"), "PNG", optimize=True)
+
+    # 9. Ancient Chinese pine bark (scaly deep fissures)
+    k_fbm = tileable_fbm(S, base_freq=10, octaves=4, seed=1809)
+    k_alb, k_h = [], []
+    for y in range(S):
+        for x in range(S):
+            i = y * S + x
+            n = k_fbm[i]
+            fiss = 0.5 + 0.5 * math.sin(x * 0.16 + n * 7.5 + math.sin(y * 0.045) * 1.6)
+            plate = 1.0 if fiss > 0.32 else (fiss / 0.32)
+            k_alb.append((_clamp_u8(48 + 52 * plate * (0.7 + 0.5 * n)), _clamp_u8(34 + 34 * plate * (0.7 + 0.5 * n)), _clamp_u8(24 + 24 * plate)))
+            k_h.append(_clamp_u8(40 + 185 * plate))
+    im_k = Image.new("RGB", (S, S)); im_k.putdata(k_alb); im_k.save(os.path.join(OUT_DIR, "pine_bark.png"), "PNG", optimize=True)
+    kh_im = Image.new("L", (S, S)); kh_im.putdata(k_h)
+    height_to_normal(kh_im, strength=4.2).save(os.path.join(OUT_DIR, "pine_bark_normal.png"), "PNG", optimize=True)
+
+    # 10. Rich ink-green pine needle cluster texture
+    p_fbm = tileable_fbm(S, base_freq=12, octaves=4, seed=1810)
+    p_im = Image.new("RGB", (S, S), (22, 42, 22))
+    p_dr = ImageDraw.Draw(p_im)
+    rng_p = random.Random(1810)
+    for _ in range(1800):
+        cx, cy = rng_p.randint(0, S - 1), rng_p.randint(0, S - 1)
+        shade = 0.55 + 0.85 * p_fbm[cy * S + cx]
+        col = (_clamp_u8(26 * shade), _clamp_u8(58 * shade), _clamp_u8(28 * shade))
+        ang = rng_p.uniform(0, math.pi * 2)
+        ln = rng_p.randint(7, 16)
+        ex, ey = cx + math.cos(ang) * ln, cy + math.sin(ang) * ln
+        p_dr.line([(cx, cy), (ex, ey)], fill=col, width=2)
+    p_im.save(os.path.join(OUT_DIR, "pine_foliage.png"), "PNG", optimize=True)
+    ph_im = p_im.convert("L")
+    height_to_normal(ph_im, strength=3.6).save(os.path.join(OUT_DIR, "pine_foliage_normal.png"), "PNG", optimize=True)
+    return made
 
 
 if __name__ == "__main__":
@@ -481,8 +757,6 @@ if __name__ == "__main__":
     p_marble = gen_xumizuo_marble()
     p_brick  = gen_gray_brick()
     p_tile   = gen_qing_tile()
-    sheet = build_contact_sheet({
-        "plaque": p_plaque, "hexi": p_hexi, "danbi": p_danbi,
-        "danbi_bump": p_bump, "marble": p_marble, "brick": p_brick, "tile": p_tile,
-    })
-    print("Generated all 7 textures + contact sheet:", sheet)
+    p_crxl   = gen_plaque_crxl()
+    gen_pbr_extras()
+    print("Generated complete v0.5 glTF-native PBR texture suite in:", OUT_DIR)

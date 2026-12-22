@@ -403,8 +403,9 @@ const imgLbTitle = isSilkRedraw
                 touch-action="pan-y"
                 ar
                 ar-modes="webxr scene-viewer quick-look"
-                shadow-intensity="1"
-                exposure="1"
+                shadow-intensity="1.25"
+                exposure="1.06"
+                tone-mapping="agx"
                 alt={`${sName} · ${en ? '3D model' : '三维模型'}`}
                 data-glb={cdn(m3d.glb)}
                 data-glb-local={u(m3d.glb)}
@@ -949,7 +950,8 @@ const imgLbTitle = isSilkRedraw
         }
         if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
         mv.setAttribute('environment-image', 'neutral');
-        mv.setAttribute('shadow-softness', '0.9');
+        mv.setAttribute('tone-mapping', 'agx');
+        mv.setAttribute('shadow-softness', '0.75');
         mv.setAttribute('field-of-view', '30deg');
         mv.setAttribute('camera-orbit', mv.dataset.camera || '195deg 62deg auto');
         if (mv.dataset.target) mv.setAttribute('camera-target', mv.dataset.target);

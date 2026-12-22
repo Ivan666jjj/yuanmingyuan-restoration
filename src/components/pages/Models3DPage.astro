@@ -338,7 +338,8 @@ const T = en
           });
           if (view.dataset.sky) mv.setAttribute('skybox-image', view.dataset.sky);
           mv.setAttribute('environment-image', 'neutral');
-          mv.setAttribute('shadow-softness', '0.9');
+          mv.setAttribute('tone-mapping', 'agx');
+          mv.setAttribute('shadow-softness', '0.75');
           mv.setAttribute('field-of-view', '30deg');
           mv.setAttribute('camera-orbit', view.dataset.camera || '195deg 62deg auto');
           mv.setAttribute('min-camera-orbit', 'auto auto 20m');
@@ -349,8 +350,8 @@ const T = en
           mv.setAttribute('autoplay', '');
           mv.setAttribute('auto-rotate', '');
           mv.setAttribute('touch-action', 'pan-y');
-          mv.setAttribute('shadow-intensity', '1');
-          mv.setAttribute('exposure', '1');
+          mv.setAttribute('shadow-intensity', '1.25');
+          mv.setAttribute('exposure', '1.06');
           mv.setAttribute('ar', '');
           mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
 
