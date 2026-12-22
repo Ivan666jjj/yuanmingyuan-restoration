@@ -174,7 +174,7 @@ def add_solid_surface(batch, grid, thick):
 # ==============================================================================
 # 3. BUILD 01 汉白玉须弥座台基、南向月台与三路垂带踏跺（中路丹陛御路浮雕）
 # ==============================================================================
-b_plat  = Batch("汉白玉_须弥座台基与踏跺", COL_01, mats["marble"])
+b_plat  = Batch("汉白玉_须弥座台基与踏跺", COL_01, mats["marble"], uv_scale=0.28)
 b_danbi = Batch("汉白玉_中路丹陛御路浮雕", COL_01, mats["danbi"])
 
 # Main hall Sumeru pedestal + South Moon Terrace Sumeru pedestal (aligned flush at Z_PLAT!)
@@ -240,9 +240,9 @@ b_plat.finalize(); b_danbi.finalize()
 # ==============================================================================
 # 4. BUILD 02 大木柱网、古镜柱础、金龙和玺彩画额枋与「正大光明」鎏金悬匾
 # ==============================================================================
-b_bases   = Batch("汉白玉_古镜柱础",     COL_02, mats["marble"])
-b_cols    = Batch("朱红漆_周围廊外檐金柱", COL_02, mats["crimson"], smooth=True)
-b_beams   = Batch("朱红漆_大木额枋梁架",   COL_02, mats["crimson"])
+b_bases   = Batch("汉白玉_古镜柱础",     COL_02, mats["marble"], uv_scale=0.45)
+b_cols    = Batch("朱红漆_周围廊外檐金柱", COL_02, mats["crimson"], smooth=True, uv_scale=0.55)
+b_beams   = Batch("朱红漆_大木额枋梁架",   COL_02, mats["crimson"], uv_scale=0.45)
 b_hexi    = Batch("金龙和玺青绿彩画额枋",  COL_02, mats["hexi"])
 b_smbeam  = Batch("小额枋_石绿彩饰",      COL_02, mats["dg_green"])
 b_gold2   = Batch("贴金_雀替与匾框",      COL_02, mats["gold"])
@@ -357,7 +357,7 @@ b_dg_b.finalize(); b_dg_g.finalize(); b_dg_y.finalize(); b_soff.finalize()
 # ==============================================================================
 # 6. BUILD 04 干摆磨砖围墙与三交六椀菱花隔扇门/槛窗
 # ==============================================================================
-b_brick  = Batch("干摆磨砖_山墙与槛墙",     COL_04, mats["brick"])
+b_brick  = Batch("干摆磨砖_山墙与槛墙",     COL_04, mats["brick"], uv_scale=0.45)
 b_jujube = Batch("深枣红_三交六椀隔扇门窗", COL_04, mats["jujube"])
 b_gold4  = Batch("贴金_隔扇菱花饰件",       COL_04, mats["gold"])
 b_paper  = Batch("糊窗_高丽素纸",           COL_04, mats["paper"])
@@ -427,7 +427,7 @@ b_brick.finalize(); b_jujube.finalize(); b_gold4.finalize(); b_paper.finalize();
 # ==============================================================================
 # 7. BUILD 05 汉白玉寻杖望柱栏杆 (T-SHAPED PLATFORM + MOON TERRACE, CLEANLY TERMINATED)
 # ==============================================================================
-b_rail = Batch("汉白玉_寻杖望柱栏杆", COL_05, mats["marble"])
+b_rail = Batch("汉白玉_寻杖望柱栏杆", COL_05, mats["marble"], uv_scale=0.42)
 
 def add_rail(p0, p1, n_seg, ends=(True, True)):
     x0, y0 = p0; x1, y1 = p1
@@ -515,8 +515,8 @@ def hip_x_lim(ay):
     t = (ay - ROOF_Y_SHANHUA) / (ROOF_Y_EAVE - ROOF_Y_SHANHUA)
     return X_SHANHUA + (ROOF_X_EAVE - X_SHANHUA) * t
 
-b_roof  = Batch("青灰筒瓦_卷棚歇山大屋顶", COL_06, mats["tile"], smooth=True)
-b_ribs  = Batch("青灰筒瓦_屋面瓦垄与勾头", COL_06, mats["tile"])
+b_roof  = Batch("青灰筒瓦_卷棚歇山大屋顶", COL_06, mats["tile"], smooth=True, uv_scale=0.28)
+b_ribs  = Batch("青灰筒瓦_屋面瓦垄与勾头", COL_06, mats["tile"], uv_scale=0.28)
 b_rtrim = Batch("灰瓦_博风戗脊与脊兽",     COL_06, MAT_RIDGE)
 b_rgab  = Batch("东西山花板与悬鱼",        COL_06, MAT_GABLE)
 b_raft  = Batch("檐下_青绿檐椽与飞椽",     COL_06, mats["rafter"])
@@ -706,10 +706,14 @@ cam_front   = add_cam("Cam_正南立面",          (0.0,   -65.0, 5.8),  (0.0,  
 cam_side    = add_cam("Cam_正东侧面",          (65.0,   -4.2, 5.8),  (0.0, -4.2, 5.8),  'ORTHO', ortho_scale=39.5)
 cam_oblique = add_cam("Cam_西南斜俯视",        (-38.0, -46.0, 26.0), (0.0, -4.0, 4.5),  'ORTHO', ortho_scale=47.5)
 
-# Save full v0.3 blend file
-blend_out = os.path.join(HERE, "正大光明殿_精模_v03.blend")
+# Save full v0.3 blend file (allow overriding via ZDGM_V03_BLEND env var so repo stays clean)
+blend_out = os.environ.get("ZDGM_V03_BLEND", os.path.join(HERE, "正大光明殿_精模_v03.blend"))
 bpy.ops.wm.save_as_mainfile(filepath=blend_out)
 print(f"Saved full v0.3 blend: {blend_out} | Ridge Z = {ROOF_Z_RIDGE:.2f} m")
+
+if "--no-render" in sys.argv:
+    print("Skipping intermediate v0.3 GLB export & renders (--no-render).")
+    sys.exit(0)
 
 # ==============================================================================
 # 11. EXPORT UNCOMPRESSED Y-UP METRIC GLB (COLLECTIONS 01..06 ONLY, <= 10 MB!)
