@@ -821,6 +821,165 @@ async function main() {
     await hqCtx.close();
     record('/?hq=1 自动切换沙盘与 safeJson 防护', true, '#sandboxview 可见 · .sb-canvas 启动 · safeJson 0 裸 <');
 
+    // 6. Independent on-demand mobile AR entries (Android Scene Viewer + iOS Quick Look USDZ + Desktop fallback + EN 0 CJK)
+    // 6a. Android Chrome 390x844
+    const androidCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      userAgent:
+        'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Mobile Safari/537.36',
+    });
+    await setupContextRoutes(androidCtx, origin);
+    const androidPage = await androidCtx.newPage();
+    const androidErrors = [];
+    androidPage.on('pageerror', (e) => androidErrors.push(`pageerror: ${e.message}`));
+    androidPage.on('console', (m) => { if (m.type() === 'error') androidErrors.push(`console.error: ${m.text()}`); });
+
+    await androidPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
+    await androidPage.locator('#sd-ar-btn').waitFor({ state: 'visible', timeout: 5000 });
+    const sdMobOverflow = await androidPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    assert(!sdMobOverflow, '移动端详情页 390×844 存在水平溢出');
+    await androidPage.evaluate(() => {
+      window.__arEvents = [];
+      window.addEventListener('ymy:ar-launch', (e) => {
+        e.preventDefault();
+        window.__arEvents.push(e.detail);
+      });
+    });
+    await androidPage.locator('#sd-ar-btn').click();
+    await androidPage.waitForFunction(() => (window.__arEvents || []).length > 0, null, { timeout: 8000 });
+    const sdAndroidEv = await androidPage.evaluate(() => window.__arEvents[0]);
+    assert(sdAndroidEv.mode === 'android-scene-viewer', `Android 详情页 AR mode 异常: ${sdAndroidEv.mode}`);
+    assert(
+      /^intent:\/\/arvr\.google\.com\/scene-viewer\/1\.0\?file=.*zhengdaguangming\.glb.*mode=ar_preferred.*com\.google\.ar\.core/.test(
+        sdAndroidEv.url || '',
+      ),
+      `Android 详情页 Scene Viewer URL 异常: ${sdAndroidEv.url}`,
+    );
+    assert((await androidPage.locator('.tv-canvas').count()) === 0, 'Android AR 触发不应强制挂载 Three.js 渲染器');
+
+    await androidPage.goto(`${origin}${BASE_PATH}/3d/`, { waitUntil: 'load' });
+    const arBtnCount = await androidPage.locator('.d3-ar-btn').count();
+    assert(arBtnCount === expectedD3Count, `/3d/ 应有 ${expectedD3Count} 个 AR 入口，实际 ${arBtnCount}`);
+    const d3MobOverflow = await androidPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    assert(!d3MobOverflow, '移动端 /3d/ 390×844 存在水平溢出');
+    await androidPage.evaluate(() => {
+      window.__arEvents = [];
+      window.addEventListener('ymy:ar-launch', (e) => {
+        e.preventDefault();
+        window.__arEvents.push(e.detail);
+      });
+    });
+    const tdArBtn = androidPage.locator('.d3-ar-btn[data-id="tiandiyijiachun"]');
+    await tdArBtn.scrollIntoViewIfNeeded();
+    await tdArBtn.click();
+    await androidPage.waitForFunction(() => (window.__arEvents || []).length > 0, null, { timeout: 8000 });
+    const d3AndroidEv = await androidPage.evaluate(() => window.__arEvents[0]);
+    assert(d3AndroidEv.mode === 'android-scene-viewer', `Android /3d/ AR mode 异常: ${d3AndroidEv.mode}`);
+    assert(
+      (d3AndroidEv.url || '').includes('tiandiyijiachun.glb'),
+      `Android /3d/ Scene Viewer URL 未包含目标模型: ${d3AndroidEv.url}`,
+    );
+    assert((await androidPage.locator('.tv-canvas').count()) === 0, 'Android /3d/ AR 触发不应挂载 Three.js 渲染器');
+    assert(androidErrors.length === 0, `Android 移动端 AR 存在控制台错误: ${androidErrors.join('; ')}`);
+    await androidCtx.close();
+    record('移动端 AR · Android Scene Viewer', true, `详情页 + /3d/ ${arBtnCount} 个入口 · 0 溢出 · 0 WebGL 耦合`);
+
+    // 6b. iOS Safari Quick Look (stub relList.supports('ar') === true)
+    const iosCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      userAgent:
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+    });
+    await iosCtx.addInitScript(() => {
+      const orig = DOMTokenList.prototype.supports;
+      DOMTokenList.prototype.supports = function (token) {
+        if (String(token).toLowerCase() === 'ar') return true;
+        return typeof orig === 'function' ? orig.call(this, token) : false;
+      };
+    });
+    await setupContextRoutes(iosCtx, origin);
+    const iosPage = await iosCtx.newPage();
+    const iosErrors = [];
+    iosPage.on('pageerror', (e) => iosErrors.push(`pageerror: ${e.message}`));
+    iosPage.on('console', (m) => { if (m.type() === 'error') iosErrors.push(`console.error: ${m.text()}`); });
+
+    await iosPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
+    await iosPage.evaluate(() => {
+      window.__arEvents = [];
+      window.addEventListener('ymy:ar-launch', (e) => {
+        e.preventDefault();
+        window.__arEvents.push(e.detail);
+      });
+    });
+    await iosPage.locator('#sd-ar-btn').click();
+    await iosPage.waitForFunction(() => (window.__arEvents || []).length > 0, null, { timeout: 30000 });
+    const usdzCheck = await iosPage.evaluate(async () => {
+      const ev = window.__arEvents[0];
+      if (!ev || ev.mode !== 'ios-quicklook' || !ev.blobUrl) {
+        return { ok: false, reason: JSON.stringify(ev) };
+      }
+      const res = await fetch(ev.blobUrl);
+      const buf = await res.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      const isZip = bytes.length > 2 && bytes[0] === 0x50 && bytes[1] === 0x4b;
+      const note = document.getElementById('sd-ar-note');
+      const relArLink = note?.querySelector('a[rel="ar"]');
+      const hasImg = Boolean(relArLink?.querySelector('img'));
+      return {
+        ok: true,
+        mode: ev.mode,
+        byteLength: bytes.length,
+        isZip,
+        noteVisible: Boolean(note && !note.hidden),
+        hasRelArLink: Boolean(relArLink),
+        hasImg,
+      };
+    });
+    assert(usdzCheck.ok, `iOS Quick Look AR 导出异常: ${usdzCheck.reason}`);
+    assert(usdzCheck.byteLength > 10000, `导出的 USDZ 文件过小: ${usdzCheck.byteLength} B`);
+    assert(usdzCheck.isZip, '导出的 USDZ 文件头非有效 PK ZIP 格式');
+    assert(usdzCheck.noteVisible && usdzCheck.hasRelArLink && usdzCheck.hasImg, 'iOS AR 就绪提示缺少 <a rel="ar"><img>');
+    assert(iosErrors.length === 0, `iOS 移动端 AR 存在控制台错误: ${iosErrors.join('; ')}`);
+    await iosCtx.close();
+    record(
+      '移动端 AR · iOS Quick Look USDZ',
+      true,
+      `zhengdaguangming.usdz ${Math.round(usdzCheck.byteLength / 1024)} KB · PK ZIP 头有效 · <a rel="ar"><img> 就绪`,
+    );
+
+    // 6c. Desktop fallback guidance + English 0 CJK check
+    const arDeskCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await setupContextRoutes(arDeskCtx, origin);
+    const arDeskPage = await arDeskCtx.newPage();
+    const arDeskErrors = [];
+    arDeskPage.on('pageerror', (e) => arDeskErrors.push(`pageerror: ${e.message}`));
+    arDeskPage.on('console', (m) => { if (m.type() === 'error') arDeskErrors.push(`console.error: ${m.text()}`); });
+    await arDeskPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
+    await arDeskPage.locator('#sd-ar-btn').click();
+    await arDeskPage.locator('#sd-ar-note').waitFor({ state: 'visible', timeout: 5000 });
+    const zhNoteText = (await arDeskPage.locator('#sd-ar-note').textContent())?.trim() || '';
+    assert(zhNoteText.length > 0, '桌面端点击 AR 后提示文案为空');
+    await arDeskPage.goto(`${origin}${BASE_PATH}/en/gallery/zhengdaguangming/`, { waitUntil: 'load' });
+    const enSdArText = (await arDeskPage.locator('#sd-ar-btn').textContent())?.trim() || '';
+    assert(enSdArText === 'View in AR', `英文详情页 AR 按钮文案异常: ${enSdArText}`);
+    await arDeskPage.locator('#sd-ar-btn').click();
+    await arDeskPage.locator('#sd-ar-note').waitFor({ state: 'visible', timeout: 5000 });
+    const enSdNote = (await arDeskPage.locator('#sd-ar-note').textContent())?.trim() || '';
+    assert(enSdNote.length > 0 && !/[\u4e00-\u9fff]/.test(enSdNote), `英文详情页 AR 提示含中文或为空: ${enSdNote}`);
+    await arDeskPage.goto(`${origin}${BASE_PATH}/en/3d/`, { waitUntil: 'load' });
+    const enD3ArBtn = arDeskPage.locator('.d3-ar-btn').first();
+    await enD3ArBtn.scrollIntoViewIfNeeded();
+    const enD3ArText = (await enD3ArBtn.textContent())?.trim() || '';
+    assert(enD3ArText === 'View in AR', `英文 /3d/ AR 按钮文案异常: ${enD3ArText}`);
+    await enD3ArBtn.click();
+    const enD3Note = arDeskPage.locator('.d3-ar-note').first();
+    await enD3Note.waitFor({ state: 'visible', timeout: 5000 });
+    const enD3NoteTxt = (await enD3Note.textContent())?.trim() || '';
+    assert(enD3NoteTxt.length > 0 && !/[\u4e00-\u9fff]/.test(enD3NoteTxt), `英文 /3d/ AR 提示含中文或为空: ${enD3NoteTxt}`);
+    assert(arDeskErrors.length === 0, `桌面端/英文 AR 检查存在控制台错误: ${arDeskErrors.join('; ')}`);
+    await arDeskCtx.close();
+    record('AR 桌面端提示与英文零中文', true, '桌面提示可见 · EN 详情页与 /en/3d/ 均为 View in AR · 0 中文泄漏');
+
     await appendStepSummary(results);
   } catch (e) {
     record('冒烟断言失败', false, e?.message || String(e));

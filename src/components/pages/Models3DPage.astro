@@ -56,6 +56,7 @@ const T = en
       viewsPrefix: 'Views:',
       licencePrefix: 'License ',
       dlGlb: 'Download GLB',
+      arBtn: 'View in AR',
       dlHero: 'Download main render',
       detailPage: 'Detail page →',
       submitVer: 'Submit your version →',
@@ -78,6 +79,7 @@ const T = en
         hideHs: 'Hide annotations',
         closeNote: 'Close annotation',
         loadBtn: 'Load 3D model',
+        arOpen: 'Open in AR',
       },
     }
   : {
@@ -100,6 +102,7 @@ const T = en
       viewsPrefix: '三视图：',
       licencePrefix: '许可 ',
       dlGlb: '下载 GLB',
+      arBtn: '手机 AR',
       dlHero: '下载主图',
       detailPage: '详情页 →',
       submitVer: '提交你的版本 →',
@@ -122,6 +125,7 @@ const T = en
         hideHs: '隐藏标注',
         closeNote: '关闭说明',
         loadBtn: '载入三维模型',
+        arOpen: '打开 AR 预览',
       },
     };
 ---
@@ -228,10 +232,11 @@ const T = en
               <p class="d3-foot">
                 {T.licencePrefix}{s.model3d.license || 'CC BY-SA 4.0'}{sep}
                 <a href={u((en ? 'en/gallery/' : 'gallery/') + s.id + '/')}>{T.detailPage}</a>{sep}
-                {s.model3d.glb ? <><a href={u(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>{sep}</> : null}
+                {s.model3d.glb ? <><button type="button" class="d3-ar-btn" data-glb={cdn(s.model3d.glb)} data-glb-local={u(s.model3d.glb)} data-title={title} data-id={s.id}>{T.arBtn}</button>{sep}<a href={u(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>{sep}</> : null}
                 <a href={u(s.model3d.hero || s.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlHero}</a>{sep}
                 <a href={`${repo}/issues/new?template=submit-3d.yml&title=${encodeURIComponent((en ? '[3D] ' : '[三维] ') + title)}`} target="_blank" rel="noopener">{T.submitVer}</a>
               </p>
+              {s.model3d.glb ? <p class="d3-ar-note" role="status" aria-live="polite" hidden></p> : null}
             </div>
           </article>
         );
@@ -366,6 +371,48 @@ const T = en
           btn.textContent = D3.failed;
         }
       });
+    });
+
+    // Independent on-demand mobile AR launcher (does not mount Three.js viewer)
+    document.addEventListener('click', async (e) => {
+      const arBtn = e.target instanceof Element ? e.target.closest('.d3-ar-btn') : null;
+      if (!arBtn) return;
+      const card = arBtn.closest('.d3-text');
+      const note = card?.querySelector('.d3-ar-note');
+      arBtn.disabled = true;
+      try {
+        const { launchAr, createQuickLookAnchor } = await import('../../utils/arLauncher.js');
+        await launchAr({
+          glbUrl: arBtn.dataset.glb,
+          fallbackUrl: arBtn.dataset.glbLocal,
+          title: arBtn.dataset.title,
+          id: arBtn.dataset.id,
+          en: D3.en,
+          onStatus: (st) => {
+            if (!note) return;
+            note.textContent = '';
+            const msg = document.createElement('span');
+            msg.textContent = st.message || '';
+            note.appendChild(msg);
+            if (st.state === 'ready' && st.blobUrl) {
+              const link = createQuickLookAnchor(st.blobUrl, st.downloadName, D3.arOpen);
+              link.className = 'ar-ready-link';
+              note.appendChild(link);
+            }
+            note.dataset.state = st.state || '';
+            note.hidden = !st.message;
+            arBtn.disabled = st.state === 'loading';
+          },
+        });
+      } catch {
+        if (note) {
+          note.textContent = D3.en ? 'AR launch failed — please retry.' : 'AR 启动失败，请重试。';
+          note.dataset.state = 'error';
+          note.hidden = false;
+        }
+      } finally {
+        arBtn.disabled = false;
+      }
     });
   </script>
 </Base>

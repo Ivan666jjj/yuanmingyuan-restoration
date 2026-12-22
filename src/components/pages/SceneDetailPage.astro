@@ -95,6 +95,7 @@ const T = en
       fullImg: 'Full image ↗',
       dlImg: 'Download image',
       dlGlb: 'Download GLB',
+      arBtn: 'View in AR',
       copyLink: 'Copy link',
       copyCite: 'Copy citation',
       copied: 'Link copied ✓',
@@ -163,6 +164,7 @@ const T = en
         closeNote: 'Close annotation',
         loading3d: 'Loading 3D model…',
         failed3d: 'Model failed to load — click Rotate 3D to retry',
+        arOpen: 'Open in AR',
         copyLink: 'Copy link',
         copied: 'Link copied ✓',
         copyCite: 'Copy citation',
@@ -184,6 +186,7 @@ const T = en
       fullImg: '查看原图 ↗',
       dlImg: '下载此图',
       dlGlb: '下载 GLB',
+      arBtn: '手机 AR',
       copyLink: '复制链接',
       copyCite: '复制署名引用',
       copied: '已复制链接 ✓',
@@ -252,6 +255,7 @@ const T = en
         closeNote: '关闭说明',
         loading3d: '三维模型加载中…',
         failed3d: '模型加载失败，可再次点击「三维模型」重试',
+        arOpen: '打开 AR 预览',
         copyLink: '复制链接',
         copied: '已复制链接 ✓',
         copyCite: '复制署名引用',
@@ -412,10 +416,28 @@ const imgLbTitle = isSilkRedraw
       <div class="sd-actions">
         <a class="sd-act-btn" href={u(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
         <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
+        {has3d && (
+          <button
+            type="button"
+            class="sd-act-btn sd-ar-btn"
+            id="sd-ar-btn"
+            data-glb={cdn(m3d.glb)}
+            data-glb-local={u(m3d.glb)}
+            data-title={sName}
+            data-id={scene.id}
+          >
+            <svg class="ar-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+            </svg>
+            <span>{T.arBtn}</span>
+          </button>
+        )}
         {has3d && <a class="sd-act-btn" href={u(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
         <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
         <button type="button" class="sd-act-btn" id="sd-copy-cite">{T.copyCite}</button>
       </div>
+      {has3d && <div class="sd-ar-note" id="sd-ar-note" role="status" aria-live="polite" hidden></div>}
 
       <div class="sd-license">
         <span>{T.license}</span>
@@ -796,6 +818,45 @@ const imgLbTitle = isSilkRedraw
     const openHsBtn = document.getElementById('sd-open-hs');
     const copyBtn = document.getElementById('sd-copy-link');
     const citeBtn = document.getElementById('sd-copy-cite');
+    const arBtn = document.getElementById('sd-ar-btn');
+    const arNote = document.getElementById('sd-ar-note');
+
+    arBtn?.addEventListener('click', async () => {
+      arBtn.disabled = true;
+      try {
+        const { launchAr, createQuickLookAnchor } = await import('../../utils/arLauncher.js');
+        await launchAr({
+          glbUrl: arBtn.dataset.glb,
+          fallbackUrl: arBtn.dataset.glbLocal,
+          title: arBtn.dataset.title,
+          id: arBtn.dataset.id,
+          en: SD.en,
+          onStatus: (st) => {
+            if (!arNote) return;
+            arNote.textContent = '';
+            const msg = document.createElement('span');
+            msg.textContent = st.message || '';
+            arNote.appendChild(msg);
+            if (st.state === 'ready' && st.blobUrl) {
+              const link = createQuickLookAnchor(st.blobUrl, st.downloadName, SD.arOpen);
+              link.className = 'ar-ready-link';
+              arNote.appendChild(link);
+            }
+            arNote.dataset.state = st.state || '';
+            arNote.hidden = !st.message;
+            arBtn.disabled = st.state === 'loading';
+          },
+        });
+      } catch {
+        if (arNote) {
+          arNote.textContent = SD.en ? 'AR launch failed — please retry.' : 'AR 启动失败，请重试。';
+          arNote.dataset.state = 'error';
+          arNote.hidden = false;
+        }
+      } finally {
+        arBtn.disabled = false;
+      }
+    });
 
     const viewImg = document.getElementById('sd-img-view');
     const viewCmp = document.getElementById('sd-compare');
