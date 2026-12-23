@@ -12,7 +12,8 @@ export default {
       return new Response(null, { status: 204, headers: { ...(cors || {}), ...secHeaders() } });
     }
     if (request.method === 'GET' && url.pathname === '/api/health') {
-      return json({ ok: true, model: env.AI_MODEL || 'qwen3.6-flash', stream: true, web: true }, 200, cors);
+      const usage = await usageInfo(env);
+      return json({ ok: true, model: env.AI_MODEL || 'qwen3.6-flash', stream: true, web: true, ...usage }, 200, cors);
     }
     if (request.method !== 'POST' || url.pathname !== '/api/ask') {
       return json({ error: 'not_found' }, 404, cors);
@@ -48,7 +49,7 @@ export default {
     const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'unknown';
     const rl = await checkRate(env, ip);
     if (!rl.ok) {
-      return json({ error: 'rate_limited', retryAfter: rl.retryAfter }, 429, { ...cors, 'Retry-After': String(rl.retryAfter) });
+      return json({ error: rl.daily ? 'daily_limit' : 'rate_limited', retryAfter: rl.retryAfter }, 429, { ...cors, 'Retry-After': String(rl.retryAfter) });
     }
 
     if (!env.AI_API_KEY) return json({ error: 'not_configured' }, 503, cors);
@@ -204,18 +205,52 @@ function sanitizeHistory(h) {
 }
 
 const memRate = new Map();
+const memDaily = new Map();
+function dayKey(now = Date.now()) {
+  return new Date(now).toISOString().slice(0, 10);
+}
+function secondsToUtcMidnight(now = Date.now()) {
+  const next = Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate() + 1);
+  return Math.max(1, Math.ceil((next - now) / 1000));
+}
+async function usageInfo(env) {
+  const dailyLimit = Number(env.DAILY_LIMIT || 400);
+  if (!env.RATE) return { kv: false, today: null, dailyLimit };
+  try {
+    const cur = Number((await env.RATE.get(`day:${dayKey()}`)) || 0);
+    return { kv: true, today: cur, dailyLimit };
+  } catch {
+    return { kv: false, today: null, dailyLimit };
+  }
+}
 async function checkRate(env, ip) {
   const WINDOW = 600;
   const LIMIT = Number(env.RATE_LIMIT_PER_10MIN || 15);
+  const DAILY_LIMIT = Number(env.DAILY_LIMIT || 400);
   const now = Date.now();
   const bucket = Math.floor(now / 1000 / WINDOW);
-  const key = `rl:${ip}:${bucket}`;
   if (env.RATE) {
-    const cur = Number((await env.RATE.get(key)) || 0);
-    if (cur >= LIMIT) return { ok: false, retryAfter: WINDOW - (Math.floor(now / 1000) % WINDOW) };
-    await env.RATE.put(key, String(cur + 1), { expirationTtl: WINDOW + 60 });
-    return { ok: true };
+    try {
+      const key = `rl:${ip}:${bucket}`;
+      const dkey = `day:${dayKey(now)}`;
+      const [cur, used] = await Promise.all([env.RATE.get(key), env.RATE.get(dkey)]);
+      const usedN = Number(used || 0);
+      if (usedN >= DAILY_LIMIT) return { ok: false, retryAfter: secondsToUtcMidnight(now), daily: true };
+      if (Number(cur || 0) >= LIMIT) return { ok: false, retryAfter: WINDOW - (Math.floor(now / 1000) % WINDOW) };
+      await Promise.all([
+        env.RATE.put(key, String(Number(cur || 0) + 1), { expirationTtl: WINDOW + 60 }),
+        env.RATE.put(dkey, String(usedN + 1), { expirationTtl: 172800 }),
+      ]);
+      return { ok: true };
+    } catch {
+      // KV failure: fall through to per-isolate memory limit
+    }
   }
+  const dk = dayKey(now);
+  const dn = (memDaily.get(dk) || 0) + 1;
+  memDaily.set(dk, dn);
+  if (memDaily.size > 4) for (const ek of memDaily.keys()) if (ek !== dk) memDaily.delete(ek);
+  if (dn > DAILY_LIMIT) return { ok: false, retryAfter: secondsToUtcMidnight(now), daily: true };
   const k = `${ip}:${bucket}`;
   const n = (memRate.get(k) || 0) + 1;
   memRate.set(k, n);
