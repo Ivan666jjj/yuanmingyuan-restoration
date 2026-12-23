@@ -768,6 +768,8 @@ a.tier-pill:hover{border-color:currentColor}
 .sd-lb-note{margin:2px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
 .sd-lb-orig{align-self:flex-start;margin-top:4px;font-family:var(--serif);font-size:12.5px;color:var(--red);border-bottom:1px solid rgba(165,42,32,.35)}
 .sd-lb-orig:hover{border-color:var(--red)}
+.sd-lb-ask{align-self:flex-start;margin-top:6px;padding:5px 13px;border-radius:999px;background:var(--red);color:#fff;border:1px solid var(--red);font-family:var(--serif);font-size:12.5px;letter-spacing:.06em;cursor:pointer;transition:background .16s,border-color .16s}
+.sd-lb-ask:hover{background:var(--red-deep);border-color:var(--red-deep)}
 
 .sd-views-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .sd-view-card{display:block;border:1px solid var(--line);border-radius:var(--r-frame);background:var(--paper-card);transition:border-color .2s,box-shadow .2s,transform .2s;overflow:hidden;cursor:zoom-in}

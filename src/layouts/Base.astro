@@ -3,6 +3,7 @@ import '../styles/global.css';
 import scenesData from '../data/scenes.json';
 import { tGarden, tCategory } from '../data/i18n.js';
 import { safeJson } from '../utils/cdn.js';
+import SceneGuide from '../components/SceneGuide.astro';
 
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
@@ -10,12 +11,12 @@ const { lang = 'zh', title, desc, ogImage: ogImageProp } = Astro.props;
 const en = lang === 'en';
 const T = en ? {
   brand: 'Yuanmingyuan Restoration', sub: '圆明园数字复原计划',
-  nav: [['', 'Home'], ['gallery', 'Gallery'], ['108', '108 Scenes'], ['3d', '3D Models'], ['ask', 'Ask'], ['method', 'Method'], ['contribute', 'Contribute'], ['app', 'App']],
+  nav: [['', 'Home'], ['gallery', 'Gallery'], ['108', '108 Scenes'], ['3d', '3D Models'], ['method', 'Method'], ['contribute', 'Contribute'], ['app', 'App']],
   defaultTitle: 'Yuanmingyuan Digital Restoration',
   defaultDesc: 'Rebuilding the pre-1860 Yuanmingyuan scene by scene from public-domain albums, engravings, Yangshi Lei drawings, and historic photographs — open for anyone to complete.',
   footerAbout: 'An open, individual-led restoration project: reconstructing the pre-1860 Yuanmingyuan from public-domain imagery, publishing the method, prompts and sources alongside every image.',
   links: 'Explore', links2: 'Project',
-  gallery: 'Gallery', models3d: '3D Models', method: 'Method', contribute: 'Contribute', app: 'App', ask: 'Ask',
+  gallery: 'Gallery', models3d: '3D Models', method: 'Method', contribute: 'Contribute', app: 'App',
   repo: 'GitHub repo ↗', issues: 'Claims & discussion ↗',
   copy: '© 2026 Yan Yuhuan',
   disclaimer: 'Images are AI-assisted scholarly reconstructions, not an archaeological survey; not for restoration or academic citation.',
@@ -39,12 +40,12 @@ const T = en ? {
   cmdkClose: 'Close search',
 } : {
   brand: '圆明园数字复原计划', sub: 'Yuanmingyuan Restoration',
-  nav: [['', '首页'], ['gallery', '复原图册'], ['108', '108景'], ['3d', '三维模型'], ['ask', '问小园'], ['method', '复原方法'], ['contribute', '参与共建'], ['app', '客户端']],
+  nav: [['', '首页'], ['gallery', '复原图册'], ['108', '108景'], ['3d', '三维模型'], ['method', '复原方法'], ['contribute', '参与共建'], ['app', '客户端']],
   defaultTitle: '圆明园数字复原计划',
   defaultDesc: '以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片等公有领域资料为据，逐景复原 1860 年前的圆明园，并开放给所有人共同拼完。',
   footerAbout: '一个个人发起的开放复原项目：以公有领域图像为据，逐景重建 1860 年前的圆明园，并把方法、提示词与出处一并公开。',
   links: '浏览', links2: '项目',
-  gallery: '复原图册', models3d: '三维模型', method: '复原方法', contribute: '参与共建', app: '客户端', ask: '问小园',
+  gallery: '复原图册', models3d: '三维模型', method: '复原方法', contribute: '参与共建', app: '客户端',
   repo: 'GitHub 仓库 ↗', issues: '认领与讨论 ↗',
   copy: '© 2026 严毓焕 / Yan Yuhuan',
   disclaimer: '本站图像为 AI 考据级复原，非考古测绘，不可作为修复或论文依据。',
@@ -330,6 +331,8 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
     <script type="application/json" id="cmdk-data" set:html={safeJson(cmdkItems)}></script>
     <script type="application/json" id="cmdk-i18n" set:html={safeJson(cmdkI18n)}></script>
 
+    <SceneGuide lang={en ? 'en' : 'zh'} />
+
     <footer class="site">
       <div class="wrap">
         <div class="top">
@@ -339,7 +342,6 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
             <a href={u((en ? 'en/' : '') + '3d')}>{T.models3d}</a>
             <a href={u((en ? 'en/' : '') + 'method')}>{T.method}</a>
             <a href={u((en ? 'en/' : '') + 'contribute')}>{T.contribute}</a>
-            <a href={u((en ? 'en/' : '') + 'ask')}>{T.ask}</a>
             <a href={u((en ? 'en/' : '') + 'app')}>{T.app}</a>
           </div>
           <div class="links2">
