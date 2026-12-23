@@ -422,8 +422,8 @@
       "image": "/images/restorations/wanfang.webp",
       "thumb": "/images/thumbs/wanfang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·万方安和",
-      "model": "早期 Blender 5.3.1 俯瞰底稿参考 + 百炼 qwen-image-3（MCP）写实重绘",
-      "prompt": "以输入图的建筑布局、俯瞰视角与水中汉白玉台基为严格依据，重绘为高精度写实古建摄影复原图：水池中央的圆明园万方安和「卍」字形水殿，三十三间殿宇沿「卍」字四臂曲尺折线首尾相连成一个整体；青灰筒瓦卷棚顶、朱红柱廊与万字棂窗、汉白玉雕栏望柱与入水石阶；保持卍字形平面轮廓完全不变，不要改成回字形、口字形、十字形或分散的多栋楼阁；池水清澈倒映殿影，岸上垂柳古松、太湖石，远山秋色；北京秋日午后暖金斜阳，真实木构砖瓦石材质感，高细节，16:9横幅，主体完整不裁切。",
+      "model": "高德定位 + 实地环境 + 1744 绢本青绿绘本重绘（百炼 qwen-image-3 MCP）",
+      "prompt": "融合三张参考图，重绘一幅清乾隆《圆明园四十景图咏》风格的绢本青绿工笔绘本：图1提供绢本青绿界画的画风、设色与古雅质感；图2提供万方安和现址的真实环境——平静水池、池中低矮石基、岸上草地与垂柳松柏、四周平坦园林；图3提供水中卍字形三十三间殿宇的平面布局与俯瞰视角。万方安和位于圆明园九州景区（高德坐标116.293015,40.006870），后湖以西约290米。画面完整呈现水池中央汉白玉台基上的卍字形水殿：四臂曲尺折线首尾相连为一个整体、三十三间相连，单层青灰筒瓦卷棚顶、朱红柱廊与棂窗；池水环绕，岸线平缓、垂柳拂水、古松草地，远岸为平坦林木与淡淡西山；工笔重彩、青绿山水设色、暖赭绢地、精细建筑线描。",
       "refEn": "Forty Views of the Yuanmingyuan · Wanfang Anhe plate",
       "model3d": {
         "glb": "/models/wanfang.glb",
@@ -439,7 +439,7 @@
         "basisEn": "Unique swastika-shaped (\"Wan\"-character) pavilion of the Forty Views standing entirely on a white marble terrace at the center of a pond. Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Early Blender 5.3.1 aerial massing reference + Bailian qwen-image-3 (MCP) photoreal repaint",
+      "modelEn": "Amap geolocation + real site setting + 1744 silk-album picture-book redraw (Bailian qwen-image-3 MCP)",
       "silkImage": "/images/silk/wanfang.webp"
     },
     {
