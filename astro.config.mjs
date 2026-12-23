@@ -43,7 +43,7 @@ export default defineConfig({
     define: {
       __CDN_REF__: JSON.stringify(cdnRef),
       __CDN_VER__: JSON.stringify(cdnVer),
-      __LOCAL_MODELS__: JSON.stringify(localModels),
+      __LOCAL_MODELS__: JSON.stringify(isCloudflare ? localModels : []),
     },
     build: {
       chunkSizeWarningLimit: 650,
