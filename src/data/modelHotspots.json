@@ -3285,34 +3285,66 @@
     {
       "pos": [
         0.0,
-        0.0,
-        6.0
+        5.2,
+        3.9
       ],
       "norm": [
-        0,
-        1,
-        0
+        0.0,
+        0.35,
+        0.94
       ],
-      "label": "万方安和主体建筑",
-      "labelEn": "Wanfang Anhe main structure",
-      "note": "万方安和三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Wanfang Anhe 3D massing (parametric massing, not a survey)."
+      "label": "「卍」字主体水殿与「和安方萬」匾",
+      "labelEn": "Swastika (Wan) Main Water Palace & Plaque",
+      "note": "圆明园四十景中独一无二的「卍」字形三十三间水上殿宇，青灰筒瓦卷棚顶配翠绿琉璃剪边与和玺彩画额枋，南向明间悬传统右起金字「和安方萬」匾额。",
+      "noteEn": "Unique 33-bay swastika-plan (Wan) water palace of the Forty Views: gray barrel-tile rolled-ridge roofs, emerald glazed trim, Hexi painted architraves, and the right-to-left golden plaque Wanfang Anhe."
     },
     {
       "pos": [
-        0.0,
-        0.0,
-        0.2
+        -14.2,
+        2.2,
+        14.2
       ],
       "norm": [
-        0,
-        1,
-        0
+        -0.35,
+        0.8,
+        0.48
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "label": "汉白玉「卍」字须弥座台基与石栏",
+      "labelEn": "Carved White-Marble Wan Terrace & Balustrades",
+      "note": "建筑全基直接按「卍」字轮廓砌筑汉白玉须弥座入水，四周环设望柱华板石栏与阶梯青石驳岸，四个内凹水湾留出开阔倒影水面。",
+      "noteEn": "Continuous Wan-plan white-marble Sumeru terrace rising directly from the lake, ringed by carved balustrade posts and stone revetments leaving four reflective water pockets."
+    },
+    {
+      "pos": [
+        13.8,
+        2.3,
+        29.8
+      ],
+      "norm": [
+        0.45,
+        0.65,
+        0.6
+      ],
+      "label": "东南单孔白石拱桥",
+      "labelEn": "Southeast Single-Arch Marble Bridge",
+      "note": "东南侧架设单孔汉白玉石拱桥连通「卍」字水台与南岸石阶步道，两侧望柱列立，呼应《四十景图咏》及遗址实地踏勘格局。",
+      "noteEn": "Single-arch white-marble bridge linking the southeast terrace hook to the landscaped southern lakeshore path."
+    },
+    {
+      "pos": [
+        22.0,
+        4.2,
+        -44.0
+      ],
+      "norm": [
+        -0.2,
+        0.55,
+        0.81
+      ],
+      "label": "环池低缓岗阜与垂柳古松",
+      "labelEn": "Lakeshore Mounds, Willows & Pines",
+      "note": "湖岸四周筑缓坡土岗与太湖石驳岸，间植羽状垂柳、古油松与初秋银杏，再现水殿四周岗阜环抱的清幽意境。",
+      "noteEn": "Gentle landscaped embankments and Taihu rockeries framing the lake, planted with feathery weeping willows, ancient pines, and autumn ginkgoes."
     }
   ],
   "fanghu": [

@@ -124,26 +124,12 @@ def convert_png_to_webp(png_path, webp_path, quality=88, bg_rgb=None):
     os.remove(png_path)
 
 
-def export_glb(glb_path, warn_mb=7.0):
-    """Export core glTF 2.0 Y-up uncompressed GLB and report size / triangle count."""
-    out_p = Path(glb_path)
-    out_p.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.export_scene.gltf(
-        filepath=str(out_p),
-        export_format="GLB",
-        export_yup=True,
-        export_apply=True,
-        export_draco_mesh_compression_enable=False,
-        export_materials="EXPORT",
-        export_cameras=False,
-        export_lights=False,
-    )
-    size_mb = out_p.stat().st_size / (1024 * 1024)
-    tris = sum(len(o.data.polygons) * 2 for o in bpy.data.objects if o.type == "MESH")
-    print(f"[EXPORT] {out_p.name}: {size_mb:.2f} MB (~{tris} tris)")
-    if size_mb > warn_mb:
-        print(f"[WARN] {out_p.name} exceeds {warn_mb:.1f} MB recommended budget ({size_mb:.2f} MB)")
-    return size_mb
+from .photoreal import export_photoreal_glb
+
+
+def export_glb(glb_path, warn_mb=7.0, skip_ao=False):
+    """Export photoreal core glTF 2.0 Y-up uncompressed GLB (world UVs + BVH AO + alpha MASK)."""
+    return export_photoreal_glb(glb_path, warn_mb=warn_mb, skip_ao=skip_ao)
 
 
 def render_standard_views(

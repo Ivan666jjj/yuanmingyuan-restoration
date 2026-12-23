@@ -21,11 +21,25 @@ import os
 import random
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from ymy_kit.photoreal import (
+    add_feathered_tree,
+    export_photoreal_glb,
+    make_solid_pbr_mat,
+    make_textured_pbr_mat,
+)
 
 
 def parse_args():
@@ -36,18 +50,27 @@ def parse_args():
         argv = []
     parser = argparse.ArgumentParser(description="Build Qinzheng Qinxian 3D scene")
     parser.add_argument("--out-dir", type=str, default=None, help="Output directory")
+    parser.add_argument("--glb-only", action="store_true", help="Export GLB without rendering views")
+    parser.add_argument("--save-blend", action="store_true", help="Save .blend file to output directory")
     return parser.parse_args(argv)
 
 
 ARGS = parse_args()
-OUT_DIR = Path(ARGS.out_dir).resolve() if ARGS.out_dir else Path(__file__).resolve().parent
-OUT_DIR.mkdir(parents=True, exist_ok=True)
-RENDERS_DIR = OUT_DIR / "renders"
-TEX_DIR = OUT_DIR / "textures"
+if ARGS.out_dir:
+    OUT_DIR = Path(ARGS.out_dir).resolve()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    RENDERS_DIR = OUT_DIR / "renders"
+    TEX_DIR = OUT_DIR / "textures"
+    GLB_PATH = OUT_DIR / "qinzhengqinxian.glb"
+else:
+    OUT_DIR = REPO_ROOT / "public"
+    RENDERS_DIR = REPO_ROOT / "public" / "images" / "3d"
+    TEX_DIR = Path(tempfile.gettempdir()) / "ymy_plaques"
+    GLB_PATH = REPO_ROOT / "public" / "models" / "qinzhengqinxian.glb"
 RENDERS_DIR.mkdir(parents=True, exist_ok=True)
 TEX_DIR.mkdir(parents=True, exist_ok=True)
-GLB_PATH = OUT_DIR / "qinzhengqinxian.glb"
-BLEND_PATH = OUT_DIR / "圆明园勤政亲贤_全环境_v01.blend"
+GLB_PATH.parent.mkdir(parents=True, exist_ok=True)
+BLEND_PATH = OUT_DIR / "圆明园勤政亲贤_全环境_v02.blend"
 
 random.seed(1744)
 
@@ -141,33 +164,33 @@ def make_plaque_mat(name, img_path):
 
 
 def build_materials():
-    p_qzqx = generate_plaque_texture("plaque_qinzhengqinxian.png", ["贤", "亲", "政", "勤"])
+    p_qzqx = generate_plaque_texture("_qinzheng_plaque.png", ["贤", "亲", "政", "勤"])
     return {
-        "roof_gray": make_mat("RoofGray", (0.16, 0.17, 0.185), roughness=0.62),
-        "roof_ridge": make_mat("RoofRidge", (0.12, 0.13, 0.145), roughness=0.56),
-        "gold_trim": make_mat("GoldTrim", (0.78, 0.58, 0.18), roughness=0.28, metallic=0.76),
-        "wood_red": make_mat("WoodRed", (0.36, 0.075, 0.052), roughness=0.44, coat=0.18),
-        "eave_teal": make_mat("EaveTeal", (0.06, 0.21, 0.19), roughness=0.52),
-        "eave_blue": make_mat("EaveBlue", (0.06, 0.11, 0.22), roughness=0.52),
-        "wall_red": make_mat("WallRed", (0.43, 0.11, 0.085), roughness=0.76),
-        "wall_gray": make_mat("WallGray", (0.35, 0.345, 0.335), roughness=0.80),
-        "window_paper": make_mat("WindowPaper", (0.82, 0.775, 0.685), roughness=0.68),
-        "lattice_dark": make_mat("LatticeDark", (0.24, 0.09, 0.065), roughness=0.52),
-        "marble_white": make_mat("MarbleWhite", (0.79, 0.76, 0.70), roughness=0.48),
-        "stone_gray": make_mat("StoneGray", (0.43, 0.42, 0.39), roughness=0.76),
-        "brick_court": make_mat("BrickCourt", (0.35, 0.34, 0.32), roughness=0.82),
-        "path_stone": make_mat("PathStone", (0.58, 0.55, 0.50), roughness=0.70),
-        "rock_taihu": make_mat("RockTaihu", (0.36, 0.34, 0.32), roughness=0.84),
-        "lake_water": make_mat("LakeWater", (0.055, 0.19, 0.175), roughness=0.05, coat=0.80),
-        "lake_bed": make_mat("LakeBed", (0.05, 0.09, 0.08), roughness=0.92),
-        "grass": make_mat("GrassEarlyAutumn", (0.175, 0.255, 0.095), roughness=0.88),
-        "soil_base": make_mat("SoilBase", (0.24, 0.21, 0.17), roughness=0.90),
-        "bark": make_mat("Bark", (0.20, 0.14, 0.095), roughness=0.86),
-        "pine_leaf": make_mat("PineFoliage", (0.06, 0.16, 0.055), roughness=0.78),
-        "willow_leaf": make_mat("WillowFoliage", (0.16, 0.29, 0.09), roughness=0.76),
-        "ginkgo_gold": make_mat("GinkgoGold", (0.68, 0.45, 0.08), roughness=0.74),
-        "distant_hills": make_mat("DistantHills", (0.22, 0.31, 0.35), roughness=0.95),
-        "distant_ground": make_mat("DistantGround", (0.33, 0.36, 0.24), roughness=0.94),
+        "roof_gray": make_textured_pbr_mat("RoofGray", "roof_gray_tile", rough=0.52, normal_strength=1.30),
+        "roof_ridge": make_textured_pbr_mat("RoofRidge", "roof_gray_tile", rough=0.50, normal_strength=1.20, tint=(0.74, 0.75, 0.78)),
+        "gold_trim": make_solid_pbr_mat("GoldTrim", (0.78, 0.58, 0.18), roughness=0.26, metallic=0.84),
+        "wood_red": make_textured_pbr_mat("WoodRed", "crimson_lacquer", rough=0.34, normal_strength=0.60, coat_weight=0.22),
+        "eave_teal": make_solid_pbr_mat("EaveTeal", (0.06, 0.21, 0.19), roughness=0.50),
+        "eave_blue": make_solid_pbr_mat("EaveBlue", (0.06, 0.11, 0.22), roughness=0.50),
+        "wall_red": make_textured_pbr_mat("WallRed", "palace_wall_red", rough=0.82, normal_strength=0.95),
+        "wall_gray": make_textured_pbr_mat("WallGray", "gray_brick_wall", rough=0.80, normal_strength=1.05),
+        "window_paper": make_solid_pbr_mat("WindowPaper", (0.76, 0.72, 0.62), roughness=0.78),
+        "lattice_dark": make_textured_pbr_mat("LatticeDark", "dark_timber", rough=0.44, normal_strength=0.65, coat_weight=0.12),
+        "marble_white": make_textured_pbr_mat("MarbleWhite", "marble_white", rough=0.44, normal_strength=0.90),
+        "stone_gray": make_textured_pbr_mat("StoneGray", "stone_revetment", rough=0.76, normal_strength=1.25),
+        "brick_court": make_textured_pbr_mat("BrickCourt", "courtyard_brick", rough=0.78, normal_strength=1.15),
+        "path_stone": make_textured_pbr_mat("PathStone", "imperial_road", rough=0.66, normal_strength=1.05),
+        "rock_taihu": make_textured_pbr_mat("RockTaihu", "rock_taihu", rough=0.82, normal_strength=1.40),
+        "lake_water": make_solid_pbr_mat("LakeWater", (0.055, 0.19, 0.175), roughness=0.05, coat_weight=0.85, specular=0.78),
+        "lake_bed": make_solid_pbr_mat("LakeBed", (0.05, 0.09, 0.08), roughness=0.92),
+        "grass": make_textured_pbr_mat("GrassEarlyAutumn", "grass_ground", rough=0.90, normal_strength=1.05),
+        "soil_base": make_solid_pbr_mat("SoilBase", (0.20, 0.17, 0.14), roughness=0.92),
+        "bark": make_textured_pbr_mat("Bark", "tree_bark", rough=0.92, normal_strength=1.35, has_rough=False),
+        "pine_leaf": make_textured_pbr_mat("PineFoliage", "pine_bough", rough=0.84, normal_strength=1.0, alpha_clip=True, double_sided=True),
+        "willow_leaf": make_textured_pbr_mat("WillowFoliage", "willow_bough", rough=0.82, normal_strength=0.90, alpha_clip=True, double_sided=True),
+        "ginkgo_gold": make_textured_pbr_mat("GinkgoGold", "ginkgo_bough", rough=0.78, normal_strength=0.90, alpha_clip=True, double_sided=True),
+        "distant_hills": make_solid_pbr_mat("DistantHills", (0.22, 0.31, 0.35), roughness=0.95),
+        "distant_ground": make_solid_pbr_mat("DistantGround", (0.28, 0.32, 0.22), roughness=0.94),
         "plaque_qzqx": make_plaque_mat("PlaqueQZQX", p_qzqx),
     }
 
@@ -182,6 +205,7 @@ class MeshGroup:
         self.mat_order = []
         self.mat_idx = {}
         self.bm = bmesh.new()
+        self.uv_layer = self.bm.loops.layers.uv.new("UVMap")
 
     def _mi(self, mk):
         if mk not in self.mat_idx:
@@ -631,51 +655,35 @@ def build_palace_complex(mats):
 
 def build_landscape(mats):
     g = MeshGroup("Qinzheng_Landscape_EarlyAutumn", mats)
+    rng = random.Random(1744)
+    bark_mi = g._mi("bark")
+    pine_mi = g._mi("pine_leaf")
+    willow_mi = g._mi("willow_leaf")
+    ginkgo_mi = g._mi("ginkgo_gold")
 
-    def add_pine(x, y, z0, h=9.0, scale=1.0):
-        g.add_cyl((x, y, z0), (x, y, z0 + h * 0.68), 0.25 * scale, 0.15 * scale, segs=8, mk="bark")
-        for dx, dy, dz, r, rz in (
-            (0.0, 0.0, h * 0.62, 2.3 * scale, 0.80 * scale),
-            (0.6 * scale, 0.3 * scale, h * 0.78, 1.9 * scale, 0.70 * scale),
-            (-0.5 * scale, -0.4 * scale, h * 0.88, 1.65 * scale, 0.64 * scale),
-            (0.05 * scale, 0.05 * scale, h * 0.99, 1.35 * scale, 0.56 * scale),
-        ):
-            g.add_icosphere((x + dx, y + dy, z0 + dz), r, 1, "pine_leaf", (1.0, 1.0, rz / r))
-
-    def add_willow(x, y, z0, h=7.4, scale=1.0):
-        g.add_cyl((x, y, z0), (x, y, z0 + h * 0.54), 0.22 * scale, 0.13 * scale, segs=8, mk="bark")
-        for dx, dy, dz, r in (
-            (0.0, 0.0, h * 0.68, 2.2 * scale),
-            (0.9 * scale, 0.5 * scale, h * 0.55, 1.5 * scale),
-            (-0.9 * scale, -0.6 * scale, h * 0.56, 1.55 * scale),
-        ):
-            g.add_icosphere((x + dx, y + dy, z0 + dz), r, 1, "willow_leaf", (0.95, 0.95, 1.22))
-
-    def add_ginkgo(x, y, z0, h=8.0, scale=1.0):
-        g.add_cyl((x, y, z0), (x, y, z0 + h * 0.56), 0.20 * scale, 0.12 * scale, segs=8, mk="bark")
-        g.add_icosphere((x, y, z0 + h * 0.76), 2.2 * scale, 1, "ginkgo_gold", (1.05, 1.02, 0.92))
-
-    # Courtyard pines in stone planters
+    # Courtyard pines in octagonal white-marble planters (八角树池)
     for px, py in ((-20.5, -17.5), (-3.5, -17.5), (-20.5, -2.5), (-3.5, -2.5)):
-        g.add_box((px, py, 0.35), (2.2, 2.2, 0.55), "stone_gray")
-        add_pine(px, py, 0.60, h=7.8, scale=0.88)
+        g.add_cyl((px, py, 0.04), (px, py, 0.54), 1.38, 1.38, segs=8, mk="marble_white")
+        g.add_cyl((px, py, 0.54), (px, py, 0.64), 1.48, 1.48, segs=8, mk="stone_gray")
+        g.add_cyl((px, py, 0.50), (px, py, 0.59), 1.16, 1.16, segs=8, mk="soil_base")
+        add_feathered_tree(g.bm, g.uv_layer, bark_mi, pine_mi, px, py, 0.56, style="pine", scale=0.84, height=7.6, rng=rng)
 
     # Outer garden pines, willows & subtle early-autumn ginkgoes (kept clear of SW hero camera!)
     for x, y, h, s in (
-        (-36.5, 22.0, 9.6, 1.12), (-36.5, 4.0, 9.4, 1.10), (-36.5, -16.0, 9.0, 1.05),
-        (-22.0, 33.5, 9.8, 1.15), (-4.0, 33.5, 9.4, 1.12), (14.0, 33.0, 9.6, 1.14),
-        (32.0, 33.0, 9.2, 1.08), (38.0, -32.0, 8.6, 1.00), (16.0, -33.0, 8.8, 1.02),
+        (-36.5, 22.0, 9.6, 1.06), (-36.5, 4.0, 9.4, 1.04), (-36.5, -16.0, 9.0, 1.00),
+        (-22.0, 33.5, 9.8, 1.08), (-4.0, 33.5, 9.4, 1.06), (14.0, 33.0, 9.6, 1.08),
+        (32.0, 33.0, 9.2, 1.04), (38.0, -32.0, 8.6, 0.96), (16.0, -33.0, 8.8, 0.98),
     ):
-        add_pine(x, y, 0.04, h=h, scale=s)
+        add_feathered_tree(g.bm, g.uv_layer, bark_mi, pine_mi, x, y, 0.04, style="pine", scale=s, height=h, rng=rng)
 
     for x, y, h, s in (
-        (17.5, 18.5, 7.6, 1.02), (17.5, -19.5, 7.4, 1.00),
-        (40.5, 16.0, 7.8, 1.04), (40.5, -18.0, 7.5, 1.00), (24.0, 31.5, 7.6, 1.02),
+        (17.5, 18.5, 7.6, 1.00), (17.5, -19.5, 7.4, 0.98),
+        (40.5, 16.0, 7.8, 1.02), (40.5, -18.0, 7.5, 0.98), (24.0, 31.5, 7.6, 1.00),
     ):
-        add_willow(x, y, 0.04, h=h, scale=s)
+        add_feathered_tree(g.bm, g.uv_layer, bark_mi, willow_mi, x, y, 0.04, style="willow", scale=s, height=h, rng=rng)
 
-    for x, y, h, s in ((-35.0, 32.0, 8.4, 1.04), (6.0, 32.5, 8.2, 1.00), (36.5, 29.0, 8.0, 0.98)):
-        add_ginkgo(x, y, 0.04, h=h, scale=s)
+    for x, y, h, s in ((-35.0, 32.0, 8.4, 1.02), (6.0, 32.5, 8.2, 0.98), (36.5, 29.0, 8.0, 0.96)):
+        add_feathered_tree(g.bm, g.uv_layer, bark_mi, ginkgo_mi, x, y, 0.04, style="ginkgo", scale=s, height=h, rng=rng)
 
     # Taihu rockeries flanking pond & rear north garden
     for rx, ry, rr in ((21.5, 21.5, 1.65), (36.5, 20.5, 1.75), (35.5, -21.0, 1.55), (-25.0, 32.0, 1.60), (2.0, 32.0, 1.50)):
@@ -694,12 +702,13 @@ def build_hero_backdrop(mats):
         (430.0, 20.0, -6.0, 180.0, 85.0, 26.0, -0.25),
     ):
         m = Matrix.Translation((hx, hy, hz)) @ Matrix.Rotation(rot, 4, "Z") @ Matrix.Diagonal((rx, ry, rz, 1.0))
-        res = bmesh.ops.create_icosphere(g.bm, subdivisions=3, radius=1.0, matrix=m)
+        res = bmesh.ops.create_icosphere(g.bm, subdivisions=4, radius=1.0, matrix=m)
         mi = g._mi("distant_hills")
         vs = set(res["verts"])
         for f in g.bm.faces:
             if all(v in vs for v in f.verts):
                 f.material_index = mi
+                f.smooth = True
     return g.finalize()
 
 
@@ -810,19 +819,7 @@ def convert_png_to_webp(png_path, webp_path, quality=90, bg_hex=None):
 
 
 def export_glb():
-    bpy.ops.export_scene.gltf(
-        filepath=str(GLB_PATH),
-        export_format="GLB",
-        export_yup=True,
-        export_apply=True,
-        export_draco_mesh_compression_enable=False,
-        export_materials="EXPORT",
-        export_cameras=False,
-        export_lights=False,
-    )
-    size_mb = GLB_PATH.stat().st_size / (1024 * 1024)
-    tris = sum(len(o.data.polygons) * 2 for o in bpy.data.objects if o.type == "MESH")
-    print(f"[EXPORT] {GLB_PATH.name}: {size_mb:.2f} MB (~{tris} tris)")
+    export_photoreal_glb(GLB_PATH, exclude_names=("Hero_Distant_Backdrop",), image_quality=82, warn_mb=7.0)
 
 
 def main():
@@ -834,6 +831,8 @@ def main():
     build_landscape(mats)
 
     export_glb()
+    if ARGS.glb_only:
+        return
 
     backdrop = build_hero_backdrop(mats)
     setup_cycles(samples=44)
@@ -851,7 +850,8 @@ def main():
     bpy.ops.render.render(write_still=True)
     convert_png_to_webp(tmp_hero, RENDERS_DIR / "qinzhengqinxian-hero.webp", quality=90)
 
-    bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_PATH))
+    if ARGS.save_blend:
+        bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_PATH))
 
     bpy.data.objects.remove(backdrop, do_unlink=True)
     setup_studio_world()
