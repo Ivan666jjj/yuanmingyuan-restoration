@@ -31,7 +31,7 @@ const T = en
   ? {
       title: 'Gallery · Yuanmingyuan Restoration',
       heading: 'Restoration Gallery',
-      lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. Under the 108-scene register, ${open.length} scenes still await restoration. Each image cites its reference and model; open any scene for its full detail page.`,
+      lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. ${open.length} scenes still await restoration. Each image cites its reference and model; open any scene for its full detail page.`,
       gardenAria: 'Filter by garden',
       allGardens: 'All gardens',
       quickAria: 'Quick filters',
@@ -61,7 +61,7 @@ const T = en
   : {
       title: '复原图册 · 圆明园数字复原计划',
       heading: '复原图册',
-      lead: `${done.length} 景已复原${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}；按圆明三园 108 景体系，还有 ${open.length} 景待修复。每图均标注参照文献与生成模型；点击进入单景详情页。`,
+      lead: `${done.length} 景已复原${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}；还有 ${open.length} 景待修复。每图均标注参照文献与生成模型；点击进入单景详情页。`,
       gardenAria: '按三园筛选',
       allGardens: '三园全部',
       quickAria: '快捷筛选',
@@ -96,7 +96,7 @@ const T = en
         <p class="kicker">GALLERY</p>
         <h1>{T.heading}</h1>
       </div>
-      <p>{T.lead} <a class="link-arrow" href={u((en ? 'en/' : '') + '108/')}>{en ? '108-scene register' : '108 景总表'}</a></p>
+      <p>{T.lead}</p>
     </div>
   </div>
 
