@@ -63,6 +63,7 @@ const pairedScene = scene.sameSiteId ? scenesData.scenes.find((x) => x.id === sc
 const sUrl = scriptUrl(scene.id);
 const dlPrefix = en ? `Yuanmingyuan-${scene.en}` : `圆明园-${scene.name}`;
 const m3d = scene.model3d || null;
+const silkImg = scene.silkImage || null;
 const hasCompare = Boolean(m3d?.hero);
 const has3d = Boolean(m3d?.glb);
 const viewLabels = en ? ['Front', 'Side', 'Oblique'] : ['正立面', '侧面', '斜俯视'];
@@ -420,6 +421,7 @@ const imgLbTitle = isSilkRedraw
       <div class="sd-actions">
         <a class="sd-act-btn" href={u(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
         <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
+        {silkImg && <a class="sd-act-btn" href={u(silkImg)} target="_blank" rel="noopener">{en ? '1744 silk-album redraw ↗' : '绢本界画重绘 ↗'}</a>}
         {has3d && (
           <button
             type="button"

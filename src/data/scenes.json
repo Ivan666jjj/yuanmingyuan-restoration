@@ -57,9 +57,9 @@
       "tier": "A",
       "image": "/images/restorations/qinzhengqinxian.webp",
       "thumb": "/images/thumbs/qinzhengqinxian.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·勤政亲贤》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留左下长廊与红墙门楼、斜向展开的多进庭院与灰瓦红柱殿宇、右侧二层后楼、右后方跨池红栏拱桥、层叠青绿土山与远湖；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 圆明园勤政亲贤全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆盛期初秋晴午的圆明园外朝听政核心院落（正大光明殿之东）——中景坐北朝南五间单檐青灰筒瓦卷棚歇山顶「勤政亲贤殿」（平滑圆弧卷棚脊、无黄瓦、无尖脊），朱红柱廊与青绿和玺彩画额枋，明间悬石青地鎏金自右向左横书「勤政亲贤」匾，立于二层汉白玉须弥座、三出陛云龙丹陛御路之上；南向三间卷棚灰瓦「勤政门」、东西对称三间配殿与五间北殿围合深青砖墁地古松庭院；东翼经灰瓦游廊通向三间临水「飞云轩」，东侧碧绿水池水面明显低于青石驳岸，单孔汉白玉石拱桥横跨水面，岸边太湖叠石、古松垂柳与初秋微金银杏相映，远景衔接皇家园林疏林与淡黛京西西山，北京初秋晴午暖金斜阳写实古建摄影质感。",
       "model3d": {
         "glb": "/models/qinzhengqinxian.glb",
         "hero": "/images/3d/qinzhengqinxian-hero.webp",
@@ -75,7 +75,8 @@
         "license": "CC BY-SA 4.0",
         "camera": "313deg 73deg 86m",
         "target": "2.0m 4.2m 2.0m"
-      }
+      },
+      "silkImage": "/images/silk/qinzhengqinxian.webp"
     },
     {
       "id": "jiuzhou",
@@ -90,9 +91,9 @@
       "tier": "A",
       "image": "/images/restorations/jiuzhou.webp",
       "thumb": "/images/thumbs/jiuzhou.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·九洲清晏》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留三进青灰瓦帝王寝宫中轴序列、前后湖水系、东西配院与西侧临水楼阁木桥；淡染石绿水色托出暖赭绢地、远山青绿与早春桃花；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
+      "prompt": "以 Blender 5.3.1 圆明园九洲清晏全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆九年（1744）盛期初秋时节的圆明园帝王核心寝宫主岛——前景翡翠碧绿的前湖水面横跨东侧考古出土汉白玉「如意桥」与西侧「南大桥」，北岸沿青石驳岸设连续汉白玉临水石栏与太湖叠石；中轴自南向北依次排列三进素雅官式青灰筒瓦卷棚歇山顶帝王大殿（体现乾隆盛期「不施丹雘」「林泉之趣」寝宫规制）：第一进五间「圆明园殿」坐于汉白玉须弥座与丹陛御路之上，南明间檐下无遮挡高悬康熙御书右起「園明圓」蓝底鎏金匾额；穿过东西抄手游廊合围的一进青砖庭院为七间「奉三无私殿」，南檐悬右起「私無三奉」匾额；再北由东西三间配殿合围二进庭院，直抵七间带北向三间后抱厦的「九洲清晏殿」，殿后临浩渺后湖水色与九洲绿岛群；西路朱红宫墙内耸立两层重檐灰瓦「清晖阁」配古松叠石与三间南殿，东路对称排布皇家后宫院落，初秋苍松翠柏间点缀微金银杏与垂柳，远景承接后湖烟波、九洲邻岛亭桥与淡黛京西西山，北京初秋午后 16.5° 暖金斜阳写实古建纪实渲染质感。",
       "model3d": {
         "glb": "/models/jiuzhou.glb",
         "hero": "/images/3d/jiuzhou-hero.webp",
@@ -109,7 +110,8 @@
         "target": "1.5m 4.5m -2.0m",
         "basisEn": "Documented & excavated: Third of the Forty Views on the central islet between Qian Hu and Hou Hu Lakes, the core imperial residential compound. Per the 1744 Forty Views of the Yuanmingyuan album, Yangshi Lei drawings, and bridge/palace excavations: strict north-south 3-hall sequence (5-bay Yuanmingyuan Hall with Kangxi \"Yuanmingyuan\" plaque (inscribed right-to-left), 7-bay Fengsan Wusi Hall, and 7-bay Jiuzhou Qingyan Hall with north portico, topped by plain grey cylinder-tile rolled-ridge hip-and-gable roofs), marble Ruyi Bridge on the southeast, 2-story Qinghui Pavilion on the west, and eastern palace courts. Inferred in this 2.29 MB uncompressed GLB: 19.5 m / 26.6 m hall frontages, Sumeru plinth proportions, corridors, bridge arches, boat pier, and 96 m x 104 m twin-lake island with autumn pines, willows, and ginkgoes; reproducible via scripts/3d/jiuzhou.py."
       },
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)",
+      "silkImage": "/images/silk/jiuzhou.webp"
     },
     {
       "id": "louyuekaiyun",
@@ -125,9 +127,9 @@
       "tier": "A",
       "image": "/images/restorations/louyuekaiyun.webp",
       "thumb": "/images/thumbs/louyuekaiyun.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·镂月开云》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留前景红栏木桥、繁盛粉白鹅黄牡丹花台、蓝色琉璃剪边敞殿、古松掩映的后院殿宇、左山后露出的重檐小亭以及淡绿烟波远山；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.1 圆明园镂月开云（牡丹台）全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆盛期暮春牡丹盛放晴日的后湖东南岸「镂月开云」——中景坐北朝南三间单檐青灰筒瓦卷棚歇山顶「镂月开云殿」，通体采用不施丹雘的温润金丝楠木柱廊与菱花隔扇门窗，明间檐下悬石青地鎏金自右向左横书「镂月开云」匾，两侧配一间灰瓦耳房、后承三间「纪恩堂」，西侧经金丝楠木曲廊连至临水方形小轩；殿前筑两层错落汉白玉石砌「牡丹台」花台，密植盛开红、粉、白、鹅黄各色暮春牡丹；前景与左侧为明显低于青石驳岸的后湖碧绿清波，左下方跨水架设优雅单孔汉白玉石拱桥，岸畔修竹翠柳、古松太湖石掩映，远景承接晚春浓绿园林树海与淡青京西西山，北京暮春晴午暖金斜阳写实古建摄影质感。",
       "model3d": {
         "glb": "/models/louyuekaiyun.glb",
         "hero": "/images/3d/louyuekaiyun-hero.webp",
@@ -143,7 +145,8 @@
         "license": "CC BY-SA 4.0",
         "camera": "315deg 75deg 72m",
         "target": "1.0m 3.6m -1.5m"
-      }
+      },
+      "silkImage": "/images/silk/louyuekaiyun.webp"
     },
     {
       "id": "tianrantuhua",
@@ -252,8 +255,8 @@
       "status": "done",
       "tier": "A",
       "ref": "《圆明园四十景图咏》绢本彩绘·上下天光",
-      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
-      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·上下天光》绢本彩绘原叶为严格构图与设色基准，延展为 3:2 横幅高清界画复原：完整保留后湖北岸两层敞厅观景楼阁（汉白玉绕廊栏板与中央朱红入水踏跺）、左右对称展开的曲折水上栈桥（左带方顶廊亭、右带朱柱六角亭与岸边小亭）、后山苍松掩映的白墙小院及左上孤峰小亭；水面淡染石绿、远谷氤氲暖雾，保留古绢质感，彻底去除原图印章、题诗与边框，无任何伪文字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园上下天光全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期秋日午后的圆明园上下天光——后湖北岸一湾碧水之上，面阔五间两层木构敞厅楼阁临水而立，青灰筒瓦歇山顶、正脊宝顶，上下两层皆设朱红檐柱与步步锦棂花敞窗，二层平座围以朱栏；楼前挑出临水平台，左右各有折线木曲桥与水上回廊接岸，檐下悬乾隆御书右起「天光下上」匾。岸边垂柳长条拂水，点缀太湖湖石与古松，近岸荷叶残绿，水面倒映楼阁与柳影，远接后湖烟波与淡黛京西西山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "image": "/images/restorations/shangxia.webp",
       "thumb": "/images/thumbs/shangxia.webp",
       "refEn": "Forty Views of the Yuanmingyuan · Shangxia Tianguang plate",
@@ -271,7 +274,8 @@
         "basisEn": "One of the Forty Views on the northern shore of Hou Hu; its centerpiece is an open 2-story viewing pavilion projecting over the water. Exact 2-story column heights, window latticework, under-eave polychrome painting, and water reflections inferred visually from the Forty Views of the Yuanmingyuan album plate.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "silkImage": "/images/silk/shangxia.webp"
     },
     {
       "id": "xinghuachunguan",
@@ -287,9 +291,9 @@
       "tier": "A",
       "image": "/images/restorations/xinghuachunguan.webp",
       "thumb": "/images/thumbs/xinghuachunguan.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·杏花春馆》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留右侧高耸青绿山峦与山巅城关松林、山腰小亭、谷地畦垄菜圃与粉色杏花林、村野民舍、右下角小方亭、前景跨溪石阶桥与左侧开阔远湖；淡染石绿水色；去除全部收藏印章、题诗落款、画框与伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photorealistic render",
+      "prompt": "以 Blender 5.3.1 圆明园杏花春馆全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆九年（1744）仲春盛花晴午的圆明园后湖西北角杏花春馆——四面土山环抱、东西两面临湖，由山亭迤逦而入；中轴高台立重檐四方亭杏花春馆，檐下悬雍正御书右起「杏花春馆」匾；北为五间前后抱厦青灰筒瓦春雨轩；西院杏花村茅舍与土地祠，馆前菜圃畦垄杂莳蔬蓏、水井辘轳；东为镜水斋、西为翠微堂，南山得树亭与屏岩城关；矮屋疏篱、纸窗木榻，环植文杏数百株、春深花发烂然如霞，临湖垂柳、青石驳岸，远接后湖与淡黛西山，北京仲春晴午 15.0° 暖阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/xinghuachunguan.glb",
         "hero": "/images/3d/xinghuachunguan-hero.webp",
@@ -303,7 +307,8 @@
         "basis": "位于后湖西北角，东邻上下天光、南接坦坦荡荡，四面土山围合、东西临湖；康熙年间初名菜圃，雍正四年（1726）改名杏花村，乾隆朝改称杏花春馆。乾隆九年《四十景图咏》绘矮屋疏篱、东西参错、环植文杏、前辟小圃；乾隆二十年（1755）改建，添五间前后抱厦春雨轩、重檐四方亭杏花春馆、土地祠、镜水斋、翠微堂、得树亭与城关。1860 年焚毁，建筑尺度、瓦色与菜圃杏林布局依彩绘本、遗址发掘与清代做法推演。",
         "basisEn": "At the northwest corner of Hou Hu, east of Shangxia Tianguang and south of Tantan Dangdang, enclosed by earthen hills and flanked by water east and west; first called Caipu, renamed Xinghua Cun in 1726 and later Xinghua Chunguan, with a Yongzheng-inscribed plaque. The 1744 album shows low cottages, sparse fences, apricot trees and a vegetable plot. The 1755 rebuilding added the 5-bay Chunyu Xuan hall, the double-eave square Xinghua Chunguan pavilion, Tudi Ci, Jingshui Zhai, Cuiwei Tang, Deshu Ting and the city-gate screen. Burned in 1860; dimensions, tile colours and orchard layout are inferred from the album, excavation report and Qing practice.",
         "license": "CC BY-SA 4.0"
-      }
+      },
+      "silkImage": "/images/silk/xinghuachunguan.webp"
     },
     {
       "id": "tantandangdang",
@@ -316,8 +321,8 @@
       "status": "done",
       "tier": "A",
       "ref": "《圆明园四十景图咏》绢本彩绘·坦坦荡荡",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "prompt": "以 1744 年《圆明园四十景图咏·坦坦荡荡》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留中央白墙围合庭院中的矩形金鱼池与池角太湖石、北侧台基上的素心堂及左上角重檐方亭、南侧临湖长殿、东侧配亭与院门、右下红栏石桥及垂柳桃花；淡染石绿水色托出暖赭绢地与层叠远山；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园坦坦荡荡全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园坦坦荡荡——陆地庭院围合之中，中部为扁方形金鱼池，池水低于青石驳岸，朱红金鱼成群戏于清波；池北正中高台大殿坐北朝南，面阔五间，青灰筒瓦歇山顶，朱柱彩画，檐下悬御书右起「月霁风光」匾；池南正中为「素心堂」，面阔三间硬山青瓦，檐下悬右起「堂心素」匾；池畔东西设彩画游廊与石平桥，院中点缀太湖假山、古松碧槐与方砖墁地，短墙围合，院外古柳成行，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "image": "/images/restorations/tantandangdang.webp",
       "thumb": "/images/thumbs/tantandangdang.webp",
       "refEn": "Forty Views of the Yuanmingyuan · Tantan Dangdang plate",
@@ -335,7 +340,8 @@
         "basisEn": "One of the Forty Views inspired by \"royal path unobstructed\" and Zhou Dunyi's \"clear breeze and bright moon\", centered on a goldfish viewing pond. Southern courtyard paving textures, minor rockery shapes, and carpentry joinery inferred from the Forty Views of the Yuanmingyuan painting and Qing garden precedents.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "silkImage": "/images/silk/tantandangdang.webp"
     },
     {
       "id": "ruguhanjin",
@@ -416,8 +422,8 @@
       "image": "/images/restorations/wanfang.webp",
       "thumb": "/images/thumbs/wanfang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·万方安和",
-      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
-      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·万方安和》绢本彩绘原叶为严格构图与设色基准，延展为 3:2 横幅高清界画复原：完整保留水中汉白玉台基上的「卍」字形三十三间灰瓦殿宇与东侧单孔石拱桥、左下临水重檐小亭与垂柳桃花、右岸土堤朱栏木桥及远端山脚小院；四周层叠青绿矿物山水，水面淡染石绿以衬托白石基座，保留温润古绢与静穆清宫画意，彻底去除原图印章、题诗与边框，无任何伪文字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园万方安和全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园万方安和——水池中央汉白玉石基之上，三十三间殿宇沿「卍」字四向折线相连，构成水中独一格的水殿，青灰筒瓦卷棚顶高低错落，四周通设朱红柱外廊与万字棂格窗，檐下悬御书右起「和安方万」匾；汉白玉台基环以雕栏望柱，石阶直入水中，四面皆水，水面清澈倒映殿影与廊柱；池岸环植垂柳古松，置太湖湖石，远接后湖岸线淡柳与京西淡黛远山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Forty Views of the Yuanmingyuan · Wanfang Anhe plate",
       "model3d": {
         "glb": "/models/wanfang.glb",
@@ -433,7 +439,8 @@
         "basisEn": "Unique swastika-shaped (\"Wan\"-character) pavilion of the Forty Views standing entirely on a white marble terrace at the center of a pond. Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "silkImage": "/images/silk/wanfang.webp"
     },
     {
       "id": "wulingchunse",
@@ -449,9 +456,9 @@
       "tier": "A",
       "image": "/images/restorations/wulingchunse.webp",
       "thumb": "/images/thumbs/wulingchunse.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·武陵春色》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留重峦叠嶂的青绿土山与山脊松林、左下白墙灰瓦回廊院落与山径、中景清溪红栏平桥与桃花掩映草堂、右上黄竹篱院落亭榭与苍松垂柳、右下山间双小亭及淡蓝远峰；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photorealistic render",
+      "prompt": "以 Blender 5.3.1 圆明园武陵春色全环境三维渲染为严格同视角底稿精绘：西南高位三四分视角鸟瞰清乾隆九年（1744）仲春桃花盛开的圆明园万方安和以北武陵春色——四面土山围合，一条桃花溪自东南山口经石洞桃花洞蜿蜒流入，夹岸数百步山桃盛开、落英缤纷；溪上单孔石桥，溪北山谷台地建三间青灰筒瓦桃花坞，坞西清水濯缨，再西稍北三间桃源深处，坞东绾春轩、东北品诗堂；溪东清秀亭、西清会亭；南麓游廊合围成院，中有五间硬山全碧堂与五间天君泰然殿，东南小隐栖迟亭；茅檐村舍、竹篱石径、松桃掩映，远山青黛，北京仲春晴午 16.0° 暖阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/wulingchunse.glb",
         "hero": "/images/3d/wulingchunse-hero.webp",
@@ -465,7 +472,8 @@
         "basis": "位于万方安和之北，初名桃花坞，康熙五十九年（1720）前已建，乾隆朝改名武陵春色，以陶渊明《桃花源记》为蓝本；乾隆为皇子时曾在此读书。文献载武陵春色之西为全碧堂，东南为小隐栖迟，堂北为五间殿天君泰然，堂后山口入，东清秀亭、西清会亭、北桃花坞，坞西清水濯缨、西北桃源深处，坞东绾春轩、东北品诗堂，东南部山中有桃花溪与桃花洞。1860 年焚毁，建筑开间、屋顶形制与桃林溪涧尺度依彩绘本与清代园居做法推演。",
         "basisEn": "North of Wanfang Anhe; first called Taohua Wu, built before 1720 and renamed Wuling Chunse under Qianlong after Tao Yuanming's Peach Blossom Spring; Qianlong read here as a prince. Texts place Quanbi Tang to the west, Xiaoyin Qichi to the southeast, the 5-bay Tianjun Tairan hall north of it, and beyond a mountain gate Qingxiu Ting east, Qinghui Ting west and Taohua Wu north, with Qingshui Zhuoying and Taoyuan Shenchu west, Wanchun Xuan and Pinshi Tang east and northeast, and the Taohua Xi stream and Taohua Dong cave in the southeast hills. Burned in 1860; bays, roof forms and stream and grove dimensions are inferred from the album and Qing practice.",
         "license": "CC BY-SA 4.0"
-      }
+      },
+      "silkImage": "/images/silk/wulingchunse.webp"
     },
     {
       "id": "shangaoshuichang",
@@ -480,9 +488,9 @@
       "image": "/images/restorations/shangaoshuichang.webp",
       "thumb": "/images/thumbs/shangaoshuichang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·山高水长》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留斜向构图的九间两层灰瓦重楼、砖砌山墙与西侧石砌大月台、前敞开阔草坪演武场、错落递进的配殿回廊以及远山云雾与苍松桃花；淡染青绿与暖赭绢地；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.0 三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.0 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.0 山高水长全环境演武场三维渲染为严格同视角底稿精绘：西南高位鸟瞰圆明园西南隅日常山水演武格局——东侧九间两层卷棚歇山灰瓦引见楼（坐东朝西，无黄瓦），朱红柱廊、二层木栏杆、青绿彩画额枋与明间「長水高山」黑地金字匾额，立于青白石台基单路踏跺之上；楼前平衍青砖演武场与中轴青石御道直通西侧「前带河流」清波与三孔汉白玉拱桥，御道北侧立《教谕骑射碑》；楼后及南北两翼「后拥连岗」青草土坡与十二株苍劲古松掩映，远接京西秋日疏林与西山远岫，北京秋日午后纪实古建摄影质感。",
       "model3d": {
         "glb": "/models/shangaoshuichang.glb",
         "hero": "/images/3d/shangaoshuichang-hero.webp",
@@ -515,7 +523,8 @@
         ],
         "basisEn": "Documented layout: Southwest Yuanmingyuan, east-backed, west-facing 2-story Yinjian Lou (9 bays per floor, Qianlong \"Shangao Shuichang\" plaque (inscribed right-to-left)) with parade ground, river, and hills in front/behind (Qinding Rixia Jiuwen Kao, juan 81); parade tents, archery stele, and Lantern Festival fireworks cited from Yangshi Lei 018-1 via You Li. Per Forty Views of the Yuanmingyuan painting: grey-tile rolled-ridge 2-story pavilion, west terrace, stone bridge, and pine hills. Inferred in 6.89 MB uncompressed GLB: ~32.40 m width, 11.16 m depth, 1.52 m plinth, ~12.0 m height, 88 m x 70 m court, 12 m canal, 3-arch bridge, archery stele, and 12 pines; reproducible via scripts/3d/shangaoshuichang*.py."
       },
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)",
+      "silkImage": "/images/silk/shangaoshuichang.webp"
     },
     {
       "id": "yuediyunju",
@@ -663,9 +672,9 @@
       "tier": "A",
       "image": "/images/restorations/danbohingjing.webp",
       "thumb": "/images/thumbs/danbohingjing.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·澹泊宁静》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留环岛水渠中央的「田」字形青灰瓦十字大殿、白石码头、西侧梯田御稻、东侧花架与配院、前景六角亭与红栏木桥；淡染石绿水色与远岸芦苇；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.0 三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.0 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.0 澹泊宁静（田字殿）全环境三维渲染为严格同视角底稿精绘：西南高位鸟瞰圆明园西北部独特「田」字形三十三间大殿——单层青灰筒瓦卷棚十字穿插大顶（无黄瓦）、四角垂脊、四面水平挑檐、内部四个方形青石天井清晰可辨、朱红漆柱与青绿彩画额枋、枣红隔扇门窗、南明间悬石青地鎏金右起「靜寧泊澹」匾额、低矮虎皮石青石台基与四向如意踏跺；岛心青砖庭院被「碧沼前流」U形清溪环抱，南、东两座单孔汉白玉拱桥配太湖叠石；北侧及东西外侧为考古实证的京西皇家御稻田与田埂，初秋金绿稻浪随风起伏，岸边垂柳拂水、远接苍松疏林与西山远岫，北京秋日午后纪实古建摄影质感。",
       "model3d": {
         "glb": "/models/danbohingjing.glb",
         "hero": "/images/3d/danbohingjing-hero.webp",
@@ -682,7 +691,8 @@
         "target": "0m 2.5m 0m",
         "basisEn": "Excavated & documented: Northwest Yuanmingyuan (pre-1727), unique cross-shaped (\"tian\"-character) 33-bay single-story hall (7x7 grid minus 4 lightwells) with \"Danbo Ningjing\" plaque (inscribed right-to-left). 2020-2023 Beijing excavations measured 4.48 m square bays (14 chi), 1.28 m verandas, 3.68 m eaves columns, four ~3.8 m paved lightwells with drains, ~0.55 m plinths, and stepped ramps; archaeobotany confirmed imperial paddy ridges to the north (Qianlong's Tianzi Fang Ji). Inferred in 4.00 MB uncompressed GLB: intersecting grey-tile rolled-ridge roof (~7.29 m ridge), Suzhou polychrome beams, 84 m x 84 m bounded island, U-shaped canal, twin single-arch marble bridges, paddy bunds, willows, and pines; reproducible via scripts/3d/danbohingjing.py."
       },
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)",
+      "silkImage": "/images/silk/danbohingjing.webp"
     },
     {
       "id": "yingshuilanxiang",
@@ -729,9 +739,9 @@
       "tier": "A",
       "image": "/images/restorations/shuimumingse.webp",
       "thumb": "/images/thumbs/shuimumingse.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·水木明瑟》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留西北层峦苍松、东北溪涧梯田与山巅重檐亭、临水石砌台基长廊方亭、两座红栏平桥、左下红栏拱桥与书屋太湖石以及右下弧形石驳岸；淡染石绿水色区分溪塘与陆地；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
+      "prompt": "以 Blender 5.3.1 圆明园水木明瑟全环境三维渲染为严格同视角底稿精绘：东南高位三四分视角鸟瞰清乾隆年间盛夏的水木明瑟跨溪水法园林——画面正中三间四面出廊灰色筒瓦单檐歇山顶「水木明瑟殿」以双孔青石券洞骑溪跨水而建，栗红檐柱、苏式青绿彩画、暖白菱花隔扇窗，南明间檐下无遮挡高悬蓝底鎏金右起御书「瑟明木水」匾额与朱红御印；正殿东侧临水架设「泰西水法」深褐色湿木上击式水车，青铜传动横轴直贯东稍间驱动室内机械风扇，上方以架空木水槽承接叠石假山青石水闸与奔涌跌落的白色飞瀑；前景碧绿清澈的盛夏荷塘上，汉白玉单孔拱桥直通正殿青石月台，左侧低矮九曲石桥蜿蜒水上，盛夏碧荷红莲点缀波心；西侧临水草岸建三间灰瓦「水竹书屋」并借临水曲廊与正殿贯通；殿后修竹成林、两岸盛夏浓绿垂柳拂波、古松苍翠，远景无缝承接清代盛夏圆明园皇家林木与青黛京西西山，午后暖金斜阳写实建筑纪实摄影质感。",
       "model3d": {
         "glb": "/models/shuimumingse.glb",
         "hero": "/images/3d/shuimumingse-hero.webp",
@@ -748,7 +758,8 @@
         "target": "0.5m 3.6m -0.5m",
         "basisEn": "Documented & depicted: View 31 on the northeast bank of Hou Hu, modeled on Yangzhou's Shuizhu Ju. Main hall spans a stream facing south under Qianlong's \"Shuimu Mingse\" plaque (inscribed right-to-left). Forty Views of the Yuanmingyuan notes and Rixia Jiuwen Kao confirm Western hydraulic mechanics (\"Taixi Shuifa\") piped water indoors to drive cooling fans in midsummer. Inferred in 1.27 MB uncompressed GLB: ~13.8 m 3-bay veranda hall over twin arched culverts, external ~3.2 m overshot wooden waterwheel with bronze drive shaft and elevated flume, rockery sluice cascade, marble arch and 9-bend bridges, Shuizhu Study, and 64 m x 56 m lotus-pond garden; reproducible via scripts/3d/shuimumingse.py."
       },
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)",
+      "silkImage": "/images/silk/shuimumingse.webp"
     },
     {
       "id": "lianxilechu",
@@ -961,8 +972,8 @@
       "image": "/images/restorations/fanghu.webp",
       "thumb": "/images/thumbs/fanghu.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·方壶胜境",
-      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
-      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·方壶胜境》绢本彩绘原作（法藏 BnF / Wikimedia Commons 公有领域扫描）为严格构图与设色基准，进行忠实原画风的 3:2 横幅高清界画复原：保留福海东北湾「山」字形汉白玉临水台基、前出黄琉璃重檐方亭（迎薰亭）与两侧宝蓝琉璃临水角亭、后方以飞阁复道相连的九座楼阁（黄、绿、宝蓝三色琉璃屋面相映）、东侧红墙寺院院落、西侧单孔石拱桥与曲折游廊、右上山谷小院及前景桃柳苍松；湖水改用淡石绿矿物青绿晕染以凸显白石台基轮廓，远山淡黛氤氲暖雾，保留温润古绢质感与静穆典雅的清代宫廷画意，彻底去除原图印章、题诗、边框与任何伪文字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园方壶胜境全环境三维渲染为严格同视角底稿精绘：南偏东南高位鸟瞰清乾隆九年（1744）盛期的福海东北湾方壶胜境——三座重檐大亭呈「山」字形伸入湖中，檐角飞翘，黄、绿、紫三色琉璃瓦屋面富丽相映，朱柱彩画，檐下悬御书右起「境胜壶方」匾；亭后九座楼阁依山就势、高低错落，以飞阁复道相连，重檐层叠，屋脊走兽与琉璃宝顶泛光；汉白玉台基与临水石栏探入福海，湖面开阔如镜，倒映层楼彩瓦，岸畔古松垂柳与太湖石点缀，远接福海烟波与淡黛京西西山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
       "refEn": "Forty Views of the Yuanmingyuan · Fanghu Shengjing plate",
       "model3d": {
         "glb": "/models/fanghu.glb",
@@ -978,7 +989,8 @@
         "basisEn": "Most sumptuous of the Forty Views on Fu Hai's northeast bay, evoking the Isle of Fanghu with three double-eave pavilions arranged in a \"Shan\"-character plan jutting into the lake. Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "silkImage": "/images/silk/fanghu.webp"
     },
     {
       "id": "zaoshenyude",
@@ -1026,9 +1038,9 @@
       "tier": "B",
       "image": "/images/restorations/pinghuqiuyue.webp",
       "thumb": "/images/thumbs/pinghuqiuyue.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·平湖秋月》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留铺展前方的辽阔平湖水面、左中临湖敞轩与白墙朱柱院落及后拥修竹林、远左红栏平桥与云雾后湖、右中三孔红栏拱桥与石砌高台上的重檐高亭以及柔缓青绿远山；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photorealistic render",
+      "prompt": "以 Blender 5.3.1 圆明园平湖秋月全环境三维渲染为严格同视角底稿精绘：东南高位三四分视角鸟瞰清乾隆九年（1744）中秋午后的圆明园平湖秋月——福海西北隅，三楹正宇坐北朝南临湖，青灰筒瓦卷棚歇山顶，前出廊，青绿旋子彩画、朱红檐柱，檐下悬雍正御书右起「平湖秋月」匾；正宇背倚土山、竹树蒙密，左右各架板桥曲廊以通步屐，桥下浅濑、朱栏曲折；西侧「流水音」小亭，东北出山口临河「花屿兰皋」，东南度桥「两峰插云」方亭，北有「君子轩」「藏密楼」二层小楼；湖面数十顷平阔如镜，天光云影一色，远岸蓬岛瑶台隐隐、西山双峰淡黛，岸边残荷芦花、丹枫黄栌点染，北京中秋午后 15.5° 暖金斜阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/pinghuqiuyue.glb",
         "hero": "/images/3d/pinghuqiuyue-hero.webp",
@@ -1042,7 +1054,8 @@
         "basis": "《日下旧闻考》卷八十二引《圆明园册》：平湖秋月在福海西北隅，正宇三楹，西为流水音，东北出山口临河为花屿兰皋，折而东南度桥为两峰插云，北为君子轩、藏密楼；额为世宗御书。乾隆九年御制词调寄浣溪纱，序称「倚山面湖，竹树蒙密，左右支板桥以通步屐，湖可数十顷」，以西湖平湖秋月为比。三维模型按三楹临湖敞轩、背山、左右板桥与诸亭榭的方位搭建；台基、桥长与树石属推定。",
         "basisEn": "Qinding Rixia Jiuwen Kao, juan 82, quoting the records, places Pinghu Qiuyue in the north-west corner of Fuhai: a three-bay hall, Liushui Yin to the west, Huayu Langao by the stream at the north-east outlet, Liangang Chayun pavilion across a bridge to the south-east, and Junzi Xuan and Cangmi Lou to the north. The plaque was the Yongzheng emperor's. Qianlong's 1744 ci-poem notes the hall leaning on a hill and facing the lake, dense bamboo and trees, wooden bridges left and right, and a lake many tens of acres wide, explicitly comparing it with the West Lake scene. The model follows those orientations; terrace, bridge lengths and planting are conjectural.",
         "license": "CC BY-SA 4.0"
-      }
+      },
+      "silkImage": "/images/silk/pinghuqiuyue.webp"
     },
     {
       "id": "pengdao",
@@ -1057,8 +1070,8 @@
       "image": "/images/restorations/pengdao.webp",
       "thumb": "/images/thumbs/pengdao.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·蓬岛瑶台",
-      "model": "1744《四十景图咏》忠实绢本青绿界画复原（参考 BnF 原作构图与设色）",
-      "prompt": "以清乾隆九年（1744）唐岱、沈源《圆明园四十景图咏·蓬岛瑶台》绢本彩绘原叶为严格构图与设色基准，延展为 3:2 横幅高清界画复原：保留福海中央「一池三山」格局，中央大岛重檐院落与前出汉白玉临水踏跺、东侧小岛垂柳桃花掩映的六角亭及朱栏木桥、西北后岛白墙庭院与曲桥相连；水面淡染石绿水波以凸显白石台基轮廓，保持温润古绢质感与静穆典雅的清宫画意，彻底去除原图印章、题诗与边框，无任何伪文字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
+      "prompt": "以 Blender 5.3.1 圆明园蓬岛瑶台全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的福海中央蓬岛瑶台——仿东海三神山「一池三山」格局，大小三座岛屿浮于浩渺福海之上，中央大岛太湖石叠岸，主殿坐北朝南面阔五间，蓝琉璃瓦黄琉璃剪边歇山顶，朱柱彩画，檐下悬右起「台瑶岛蓬」匾；东侧小岛建六角亭，悬右起「山仙海瀛」匾；岛屿之间以朱红栏杆木曲桥曲折相连；岛上草木葱茏、古松垂柳掩映，山石错落，湖上水鸟低飞，晨雾薄笼水面，远岛淡黛、水天一色，北京秋日清晨 8.0° 柔和晨光薄雾写实古建纪实摄影质感。",
       "refEn": "Forty Views of the Yuanmingyuan · Penglai Islet (Pengdao Yaotai) plate",
       "model3d": {
         "glb": "/models/pengdao.glb",
@@ -1074,7 +1087,8 @@
         "basisEn": "Set in the center of Fu Hai, recreating the \"One Pool, Three Immortal Isles\" triad; the main hall on the large central island features blue glazed tiles trimmed in yellow. Detailed timber joinery ratios, islet rock contours, and misty dawn atmosphere inferred directly from the Forty Views of the Yuanmingyuan album plate.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Faithful 1744 silk-album gongbi reconstruction (BnF Forty Views layout & palette)"
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "silkImage": "/images/silk/pengdao.webp"
     },
     {
       "id": "jiexiushanfang",
@@ -1253,9 +1267,9 @@
       "tier": "A",
       "image": "/images/restorations/zuoshilinliu.webp",
       "thumb": "/images/thumbs/zuoshilinliu.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·坐石临流》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留斜向贯穿的石铺买卖街与北端石城门楼、街西鳞次栉比的灰瓦铺面院落、街东白墙红窗皇家院落与临水楼阁、左侧溪涧红栏小桥与六角水亭、层叠青绿土山与前景湖水；淡染石绿水色；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.0 三维底稿 + Gemini 写实精绘",
+      "modelEn": "Blender 5.3.0 3D massing + Gemini photorealistic render",
+      "prompt": "以 Blender 5.3.0 坐石临流（兰亭流杯亭）全环境三维渲染为严格同视角底稿精绘：西南高位鸟瞰圆明园四十景曲水流觞文人溪山胜境——岛心矗立乾隆四十四年定制重檐八角攒尖兰亭，自然旧化青灰筒瓦配绿琉璃剪边、八角起翘垂脊与鎏金宝顶，下承八根青白刻字石柱（兰亭八柱）、亭心《曲水流觞图》巨型石屏与八角汉白玉须弥座台基，南檐悬黑漆鎏金右起「流臨石坐」御匾；亭畔曲折蜿蜒的汉白玉曲水流觞石渠清泉潺潺，西岸筑三间卷棚灰瓦临水书屋「抱朴草堂」，单孔汉白玉拱桥与三折曲桥跨越清溪；北西叠石峰林飞瀑泻入碧涧，亭畔茂林修竹、古松垂柳掩映，远衬园林瓦宇与淡黛西山，北京秋日午后纪实古建摄影质感。",
       "model3d": {
         "glb": "/models/zuoshilinliu.glb",
         "hero": "/images/3d/zuoshilinliu-hero.webp",
@@ -1272,7 +1286,8 @@
         "target": "0m 3.8m 0m",
         "basisEn": "Documented & surviving artifacts: Originally Liubei Ting, named Zuoshi Linliu in 1744, adjoining Baopu Cottage on the west under the \"Zuoshi Linliu\" plaque (inscribed right-to-left). Rebuilt in 1779 as a double-eave octagonal pavilion with eight stone columns carved with Lanting Xu calligraphy and a central stone screen; all eight inscribed columns and the stele survived 1860 and were re-erected in Beijing's Zhongshan Park in 1971. Inferred in 1.73 MB uncompressed GLB: 6.20 m outer plinth radius, 13.75 m finial height, grey-tile green-trimmed octagonal roofs, 3-bay Baopu Cottage, winding stone stream channel, 3-bend marble bridge, single-arch bridge, cascade rockery, and 66 m x 66 m site; reproducible via scripts/3d/zuoshilinliu.py."
       },
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)",
+      "silkImage": "/images/silk/zuoshilinliu.webp"
     },
     {
       "id": "quyuanfenghe",
@@ -1287,9 +1302,9 @@
       "tier": "A",
       "image": "/images/restorations/quyuanfenghe.webp",
       "thumb": "/images/thumbs/quyuanfenghe.webp",
-      "model": "1744《四十景图》忠实绢本青绿界画重绘（Gemini 图像精绘）",
-      "modelEn": "1744 Forty Views faithful silk-album gongbi redraw (Gemini image generation)",
-      "prompt": "以 1744 年《圆明园四十景图咏·曲院风荷》（法国国家图书馆藏公有领域原图）为严格构图与设色依据，忠实重绘为 3:2 无框绢本青绿界画：完整保留横跨荷湖的汉白玉九孔长桥、桥端红柱双牌楼、东岸重檐亭、高处阶梯赤亭及东北酿酒院落；淡染石绿水色配稀疏荷叶；去除全部收藏印章、题诗落款、画框与牌匾伪字。",
+      "model": "Blender 5.3.1 全环境三维底稿 + Gemini 3.1 Flash Image 写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing + Gemini 3.1 Flash Image render",
+      "prompt": "以 Blender 5.3.1 圆明园曲院风荷全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期盛夏晴午的圆明园曲院风荷阔大荷湖——画面中央东西横跨圆明三园最长石桥「九孔汉白玉石拱桥（金鳌玉蝀桥）」，九孔圆券中拱最高、向两岸渐降，连绵汉白玉望柱栏板与清晰水面倒影交映成虹；桥西端立四柱三间绿琉璃黄脊「鼇金」牌楼、桥东端立「蝀玉」牌楼；中后方临水半岛汉白玉月台与码头之上矗立南向五间江南官式青灰筒瓦绿琉璃剪边卷棚歇山顶「曲院风荷正殿」，周围廊朱柱粉墙，南明间檐下无遮挡高悬乾隆御书右起「荷風院曲」黑底金字匾额，西连游廊三间水榭、北列五间后院落与粉墙灰瓦园墙；右侧东岸矗立四方重檐绿琉璃黄脊攒尖亭「饮练长虹」及右下角灰瓦小亭；桥前桥后翡翠荷塘铺满盛夏碧绿荷叶与绽放的粉白荷花，西岸垂柳长堤（苏堤春晓意象）与古松太湖石环绕，远景无缝承接福海/后湖烟波翠岛与淡黛京西西山，北京盛夏 17.0° 暖金晴阳写实古建纪实摄影质感。",
       "model3d": {
         "glb": "/models/quyuanfenghe.glb",
         "hero": "/images/3d/quyuanfenghe-hero.webp",
@@ -1306,7 +1321,8 @@
         "target": "3.0m 3.0m -4.0m",
         "basisEn": "Documented & excavated shoreline: Largest lotus-lake complex among the Forty Views, spanning between Hou Hu and Fu Hai, echoing West Lake's Quyuan Fenghe and Sudi Chunxiao. Per the 1744 Forty Views of the Yuanmingyuan painting, court archives, and shoreline excavations: across the lotus lake stretches the gardens' longest 9-arch white marble bridge (Jin'ao Yudong Bridge, flanked by Jin'ao and Yudong archways and the Yinlian Changhong 2-story square pavilion on the east bank); on the north peninsula stands the south-facing 5-bay rolled-ridge Quyuan Fenghe Hall (\"Quyuan Fenghe\" plaque (inscribed right-to-left)) with side corridors. Inferred in 1.19 MB uncompressed GLB: ~56 m bridge span, ~19.6 m hall frontage, grey-tile green-trim roofs, and 112 m x 92 m midsummer lotus lake; reproducible via scripts/3d/quyuanfenghe.py."
       },
-      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)"
+      "refEn": "Forty Views of the Yuanmingyuan (1744 imperial silk album)",
+      "silkImage": "/images/silk/quyuanfenghe.webp"
     },
     {
       "id": "dongtianshenchu",
