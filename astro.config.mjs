@@ -18,9 +18,12 @@ const isUpstreamMainDeploy =
 const cdnRef = isUpstreamMainDeploy ? ghSha : 'main';
 const cdnVer = isUpstreamMainDeploy ? ghSha.slice(0, 10) : localShortSha;
 
+const deployTarget = process.env.DEPLOY_TARGET || '';
+const isCloudflare = deployTarget === 'cloudflare';
+
 export default defineConfig({
-  site: 'https://Ivan666jjj.github.io',
-  base: '/yuanmingyuan-restoration',
+  site: isCloudflare ? 'https://ymy-restoration.pages.dev' : 'https://Ivan666jjj.github.io',
+  base: isCloudflare ? '/' : '/yuanmingyuan-restoration',
   output: 'static',
   build: { assets: 'assets', inlineStylesheets: 'always' },
   vite: {

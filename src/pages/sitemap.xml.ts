@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import scenes from '../data/scenes.json';
 
-const SITE = 'https://Ivan666jjj.github.io';
-const BASE = '/yuanmingyuan-restoration';
+const SITE = (import.meta.env.SITE || 'https://Ivan666jjj.github.io').replace(/\/$/, '');
+const BASE = (import.meta.env.BASE_URL || '/yuanmingyuan-restoration').replace(/\/$/, '');
 
 export const GET: APIRoute = () => {
   const done = scenes.scenes.filter((s) => s.status === 'done');
