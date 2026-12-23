@@ -364,6 +364,27 @@ async function main() {
       assert(Boolean(h1), `${route} 缺少 h1 标题`);
       const overflow = await deskPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       assert(!overflow, `${route} 存在水平溢出`);
+      if (route === '/' || route === '/en/') {
+        const pillMetrics = await deskPage.evaluate(() => {
+          const lang = document.querySelector('nav.main a[data-lang-switch]');
+          const cmdk = document.querySelector('#cmdk-open');
+          const theme = document.querySelector('nav.main .theme-toggle');
+          if (!lang || !cmdk || !theme) return null;
+          const lr = lang.getBoundingClientRect();
+          const cr = cmdk.getBoundingClientRect();
+          const tr = theme.getBoundingClientRect();
+          return { lw: lr.width, lh: lr.height, ch: cr.height, th: tr.height };
+        });
+        assert(pillMetrics, `${route} 缺少顶栏胶囊按钮`);
+        assert(
+          pillMetrics.lw > pillMetrics.lh,
+          `${route} 语言切换按钮非横向胶囊 (${pillMetrics.lw.toFixed(1)}×${pillMetrics.lh.toFixed(1)})`,
+        );
+        assert(
+          Math.abs(pillMetrics.lh - pillMetrics.ch) <= 1.5 && Math.abs(pillMetrics.lh - pillMetrics.th) <= 1.5,
+          `${route} 顶栏胶囊高度不一致 (lang=${pillMetrics.lh.toFixed(1)}, cmdk=${pillMetrics.ch.toFixed(1)}, theme=${pillMetrics.th.toFixed(1)})`,
+        );
+      }
     }
     record(`核心页面路由（${CORE_ROUTES.length} 路）`, true, `HTTP 200 · 0 横向溢出`);
 
