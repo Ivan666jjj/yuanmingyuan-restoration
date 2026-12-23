@@ -17,12 +17,12 @@ const MAC_FAST_URL = `${FAST_BASE}/yuanmingyuan-macos-v1.6-slim.zip`;
 const ISSUES_URL = `${REPO}/issues`;
 
 const SCREENSHOTS = [
-  { file: 'images/app/mac-home.webp', zh: 'macOS 1.6 · 原生导览首页（海晏堂主视觉 + 三园筛选 + 景点卡片）', en: 'macOS 1.6 · native home (hero, garden filters, scene cards)' },
-  { file: 'images/app/mac-gallery.webp', zh: 'macOS 1.6 · 原生复原图册（搜索与三园筛选）', en: 'macOS 1.6 · native gallery with search and garden filters' },
-  { file: 'images/app/mac-detail.webp', zh: 'macOS 1.6 · 原生景点详情（复原图、三维入口、考据依据）', en: 'macOS 1.6 · native scene detail with evidence and 3D entry' },
-  { file: 'images/app/mac-3d-gallery.webp', zh: 'macOS 1.6 · 原生三维模型图鉴（107 景）', en: 'macOS 1.6 · native 3D gallery (107 scenes)' },
-  { file: 'images/app/mac-ask.webp', zh: 'macOS 1.6 · 问小园与页面考据上下文', en: 'macOS 1.6 · Ask Xiaoyuan with scene evidence' },
-  { file: 'images/app/mac-settings.webp', zh: 'macOS 1.6 · 卡片式设置与隐私说明', en: 'macOS 1.6 · card-style settings and privacy notes' },
+  { file: 'images/app/mac-home.webp', w: 1000, h: 661, zh: 'macOS 1.6 · 原生导览首页（海晏堂主视觉 + 三园筛选 + 景点卡片）', en: 'macOS 1.6 · native home (hero, garden filters, scene cards)' },
+  { file: 'images/app/mac-gallery.webp', w: 1000, h: 661, zh: 'macOS 1.6 · 原生复原图册（搜索与三园筛选）', en: 'macOS 1.6 · native gallery with search and garden filters' },
+  { file: 'images/app/mac-detail.webp', w: 1000, h: 661, zh: 'macOS 1.6 · 原生景点详情（复原图、三维入口、考据依据）', en: 'macOS 1.6 · native scene detail with evidence and 3D entry' },
+  { file: 'images/app/mac-3d-gallery.webp', w: 1000, h: 661, zh: 'macOS 1.6 · 原生三维模型图鉴（107 景）', en: 'macOS 1.6 · native 3D gallery (107 scenes)' },
+  { file: 'images/app/mac-ask.webp', w: 700, h: 1028, zh: 'macOS 1.6 · 问小园与页面考据上下文', en: 'macOS 1.6 · Ask Xiaoyuan with scene evidence' },
+  { file: 'images/app/mac-settings.webp', w: 700, h: 881, zh: 'macOS 1.6 · 卡片式设置与隐私说明', en: 'macOS 1.6 · card-style settings and privacy notes' },
 ];
 
 const T = en
@@ -212,7 +212,7 @@ const T = en
       <div class="app-shots">
         {SCREENSHOTS.map((shot) => (
           <figure class="app-shot">
-            <img src={asset(shot.file)} alt={en ? shot.en : shot.zh} loading="lazy" decoding="async" />
+            <img src={`${FAST_BASE}/${shot.file}`} onerror={`this.onerror=null;this.src='${asset(shot.file)}'`} width={shot.w} height={shot.h} alt={en ? shot.en : shot.zh} loading="lazy" decoding="async" />
             <figcaption>{en ? shot.en : shot.zh}</figcaption>
           </figure>
         ))}
@@ -251,7 +251,7 @@ const T = en
   .app-link:hover{color:var(--red);border-color:var(--red)}
   .app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 8px}
   .app-shot{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
-  .app-shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+  .app-shot img{display:block;width:100%;height:auto;background:var(--paper-deep);border-bottom:1px solid var(--line)}
   .app-shot figcaption{padding:10px 12px;font-size:12.5px;line-height:1.6;color:var(--muted)}
   @media (max-width: 640px) {
     .app-shots{grid-template-columns:1fr}
