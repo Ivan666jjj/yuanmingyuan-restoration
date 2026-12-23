@@ -422,8 +422,8 @@
       "image": "/images/restorations/wanfang.webp",
       "thumb": "/images/thumbs/wanfang.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·万方安和",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园万方安和全环境三维渲染为严格同视角底稿精绘：南偏东南高位三四分视角鸟瞰清乾隆九年（1744）盛期的圆明园万方安和——水池中央汉白玉石基之上，三十三间殿宇沿「卍」字四向折线相连，构成水中独一格的水殿，青灰筒瓦卷棚顶高低错落，四周通设朱红柱外廊与万字棂格窗，檐下悬御书右起「和安方万」匾；汉白玉台基环以雕栏望柱，石阶直入水中，四面皆水，水面清澈倒映殿影与廊柱；池岸环植垂柳古松，置太湖湖石，远接后湖岸线淡柳与京西淡黛远山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "早期 Blender 5.3.1 俯瞰底稿参考 + 百炼 qwen-image-3（MCP）写实重绘",
+      "prompt": "以输入图的建筑布局、俯瞰视角与水中汉白玉台基为严格依据，重绘为高精度写实古建摄影复原图：水池中央的圆明园万方安和「卍」字形水殿，三十三间殿宇沿「卍」字四臂曲尺折线首尾相连成一个整体；青灰筒瓦卷棚顶、朱红柱廊与万字棂窗、汉白玉雕栏望柱与入水石阶；保持卍字形平面轮廓完全不变，不要改成回字形、口字形、十字形或分散的多栋楼阁；池水清澈倒映殿影，岸上垂柳古松、太湖石，远山秋色；北京秋日午后暖金斜阳，真实木构砖瓦石材质感，高细节，16:9横幅，主体完整不裁切。",
       "refEn": "Forty Views of the Yuanmingyuan · Wanfang Anhe plate",
       "model3d": {
         "glb": "/models/wanfang.glb",
@@ -439,7 +439,7 @@
         "basisEn": "Unique swastika-shaped (\"Wan\"-character) pavilion of the Forty Views standing entirely on a white marble terrace at the center of a pond. Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms.",
         "license": "CC BY-SA 4.0"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "modelEn": "Early Blender 5.3.1 aerial massing reference + Bailian qwen-image-3 (MCP) photoreal repaint",
       "silkImage": "/images/silk/wanfang.webp"
     },
     {
