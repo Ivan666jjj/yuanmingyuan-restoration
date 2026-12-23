@@ -63,8 +63,9 @@ npx wrangler secret put AI_API_KEY
 | `AI_MODEL` | 默认 `qwen3.6-flash` |
 | `AI_BASE_URL` | 默认 Token Plan compatible-mode 地址 |
 | `ALLOWED_ORIGINS` | 逗号分隔的来源白名单，默认站点域 + 本地 4321 |
-| `RATE_LIMIT_PER_10MIN` | 默认 `15` |
-| `RATE` | 可选 KV 绑定，跨实例持久化限流计数 |
+| `RATE_LIMIT_PER_10MIN` | 每 IP 默认 `15`（10 分钟窗口） |
+| `DAILY_LIMIT` | 全站每日额度，默认 `400`（UTC 自然日重置；KV 写入量按约 2 次/请求估算，免费额度 1000 写/日） |
+| `RATE` | KV 绑定（已配置命名空间 `ymy-ai-guide-rate`），持久化限流与每日计数 |
 | `DIGEST_URL` | 可选，覆盖 ai-digest.json 地址 |
 
 ## 本地测试
@@ -77,4 +78,4 @@ curl -s -N -X POST http://localhost:8787/api/ask \
   -d '{"question":"还剩哪些景待修复？","stream":true}'
 ```
 
-更新景点数据后重新生成摘要：`node scripts/ai/build-digest.mjs`（生成 `public/ai-digest.json`）。
+更新景点数据后重新生成摘要：`node scripts/ai/build-digest.mjs`（生成 `public/ai-digest.json`）。`deploy.yml` 每次构建前会自动执行该脚本，保证线上摘要与 `scenes.json` 同步。

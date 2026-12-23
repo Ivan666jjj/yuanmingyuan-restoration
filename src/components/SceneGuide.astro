@@ -27,6 +27,7 @@ const G = en
       keyLabel: 'DeepSeek API Key',
       keyNote: 'Do not paste a key on a shared computer.',
       errRate: 'Too many requests — please try again later.',
+      errDaily: 'Today’s guide quota is used up — please try again tomorrow.',
       errUpstream: 'The AI service did not respond properly — please try again.',
       errNetwork: 'Network error — please check your connection and try again.',
       errKey: 'The API key was rejected (401). Please check it.',
@@ -56,6 +57,7 @@ const G = en
       keyLabel: 'DeepSeek API Key',
       keyNote: '请勿在公共电脑粘贴 Key。',
       errRate: '请求太频繁了，请稍后再试。',
+      errDaily: '今日导览额度已用完，请明天再试。',
       errUpstream: 'AI 服务暂时没有正确返回，请稍后再试。',
       errNetwork: '网络错误，请检查连接后重试。',
       errKey: 'API Key 被拒绝（401），请检查是否正确。',
@@ -306,7 +308,7 @@ const G = en
         try {
           err = await res.json();
         } catch {}
-        if (res.status === 429) throw new Error(I.errRate || I.errUpstream);
+        if (res.status === 429) throw new Error(err.error === 'daily_limit' ? I.errDaily || I.errRate : I.errRate || I.errUpstream);
         if (res.status === 503 || err.error === 'not_configured') throw new Error('not_configured');
         throw new Error(I.errUpstream);
       }
