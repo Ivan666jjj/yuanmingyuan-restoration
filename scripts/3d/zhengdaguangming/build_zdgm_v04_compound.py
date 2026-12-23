@@ -164,7 +164,7 @@ b_plaque = EnvBatch("院落_出入贤良门匾面",       COL_ENV, MAT_PLAQUE_CR
 b_tile   = EnvBatch("院落_配殿宫门墙帽青灰瓦",   COL_ENV, MAT_TILE, uv_scale=0.28)
 b_ridge  = EnvBatch("院落_配殿与宫门屋脊",       COL_ENV, MAT_RIDGE, uv_scale=0.35)
 b_bark   = EnvBatch("院落_古松苍劲树干",         COL_ENV, MAT_BARK, smooth=True, uv_scale=0.65)
-b_pine   = EnvBatch("院落_古松云片松针冠",       COL_ENV, MAT_PINE, smooth=False, uv_scale=0.42)
+b_pine   = EnvBatch("院落_古松云片松针冠",       COL_ENV, MAT_PINE, smooth=True, skip_auto_uv=True)
 b_soil   = EnvBatch("院落_树池深土",             COL_ENV, MAT_SOIL, uv_scale=0.5)
 
 # ==============================================================================
@@ -474,6 +474,37 @@ def add_octagonal_planter(x, y):
     b_soil.cyl(x, y, 0.02, 0.48, 1.38, 1.38, segs=8)
 
 
+def add_pine_bough_card(cx, cy, cz, size, yaw, pitch, roll):
+    """Emit one angled RGBA pine-needle spray card with full 0..1 UV mapping."""
+    hs = size * 0.5
+    local = [
+        Vector((-hs, -hs, 0.0)),
+        Vector(( hs, -hs, 0.0)),
+        Vector(( hs,  hs, 0.0)),
+        Vector((-hs,  hs, 0.0)),
+    ]
+    mat = Matrix.Rotation(yaw, 3, 'Z') @ Matrix.Rotation(pitch, 3, 'X') @ Matrix.Rotation(roll, 3, 'Y')
+    c = Vector((cx, cy, cz))
+    pts = [c + mat @ p for p in local]
+    b_pine.uv_quad(pts[0], pts[1], pts[2], pts[3], 0.0, 1.0, 0.0, 1.0)
+
+
+def add_pine_bough_cluster(cx, cy, cz, rx, ry, rz, rng, count=14):
+    """Build a feathery layered cluster of radiating pine-needle cards (replaces solid icospheres)."""
+    for i in range(count):
+        ang = (i / float(count)) * math.pi * 2.0 + rng.uniform(-0.35, 0.35)
+        dist = rng.uniform(0.05, 0.72)
+        px = cx + math.cos(ang) * rx * dist
+        py = cy + math.sin(ang) * ry * dist
+        pz = cz + rng.uniform(-rz * 0.45, rz * 0.85)
+        size = rng.uniform(1.35, 2.15) * (0.55 + 0.32 * max(rx, ry))
+        yaw = rng.uniform(0.0, math.pi * 2.0)
+        # Mix mostly gently tilted horizontal layers with some angled volume cards
+        pitch = rng.uniform(-0.52, 0.52) if (i % 3 == 0) else rng.uniform(-0.26, 0.26)
+        roll = rng.uniform(-0.42, 0.42)
+        add_pine_bough_card(px, py, pz, size, yaw, pitch, roll)
+
+
 def add_sculpted_pine(x, y, sc=1.0, planter=True):
     if planter:
         add_octagonal_planter(x, y)
@@ -495,11 +526,11 @@ def add_sculpted_pine(x, y, sc=1.0, planter=True):
     for i in range(len(pts) - 1):
         b_bark.line_taper(pts[i], pts[i + 1], radii[i] * sc, radii[i + 1] * sc, segs=7)
 
-    # 6 primary crooked limbs + layered organic needle clouds (14 lush pads per tree)
+    # 6 primary crooked limbs + secondary twigs + feathery RGBA needle spray clusters (~195 cards/tree)
     for k in range(6):
         base_pt = pts[2] if k < 2 else (pts[3] if k < 4 else pts[4])
         ang = k * (math.pi * 2.0 / 6.0) + rng.uniform(-0.35, 0.35)
-        reach = rng.uniform(1.8, 2.7) * sc
+        reach = rng.uniform(1.85, 2.75) * sc
         mid = (
             base_pt[0] + math.cos(ang) * reach * 0.55,
             base_pt[1] + math.sin(ang) * reach * 0.55,
@@ -512,17 +543,16 @@ def add_sculpted_pine(x, y, sc=1.0, planter=True):
         )
         b_bark.line_taper(base_pt, mid, 0.11 * sc, 0.07 * sc, segs=5)
         b_bark.line_taper(mid, tip, 0.07 * sc, 0.035 * sc, segs=5)
-        b_pine.organic_pad(tip[0], tip[1], tip[2] + 0.14 * sc, rng.uniform(1.25, 1.65) * sc, rng.uniform(1.15, 1.50) * sc, 0.44 * sc, rng, sub=1)
-        sa = ang + (1 if k % 2 == 0 else -1) * rng.uniform(0.7, 1.1)
-        sr = rng.uniform(0.75, 1.15) * sc
-        b_pine.organic_pad(
-            mid[0] + math.cos(sa) * sr, mid[1] + math.sin(sa) * sr, mid[2] + rng.uniform(0.28, 0.55) * sc,
-            rng.uniform(0.95, 1.25) * sc, rng.uniform(0.90, 1.15) * sc, 0.38 * sc, rng, sub=1,
-        )
+        add_pine_bough_cluster(tip[0], tip[1], tip[2] + 0.16 * sc, 1.45 * sc, 1.35 * sc, 0.48 * sc, rng, count=14)
+        sa = ang + (1 if k % 2 == 0 else -1) * rng.uniform(0.68, 1.08)
+        sr = rng.uniform(0.85, 1.25) * sc
+        twig_tip = (mid[0] + math.cos(sa) * sr, mid[1] + math.sin(sa) * sr, mid[2] + rng.uniform(0.26, 0.52) * sc)
+        b_bark.line_taper(mid, twig_tip, 0.055 * sc, 0.025 * sc, segs=4)
+        add_pine_bough_cluster(twig_tip[0], twig_tip[1], twig_tip[2] + 0.08 * sc, 1.15 * sc, 1.05 * sc, 0.40 * sc, rng, count=11)
 
     top = pts[-1]
-    b_pine.organic_pad(top[0], top[1], top[2] + 0.25 * sc, 1.75 * sc, 1.58 * sc, 0.52 * sc, rng, sub=1)
-    b_pine.organic_pad(top[0] + rng.uniform(-0.35, 0.35) * sc, top[1] + rng.uniform(-0.35, 0.35) * sc, top[2] + 0.65 * sc, 1.22 * sc, 1.12 * sc, 0.42 * sc, rng, sub=1)
+    add_pine_bough_cluster(top[0], top[1], top[2] + 0.25 * sc, 1.85 * sc, 1.65 * sc, 0.55 * sc, rng, count=18)
+    add_pine_bough_cluster(top[0] + rng.uniform(-0.32, 0.32) * sc, top[1] + rng.uniform(-0.32, 0.32) * sc, top[2] + 0.68 * sc, 1.28 * sc, 1.15 * sc, 0.46 * sc, rng, count=12)
 
 
 for px, py, ps, pl in [
@@ -657,7 +687,7 @@ for o in export_objs:
     for mat in o.data.materials:
         if mat is None or mat.name in wired_mats or not mat.use_nodes:
             continue
-        if "匾额" in mat.name or "丹陛" in mat.name:
+        if "匾额" in mat.name or "丹陛" in mat.name or "松冠" in mat.name:
             continue
         nt = mat.node_tree
         bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
@@ -679,9 +709,31 @@ for o in export_objs:
         nt.links.new(vcol.outputs["Color"], mix.inputs[7])
         nt.links.new(mix.outputs[2], bc_in)
 
-# Export FULL COMPOUND GLB directly to public/models/zhengdaguangming.glb
+# Convert opaque textures to temporary JPEGs so export_image_format='AUTO' packs
+# 29 compact JPEGs + 1 RGBA PNG (pine_bough_rgba.png) with zero WebP extensions!
 glb_q = int(os.environ.get("ZDGM_JPEG_QUALITY", "82"))
 glb_out = os.environ.get("ZDGM_GLB_OUT", os.path.join(REPO_ROOT, "public", "models", "zhengdaguangming.glb"))
+jpg_tmp = os.environ.get("ZDGM_JPG_PACK", "/tmp/zdgm_jpg_pack")
+used_images = set()
+for o in export_objs:
+    for mat in o.data.materials:
+        if mat and mat.use_nodes:
+            for nd in mat.node_tree.nodes:
+                if nd.type == 'TEX_IMAGE' and nd.image:
+                    used_images.add(nd.image)
+for img in used_images:
+    src = bpy.path.abspath(img.filepath)
+    if not os.path.exists(src):
+        continue
+    if "pine_bough_rgba" in os.path.basename(src):
+        # Keep true RGBA PNG for ALPHA_MASK pine sprays!
+        continue
+    base = os.path.splitext(os.path.basename(src))[0]
+    jp = os.path.join(jpg_tmp, f"{base}.jpg")
+    if os.path.exists(jp):
+        img.filepath = jp
+        img.reload()
+
 bpy.ops.object.select_all(action='DESELECT')
 for o in export_objs:
     o.select_set(True)
@@ -696,10 +748,35 @@ bpy.ops.export_scene.gltf(
     export_vertex_color='ACTIVE',
     export_all_vertex_colors=False,
     export_attributes=False,
-    export_image_format='JPEG',
+    export_image_format='AUTO',
     export_image_quality=glb_q,
 )
-print(f"Exported v0.5 GLB: {glb_out} | Size: {os.path.getsize(glb_out)/(1024*1024):.2f} MB | Triangles: {total_tris:,}")
+# Ensure foliage cutout material exports native glTF alphaMode=MASK (alphaCutoff=0.42)
+# even on Blender 5.x where legacy material.blend_method was removed.
+import json as _json, struct as _struct
+with open(glb_out, "rb") as _f:
+    _raw = _f.read()
+_magic, _ver, _tot = _struct.unpack_from("<III", _raw, 0)
+_jlen, _jtype = _struct.unpack_from("<II", _raw, 12)
+_gltf = _json.loads(_raw[20:20 + _jlen].decode("utf-8"))
+_patched = False
+for _m in _gltf.get("materials", []):
+    if "松冠" in _m.get("name", ""):
+        _m["alphaMode"] = "MASK"
+        _m["alphaCutoff"] = 0.42
+        _m["doubleSided"] = True
+        _patched = True
+if _patched:
+    _jb = _json.dumps(_gltf, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    _pad = (-len(_jb)) % 4
+    _jb += b" " * _pad
+    _tail = _raw[20 + _jlen:]
+    _hdr = _struct.pack("<IIIII", _magic, _ver, 20 + len(_jb) + len(_tail), len(_jb), _jtype)
+    with open(glb_out, "wb") as _f:
+        _f.write(_hdr + _jb + _tail)
+    print("Patched GLB material alphaMode=MASK (alphaCutoff=0.42) for 庭院墨绿松冠")
+
+print(f"Exported v0.6 GLB: {glb_out} | Size: {os.path.getsize(glb_out)/(1024*1024):.2f} MB | Triangles: {total_tris:,}")
 
 # ==============================================================================
 # 7. RENDER 4 CYCLES VIEWS & CONVERT TO WEBP (skip if ZDGM_SKIP_RENDER=1)

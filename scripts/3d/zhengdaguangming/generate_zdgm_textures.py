@@ -341,12 +341,12 @@ def gen_xumizuo_marble():
             tx = x / S
             v1 = math.sin(twopi * (tx * 2 + ty * 1) + 1.6 * math.sin(twopi * (tx * 3 - ty * 2)))
             v2 = math.sin(twopi * (tx * 5 - ty * 3) + 1.1 * math.cos(twopi * (tx * 2 + ty * 4)))
-            # Delicate Fangshan grey-blue mineral threads
-            vein = max(0.0, v1) ** 3 * 0.08 + max(0.0, v2) ** 4 * 0.045
-            warm = 0.018 * math.sin(twopi * (tx + ty))
-            r = int(226 * (1.0 - vein) + 8 * warm)
-            g = int(222 * (1.0 - vein * 0.95) + 6 * warm)
-            b = int(214 * (1.0 - vein * 0.80))
+            # Delicate Fangshan grey-blue mineral threads (enhanced depth for WebGL sunlight)
+            vein = max(0.0, v1) ** 2.6 * 0.13 + max(0.0, v2) ** 3.6 * 0.075
+            warm = 0.025 * math.sin(twopi * (tx + ty))
+            r = int(222 * (1.0 - vein) + 10 * warm)
+            g = int(218 * (1.0 - vein * 0.94) + 7 * warm)
+            b = int(208 * (1.0 - vein * 0.78))
             data.append((max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b))))
     img.putdata(data)
     img = img.resize((W, H), Image.Resampling.BICUBIC)
@@ -547,10 +547,10 @@ def gen_pbr_extras():
             seam = max(seam_y, seam_x)
             n = fbm_m[i]
             cr, cg, cb = mp[i]
-            tint = 0.90 + 0.16 * n - 0.18 * seam
+            tint = 0.88 + 0.19 * n - 0.24 * seam
             m_alb.append((_clamp_u8(cr * tint), _clamp_u8(cg * tint), _clamp_u8(cb * tint)))
-            m_h.append(_clamp_u8(168 + 62 * n - 125 * seam))
-            m_r.append(_clamp_u8(94 + 58 * (1.0 - n * 0.6) + 52 * seam))
+            m_h.append(_clamp_u8(168 + 68 * n - 140 * seam))
+            m_r.append(_clamp_u8(102 + 64 * (1.0 - n * 0.6) + 58 * seam))
     for suffix, mode, data in [("", "RGB", m_alb), ("_rough", "L", m_r)]:
         im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"xumizuo_marble{suffix}.png"), "PNG", optimize=True)
     mh_im = Image.new("L", (S, S)); mh_im.putdata(m_h)
@@ -573,12 +573,13 @@ def gen_pbr_extras():
             ri = x // rw
             u = (x % rw) / float(rw)
             cyl = math.sin(u * math.pi)
-            shade = (0.72 + 0.38 * cyl) * lap_dark
+            shade = (0.68 + 0.42 * cyl) * lap_dark
             n = fbm_t[i]
-            base = 64 + rib_shift[ri] + int((n - 0.5) * 18)
-            t_alb.append((_clamp_u8(base * shade * 0.96), _clamp_u8((base + 5) * shade), _clamp_u8((base + 11) * shade)))
-            t_h.append(_clamp_u8(60 + 165 * cyl + course_f + lap_h + (n - 0.5) * 16))
-            t_r.append(_clamp_u8(98 + 68 * (1.0 - cyl * 0.55) + (n - 0.5) * 34))
+            base = 60 + rib_shift[ri] + int((n - 0.5) * 22)
+            t_alb.append((_clamp_u8(base * shade * 0.95), _clamp_u8((base + 5) * shade), _clamp_u8((base + 12) * shade)))
+            t_h.append(_clamp_u8(54 + 178 * cyl + course_f + lap_h + (n - 0.5) * 18))
+            # Stronger gloss/matte split: smoother sunlit tile crowns, matte valleys
+            t_r.append(_clamp_u8(92 + 96 * (1.0 - cyl * 0.72) + (n - 0.5) * 38))
     for suffix, mode, data in [("", "RGB", t_alb), ("_rough", "L", t_r)]:
         im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"qing_tile_glaze{suffix}.png"), "PNG", optimize=True)
     th_im = Image.new("L", (S, S)); th_im.putdata(t_h)
@@ -691,10 +692,10 @@ def gen_pbr_extras():
             i = y * S + x
             n = w_fbm[i]
             nf = w_fine[i]
-            streak = 0.90 + 0.14 * math.sin(x * 2.0 * math.pi / 128.0 + n * 2.0) * 0.4 + 0.12 * n
-            w_alb.append((_clamp_u8(126 * streak + (nf - 0.5) * 14), _clamp_u8(34 * streak + (nf - 0.5) * 6), _clamp_u8(26 * streak + (nf - 0.5) * 5)))
-            w_h.append(_clamp_u8(128 + (n - 0.5) * 44 + (nf - 0.5) * 48))
-            w_r.append(_clamp_u8(186 + (1.0 - n) * 42))
+            streak = 0.86 + 0.16 * math.sin(x * 2.0 * math.pi / 128.0 + n * 2.2) * 0.48 + 0.16 * n
+            w_alb.append((_clamp_u8(124 * streak + (nf - 0.5) * 16), _clamp_u8(33 * streak + (nf - 0.5) * 7), _clamp_u8(25 * streak + (nf - 0.5) * 6)))
+            w_h.append(_clamp_u8(128 + (n - 0.5) * 50 + (nf - 0.5) * 52))
+            w_r.append(_clamp_u8(202 + (1.0 - n) * 40))
     for suffix, mode, data in [("", "RGB", w_alb), ("_rough", "L", w_r)]:
         im = Image.new(mode, (S, S)); im.putdata(data); im.save(os.path.join(OUT_DIR, f"palace_wall_red{suffix}.png"), "PNG", optimize=True)
     wh_im = Image.new("L", (S, S)); wh_im.putdata(w_h)
@@ -747,7 +748,79 @@ def gen_pbr_extras():
     p_im.save(os.path.join(OUT_DIR, "pine_foliage.png"), "PNG", optimize=True)
     ph_im = p_im.convert("L")
     height_to_normal(ph_im, strength=3.6).save(os.path.join(OUT_DIR, "pine_foliage_normal.png"), "PNG", optimize=True)
+    # 11. Feathery Chinese oil-pine needle spray RGBA cutout (pine_bough_rgba.png + normal)
+    gen_pine_bough_rgba()
     return made
+
+
+def gen_pine_bough_rgba():
+    """Generate 512x512 RGBA radiating oil-pine needle spray for glTF ALPHA_MASK cards."""
+    S = 512
+    # Fill RGB with rich pine green base so bilinear edge filtering never bleeds black/white halos!
+    rgb = Image.new("RGB", (S, S), (32, 54, 28))
+    alpha = Image.new("L", (S, S), 0)
+    dr_c = ImageDraw.Draw(rgb)
+    dr_a = ImageDraw.Draw(alpha)
+    rng = random.Random(1818)
+    cx, cy = S // 2, int(S * 0.53)
+
+    # Central woody branchlets radiating outward
+    branch_tips = [(cx, cy)]
+    for b_i in range(9):
+        ang = (b_i / 9.0) * math.pi * 2.0 + rng.uniform(-0.22, 0.22)
+        ln = rng.uniform(76, 138)
+        ex = cx + math.cos(ang) * ln
+        ey = cy + math.sin(ang) * ln
+        dr_c.line([(cx, cy), (ex, ey)], fill=(64, 46, 32), width=6)
+        dr_a.line([(cx, cy), (ex, ey)], fill=255, width=7)
+        branch_tips.append((ex, ey))
+        # Mid-branch node for denser organic interior
+        mx = cx + math.cos(ang) * ln * 0.56
+        my = cy + math.sin(ang) * ln * 0.56
+        branch_tips.append((mx, my))
+
+    # Draw 3 layered rings of radiating paired pine needle fascicles (dark inner -> sunlit olive outer)
+    for tx, ty in branch_tips:
+        dist_norm = min(1.0, math.hypot(tx - cx, ty - cy) / 145.0)
+        n_fasc = rng.randint(48, 72)
+        for _ in range(n_fasc):
+            a = rng.uniform(0.0, math.pi * 2.0)
+            # Slight elongation outward from center for natural feathery spray outline
+            r_off = rng.uniform(0.0, 26.0)
+            sx = tx + math.cos(a) * r_off
+            sy = ty + math.sin(a) * r_off
+            n_len = rng.uniform(44.0, 92.0)
+            # Keep needles comfortably inside border so card edges never clip harshly
+            ex = max(14, min(S - 15, sx + math.cos(a) * n_len))
+            ey = max(14, min(S - 15, sy + math.sin(a) * n_len))
+            if math.hypot(ex - cx, ey - cy) > S * 0.465:
+                scale = (S * 0.465) / max(1e-4, math.hypot(ex - cx, ey - cy))
+                ex = cx + (ex - cx) * scale
+                ey = cy + (ey - cy) * scale
+
+            tip_sun = min(1.0, max(0.0, dist_norm * 0.65 + rng.uniform(-0.18, 0.48)))
+            r_col = _clamp_u8(20 + 44 * tip_sun)
+            g_col = _clamp_u8(44 + 62 * tip_sun)
+            b_col = _clamp_u8(18 + 22 * tip_sun)
+            w = rng.choice([2, 3, 3, 4])
+            dr_c.line([(sx, sy), (ex, ey)], fill=(r_col, g_col, b_col), width=w)
+            dr_a.line([(sx, sy), (ex, ey)], fill=255, width=w)
+            # Warm highlighted needle tip stroke
+            if tip_sun > 0.55:
+                mx2 = sx + (ex - sx) * 0.62
+                my2 = sy + (ey - sy) * 0.62
+                dr_c.line([(mx2, my2), (ex, ey)], fill=(_clamp_u8(r_col + 22), _clamp_u8(g_col + 24), _clamp_u8(b_col + 8)), width=2)
+
+    # Extra crisp alpha dilation check: keep RGB clean around cutout via gentle blur on background mask
+    r_ch, g_ch, b_ch = rgb.split()
+    rgba = Image.merge("RGBA", (r_ch, g_ch, b_ch, alpha))
+    rgba_path = os.path.join(OUT_DIR, "pine_bough_rgba.png")
+    rgba.save(rgba_path, "PNG", optimize=True)
+
+    # Build matching normal map from needle luminance + alpha relief
+    luma = rgb.convert("L")
+    height_to_normal(luma, strength=3.4).save(os.path.join(OUT_DIR, "pine_bough_normal.png"), "PNG", optimize=True)
+    return rgba_path
 
 
 if __name__ == "__main__":

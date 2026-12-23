@@ -43,6 +43,8 @@ def build_zdgm_materials():
         normal_strength=1.0,
         rough_file=None,
         scale=(1.0, 1.0, 1.0),
+        alpha_clip=False,
+        double_sided=False,
     ):
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
         m.use_nodes = True
@@ -61,9 +63,21 @@ def build_zdgm_materials():
 
         tex = nt.nodes.new("ShaderNodeTexImage")
         tex.image = _load_img(img_file, "sRGB")
-        tex.extension = 'REPEAT'
+        tex.extension = 'CLIP' if alpha_clip else 'REPEAT'
         nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+
+        if alpha_clip:
+            nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+            if hasattr(m, "blend_method"):
+                m.blend_method = 'CLIP'
+            if hasattr(m, "alpha_threshold"):
+                m.alpha_threshold = 0.42
+            if hasattr(m, "surface_render_method"):
+                m.surface_render_method = 'DITHERED'
+
+        if double_sided:
+            m.use_backface_culling = False
 
         if rough_file and os.path.exists(os.path.join(TEX_DIR, rough_file)):
             rtex = nt.nodes.new("ShaderNodeTexImage")
@@ -106,10 +120,10 @@ def build_zdgm_materials():
 
     mats["pave"]        = tex_mat("前朝青砖墁地",      "courtyard_brick.png", rough=0.82, normal_file="courtyard_brick_normal.png", normal_strength=1.15, rough_file="courtyard_brick_rough.png")
     mats["road"]        = tex_mat("前朝青石御道",      "imperial_road.png",   rough=0.66, normal_file="imperial_road_normal.png",   normal_strength=1.05, rough_file="imperial_road_rough.png")
-    mats["red_wall"]    = tex_mat("宫廷朱红粉墙",      "palace_wall_red.png", rough=0.80, normal_file="palace_wall_red_normal.png", normal_strength=0.85, rough_file="palace_wall_red_rough.png")
-    mats["crimson"]     = tex_mat("正殿朱红漆柱木构",  "crimson_lacquer.png", rough=0.34, normal_file="crimson_lacquer_normal.png", normal_strength=0.55, rough_file="crimson_lacquer_rough.png")
+    mats["red_wall"]    = tex_mat("宫廷朱红粉墙",      "palace_wall_red.png", rough=0.86, normal_file="palace_wall_red_normal.png", normal_strength=0.95, rough_file="palace_wall_red_rough.png")
+    mats["crimson"]     = tex_mat("正殿朱红漆柱木构",  "crimson_lacquer.png", rough=0.30, normal_file="crimson_lacquer_normal.png", normal_strength=0.55, rough_file="crimson_lacquer_rough.png")
     mats["bark"]        = tex_mat("庭院古松树干",      "pine_bark.png",       rough=0.92, normal_file="pine_bark_normal.png",       normal_strength=1.40)
-    mats["pine"]        = tex_mat("庭院墨绿松冠",      "pine_foliage.png",    rough=0.88, normal_file="pine_foliage_normal.png",    normal_strength=1.20)
+    mats["pine"]        = tex_mat("庭院墨绿松冠",      "pine_bough_rgba.png", rough=0.84, normal_file="pine_bough_normal.png",      normal_strength=1.05, alpha_clip=True, double_sided=True)
 
     mats["jujube"]   = solid_mat("隔扇深枣红木棂",    (0.14, 0.020, 0.016), rough=0.40, coat=0.18)
     mats["gold"]     = solid_mat("正殿贴金沥粉",      (0.76, 0.52, 0.12),   rough=0.24, metallic=0.90)
@@ -122,9 +136,10 @@ def build_zdgm_materials():
 
 
 class Batch:
-    def __init__(self, name, col, mat, smooth=False, uv_scale=0.35):
+    def __init__(self, name, col, mat, smooth=False, uv_scale=0.35, skip_auto_uv=False):
         self.name = name; self.col = col; self.mat = mat; self.smooth = smooth
         self.uv_scale = uv_scale
+        self.skip_auto_uv = skip_auto_uv
         self.bm = bmesh.new()
         self.uv_layer = self.bm.loops.layers.uv.new("UVMap")
 
@@ -180,21 +195,22 @@ class Batch:
     def finalize(self):
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
         # Auto world-space box-projection UVs for every face lacking explicit uv_quad mapping
-        s = self.uv_scale
-        for f in self.bm.faces:
-            has_uv = any(abs(loop[self.uv_layer].uv.x) > 1e-5 or abs(loop[self.uv_layer].uv.y) > 1e-5 for loop in f.loops)
-            if has_uv:
-                continue
-            n = f.normal
-            ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
-            for loop in f.loops:
-                co = loop.vert.co
-                if az >= ax and az >= ay:
-                    loop[self.uv_layer].uv = (co.x * s, co.y * s)
-                elif ay >= ax:
-                    loop[self.uv_layer].uv = (co.x * s, co.z * s)
-                else:
-                    loop[self.uv_layer].uv = (co.y * s, co.z * s)
+        if not self.skip_auto_uv:
+            s = self.uv_scale
+            for f in self.bm.faces:
+                has_uv = any(abs(loop[self.uv_layer].uv.x) > 1e-5 or abs(loop[self.uv_layer].uv.y) > 1e-5 for loop in f.loops)
+                if has_uv:
+                    continue
+                n = f.normal
+                ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+                for loop in f.loops:
+                    co = loop.vert.co
+                    if az >= ax and az >= ay:
+                        loop[self.uv_layer].uv = (co.x * s, co.y * s)
+                    elif ay >= ax:
+                        loop[self.uv_layer].uv = (co.x * s, co.z * s)
+                    else:
+                        loop[self.uv_layer].uv = (co.y * s, co.z * s)
         m = bpy.data.meshes.new(self.name)
         self.bm.to_mesh(m)
         self.bm.free()

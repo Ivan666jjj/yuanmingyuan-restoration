@@ -56,6 +56,7 @@ const T = en
       viewsPrefix: 'Views:',
       licencePrefix: 'License ',
       dlGlb: 'Download GLB',
+      arBtn: 'View in AR',
       dlHero: 'Download main render',
       detailPage: 'Detail page →',
       submitVer: 'Submit your version →',
@@ -77,6 +78,8 @@ const T = en
         showHs: 'Annotations',
         hideHs: 'Hide annotations',
         closeNote: 'Close annotation',
+        loadBtn: 'Load 3D model',
+        arOpen: 'Open in AR',
       },
     }
   : {
@@ -99,6 +102,7 @@ const T = en
       viewsPrefix: '三视图：',
       licencePrefix: '许可 ',
       dlGlb: '下载 GLB',
+      arBtn: '手机 AR',
       dlHero: '下载主图',
       detailPage: '详情页 →',
       submitVer: '提交你的版本 →',
@@ -120,6 +124,8 @@ const T = en
         showHs: '构件标注',
         hideHs: '隐藏标注',
         closeNote: '关闭说明',
+        loadBtn: '载入三维模型',
+        arOpen: '打开 AR 预览',
       },
     };
 ---
@@ -206,7 +212,7 @@ const T = en
           : [s.name, s.en, s.id, s.garden, s.category, s.model3d.tool || '', s.model3d.basis || ''].join(' ').toLowerCase();
         return (
           <article class="d3-item" data-garden={s.garden} data-hashs={hsList?.length ? '1' : '0'} data-search={searchText}>
-            <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? u(s.model3d.glb) : undefined} data-sky={u('images/3d/sky.jpg')} data-camera={s.model3d.camera} data-target={s.model3d.target} data-title={`${title} · ${en ? '3D model' : '三维模型'}`}>
+            <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? u(s.model3d.glb) : undefined} data-camera={s.model3d.camera} data-target={s.model3d.target} data-ground-y={s.id === 'zhengdaguangming' ? '-0.05' : ''} data-title={`${title} · ${en ? '3D model' : '三维模型'}`}>
               <img src={s.thumb ? cdn(s.thumb) : u(s.model3d.hero || s.image)} onerror={fb(s.thumb || s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D model' : '三维模型'}`} loading="lazy" decoding="async" />
               <button type="button" class="d3-load">{T.loadBtn}</button>
             </div>
@@ -226,10 +232,11 @@ const T = en
               <p class="d3-foot">
                 {T.licencePrefix}{s.model3d.license || 'CC BY-SA 4.0'}{sep}
                 <a href={u((en ? 'en/gallery/' : 'gallery/') + s.id + '/')}>{T.detailPage}</a>{sep}
-                {s.model3d.glb ? <><a href={u(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>{sep}</> : null}
+                {s.model3d.glb ? <><button type="button" class="d3-ar-btn" data-glb={cdn(s.model3d.glb)} data-glb-local={u(s.model3d.glb)} data-title={title} data-id={s.id}>{T.arBtn}</button>{sep}<a href={u(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>{sep}</> : null}
                 <a href={u(s.model3d.hero || s.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlHero}</a>{sep}
                 <a href={`${repo}/issues/new?template=submit-3d.yml&title=${encodeURIComponent((en ? '[3D] ' : '[三维] ') + title)}`} target="_blank" rel="noopener">{T.submitVer}</a>
               </p>
+              {s.model3d.glb ? <p class="d3-ar-note" role="status" aria-live="polite" hidden></p> : null}
             </div>
           </article>
         );
@@ -246,11 +253,8 @@ const T = en
   <script type="application/json" id="d3-i18n" set:html={safeJson(T.client)}></script>
   <script type="application/json" id="d3-hotspots" set:html={safeJson(modelHotspots)}></script>
   <script>
-    import { mountModelHotspots } from '../../utils/modelHotspots.js';
-    import { loadModelViewer } from '../../utils/modelViewer.js';
     const D3 = JSON.parse(document.getElementById('d3-i18n').textContent);
     const HOTSPOTS = JSON.parse(document.getElementById('d3-hotspots').textContent);
-    const loadMV = () => loadModelViewer();
 
     // Filter & search 3D models without removing items from DOM
     const d3Items = [...document.querySelectorAll('.d3-item')];
@@ -305,10 +309,17 @@ const T = en
     d3Reset?.addEventListener('click', resetD3);
     d3EmptyReset?.addEventListener('click', resetD3);
 
-    // 空闲预取 model-viewer（约 980 KB）：首次点击加载按钮时不再等脚本下载
-    const warmMV = () => { loadMV().catch(() => {}); };
-    if ('requestIdleCallback' in window) requestIdleCallback(warmMV, { timeout: 5000 });
-    else setTimeout(warmMV, 3000);
+    // Keep at most 2 active Three.js WebGL contexts on /3d/ (LRU eviction avoids context loss)
+    const MAX_ACTIVE_VIEWERS = 2;
+    const activeViewers = [];
+
+    const teardownEntry = (entry) => {
+      try { entry.viewer.dispose(); } catch {}
+      entry.stage.remove();
+      entry.view.classList.remove('loaded');
+      entry.btn.disabled = false;
+      entry.btn.textContent = D3.loadBtn;
+    };
 
     document.querySelectorAll('.d3-view').forEach((view) => {
       const btn = view.querySelector('.d3-load');
@@ -316,80 +327,92 @@ const T = en
         btn.disabled = true;
         btn.textContent = D3.loading;
         try {
-          await loadMV();
-          const mv = document.createElement('model-viewer');
-          mv.setAttribute('loading', 'eager');
-          mv.setAttribute('src', view.dataset.glb);
-          let card = null;
-          let hsBtn = null;
-          mv.addEventListener('error', () => {
-            const local = view.dataset.glbLocal;
-            if (!mv.dataset.fb && local && mv.getAttribute('src') !== local) {
-              mv.dataset.fb = '1';
-              mv.setAttribute('src', local);
-            } else {
-              mv.remove();
-              card?.remove();
-              hsBtn?.remove();
+          const { mountThreeViewer } = await import('../../utils/threeViewer.js');
+          while (activeViewers.length >= MAX_ACTIVE_VIEWERS) {
+            const oldest = activeViewers.shift();
+            if (oldest) teardownEntry(oldest);
+          }
+
+          const stage = document.createElement('div');
+          stage.className = 'd3-tv-stage';
+          stage.setAttribute('role', 'region');
+          stage.setAttribute('aria-label', view.dataset.title || D3.fallbackAlt);
+          view.prepend(stage);
+          view.classList.add('loaded');
+
+          const gRaw = view.dataset.groundY;
+          const viewer = mountThreeViewer(stage, {
+            glbUrl: view.dataset.glb,
+            fallbackUrl: view.dataset.glbLocal,
+            hotspots: HOTSPOTS[view.dataset.id] || [],
+            en: D3.en,
+            cameraSpec: view.dataset.camera || '195deg 62deg auto',
+            targetSpec: view.dataset.target || '',
+            groundY: gRaw !== undefined && gRaw !== '' ? Number(gRaw) : null,
+            initialElevation: 'oblique',
+            initialLight: 'afternoon',
+            compact: true,
+            showControls: true,
+            showHotspotToggle: true,
+            onError: () => {
+              const idx = activeViewers.findIndex((e) => e.stage === stage);
+              if (idx >= 0) activeViewers.splice(idx, 1);
+              try { viewer.dispose(); } catch {}
+              stage.remove();
               view.classList.remove('loaded');
               btn.disabled = false;
               btn.textContent = D3.failed;
-            }
+            },
           });
-          if (view.dataset.sky) mv.setAttribute('skybox-image', view.dataset.sky);
-          mv.setAttribute('environment-image', 'neutral');
-          mv.setAttribute('tone-mapping', 'agx');
-          mv.setAttribute('shadow-softness', '0.75');
-          mv.setAttribute('field-of-view', '30deg');
-          mv.setAttribute('camera-orbit', view.dataset.camera || '195deg 62deg auto');
-          mv.setAttribute('min-camera-orbit', 'auto auto 20m');
-          mv.setAttribute('max-camera-orbit', 'auto auto 260m');
-          if (view.dataset.target) mv.setAttribute('camera-target', view.dataset.target);
-          mv.setAttribute('alt', view.dataset.title || D3.fallbackAlt);
-          mv.setAttribute('camera-controls', '');
-          mv.setAttribute('autoplay', '');
-          mv.setAttribute('auto-rotate', '');
-          mv.setAttribute('touch-action', 'pan-y');
-          mv.setAttribute('shadow-intensity', '1.25');
-          mv.setAttribute('exposure', '1.06');
-          mv.setAttribute('ar', '');
-          mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
-
-          const list = HOTSPOTS[view.dataset.id];
-          if (list?.length) {
-            card = document.createElement('div');
-            card.className = 'mhs-card';
-            card.hidden = true;
-            const ctrl = mountModelHotspots(mv, card, list, { en: D3.en, closeLabel: D3.closeNote });
-            hsBtn = document.createElement('button');
-            hsBtn.type = 'button';
-            hsBtn.className = 'd3-hs-toggle';
-            hsBtn.setAttribute('aria-pressed', 'true');
-            hsBtn.textContent = D3.hideHs;
-            hsBtn.addEventListener('click', () => {
-              const hide = !mv.classList.contains('hide-hotspots');
-              mv.classList.toggle('hide-hotspots', hide);
-              hsBtn.setAttribute('aria-pressed', String(!hide));
-              hsBtn.textContent = hide ? D3.showHs : D3.hideHs;
-              if (hide) ctrl.clearActive();
-            });
-            view.append(card, hsBtn);
-          }
-
-          view.prepend(mv);
-          view.classList.add('loaded');
-          mv.addEventListener('load', () => {
-            const kick = (n) => {
-              try { if (!mv.availableAnimations.length) return; mv.play(); } catch (e) { return; }
-              if (mv.paused && n < 10) setTimeout(() => kick(n + 1), 150);
-            };
-            kick(0);
-          }, { once: true });
+          activeViewers.push({ view, btn, stage, viewer });
         } catch {
+          view.classList.remove('loaded');
           btn.disabled = false;
           btn.textContent = D3.failed;
         }
       });
+    });
+
+    // Independent on-demand mobile AR launcher (does not mount Three.js viewer)
+    document.addEventListener('click', async (e) => {
+      const arBtn = e.target instanceof Element ? e.target.closest('.d3-ar-btn') : null;
+      if (!arBtn) return;
+      const card = arBtn.closest('.d3-text');
+      const note = card?.querySelector('.d3-ar-note');
+      arBtn.disabled = true;
+      try {
+        const { launchAr, createQuickLookAnchor } = await import('../../utils/arLauncher.js');
+        await launchAr({
+          glbUrl: arBtn.dataset.glb,
+          fallbackUrl: arBtn.dataset.glbLocal,
+          title: arBtn.dataset.title,
+          id: arBtn.dataset.id,
+          en: D3.en,
+          onStatus: (st) => {
+            if (!note) return;
+            note.textContent = '';
+            const msg = document.createElement('span');
+            msg.textContent = st.message || '';
+            note.appendChild(msg);
+            if (st.state === 'ready' && st.blobUrl) {
+              const link = createQuickLookAnchor(st.blobUrl, st.downloadName, D3.arOpen);
+              link.className = 'ar-ready-link';
+              note.appendChild(link);
+            }
+            note.dataset.state = st.state || '';
+            note.hidden = !st.message;
+            arBtn.disabled = st.state === 'loading';
+          },
+        });
+      } catch {
+        if (note) {
+          note.textContent = D3.en ? 'AR launch failed — please retry.' : 'AR 启动失败，请重试。';
+          note.dataset.state = 'error';
+          note.hidden = false;
+        }
+      } finally {
+        arBtn.disabled = false;
+      }
     });
   </script>
 </Base>

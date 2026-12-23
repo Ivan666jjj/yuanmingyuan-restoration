@@ -95,6 +95,7 @@ const T = en
       fullImg: 'Full image ↗',
       dlImg: 'Download image',
       dlGlb: 'Download GLB',
+      arBtn: 'View in AR',
       copyLink: 'Copy link',
       copyCite: 'Copy citation',
       copied: 'Link copied ✓',
@@ -165,6 +166,7 @@ const T = en
         closeNote: 'Close annotation',
         loading3d: 'Loading 3D model…',
         failed3d: 'Model failed to load — click Rotate 3D to retry',
+        arOpen: 'Open in AR',
         copyLink: 'Copy link',
         copied: 'Link copied ✓',
         copyCite: 'Copy citation',
@@ -186,6 +188,7 @@ const T = en
       fullImg: '查看原图 ↗',
       dlImg: '下载此图',
       dlGlb: '下载 GLB',
+      arBtn: '手机 AR',
       copyLink: '复制链接',
       copyCite: '复制署名引用',
       copied: '已复制链接 ✓',
@@ -256,6 +259,7 @@ const T = en
         closeNote: '关闭说明',
         loading3d: '三维模型加载中…',
         failed3d: '模型加载失败，可再次点击「三维模型」重试',
+        arOpen: '打开 AR 预览',
         copyLink: '复制链接',
         copied: '已复制链接 ✓',
         copyCite: '复制署名引用',
@@ -396,28 +400,17 @@ const imgLbTitle = isSilkRedraw
 
           {has3d && (
             <div class="sd-3d-wrap" id="sd-3d-wrap" hidden>
-              <model-viewer
+              <div
+                class="sd-3d-stage"
                 id="sd-3d"
-                loading="eager"
-                min-camera-orbit="auto auto 20m"
-                max-camera-orbit="auto auto 260m"
-                autoplay
-                camera-controls
-                auto-rotate
-                touch-action="pan-y"
-                ar
-                ar-modes="webxr scene-viewer quick-look"
-                shadow-intensity="1.25"
-                exposure="1.06"
-                tone-mapping="agx"
-                alt={`${sName} · ${en ? '3D model' : '三维模型'}`}
+                role="region"
+                aria-label={`${sName} · ${en ? '3D model' : '三维模型'}`}
                 data-glb={cdn(m3d.glb)}
                 data-glb-local={u(m3d.glb)}
-                data-sky={u('images/3d/sky.jpg')}
                 data-camera={m3d.camera || '195deg 62deg auto'}
                 data-target={m3d.target || ''}
-              ></model-viewer>
-              <div class="mhs-card" id="sd-mhs-card" hidden></div>
+                data-ground-y={scene.id === 'zhengdaguangming' ? '-0.05' : ''}
+              ></div>
               <p class="sd-3d-status" id="sd-3d-status" role="status" aria-live="polite" hidden></p>
             </div>
           )}
@@ -427,10 +420,28 @@ const imgLbTitle = isSilkRedraw
       <div class="sd-actions">
         <a class="sd-act-btn" href={u(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
         <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
+        {has3d && (
+          <button
+            type="button"
+            class="sd-act-btn sd-ar-btn"
+            id="sd-ar-btn"
+            data-glb={cdn(m3d.glb)}
+            data-glb-local={u(m3d.glb)}
+            data-title={sName}
+            data-id={scene.id}
+          >
+            <svg class="ar-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+            </svg>
+            <span>{T.arBtn}</span>
+          </button>
+        )}
         {has3d && <a class="sd-act-btn" href={u(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
         <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
         <button type="button" class="sd-act-btn" id="sd-copy-cite">{T.copyCite}</button>
       </div>
+      {has3d && <div class="sd-ar-note" id="sd-ar-note" role="status" aria-live="polite" hidden></div>}
 
       <div class="sd-license">
         <span>{T.license}</span>
@@ -735,9 +746,6 @@ const imgLbTitle = isSilkRedraw
   <script type="application/json" id="sd-i18n" set:html={safeJson(T.client)}></script>
   <script type="application/json" id="sd-hotspots" set:html={safeJson(hsList)}></script>
   <script>
-    import { mountModelHotspots } from '../../utils/modelHotspots.js';
-    import { loadModelViewer } from '../../utils/modelViewer.js';
-
     const SD = JSON.parse(document.getElementById('sd-i18n').textContent);
     const HOTSPOTS = JSON.parse(document.getElementById('sd-hotspots').textContent);
 
@@ -831,6 +839,45 @@ const imgLbTitle = isSilkRedraw
     const openHsBtn = document.getElementById('sd-open-hs');
     const copyBtn = document.getElementById('sd-copy-link');
     const citeBtn = document.getElementById('sd-copy-cite');
+    const arBtn = document.getElementById('sd-ar-btn');
+    const arNote = document.getElementById('sd-ar-note');
+
+    arBtn?.addEventListener('click', async () => {
+      arBtn.disabled = true;
+      try {
+        const { launchAr, createQuickLookAnchor } = await import('../../utils/arLauncher.js');
+        await launchAr({
+          glbUrl: arBtn.dataset.glb,
+          fallbackUrl: arBtn.dataset.glbLocal,
+          title: arBtn.dataset.title,
+          id: arBtn.dataset.id,
+          en: SD.en,
+          onStatus: (st) => {
+            if (!arNote) return;
+            arNote.textContent = '';
+            const msg = document.createElement('span');
+            msg.textContent = st.message || '';
+            arNote.appendChild(msg);
+            if (st.state === 'ready' && st.blobUrl) {
+              const link = createQuickLookAnchor(st.blobUrl, st.downloadName, SD.arOpen);
+              link.className = 'ar-ready-link';
+              arNote.appendChild(link);
+            }
+            arNote.dataset.state = st.state || '';
+            arNote.hidden = !st.message;
+            arBtn.disabled = st.state === 'loading';
+          },
+        });
+      } catch {
+        if (arNote) {
+          arNote.textContent = SD.en ? 'AR launch failed — please retry.' : 'AR 启动失败，请重试。';
+          arNote.dataset.state = 'error';
+          arNote.hidden = false;
+        }
+      } finally {
+        arBtn.disabled = false;
+      }
+    });
 
     const viewImg = document.getElementById('sd-img-view');
     const viewCmp = document.getElementById('sd-compare');
@@ -840,18 +887,14 @@ const imgLbTitle = isSilkRedraw
     const cmpTagLeft = document.getElementById('sd-cmp-tag-left');
     const cmpTagRight = document.getElementById('sd-cmp-tag-right');
     const view3d = document.getElementById('sd-3d-wrap');
-    const mv = document.getElementById('sd-3d');
-    const mhsCard = document.getElementById('sd-mhs-card');
+    const stage3d = document.getElementById('sd-3d');
     const status3d = document.getElementById('sd-3d-status');
 
+    let viewer3d = null;
     let modelLoaded = false;
-    let modelFailed = false;
-    let mvListenersBound = false;
-    let hsCtrl = null;
+    let hsVisible = true;
     let pos = 50;
     let dragging = false;
-
-    const loadMV = () => loadModelViewer();
 
     const setPressed = (active) => {
       btnImg?.setAttribute('aria-pressed', String(active === 'img'));
@@ -865,7 +908,7 @@ const imgLbTitle = isSilkRedraw
       if (viewCmp) viewCmp.hidden = true;
       if (view3d) view3d.hidden = true;
       if (btnHs) btnHs.hidden = true;
-      hsCtrl?.clearActive();
+      viewer3d?.clearActiveHotspot?.();
       setPressed('img');
       if (syncHash && location.hash) {
         history.replaceState(null, '', location.pathname + location.search);
@@ -907,22 +950,23 @@ const imgLbTitle = isSilkRedraw
       viewCmp.hidden = false;
       if (view3d) view3d.hidden = true;
       if (btnHs) btnHs.hidden = true;
-      hsCtrl?.clearActive();
+      viewer3d?.clearActiveHotspot?.();
       setPos(50);
       setPressed(cmpKind === 'source' ? 'source' : 'compare');
       if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}${cmpKind === 'source' ? '#source' : '#compare'}`);
     };
 
     const show3dMode = async ({ syncHash = true } = {}) => {
-      if (!view3d || !mv) return;
+      if (!view3d || !stage3d) return;
       viewImg.hidden = true;
       if (viewCmp) viewCmp.hidden = true;
       view3d.hidden = false;
       setPressed('3d');
       if (syncHash) history.replaceState(null, '', `${location.pathname}${location.search}#3d`);
 
-      if (modelLoaded) {
-        if (btnHs && hsCtrl?.count) btnHs.hidden = false;
+      if (viewer3d && modelLoaded) {
+        viewer3d.renderOnce();
+        if (btnHs && viewer3d.hotspotCount) btnHs.hidden = false;
         return;
       }
 
@@ -933,61 +977,49 @@ const imgLbTitle = isSilkRedraw
       if (btn3d) btn3d.disabled = true;
 
       try {
-        await loadMV();
-        if (!mvListenersBound) {
-          mvListenersBound = true;
-          mv.addEventListener('error', () => {
-            const local = mv.dataset.glbLocal;
-            if (!mv.dataset.fb && local && mv.getAttribute('src') !== local) {
-              mv.dataset.fb = '1';
-              mv.setAttribute('src', local);
-            } else {
-              modelFailed = true;
-              if (status3d) {
-                status3d.textContent = SD.failed3d;
-                status3d.hidden = false;
-              }
-            }
-          });
-          mv.addEventListener('load', () => {
+        const { mountThreeViewer } = await import('../../utils/threeViewer.js');
+        if (viewer3d) {
+          viewer3d.dispose();
+          viewer3d = null;
+        }
+        const gRaw = stage3d.dataset.groundY;
+        viewer3d = mountThreeViewer(stage3d, {
+          glbUrl: stage3d.dataset.glb,
+          fallbackUrl: stage3d.dataset.glbLocal,
+          hotspots: HOTSPOTS,
+          en: SD.en,
+          cameraSpec: stage3d.dataset.camera || '195deg 62deg auto',
+          targetSpec: stage3d.dataset.target || '',
+          groundY: gRaw !== undefined && gRaw !== '' ? Number(gRaw) : null,
+          initialElevation: 'oblique',
+          initialLight: 'afternoon',
+          showControls: true,
+          showHotspotToggle: false,
+          onLoad: () => {
             modelLoaded = true;
-            modelFailed = false;
             if (status3d) status3d.hidden = true;
-            const kick = (n) => {
-              try { if (!mv.availableAnimations.length) return; mv.play(); } catch { return; }
-              if (mv.paused && n < 10) setTimeout(() => kick(n + 1), 150);
-            };
-            kick(0);
-          });
-        }
-
-        if (modelFailed) {
-          modelFailed = false;
-          delete mv.dataset.fb;
-          mv.removeAttribute('src');
-          mv.setAttribute('src', mv.dataset.glbLocal || mv.dataset.glb);
-        } else if (!mv.getAttribute('src')) {
-          mv.setAttribute('src', mv.dataset.glb);
-        }
-        if (mv.dataset.sky) mv.setAttribute('skybox-image', mv.dataset.sky);
-        mv.setAttribute('environment-image', 'neutral');
-        mv.setAttribute('tone-mapping', 'agx');
-        mv.setAttribute('shadow-softness', '0.75');
-        mv.setAttribute('field-of-view', '30deg');
-        mv.setAttribute('camera-orbit', mv.dataset.camera || '195deg 62deg auto');
-        if (mv.dataset.target) mv.setAttribute('camera-target', mv.dataset.target);
-
-        if (!hsCtrl) {
-          hsCtrl = mountModelHotspots(mv, mhsCard, HOTSPOTS, { en: SD.en, closeLabel: SD.closeNote });
-        }
-        mv.classList.remove('hide-hotspots');
+            if (btnHs) {
+              btnHs.hidden = (viewer3d?.hotspotCount || 0) === 0;
+              btnHs.setAttribute('aria-pressed', String(hsVisible));
+              btnHs.textContent = hsVisible ? SD.hsHide : SD.hsShow;
+            }
+          },
+          onError: () => {
+            modelLoaded = false;
+            if (status3d) {
+              status3d.textContent = SD.failed3d;
+              status3d.hidden = false;
+            }
+          },
+        });
+        hsVisible = true;
         if (btnHs) {
-          btnHs.hidden = hsCtrl.count === 0;
+          btnHs.hidden = (viewer3d.hotspotCount || 0) === 0;
           btnHs.setAttribute('aria-pressed', 'true');
           btnHs.textContent = SD.hsHide;
         }
       } catch {
-        modelFailed = true;
+        modelLoaded = false;
         if (status3d) {
           status3d.textContent = SD.failed3d;
           status3d.hidden = false;
@@ -1007,12 +1039,11 @@ const imgLbTitle = isSilkRedraw
     });
 
     btnHs?.addEventListener('click', () => {
-      if (!mv) return;
-      const hide = !mv.classList.contains('hide-hotspots');
-      mv.classList.toggle('hide-hotspots', hide);
-      btnHs.setAttribute('aria-pressed', String(!hide));
-      btnHs.textContent = hide ? SD.hsShow : SD.hsHide;
-      if (hide) hsCtrl?.clearActive();
+      if (!viewer3d) return;
+      hsVisible = !hsVisible;
+      viewer3d.setHotspotsVisible(hsVisible);
+      btnHs.setAttribute('aria-pressed', String(hsVisible));
+      btnHs.textContent = hsVisible ? SD.hsHide : SD.hsShow;
     });
 
     if (viewCmp && cmpHandle) {
