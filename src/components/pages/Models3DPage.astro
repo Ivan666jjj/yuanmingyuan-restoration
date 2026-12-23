@@ -11,6 +11,7 @@ const base = import.meta.env.BASE_URL;
 const u = (p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const cdn = cdnUrl;
 const fb = (p) => imgFallback(u(p));
+const asset = (p) => (!p ? '' : (/^https?:\/\//.test(p) ? p : (import.meta.env.BASE_URL === '/' ? cdn(p) : u(p))));
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 
 const byId = Object.fromEntries(scenes.scenes.map((s) => [s.id, s]));
@@ -212,8 +213,8 @@ const T = en
           : [s.name, s.en, s.id, s.garden, s.category, s.model3d.tool || '', s.model3d.basis || ''].join(' ').toLowerCase();
         return (
           <article class="d3-item" data-garden={s.garden} data-hashs={hsList?.length ? '1' : '0'} data-search={searchText}>
-            <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? u(s.model3d.glb) : undefined} data-camera={s.model3d.camera} data-target={s.model3d.target} data-ground-y={s.id === 'zhengdaguangming' ? '-0.05' : ''} data-title={`${title} · ${en ? '3D model' : '三维模型'}`}>
-              <img src={s.thumb ? cdn(s.thumb) : u(s.model3d.hero || s.image)} onerror={fb(s.thumb || s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D model' : '三维模型'}`} loading="lazy" decoding="async" />
+            <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? asset(s.model3d.glb) : undefined} data-camera={s.model3d.camera} data-target={s.model3d.target} data-ground-y={s.id === 'zhengdaguangming' ? '-0.05' : ''} data-title={`${title} · ${en ? '3D model' : '三维模型'}`}>
+              <img src={s.thumb ? cdn(s.thumb) : asset(s.model3d.hero || s.image)} onerror={fb(s.thumb || s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D model' : '三维模型'}`} loading="lazy" decoding="async" />
               <button type="button" class="d3-load">{T.loadBtn}</button>
             </div>
             <div class="d3-text">
@@ -225,15 +226,15 @@ const T = en
                   {T.viewsPrefix}
                   {s.model3d.views.map((v, i) => {
                     const lbl = (en ? s.model3d.viewLabelsEn?.[i] : s.model3d.viewLabels?.[i]) || viewLabel[i] || `${en ? 'view' : '图'} ${i + 1}`;
-                    return <a href={u(v)} target="_blank" rel="noopener">{lbl}</a>;
+                    return <a href={asset(v)} target="_blank" rel="noopener">{lbl}</a>;
                   })}
                 </p>
               ) : null}
               <p class="d3-foot">
                 {T.licencePrefix}{s.model3d.license || 'CC BY-SA 4.0'}{sep}
                 <a href={u((en ? 'en/gallery/' : 'gallery/') + s.id + '/')}>{T.detailPage}</a>{sep}
-                {s.model3d.glb ? <><button type="button" class="d3-ar-btn" data-glb={cdn(s.model3d.glb)} data-glb-local={u(s.model3d.glb)} data-title={title} data-id={s.id}>{T.arBtn}</button>{sep}<a href={u(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>{sep}</> : null}
-                <a href={u(s.model3d.hero || s.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlHero}</a>{sep}
+                {s.model3d.glb ? <><button type="button" class="d3-ar-btn" data-glb={cdn(s.model3d.glb)} data-glb-local={asset(s.model3d.glb)} data-title={title} data-id={s.id}>{T.arBtn}</button>{sep}<a href={asset(s.model3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>{sep}</> : null}
+                <a href={asset(s.model3d.hero || s.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlHero}</a>{sep}
                 <a href={`${repo}/issues/new?template=submit-3d.yml&title=${encodeURIComponent((en ? '[3D] ' : '[三维] ') + title)}`} target="_blank" rel="noopener">{T.submitVer}</a>
               </p>
               {s.model3d.glb ? <p class="d3-ar-note" role="status" aria-live="polite" hidden></p> : null}
