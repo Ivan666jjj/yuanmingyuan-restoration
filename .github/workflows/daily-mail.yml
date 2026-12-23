@@ -8,6 +8,11 @@ name: Daily mail
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只生成预览，不发邮件'
+        type: boolean
+        default: false
   schedule:
     - cron: '5 2 * * *'
     - cron: '20 2 * * *'
@@ -18,6 +23,7 @@ permissions:
   contents: read
   issues: write
   actions: read
+  discussions: read
 
 concurrency:
   group: daily-mail
@@ -45,7 +51,12 @@ jobs:
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           STATE_ISSUE: '156'
-        run: python3 scripts/daily-mail.py
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/daily-mail.py --dry-run
+          else
+            python3 scripts/daily-mail.py
+          fi
 
       - name: Alert on failure
         if: failure()

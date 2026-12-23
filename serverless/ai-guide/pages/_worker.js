@@ -3,7 +3,7 @@
 // - Retrieval from public/ai-digest.json, optional web search, streaming SSE.
 // - Strict per-IP rate limit, origin allowlist, size caps, prompt-injection guard.
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     const cors = corsHeaders(origin, env);
@@ -14,6 +14,13 @@ export default {
     if (request.method === 'GET' && url.pathname === '/api/health') {
       const usage = await usageInfo(env);
       return json({ ok: true, model: env.AI_MODEL || 'qwen3.6-flash', stream: true, web: true, ...usage }, 200, cors);
+    }
+    if (request.method === 'GET' && url.pathname === '/api/stats') {
+      return statsResponse(env, url);
+    }
+    if (request.method === 'POST' && url.pathname === '/api/hit') {
+      if (!cors) return json({ error: 'forbidden_origin' }, 403, {});
+      return recordHit(request, env, ctx, cors);
     }
     if (request.method !== 'POST' || url.pathname !== '/api/ask') {
       return json({ error: 'not_found' }, 404, cors);
@@ -66,6 +73,14 @@ export default {
     const onTopic = Boolean(focus) || hasYmyTerm(question, digest) || (history.length > 0 && hasYmyTerm(recent, digest));
     if (!onTopic) return refusalResponse(cors, lang, wantStream, env.AI_MODEL || 'qwen3.6-flash');
     const useWeb = wantsWeb && (focus || hasYmyTerm(recent, digest));
+    if (ctx && typeof ctx.waitUntil === 'function' && env.DB) {
+      ctx.waitUntil(
+        env.DB.prepare('INSERT INTO daily(day,pv,ai) VALUES(?,0,1) ON CONFLICT(day) DO UPDATE SET ai=ai+1')
+          .bind(bjDay())
+          .run()
+          .catch(() => {}),
+      );
+    }
     const isGlobalQuestion = /待修复|未复原|还剩|剩哪|哪些景|哪几景|几景|多少景|总数|统计|进度|全部|名单|列表|一共|哪一园|哪个园/i.test(question);
     const promptFocus = focus && !isGlobalQuestion ? focus : null;
 
@@ -183,7 +198,7 @@ function corsHeaders(origin, env) {
   return {
     'Access-Control-Allow-Origin': origin,
     Vary: 'Origin',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
   };
@@ -202,6 +217,67 @@ function sanitizeHistory(h) {
     if (content) out.push({ role: m.role, content });
   }
   return out.slice(-4);
+}
+
+const HIT_BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|headless|curl|python-requests/i;
+
+function bjDay(offsetDays = 0) {
+  return new Date(Date.now() + 8 * 3600 * 1000 - offsetDays * 86400 * 1000).toISOString().slice(0, 10);
+}
+
+async function statsResponse(env, url) {
+  const dateParam = url.searchParams.get('date') || '';
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : bjDay();
+  if (!env.DB) return json({ ok: false, error: 'analytics_not_configured' }, 503, {});
+  try {
+    const row = await env.DB.prepare('SELECT pv, ai FROM daily WHERE day = ?').bind(day).first();
+    const uv = await env.DB.prepare('SELECT COUNT(*) AS n FROM visitors WHERE day = ?').bind(day).first();
+    return json(
+      { ok: true, date: day, pv: Number(row?.pv || 0), uv: Number(uv?.n || 0), ai: Number(row?.ai || 0) },
+      200,
+      { 'Cache-Control': 'no-store' },
+    );
+  } catch {
+    return json({ ok: false, error: 'stats_unavailable' }, 503, {});
+  }
+}
+
+async function recordHit(request, env, ctx, cors) {
+  const len = Number(request.headers.get('Content-Length') || 0);
+  if (len > 2048) return json({ error: 'payload_too_large' }, 413, cors);
+  let raw = '';
+  try {
+    raw = await request.text();
+  } catch {
+    return json({ error: 'bad_body' }, 400, cors);
+  }
+  if (raw.length > 2048) return json({ error: 'payload_too_large' }, 413, cors);
+  try {
+    JSON.parse(raw);
+  } catch {
+    return json({ error: 'bad_json' }, 400, cors);
+  }
+  const headers = { ...cors, ...secHeaders(), 'Cache-Control': 'no-store' };
+  const ua = request.headers.get('user-agent') || '';
+  if (HIT_BOT_RE.test(ua)) return new Response(null, { status: 204, headers });
+  if (env.DB) {
+    const day = bjDay();
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+    const work = (async () => {
+      try {
+        const buf = new TextEncoder().encode(`${day}|${ip}|${ua}|ymy-analytics-v1`);
+        const digest = await crypto.subtle.digest('SHA-256', buf);
+        const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+        await env.DB.batch([
+          env.DB.prepare('INSERT INTO daily(day,pv,ai) VALUES(?,1,0) ON CONFLICT(day) DO UPDATE SET pv=pv+1').bind(day),
+          env.DB.prepare('INSERT OR IGNORE INTO visitors(day,hash) VALUES(?,?)').bind(day, hash),
+        ]);
+      } catch {}
+    })();
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(work);
+    else await work;
+  }
+  return new Response(null, { status: 204, headers });
 }
 
 const memRate = new Map();
