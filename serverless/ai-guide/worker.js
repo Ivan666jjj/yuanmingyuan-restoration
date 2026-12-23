@@ -65,11 +65,13 @@ export default {
     const onTopic = Boolean(focus) || hasYmyTerm(question, digest) || (history.length > 0 && hasYmyTerm(recent, digest));
     if (!onTopic) return refusalResponse(cors, lang, wantStream, env.AI_MODEL || 'qwen3.6-flash');
     const useWeb = wantsWeb && (focus || hasYmyTerm(recent, digest));
+    const isGlobalQuestion = /待修复|未复原|还剩|剩哪|哪些景|哪几景|几景|多少景|总数|统计|进度|全部|名单|列表|一共|哪一园|哪个园/i.test(question);
+    const promptFocus = focus && !isGlobalQuestion ? focus : null;
 
     const base = (env.AI_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1').replace(/\/+$/, '');
     const model = env.AI_MODEL || 'qwen3.6-flash';
     const messages = [
-      { role: 'system', content: buildSystemPrompt(digest, question, { lang, focus, useWeb }) },
+      { role: 'system', content: buildSystemPrompt(digest, question, { lang, focus: promptFocus, useWeb }) },
       ...history,
       { role: 'user', content: question },
     ];
