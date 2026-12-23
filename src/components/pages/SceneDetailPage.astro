@@ -24,6 +24,7 @@ const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const cdn = cdnUrl;
 const fb = (p) => imgFallback(u(p));
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+const giscusTerm = `/yuanmingyuan-restoration/${en ? 'en/' : ''}gallery/${scene.id}/`;
 
 const galleryHref = u(en ? 'en/gallery/' : 'gallery/');
 const sceneHref = (id) => u((en ? 'en/gallery/' : 'gallery/') + id + '/');
@@ -740,7 +741,8 @@ const imgLbTitle = isSilkRedraw
         data-repo-id="R_kgDOV1QD4g"
         data-category="General"
         data-category-id="DIC_kwDOV1QD4s4DLkWX"
-        data-mapping="pathname"
+        data-mapping="specific"
+        data-term={giscusTerm}
         data-lang={en ? 'en' : 'zh-CN'}
       ></div>
     </div>

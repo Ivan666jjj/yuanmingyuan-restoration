@@ -193,7 +193,8 @@ function corsHeaders(origin, env) {
     .map((s) => s.trim())
     .filter(Boolean);
   const isLocal = /^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
-  const ok = env.ALLOW_ANY_ORIGIN === '1' || allowed.includes(origin) || (origin && isLocal);
+  const extraAllowed = ['https://ymy-restoration.pages.dev'];
+  const ok = env.ALLOW_ANY_ORIGIN === '1' || allowed.includes(origin) || extraAllowed.includes(origin) || (origin && isLocal);
   if (!ok) return null;
   return {
     'Access-Control-Allow-Origin': origin,
@@ -341,6 +342,7 @@ async function getDigest(env) {
   if (digestCache && Date.now() - digestAt < 10 * 60 * 1000) return digestCache;
   const urls = [
     env.DIGEST_URL,
+    'https://ymy-restoration.pages.dev/ai-digest.json',
     'https://ivan666jjj.github.io/yuanmingyuan-restoration/ai-digest.json',
     'https://cdn.jsdelivr.net/gh/Ivan666jjj/yuanmingyuan-restoration@main/public/ai-digest.json',
   ].filter(Boolean);
