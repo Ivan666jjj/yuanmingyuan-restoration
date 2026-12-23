@@ -2,10 +2,10 @@
 // GitHub issue updated when something fails or the daily quota runs high.
 // Run: GITHUB_TOKEN=... GITHUB_REPOSITORY=owner/repo node scripts/ops/monitor.mjs
 
-const SITE = (process.env.SITE_URL || 'https://ivan666jjj.github.io/yuanmingyuan-restoration').replace(/\/+$/, '');
-const HEALTH = process.env.AI_HEALTH_URL || 'https://ymy-ai-guide.pages.dev/api/health';
+const SITE = 'https://ivan666jjj.github.io/yuanmingyuan-restoration';
+const HEALTH = 'https://ymy-ai-guide.pages.dev/api/health';
 const DRY = process.env.DRY_RUN === '1';
-const REPO = process.env.GITHUB_REPOSITORY || '';
+const REPO = 'Ivan666jjj/yuanmingyuan-restoration';
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const FAIL_TITLE = '[ops-monitor] 站点或 AI 导游异常';
 const BUDGET_TITLE = '[ops-monitor] AI 导游今日额度告警';
@@ -31,7 +31,7 @@ async function getText(url, tries = 2) {
 }
 
 async function gh(method, path, body) {
-  if (!TOKEN || !REPO || DRY) return null;
+  if (!TOKEN || DRY) return null;
   const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
     method,
     headers: {
@@ -47,14 +47,14 @@ async function gh(method, path, body) {
 }
 
 async function findOpenIssue(title) {
-  if (!TOKEN || !REPO || DRY) return null;
+  if (!TOKEN || DRY) return null;
   const issues = await gh('GET', '/issues?state=open&per_page=100');
   return (issues || []).find((x) => x.title === title && !x.pull_request) || null;
 }
 
 async function alert(title, message, oncePerDay = true) {
   console.log(`[alert] ${title}: ${message}`);
-  if (DRY || !TOKEN || !REPO) return;
+  if (DRY || !TOKEN) return;
   try {
     const existing = await findOpenIssue(title);
     if (!existing) {
@@ -78,7 +78,7 @@ async function alert(title, message, oncePerDay = true) {
 }
 
 async function resolve(title, note) {
-  if (DRY || !TOKEN || !REPO) return;
+  if (DRY || !TOKEN) return;
   try {
     const existing = await findOpenIssue(title);
     if (!existing) return;
