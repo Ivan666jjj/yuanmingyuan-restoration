@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 
 let localShortSha = 'dev';
 try {
@@ -21,6 +23,17 @@ const cdnVer = isUpstreamMainDeploy ? ghSha.slice(0, 10) : localShortSha;
 const deployTarget = process.env.DEPLOY_TARGET || '';
 const isCloudflare = deployTarget === 'cloudflare';
 
+// Models present in public/models are served same-origin on Cloudflare Pages; others stay on jsDelivr.
+let localModels = [];
+try {
+  localModels = fs
+    .readdirSync(path.join(process.cwd(), 'public', 'models'))
+    .filter((f) => f.endsWith('.glb'))
+    .map((f) => `/models/${f}`);
+} catch {
+  localModels = [];
+}
+
 export default defineConfig({
   site: isCloudflare ? 'https://ymy-restoration.pages.dev' : 'https://Ivan666jjj.github.io',
   base: isCloudflare ? '/' : '/yuanmingyuan-restoration',
@@ -30,6 +43,7 @@ export default defineConfig({
     define: {
       __CDN_REF__: JSON.stringify(cdnRef),
       __CDN_VER__: JSON.stringify(cdnVer),
+      __LOCAL_MODELS__: JSON.stringify(localModels),
     },
     build: {
       chunkSizeWarningLimit: 650,
