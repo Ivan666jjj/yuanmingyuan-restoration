@@ -5,7 +5,7 @@ import scenes from '../../data/scenes.json';
 import claimsData from '../../data/claims.json';
 import contributorsData from '../../data/contributors.json';
 import { tGarden, tCategory } from '../../data/i18n.js';
-import { cdnUrl, imgFallback } from '../../utils/cdn.js';
+import { cdnUrl, imgFallback, safeJson } from '../../utils/cdn.js';
 
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
@@ -16,6 +16,26 @@ const fb = (p) => imgFallback(u(p));
 const heroSrcsetCdn = `${cdn('images/hero/dashuifa-hero-960.webp')} 960w, ${cdn('images/hero/dashuifa-hero-1800.webp')} 1800w`;
 const heroSrcsetLocal = `${u('images/hero/dashuifa-hero-960.webp')} 960w, ${u('images/hero/dashuifa-hero-1800.webp')} 1800w`;
 const fbHero = `this.onerror=null;this.srcset='${heroSrcsetLocal}';this.src='${u('images/hero/dashuifa-hero-1800.webp')}'`;
+const heroSpecs = [
+  ['dashuifa', '大水法', 'Dashuifa'],
+  ['haiyantang', '海晏堂', 'Haiyantang'],
+  ['zhengdaguangming', '正大光明', 'Zhengda Guangming'],
+  ['yuanyingguan', '远瀛观', 'Yuanyingguan'],
+  ['fanghu', '方壶胜境', 'Fanghu Shengjing'],
+  ['pengdao', '蓬岛瑶台', 'Pengdao Yaotai'],
+  ['wanfang', '万方安和', 'Wanfang Anhe'],
+  ['shangxia', '上下天光', 'Shangxia Tiantian'],
+];
+const heroSlides = heroSpecs.map(([id, zh, enName]) => {
+  const base = `images/hero/${id}-hero`;
+  return {
+    id,
+    altZh: `${zh}复原图`,
+    altEn: `${enName} restoration`,
+    cdn: { src: cdn(`${base}-1800.webp`), srcset: `${cdn(`${base}-960.webp`)} 960w, ${cdn(`${base}-1800.webp`)} 1800w` },
+    local: { src: u(`${base}-1800.webp`), srcset: `${u(`${base}-960.webp`)} 960w, ${u(`${base}-1800.webp`)} 1800w` },
+  };
+});
 const lp = (p) => u((en ? 'en/' : '') + p);
 
 const done = scenes.scenes.filter((s) => s.status === 'done');
@@ -397,4 +417,87 @@ const T = en
       </div>
     </div>
   </section>
+
+  <script type="application/json" id="hero-slides" set:html={safeJson(heroSlides)}></script>
+  <script>
+    const slidesEl = document.getElementById('hero-slides');
+    const heroImg = document.querySelector('.hero img.bg');
+    if (slidesEl && heroImg) {
+      let slides = [];
+      try { slides = JSON.parse(slidesEl.textContent || '[]'); } catch {}
+      if (Array.isArray(slides) && slides.length > 1) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const INTERVAL = 8000;
+        let lastId = 'dashuifa';
+        let pool = [];
+        let timer = 0;
+        const shuffle = (arr) => {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        };
+        const nextSlide = () => {
+          if (!pool.length) pool = shuffle(slides.filter((s) => s.id !== lastId));
+          return pool.pop();
+        };
+        const applySlide = (slide, local) => {
+          heroImg.onerror = () => {
+            heroImg.onerror = null;
+            if (heroImg.getAttribute('src') !== slide.local.src) {
+              heroImg.removeAttribute('srcset');
+              heroImg.src = slide.local.src;
+            }
+          };
+          heroImg.alt = document.documentElement.lang.startsWith('en') ? slide.altEn : slide.altZh;
+          if (local) {
+            heroImg.removeAttribute('srcset');
+            heroImg.src = slide.local.src;
+          } else {
+            heroImg.srcset = slide.cdn.srcset;
+            heroImg.src = slide.cdn.src;
+          }
+          heroImg.dataset.slide = slide.id;
+          lastId = slide.id;
+        };
+        const schedule = () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            if (document.hidden) return schedule();
+            advance();
+          }, INTERVAL);
+        };
+        const advance = () => {
+          const slide = nextSlide();
+          if (!slide) return schedule();
+          const loader = new Image();
+          let settled = false;
+          const finish = (local) => {
+            if (settled) return;
+            settled = true;
+            if (reduce) {
+              applySlide(slide, local);
+              return schedule();
+            }
+            heroImg.style.opacity = '0';
+            setTimeout(() => {
+              applySlide(slide, local);
+              const reveal = () => { heroImg.style.opacity = '1'; };
+              if (heroImg.decode) heroImg.decode().then(reveal).catch(reveal);
+              else setTimeout(reveal, 60);
+              schedule();
+            }, 480);
+          };
+          loader.onload = () => finish(false);
+          loader.onerror = () => finish(true);
+          loader.sizes = '100vw';
+          loader.srcset = slide.cdn.srcset;
+          loader.src = slide.cdn.src;
+          setTimeout(() => finish(false), 7000);
+        };
+        schedule();
+      }
+    }
+  </script>
 </Base>
