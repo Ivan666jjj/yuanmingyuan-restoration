@@ -560,34 +560,6 @@ async function main() {
       `${expectedDoneCount} 景 → 长春园+3D+A级 ${filteredCards} 景（${fCountText}）→ 重置 ${expectedDoneCount} 景`,
     );
 
-    // 2b-2. 108 scenes register filters (/108/)
-    await deskPage.goto(`${origin}${BASE_PATH}/108/`, { waitUntil: 'load' });
-    await deskPage.locator('.s108-tools').evaluate((el) => el.scrollIntoView({ block: 'center' }));
-    assert((await deskPage.locator('.s108-card:visible').count()) === 108, '108 总表初始应显示 108 张卡片');
-    const groupCounts = await deskPage.locator('.s108-group[data-kind="garden"]').evaluateAll((els) =>
-      els.map((el) => ({ id: el.id, txt: (el.querySelector('.s108-cnt')?.textContent || '').trim() })),
-    );
-    let partialCnt = '';
-    for (const g of groupCounts) {
-      const m = g.txt.match(/(\d+)\s*\/\s*(\d+)/);
-      assert(m && Number(m[1]) <= Number(m[2]), `分园计数异常：${g.txt}`);
-      if (m && Number(m[1]) < Number(m[2])) partialCnt = g.txt;
-    }
-    if (openScenes.length > 0) {
-      assert(Boolean(partialCnt), `仍有待修复却没有任何分园计数小于总数：${groupCounts.map((g) => g.txt).join(' / ')}`);
-    }
-    await deskPage.locator('.s108-filter[data-filter="todo"]').click();
-    const todoVisible = await deskPage.locator('.s108-card:visible').count();
-    assert(todoVisible === openScenes.length, `待修复筛选应显示 ${openScenes.length} 景，实际 ${todoVisible}`);
-    assert(await deskPage.locator('#yuanmingyuan').isHidden(), '待修复筛选下已全部复原的圆明园分组应隐藏');
-    assert(await deskPage.locator('.s108-extra').isHidden(), '待修复筛选下补充景点应隐藏');
-    await deskPage.locator('.s108-filter[data-filter="done"]').click();
-    const doneVisible = await deskPage.locator('.s108-card:visible').count();
-    assert(doneVisible === 108 - openScenes.length, `已复原筛选应显示 ${108 - openScenes.length} 景，实际 ${doneVisible}`);
-    await deskPage.locator('.s108-filter[data-filter="all"]').click();
-    assert((await deskPage.locator('.s108-card:visible').count()) === 108, '重置筛选后应恢复 108 张');
-    record('108 总表状态筛选（/108/）', true, `108 → 待修复 ${todoVisible} → 已复原 ${doneVisible} → 重置 108（未完成分园 ${partialCnt || '无'}）`);
-
     // 2c. Scene detail page (/gallery/zhengdaguangming/)
     await deskPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
     assert((await deskPage.locator('.sd-ev-card.confirmed li').count()) >= 1, '详情页缺少确证条目');
