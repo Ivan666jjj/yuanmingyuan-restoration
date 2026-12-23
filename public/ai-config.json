@@ -1,4 +1,4 @@
 {
-  "apiBase": "",
+  "apiBase": "https://ymy-ai-guide.pages.dev",
   "model": "qwen3.6-flash"
 }

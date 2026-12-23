@@ -8,23 +8,35 @@ Cloudflare Worker 代理，用于网页版「问小园」：
 
 ## 一次性部署
 
+> 当前线上实际使用的入口是 **Cloudflare Pages**：`https://ymy-ai-guide.pages.dev`（`workers.dev` 在国内网络常被墙）。`wrangler.toml` 的 workers 部署保留作备用。
+
+### Cloudflare Pages（推荐，当前线上）
+
 ```bash
 cd serverless/ai-guide
-npx wrangler login                      # 浏览器登录 Cloudflare（本人操作）
-npx wrangler deploy                     # 得到 https://ymy-ai-guide.<subdomain>.workers.dev
-npx wrangler secret put AI_API_KEY      # 粘贴模型 Key（阿里云百炼 Token Plan 的 sk-sp Key 或兼容 OpenAI 的 Key）
-# 可选：
-npx wrangler secret put AI_BASE_URL     # 默认 https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1
-npx wrangler secret put AI_MODEL        # 默认 qwen3.6-flash
+npx wrangler login                                   # 浏览器登录 Cloudflare（本人操作）
+npx wrangler pages project create ymy-ai-guide --production-branch=main
+npx wrangler pages deploy pages --project-name=ymy-ai-guide --branch=main
+printf "%s" "$AI_KEY" | npx wrangler pages secret put AI_API_KEY --project-name=ymy-ai-guide
+npx wrangler pages deploy pages --project-name=ymy-ai-guide --branch=main   # 新增/修改 secret 后再部署一次才生效
 ```
 
-部署后把 Worker 地址写进仓库根的 `public/ai-config.json`：
+### Cloudflare Workers（备用）
+
+```bash
+cd serverless/ai-guide
+npx wrangler deploy                     # https://ymy-ai-guide.<subdomain>.workers.dev
+npx wrangler secret put AI_API_KEY
+```
+
+部署后把地址写进仓库根的 `public/ai-config.json`：
 
 ```json
-{ "apiBase": "https://ymy-ai-guide.<subdomain>.workers.dev" }
+{ "apiBase": "https://ymy-ai-guide.pages.dev" }
 ```
 
 提交后 `/ask/` 与 `/en/ask/` 会自动使用统一服务；未配置或服务不可用时，页面还支持访客填写自己的 DeepSeek API Key（只存浏览器 localStorage，直连 api.deepseek.com）。
+`serverless/ai-guide/pages/_worker.js` 是 Pages 用的同一份 Worker 代码副本。
 
 ## 本地测试
 
