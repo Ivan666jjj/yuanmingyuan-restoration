@@ -125,21 +125,34 @@ def convert_png_to_webp(png_path, webp_path, quality=88, bg_rgb=None):
 
 
 def export_glb(glb_path, warn_mb=7.0):
-    """Export core glTF 2.0 Y-up uncompressed GLB and report size / triangle count."""
+    """Export core glTF 2.0 Y-up uncompressed GLB and report size / triangle count.
+
+    Only render-visible meshes are exported: backdrops hidden with `hide_render`
+    (such as hero-only far terrain) must stay out of the GLB, otherwise they
+    blow up the bounding box and the web viewer frames an empty grey ground.
+    """
     out_p = Path(glb_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)
+    exportable = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.hide_render]
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    for o in exportable:
+        o.select_set(True)
+    if exportable:
+        bpy.context.view_layer.objects.active = exportable[0]
     bpy.ops.export_scene.gltf(
         filepath=str(out_p),
         export_format="GLB",
         export_yup=True,
         export_apply=True,
+        use_selection=True,
         export_draco_mesh_compression_enable=False,
         export_materials="EXPORT",
         export_cameras=False,
         export_lights=False,
     )
     size_mb = out_p.stat().st_size / (1024 * 1024)
-    tris = sum(len(o.data.polygons) * 2 for o in bpy.data.objects if o.type == "MESH")
+    tris = sum(len(o.data.polygons) * 2 for o in exportable)
     print(f"[EXPORT] {out_p.name}: {size_mb:.2f} MB (~{tris} tris)")
     if size_mb > warn_mb:
         print(f"[WARN] {out_p.name} exceeds {warn_mb:.1f} MB recommended budget ({size_mb:.2f} MB)")

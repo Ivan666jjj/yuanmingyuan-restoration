@@ -16,7 +16,7 @@
     - `add_marble_bridge(...)`：单孔白石拱桥。
     - `add_tree_cluster(...)`：松柏、垂柳、金秋银杏树群。
 - `ymy_kit/export_render.py`
-  - `export_glb(path)`：严格按全站规范导出 **Y-up、应用变换、无 Draco 压缩（`≤ 7 MB`）** 的核心 glTF 2.0 文件。
+  - `export_glb(path)`：严格按全站规范导出 **Y-up、应用变换、无 Draco 压缩（`≤ 7 MB`）** 的核心 glTF 2.0 文件；只导出未勾选 `hide_render` 的可见网格，仅用于主图渲染的远景背景（如 `Scene_Far_Env`）不会进入 GLB。
   - `render_standard_views(...)`：一键渲染 `2940×1912` 暖色主图 + 三张 `#F2EFE9` 纸色三视图（`1920×1200`）。
 
 ## 快速试用模板脚本
