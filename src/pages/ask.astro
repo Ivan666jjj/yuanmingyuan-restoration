@@ -1,4 +1,16 @@
 ---
-import AskPage from '../components/pages/AskPage.astro';
+const base = import.meta.env.BASE_URL;
+const target = base.replace(/\/$/, '') + '/gallery/';
 ---
-<AskPage lang="zh" />
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <title>问小园已改为页面悬浮按钮</title>
+  </head>
+  <body>
+    <p>AI 导览「问小园」已改为页面右下角的悬浮按钮。<a href={target}>前往复原图册</a></p>
+  </body>
+</html>

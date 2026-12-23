@@ -723,6 +723,7 @@ const imgLbTitle = isSilkRedraw
       <div class="sd-lb-inst" id="sd-lb-inst"></div>
       <p class="sd-lb-note" id="sd-lb-note"></p>
       <a class="sd-lb-orig" id="sd-lb-orig" target="_blank" rel="noopener" hidden>{T.lbOrig}</a>
+      <button type="button" class="sd-lb-ask" id="sd-lb-ask">{en ? 'Ask Xiaoyuan' : '问小园'}</button>
     </div>
   </dialog>
 
@@ -819,6 +820,10 @@ const imgLbTitle = isSilkRedraw
     });
 
     lbClose?.addEventListener('click', () => lightbox?.close());
+    document.getElementById('sd-lb-ask')?.addEventListener('click', () => {
+      lightbox?.close();
+      window['ymyGuide']?.open?.();
+    });
     lightbox?.addEventListener('click', (e) => {
       if (e.target === lightbox) lightbox.close();
     });
