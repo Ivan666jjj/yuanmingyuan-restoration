@@ -16,7 +16,7 @@ export default {
       return json({ ok: true, model: env.AI_MODEL || 'qwen3.6-flash', stream: true, web: true, ...usage }, 200, cors);
     }
     if (request.method === 'GET' && url.pathname === '/api/stats') {
-      return statsResponse(env, url);
+      return statsResponse(env, url, cors);
     }
     if (request.method === 'POST' && url.pathname === '/api/hit') {
       if (!cors) return json({ error: 'forbidden_origin' }, 403, {});
@@ -74,11 +74,12 @@ export default {
     if (!onTopic) return refusalResponse(cors, lang, wantStream, env.AI_MODEL || 'qwen3.6-flash');
     const useWeb = wantsWeb && (focus || hasYmyTerm(recent, digest));
     if (ctx && typeof ctx.waitUntil === 'function' && env.DB) {
+      const day = bjDay();
       ctx.waitUntil(
-        env.DB.prepare('INSERT INTO daily(day,pv,ai) VALUES(?,0,1) ON CONFLICT(day) DO UPDATE SET ai=ai+1')
-          .bind(bjDay())
-          .run()
-          .catch(() => {}),
+        env.DB.batch([
+          env.DB.prepare('INSERT INTO daily(day,pv,ai) VALUES(?,0,1) ON CONFLICT(day) DO UPDATE SET ai=ai+1').bind(day),
+          env.DB.prepare("INSERT INTO site_daily(site,day,pv,ai) VALUES('ymy',?,0,1) ON CONFLICT(site,day) DO UPDATE SET ai=ai+1").bind(day),
+        ]).catch(() => {}),
       );
     }
     const isGlobalQuestion = /待修复|未复原|还剩|剩哪|哪些景|哪几景|几景|多少景|总数|统计|进度|全部|名单|列表|一共|哪一园|哪个园/i.test(question);
@@ -187,13 +188,32 @@ function streamAnswer(upstream, cors, model, web) {
   });
 }
 
+const SITE_IDS = new Set(['ymy','yigezi','mingqing','zhuanshu','shijing','jiandu','portal','playground','film','rose','xingqiao','other']);
+function normSite(v) {
+  const s = String(v || '').trim().toLowerCase();
+  return SITE_IDS.has(s) ? s : 'other';
+}
+
 function corsHeaders(origin, env) {
   const allowed = String(env.ALLOWED_ORIGINS || 'https://ivan666jjj.github.io,http://localhost:4321,http://127.0.0.1:4321')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
   const isLocal = /^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
-  const extraAllowed = ['https://ymy-restoration.pages.dev'];
+  const extraAllowed = [
+    'https://ymy-restoration.pages.dev',
+    'https://yigezi-life.pages.dev',
+    'https://mingqing-women-authors.pages.dev',
+    'https://zhuanshu-tools.pages.dev',
+    'https://shijing-guyin.pages.dev',
+    'https://jiandu-han.pages.dev',
+    'https://digital-humanities-5mp.pages.dev',
+    'https://xiaohuan-playground.pages.dev',
+    'https://open-ai-film.pages.dev',
+    'https://particle-rose-8t7.pages.dev',
+    'https://xingqiao-65q.pages.dev',
+    'https://han-dh.github.io',
+  ];
   const ok = env.ALLOW_ANY_ORIGIN === '1' || allowed.includes(origin) || extraAllowed.includes(origin) || (origin && isLocal);
   if (!ok) return null;
   return {
@@ -226,20 +246,37 @@ function bjDay(offsetDays = 0) {
   return new Date(Date.now() + 8 * 3600 * 1000 - offsetDays * 86400 * 1000).toISOString().slice(0, 10);
 }
 
-async function statsResponse(env, url) {
+async function statsResponse(env, url, cors) {
   const dateParam = url.searchParams.get('date') || '';
   const day = /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : bjDay();
-  if (!env.DB) return json({ ok: false, error: 'analytics_not_configured' }, 503, {});
+  if (!env.DB) return json({ ok: false, error: 'analytics_not_configured' }, 503, cors || {});
+  const headers = { ...(cors || {}), 'Cache-Control': 'no-store' };
+  const siteParam = String(url.searchParams.get('site') || '').trim().toLowerCase();
   try {
-    const row = await env.DB.prepare('SELECT pv, ai FROM daily WHERE day = ?').bind(day).first();
-    const uv = await env.DB.prepare('SELECT COUNT(*) AS n FROM visitors WHERE day = ?').bind(day).first();
-    return json(
-      { ok: true, date: day, pv: Number(row?.pv || 0), uv: Number(uv?.n || 0), ai: Number(row?.ai || 0) },
-      200,
-      { 'Cache-Control': 'no-store' },
-    );
+    if (!siteParam) {
+      const row = await env.DB.prepare('SELECT pv, ai FROM daily WHERE day = ?').bind(day).first();
+      const uv = await env.DB.prepare('SELECT COUNT(*) AS n FROM visitors WHERE day = ?').bind(day).first();
+      return json({ ok: true, date: day, pv: Number(row?.pv || 0), uv: Number(uv?.n || 0), ai: Number(row?.ai || 0) }, 200, headers);
+    }
+    if (siteParam === 'all') {
+      const rows = await env.DB.prepare('SELECT site, pv, ai FROM site_daily WHERE day = ?').bind(day).all();
+      const uvRows = await env.DB.prepare('SELECT site, COUNT(*) AS n FROM site_visitors WHERE day = ? GROUP BY site').bind(day).all();
+      const uvMap = new Map((uvRows.results || []).map((r) => [r.site, Number(r.n || 0)]));
+      const sites = [];
+      let pv = 0, uv = 0, ai = 0;
+      for (const r of rows.results || []) {
+        const p = Number(r.pv || 0), v = Number(uvMap.get(r.site) || 0), a = Number(r.ai || 0);
+        pv += p; uv += v; ai += a;
+        sites.push({ site: r.site, pv: p, uv: v, ai: a });
+      }
+      sites.sort((a, b) => b.pv - a.pv || a.site.localeCompare(b.site));
+      return json({ ok: true, date: day, site: 'all', pv, uv, ai, sites }, 200, headers);
+    }
+    const row = await env.DB.prepare('SELECT pv, ai FROM site_daily WHERE site = ? AND day = ?').bind(siteParam, day).first();
+    const uv = await env.DB.prepare('SELECT COUNT(*) AS n FROM site_visitors WHERE site = ? AND day = ?').bind(siteParam, day).first();
+    return json({ ok: true, date: day, site: siteParam, pv: Number(row?.pv || 0), uv: Number(uv?.n || 0), ai: Number(row?.ai || 0) }, 200, headers);
   } catch {
-    return json({ ok: false, error: 'stats_unavailable' }, 503, {});
+    return json({ ok: false, error: 'stats_unavailable' }, 503, headers);
   }
 }
 
@@ -253,26 +290,39 @@ async function recordHit(request, env, ctx, cors) {
     return json({ error: 'bad_body' }, 400, cors);
   }
   if (raw.length > 2048) return json({ error: 'payload_too_large' }, 413, cors);
+  let body = {};
   try {
-    JSON.parse(raw);
+    body = JSON.parse(raw) || {};
   } catch {
     return json({ error: 'bad_json' }, 400, cors);
   }
   const headers = { ...cors, ...secHeaders(), 'Cache-Control': 'no-store' };
   const ua = request.headers.get('user-agent') || '';
   if (HIT_BOT_RE.test(ua)) return new Response(null, { status: 204, headers });
+  const site = body.s ? normSite(body.s) : 'ymy';
   if (env.DB) {
     const day = bjDay();
     const ip = request.headers.get('cf-connecting-ip') || 'unknown';
     const work = (async () => {
       try {
-        const buf = new TextEncoder().encode(`${day}|${ip}|${ua}|ymy-analytics-v1`);
-        const digest = await crypto.subtle.digest('SHA-256', buf);
-        const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
-        await env.DB.batch([
-          env.DB.prepare('INSERT INTO daily(day,pv,ai) VALUES(?,1,0) ON CONFLICT(day) DO UPDATE SET pv=pv+1').bind(day),
-          env.DB.prepare('INSERT OR IGNORE INTO visitors(day,hash) VALUES(?,?)').bind(day, hash),
-        ]);
+        const hashOf = async (tag) => {
+          const buf = new TextEncoder().encode(`${day}|${tag}|${ip}|${ua}|analytics-v1`);
+          const digest = await crypto.subtle.digest('SHA-256', buf);
+          return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+        };
+        const siteHash = await hashOf(site);
+        const stmts = [
+          env.DB.prepare('INSERT INTO site_daily(site,day,pv,ai) VALUES(?,?,1,0) ON CONFLICT(site,day) DO UPDATE SET pv=pv+1').bind(site, day),
+          env.DB.prepare('INSERT OR IGNORE INTO site_visitors(site,day,hash) VALUES(?,?,?)').bind(site, day, siteHash),
+        ];
+        if (site === 'ymy') {
+          const oldHash = await hashOf('ymy-old');
+          stmts.push(
+            env.DB.prepare('INSERT INTO daily(day,pv,ai) VALUES(?,1,0) ON CONFLICT(day) DO UPDATE SET pv=pv+1').bind(day),
+            env.DB.prepare('INSERT OR IGNORE INTO visitors(day,hash) VALUES(?,?)').bind(day, oldHash),
+          );
+        }
+        await env.DB.batch(stmts);
       } catch {}
     })();
     if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(work);
