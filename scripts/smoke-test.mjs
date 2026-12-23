@@ -44,6 +44,8 @@ const CORE_ROUTES = [
   '/3d/',
   '/contribute/',
   '/method/',
+  '/ask/',
+  '/en/ask/',
 ];
 
 async function loadPlaywright() {
@@ -363,7 +365,7 @@ async function main() {
       const overflow = await deskPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       assert(!overflow, `${route} 存在水平溢出`);
     }
-    record('核心页面路由（9 路）', true, `HTTP 200 · 0 横向溢出`);
+    record(`核心页面路由（${CORE_ROUTES.length} 路）`, true, `HTTP 200 · 0 横向溢出`);
 
     // 1b. Theme toggle + ambient audio controls
     await deskPage.evaluate(() => { try { localStorage.removeItem('ymy-theme'); } catch (e) {} });
@@ -569,6 +571,7 @@ async function main() {
     await deskPage.goto(`${origin}${BASE_PATH}/gallery/zhengdaguangming/`, { waitUntil: 'load' });
     assert((await deskPage.locator('.sd-ev-card.confirmed li').count()) >= 1, '详情页缺少确证条目');
     assert((await deskPage.locator('.sd-src-card').count()) >= 1, '详情页缺少参考来源卡片');
+    assert((await deskPage.locator('#giscus-host').count()) === 1, '详情页缺少 Giscus 评论区挂载点');
     const quoteCount = await deskPage.locator('.sd-src-quote blockquote').count();
     assert(quoteCount >= 1, '详情页缺少文献原文引述');
     const quoteText = (await deskPage.locator('.sd-src-quote blockquote').first().textContent())?.trim();

@@ -1,0 +1,13 @@
+name = "ymy-ai-guide"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+AI_MODEL = "qwen3.6-flash"
+# AI_BASE_URL = "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1"
+# ALLOWED_ORIGINS = "https://ivan666jjj.github.io,http://localhost:4321"
+# Optional: create a KV namespace and bind it as RATE for persistent per-IP limits
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "<your-kv-namespace-id>"

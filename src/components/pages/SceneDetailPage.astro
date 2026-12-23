@@ -157,6 +157,8 @@ const T = en
       kbdHint: `Shortcuts: ← / → previous or next scene · ${kbdRange} switch view`,
       zoomMain: 'Enlarge',
       relatedHeading: `More in ${gardenLabel}`,
+      commentsHeading: 'Comments',
+      commentsHint: 'Comments are powered by GitHub Discussions — sign in with GitHub to join the discussion or corrections for this scene.',
       client: {
         en: true,
         hsShow: 'Annotations',
@@ -248,6 +250,8 @@ const T = en
       kbdHint: `快捷键：← / → 切换上下景 · ${kbdRange} 切换视图`,
       zoomMain: '放大看图',
       relatedHeading: `同属${gardenLabel}的其他已复原景观`,
+      commentsHeading: '讨论与纠错',
+      commentsHint: '评论基于 GitHub Discussions，使用 GitHub 账号登录后即可参与本景的讨论与纠错。',
       client: {
         en: false,
         hsShow: '构件标注',
@@ -722,6 +726,23 @@ const imgLbTitle = isSilkRedraw
     </div>
   </dialog>
 
+  <section class="tight sd-comments" id="comments">
+    <div class="wrap">
+      <h2 class="h2">{T.commentsHeading}</h2>
+      <p class="small sd-comments-hint">{T.commentsHint}</p>
+      <div
+        class="giscus-host"
+        id="giscus-host"
+        data-repo="Ivan666jjj/yuanmingyuan-restoration"
+        data-repo-id="R_kgDOV1QD4g"
+        data-category="General"
+        data-category-id="DIC_kwDOV1QD4s4DLkWX"
+        data-mapping="pathname"
+        data-lang={en ? 'en' : 'zh-CN'}
+      ></div>
+    </div>
+  </section>
+
   <script type="application/json" id="sd-i18n" set:html={safeJson(T.client)}></script>
   <script type="application/json" id="sd-hotspots" set:html={safeJson(hsList)}></script>
   <script>
@@ -1152,6 +1173,47 @@ const imgLbTitle = isSilkRedraw
     };
     if (location.hash === '#3d' || location.hash === '#compare' || location.hash === '#source') syncFromHash();
     addEventListener('hashchange', syncFromHash);
+
+    // ---- Giscus comments (GitHub Discussions backed, lazy-loaded) ----
+    const giscusHost = document.getElementById('giscus-host');
+    if (giscusHost) {
+      let giscusLoaded = false;
+      const giscusTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'transparent_dark' : 'light');
+      const loadGiscus = () => {
+        if (giscusLoaded) return;
+        giscusLoaded = true;
+        const sc = document.createElement('script');
+        sc.src = 'https://giscus.app/client.js';
+        sc.async = true;
+        sc.crossOrigin = 'anonymous';
+        sc.dataset.repo = giscusHost.dataset.repo || '';
+        sc.dataset.repoId = giscusHost.dataset.repoId || '';
+        sc.dataset.category = giscusHost.dataset.category || '';
+        sc.dataset.categoryId = giscusHost.dataset.categoryId || '';
+        sc.dataset.mapping = giscusHost.dataset.mapping || 'pathname';
+        sc.dataset.strict = '0';
+        sc.dataset.reactionsEnabled = '1';
+        sc.dataset.emitMetadata = '0';
+        sc.dataset.inputPosition = 'top';
+        sc.dataset.theme = giscusTheme();
+        sc.dataset.lang = giscusHost.dataset.lang || 'zh-CN';
+        sc.dataset.loading = 'lazy';
+        giscusHost.appendChild(sc);
+      };
+      if ('IntersectionObserver' in window) {
+        const gio = new IntersectionObserver((entries) => {
+          if (entries.some((en) => en.isIntersecting)) { loadGiscus(); gio.disconnect(); }
+        }, { rootMargin: '300px 0px' });
+        gio.observe(giscusHost);
+      } else {
+        loadGiscus();
+      }
+      new MutationObserver(() => {
+        if (!giscusLoaded) return;
+        const frame = giscusHost.querySelector('iframe.giscus-frame');
+        frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app');
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
   </script>
 
   <style>
@@ -1166,5 +1228,16 @@ const imgLbTitle = isSilkRedraw
     @media (max-width: 720px) {
       .sd-kbd-hint { display: none; }
     }
+    .sd-comments {
+      padding: 34px 0 20px;
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .sd-comments-hint {
+      margin: 6px 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .giscus-host { min-height: 120px; }
   </style>
 </Base>
