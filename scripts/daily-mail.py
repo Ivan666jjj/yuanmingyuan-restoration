@@ -41,6 +41,7 @@ API = "https://api.github.com"
 
 CLAIM_PREFIXES = ("[认领]", "认领：", "认领:", "[claim]", "claim：", "claim:")
 ESCALATE_HOURS = 48  # 承诺的首次回应时限
+ANALYTICS_URL = "https://ymy-ai-guide.pages.dev/api/stats"
 
 
 # ---------- GitHub ----------
@@ -69,6 +70,116 @@ def gh_write(path, token, payload):
         })
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+def gh_graphql(query, variables, token):
+    req = urllib.request.Request(
+        f"{API}/graphql",
+        data=json.dumps({"query": query, "variables": variables}).encode("utf-8"),
+        headers={
+            "Accept": "application/json",
+            "Authorization": f"Bearer {token}",
+            "User-Agent": "yuanmingyuan-daily-mail",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def parse_iso(value):
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+
+
+def fetch_analytics(day):
+    """昨日浏览/使用统计（站内匿名计数，D1）。失败返回 None，不影响日报发送。"""
+    try:
+        req = urllib.request.Request(
+            f"{ANALYTICS_URL}?date={day}",
+            headers={"User-Agent": "yuanmingyuan-daily-mail", "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            j = json.loads(resp.read().decode("utf-8"))
+        if not j.get("ok"):
+            raise ValueError(j.get("error") or "not ok")
+        return {
+            "date": day,
+            "pv": int(j.get("pv") or 0),
+            "uv": int(j.get("uv") or 0),
+            "ai": int(j.get("ai") or 0),
+        }
+    except Exception as exc:
+        print(f"warn: analytics fetch failed: {exc}", file=sys.stderr)
+        return None
+
+
+def fetch_comments(repo, token, since, until):
+    """昨日 Giscus / GitHub Discussions 新增评论；失败返回 None。"""
+    if not token or "/" not in repo:
+        return None
+    try:
+        owner, name = repo.split("/", 1)
+        query = """query($owner:String!,$name:String!,$cursor:String){
+          repository(owner:$owner, name:$name){
+            discussions(first:50, orderBy:{field:UPDATED_AT, direction:DESC}, after:$cursor){
+              totalCount
+              pageInfo { hasNextPage endCursor }
+              nodes {
+                title url createdAt updatedAt
+                comments(last:30) { totalCount nodes { author { login } body createdAt url } }
+              }
+            }
+          }
+        }"""
+        discussions = []
+        cursor = None
+        total_comments = 0
+        for _ in range(4):
+            res = gh_graphql(query, {"owner": owner, "name": name, "cursor": cursor}, token)
+            repo_data = ((res.get("data") or {}).get("repository") or {})
+            block = repo_data.get("discussions") or {}
+            total_discussions = int(block.get("totalCount") or 0)
+            nodes = block.get("nodes") or []
+            for node in nodes:
+                total_comments += int((node.get("comments") or {}).get("totalCount") or 0)
+                discussions.append(node)
+            page = block.get("pageInfo") or {}
+            cursor = page.get("endCursor")
+            if not page.get("hasNextPage") or not cursor:
+                break
+            oldest_updated = parse_iso(nodes[-1].get("updatedAt")) if nodes else None
+            if oldest_updated and oldest_updated < since:
+                break
+        new_comments = []
+        new_discussions = 0
+        for node in discussions:
+            created = parse_iso(node.get("createdAt"))
+            if created and since <= created < until:
+                new_discussions += 1
+            for c in ((node.get("comments") or {}).get("nodes") or []):
+                ct = parse_iso(c.get("createdAt"))
+                if ct and since <= ct < until:
+                    new_comments.append({
+                        "author": ((c.get("author") or {}).get("login") or "unknown"),
+                        "body": (c.get("body") or "").strip(),
+                        "url": c.get("url") or node.get("url") or "",
+                        "discussion": node.get("title") or "",
+                        "created": ct.astimezone(CST).strftime("%m-%d %H:%M"),
+                    })
+        new_comments.sort(key=lambda x: x["created"], reverse=True)
+        return {
+            "total_discussions": total_discussions,
+            "total_comments": total_comments,
+            "new": new_comments,
+            "new_discussions": new_discussions,
+        }
+    except Exception as exc:
+        print(f"warn: comments fetch failed: {exc}", file=sys.stderr)
+        return None
 
 
 def state_done(repo, token, issue_no):
@@ -261,6 +372,49 @@ def render_html(rep, repo_url, now):
         else:
             snap_note = f'{stamp} UTC'
 
+    an = rep.get("analytics")
+    if an:
+        analytics_block = f"""
+  <div style="margin-top:18px;padding:16px 20px;background:#fff;border:1px solid #e6e2da;">
+    <div style="font-size:13px;color:#5f6368;">昨日浏览与使用 · {esc(an["date"])}（北京时间）</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;">
+      <tr>
+        <td style="width:33%;font-size:13px;color:#5f6368;">访客（UV）<br><b style="font-size:24px;color:#1f1f1f;">{an["uv"]}</b> <span style="font-size:12px;">人</span></td>
+        <td style="width:33%;font-size:13px;color:#5f6368;">浏览量（PV）<br><b style="font-size:24px;color:#1f1f1f;">{an["pv"]}</b> <span style="font-size:12px;">次</span></td>
+        <td style="width:33%;font-size:13px;color:#5f6368;">问小园使用<br><b style="font-size:24px;color:#1f1f1f;">{an["ai"]}</b> <span style="font-size:12px;">次</span></td>
+      </tr>
+    </table>
+    <div style="font-size:11px;color:#80868b;margin-top:8px;">站内匿名计数：按天去重，不保存 IP 原文</div>
+  </div>"""
+    else:
+        analytics_block = """
+  <div style="margin-top:18px;padding:12px 14px;background:#fef7e0;border-left:3px solid #f9ab00;font-size:12px;color:#5f6368;">昨日浏览统计暂不可用（analytics API 未返回数据）</div>"""
+
+    cm = rep.get("comments")
+    if cm is None:
+        comments_block = """
+  <h2 style="font-size:15px;color:#3c4043;margin:26px 0 8px;">昨日评论</h2>
+  <p style="font-size:13px;color:#5f6368;margin:0;">评论数据暂不可用（Discussions 读取失败）</p>"""
+    elif not cm["new"]:
+        comments_block = f"""
+  <h2 style="font-size:15px;color:#3c4043;margin:26px 0 8px;">昨日评论</h2>
+  <p style="font-size:13px;color:#5f6368;margin:0;">昨日暂无新增评论。当前讨论共 {cm["total_discussions"]} 条 · 评论 {cm["total_comments"]} 条。</p>"""
+    else:
+        citems = []
+        for c in cm["new"][:10]:
+            snippet = re.sub(r"\s+", " ", c["body"]).strip()[:140]
+            citems.append(
+                f'<li style="margin:7px 0;font-size:13px;color:#3c4043;line-height:1.6;">'
+                f'<a href="{c["url"]}" style="color:#8c1d18;text-decoration:none;">@{esc(c["author"])}</a>'
+                f' · {esc(c["discussion"])} <span style="color:#80868b;font-size:12px;">{esc(c["created"])}</span>'
+                f'<div style="color:#5f6368;font-size:12px;margin-top:2px;">{esc(snippet)}</div></li>'
+            )
+        disc_note = f"，新增讨论 {cm['new_discussions']} 条" if cm["new_discussions"] else ""
+        comments_block = f"""
+  <h2 style="font-size:15px;color:#3c4043;margin:26px 0 8px;">昨日评论（{len(cm["new"])} 条新增{disc_note}）</h2>
+  <ul style="margin:0;padding-left:18px;">{"".join(citems)}</ul>
+  <div style="font-size:11px;color:#80868b;margin-top:4px;">当前讨论共 {cm["total_discussions"]} 条 · 评论 {cm["total_comments"]} 条</div>"""
+
     return f"""<!DOCTYPE html>
 <html><body style="margin:0;padding:0;background:#f5f3ef;">
 <div style="max-width:620px;margin:0 auto;padding:28px 20px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f5f3ef;">
@@ -280,6 +434,7 @@ def render_html(rep, repo_url, now):
       </tr>
     </table>
   </div>
+{analytics_block}{comments_block}
 {urgent_block}{pending_block}{fail_block}
   <h2 style="font-size:15px;color:#3c4043;margin:26px 0 8px;">进行中的认领</h2>
   <ul style="margin:0;padding-left:18px;">{claim_list}</ul>
@@ -383,6 +538,11 @@ def main():
 
     rep = build_report(scenes, claims, issues, runs)
     rep["snap"] = snap
+    today_start = datetime(now.year, now.month, now.day, tzinfo=CST)
+    since = today_start - timedelta(days=1)
+    until = today_start
+    rep["analytics"] = fetch_analytics(since.strftime("%Y-%m-%d"))
+    rep["comments"] = fetch_comments(repo, token, since.astimezone(timezone.utc), until.astimezone(timezone.utc))
     # 补认领人
     for s in rep["claimed"]:
         c = claims.get(s["id"]) or []
@@ -394,12 +554,17 @@ def main():
         f"[圆明园] {now:%m-%d} 日报｜已复原 {len(rep['done'])}/{rep['total']}"
         f" · 认领中 {len(rep['claimed'])} · 待处理 {len(rep['urgent'])}"
     )
+    if rep.get("analytics"):
+        subject += f" · 昨日访客 {rep['analytics']['uv']} / 浏览 {rep['analytics']['pv']}"
     if dry:
         out = Path(tempfile.gettempdir()) / "daily-mail-preview.html"
         out.write_text(html, encoding="utf-8")
         print("preview:", out)
         print(subject)
         print(f"urgent={len(rep['urgent'])} pending={len(rep['pending'])} claimed={len(rep['claimed'])} failed_runs={len(rep['failed'])}")
+        print("analytics:", rep.get("analytics"))
+        if rep.get("comments") is not None:
+            print("comments:", len(rep["comments"]["new"]), "new /", rep["comments"]["total_comments"], "total")
         return
     print("sent to", send(subject, html))
     state_mark(repo, token, state_issue, now)

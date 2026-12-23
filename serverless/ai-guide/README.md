@@ -79,3 +79,13 @@ curl -s -N -X POST http://localhost:8787/api/ask \
 ```
 
 更新景点数据后重新生成摘要：`node scripts/ai/build-digest.mjs`（生成 `public/ai-digest.json`）。`deploy.yml` 每次构建前会自动执行该脚本，保证线上摘要与 `scenes.json` 同步。
+
+## 访问统计与每日日报（D1）
+
+- 站点 `Base.astro` 注入匿名 beacon（仅在非 localhost 页面空闲时发送）→ `POST /api/hit`。
+- D1 绑定 `DB`（库 `ymy-analytics`），表：`daily(day TEXT PK, pv INT, ai INT)`、`visitors(day TEXT, hash TEXT, PRIMARY KEY(day,hash))`。
+- 访客去重：`sha256(北京时间日期|IP|UA|固定盐)` 截 24 位，只存哈希、不存 IP 原文；北京时间自然日。
+- `POST /api/hit`：Origin 白名单、≤2KB、过滤常见爬虫 UA，记录 PV/UV（204）。
+- `/api/ask` 通过主题预检后的实际问答，`ai` +1。
+- `GET /api/stats?date=YYYY-MM-DD`（默认今天）：返回 `{ok,date,pv,uv,ai}`，供 `scripts/daily-mail.py` 每日读取昨日数据。
+- 每日日报（`.github/workflows/daily-mail.yml`）同时用 GitHub GraphQL 读取 Discussions 昨日新增评论（workflow 需要 `discussions: read` 权限）。
