@@ -213,7 +213,7 @@ const T = en
           : [s.name, s.en, s.id, s.garden, s.category, s.model3d.tool || '', s.model3d.basis || ''].join(' ').toLowerCase();
         return (
           <article class="d3-item" data-garden={s.garden} data-hashs={hsList?.length ? '1' : '0'} data-search={searchText}>
-            <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? asset(s.model3d.glb) : undefined} data-camera={s.model3d.camera} data-target={s.model3d.target} data-ground-y={s.id === 'zhengdaguangming' ? '-0.05' : ''} data-title={`${title} · ${en ? '3D model' : '三维模型'}`}>
+            <div class="d3-view" data-id={s.id} data-glb={s.model3d.glb ? cdn(s.model3d.glb) : undefined} data-glb-local={s.model3d.glb ? asset(s.model3d.glb) : undefined} data-lod={s.model3d.glb ? asset(`/models-lod/${s.id}.glb`) : undefined} data-camera={s.model3d.camera} data-target={s.model3d.target} data-ground-y={s.id === 'zhengdaguangming' ? '-0.05' : ''} data-title={`${title} · ${en ? '3D model' : '三维模型'}`}>
               <img src={s.thumb ? cdn(s.thumb) : asset(s.model3d.hero || s.image)} onerror={fb(s.thumb || s.model3d.hero || s.image)} alt={`${title}${en ? ' 3D model' : '三维模型'}`} loading={idx < 4 ? "eager" : "lazy"} fetchpriority={idx < 2 ? "high" : undefined} decoding="async" />
               <button type="button" class="d3-load">{T.loadBtn}</button>
             </div>
@@ -345,6 +345,7 @@ const T = en
           const viewer = mountThreeViewer(stage, {
             glbUrl: view.dataset.glb,
             fallbackUrl: view.dataset.glbLocal,
+            lodUrl: view.dataset.lod || null,
             hotspots: HOTSPOTS[view.dataset.id] || [],
             en: D3.en,
             cameraSpec: view.dataset.camera || '195deg 62deg auto',

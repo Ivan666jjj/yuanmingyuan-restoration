@@ -677,6 +677,8 @@ export function mountThreeViewer(container, options = {}) {
   const {
     glbUrl,
     fallbackUrl = null,
+    lodUrl = null,
+    lodFallbackUrl = null,
     hotspots = [],
     en = false,
     cameraSpec = '',
@@ -781,6 +783,9 @@ export function mountThreeViewer(container, options = {}) {
   controls.autoRotateSpeed = 0.35;
 
   let modelRoot = null;
+  let envGroup = null;
+  let previewActive = false;
+  let fullReady = false;
   let modelCenter = parsedTarget ? parsedTarget.clone() : new THREE.Vector3(0, 4.0, 0);
   let modelRadius = 46;
   let defaultDist = 92;
@@ -1137,8 +1142,9 @@ export function mountThreeViewer(container, options = {}) {
 
   function setHotspotsVisible(visible) {
     hotspotsVisible = Boolean(visible);
-    hsLayer.hidden = !hotspotsVisible;
-    container.classList.toggle('hide-hotspots', !hotspotsVisible);
+    const blocked = previewActive && !fullReady;
+    hsLayer.hidden = blocked || !hotspotsVisible;
+    container.classList.toggle('hide-hotspots', blocked || !hotspotsVisible);
     if (!hotspotsVisible) clearActiveHotspot();
     if (hudBtns.hs) {
       hudBtns.hs.setAttribute('aria-pressed', String(hotspotsVisible));
@@ -1236,11 +1242,50 @@ export function mountThreeViewer(container, options = {}) {
 
   const loader = new GLTFLoader();
   let isReady = false;
-  let triedFallback = false;
+  let previewLoaded = false;
 
-  const handleLoadSuccess = (gltf) => {
+  const disposeObject = (root) => {
+    if (!root) return;
+    root.traverse((o) => {
+      if (o.isMesh) {
+        o.geometry?.dispose();
+        const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+        mats.forEach((m) => {
+          if (!m) return;
+          Object.values(m).forEach((v) => { if (v && v.isTexture) v.dispose(); });
+          m.dispose?.();
+        });
+      }
+    });
+  };
+
+  const handleLoadSuccess = (gltf, { preview = false } = {}) => {
     if (disposed) return;
+    const wasPreview = previewActive && Boolean(modelRoot) && !preview;
+    const keepAz = wasPreview ? controls.getAzimuthalAngle() : null;
+    const keepRatio = wasPreview ? controls.getDistance() / Math.max(1e-6, modelRadius) : null;
+    if (modelRoot) {
+      scene.remove(modelRoot);
+      disposeObject(modelRoot);
+      modelRoot = null;
+    }
+    if (mixer) {
+      mixer.stopAllAction();
+      mixer = null;
+    }
     modelRoot = gltf.scene;
+
+    if (preview) {
+      // LOD mirrors are normalized to a unit box; rescale so preview framing approximates the full model.
+      modelRoot.updateMatrixWorld(true);
+      const rb = new THREE.Box3().setFromObject(modelRoot);
+      const rs = rb.getSize(new THREE.Vector3());
+      const rr = Math.max(1e-4, Math.hypot(rs.x, rs.z) * 0.52);
+      const wantR = Math.max(18, (parsedCam.distHint || 47) * 1.18);
+      modelRoot.scale.multiplyScalar(wantR / rr);
+      modelRoot.updateMatrixWorld(true);
+    }
+
     const box = new THREE.Box3().setFromObject(modelRoot);
     const envInfo = enhanceLoadedModel(modelRoot, box);
     if (groundY !== null && Number.isFinite(groundY)) {
@@ -1266,20 +1311,54 @@ export function mountThreeViewer(container, options = {}) {
       ? Math.max(modelRadius * 1.15, Math.min(modelRadius * 2.45, parsedCam.distHint * 1.12))
       : modelRadius * 2.0;
 
-    const { group: envGroup, outerWaterMat: wm } = createSurroundingEnvironment(box, envInfo, LIGHT_PRESETS[currentLight]);
-    outerWaterMat = wm;
-    scene.add(envGroup);
+    if (!preview) {
+      const { group: eg, outerWaterMat: wm } = createSurroundingEnvironment(box, envInfo, LIGHT_PRESETS[currentLight]);
+      envGroup = eg;
+      outerWaterMat = wm;
+      scene.add(envGroup);
+    }
 
     controls.minDistance = modelRadius * 0.40;
     controls.maxDistance = modelRadius * 2.45;
 
     applyLightPreset(currentLight);
     applyShadowFrustum();
-    setCameraView({
-      elevation: currentElevation,
-      azimuthDeg: startAzimuth,
-      distanceMul: ELEVATION_PRESETS[currentElevation].distMul,
-    });
+    if (preview) {
+      previewActive = true;
+      fullReady = false;
+      hsLayer.hidden = true;
+      container.classList.add('hide-hotspots');
+      setCameraView({
+        elevation: currentElevation,
+        azimuthDeg: startAzimuth,
+        distanceMul: ELEVATION_PRESETS[currentElevation].distMul,
+      });
+      loadingEl.textContent = en ? 'Lightweight preview ready · loading full model…' : '轻量预览已就绪，正在加载精细模型…';
+      renderOnce();
+      return;
+    }
+
+    previewActive = false;
+    fullReady = true;
+    if (wasPreview && keepAz !== null) {
+      const cfg = ELEVATION_PRESETS[currentElevation];
+      const polar = degToRad(cfg.polarDeg);
+      const tgt = modelCenter.clone().add(new THREE.Vector3(0, cfg.targetYOffset, 0));
+      const dist = Math.max(controls.minDistance, Math.min(controls.maxDistance, keepRatio * modelRadius));
+      controls.target.copy(tgt);
+      controls.minPolarAngle = polar;
+      controls.maxPolarAngle = polar;
+      camera.position.copy(tgt).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, keepAz));
+      controls.update();
+      hsLayer.hidden = !hotspotsVisible;
+      container.classList.toggle('hide-hotspots', !hotspotsVisible);
+    } else {
+      setCameraView({
+        elevation: currentElevation,
+        azimuthDeg: startAzimuth,
+        distanceMul: ELEVATION_PRESETS[currentElevation].distMul,
+      });
+    }
 
     loadingEl.remove();
     isReady = true;
@@ -1290,37 +1369,81 @@ export function mountThreeViewer(container, options = {}) {
   };
 
   const slowTimer = setTimeout(() => {
-    if (!isReady && !disposed) {
+    if (!isReady && !previewLoaded && !disposed) {
       loadingEl.textContent = en ? 'Still loading — you can switch back to the still image if the network is slow.' : '模型加载较慢，可先切回复原图查看。';
     }
   }, 12000);
   apiCleanup.push(() => clearTimeout(slowTimer));
 
-  const loadFrom = (url) => {
-    loader.load(
-      url,
-      (gltf) => { clearTimeout(slowTimer); handleLoadSuccess(gltf); },
-      (ev) => {
-        if (ev && ev.total && !isReady) {
-          const pct = Math.min(99, Math.round((ev.loaded / ev.total) * 100));
-          loadingEl.textContent = en ? `Loading 3D scene… ${pct}%` : `正在加载高精度实景三维模型… ${pct}%`;
-        }
-      },
-      (err) => {
-        clearTimeout(slowTimer);
-        if (disposed) return;
-        if (!triedFallback && fallbackUrl && fallbackUrl !== url) {
-          triedFallback = true;
-          loadFrom(fallbackUrl);
-          return;
-        }
-        loadingEl.textContent = en ? 'Failed to load 3D model.' : '三维模型加载失败';
-        console.error('[threeViewer] load error:', err);
-        if (onError) onError(err);
-      },
-    );
+  const setProgress = (phase, pct) => {
+    if (phase === 'preview') {
+      loadingEl.textContent = en ? `Loading lightweight preview… ${pct}%` : `正在加载轻量预览… ${pct}%`;
+    } else {
+      loadingEl.textContent = en ? `Loading full 3D scene… ${pct}%` : `正在加载高精度实景三维模型… ${pct}%`;
+    }
   };
-  loadFrom(glbUrl);
+
+  const loadFull = () => {
+    let tried = false;
+    const tryUrl = (url) => {
+      loader.load(
+        url,
+        (gltf) => { clearTimeout(slowTimer); handleLoadSuccess(gltf, { preview: false }); },
+        (ev) => {
+          if (ev && ev.total && !fullReady) {
+            setProgress('full', Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
+          }
+        },
+        (err) => {
+          clearTimeout(slowTimer);
+          if (disposed) return;
+          if (!tried && fallbackUrl && fallbackUrl !== url) {
+            tried = true;
+            tryUrl(fallbackUrl);
+            return;
+          }
+          loadingEl.textContent = previewLoaded
+            ? (en ? 'Full model failed to load — showing lightweight preview.' : '精细模型加载失败，当前显示轻量预览。')
+            : (en ? 'Failed to load 3D model.' : '三维模型加载失败');
+          console.error('[threeViewer] load error:', err);
+          if (onError) onError(err);
+        },
+      );
+    };
+    tryUrl(glbUrl);
+  };
+
+  if (lodUrl && lodUrl !== glbUrl) {
+    let triedLod = false;
+    const tryLod = (url) => {
+      loader.load(
+        url,
+        (gltf) => {
+          if (disposed) return;
+          previewLoaded = true;
+          clearTimeout(slowTimer);
+          handleLoadSuccess(gltf, { preview: true });
+          loadFull();
+        },
+        (ev) => {
+          if (ev && ev.total && !previewLoaded) {
+            setProgress('preview', Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
+          }
+        },
+        () => {
+          if (!triedLod && lodFallbackUrl && lodFallbackUrl !== url) {
+            triedLod = true;
+            tryLod(lodFallbackUrl);
+            return;
+          }
+          loadFull();
+        },
+      );
+    };
+    tryLod(lodUrl);
+  } else {
+    loadFull();
+  }
 
   rafId = requestAnimationFrame(animate);
 
