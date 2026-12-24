@@ -35,7 +35,7 @@ from email.utils import formataddr, formatdate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://ivan666jjj.github.io/yuanmingyuan-restoration/"
+SITE = "https://ymy-restoration.pages.dev/"
 CST = timezone(timedelta(hours=8))
 API = "https://api.github.com"
 

@@ -6,8 +6,8 @@ authors:
   - family-names: Yan
     given-names: Yuhuan
     alias: 严毓焕
-version: "1.0.0"
-doi: "10.5281/zenodo.25586891"
+version: "1.1.0"
+doi: "10.5281/zenodo.25588944"
 date-released: 2026-12-24
 url: "https://ymy-restoration.pages.dev/"
 repository-code: "https://github.com/Ivan666jjj/yuanmingyuan-restoration"

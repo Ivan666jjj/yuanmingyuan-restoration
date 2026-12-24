@@ -2197,8 +2197,8 @@
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        9.58,
+        -0.0
       ],
       "norm": [
         0,
@@ -2207,14 +2207,14 @@
       ],
       "label": "天然图画主殿",
       "labelEn": "Tianran Tuhua main hall",
-      "note": "天然图画主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Tianran Tuhua, the primary building of the 3D massing model."
+      "note": "天然图画主殿（精修三维参数化模型，非测绘）：面阔五间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「天然图畫」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Tianran Tuhua (refined parametric 3D model, not a survey): five bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “天然图畫” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        7.3
       ],
       "norm": [
         0,
@@ -2223,16 +2223,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "bitongshuyuan": [
     {
       "pos": [
         0.0,
-        2.0,
-        9.0
+        7.6,
+        -2.0
       ],
       "norm": [
         0,
@@ -2241,14 +2241,14 @@
       ],
       "label": "碧桐书院主殿",
       "labelEn": "Bitong Shuyuan main hall",
-      "note": "碧桐书院主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Bitong Shuyuan, the primary building of the 3D massing model."
+      "note": "碧桐书院主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「碧桐書院」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Bitong Shuyuan (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “碧桐書院” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        2.0,
-        0.2
+        1.11,
+        5.05
       ],
       "norm": [
         0,
@@ -2257,16 +2257,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "ciyunpuhu": [
     {
       "pos": [
         0.0,
-        -16.0,
-        9.0
+        9.75,
+        -6.0
       ],
       "norm": [
         0,
@@ -2275,14 +2275,14 @@
       ],
       "label": "慈云普护主殿",
       "labelEn": "Ciyun Puhu main hall",
-      "note": "慈云普护主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Ciyun Puhu, the primary building of the 3D massing model."
+      "note": "慈云普护主殿（精修三维参数化模型，非测绘）：面阔五间，重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「慈雲普護」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Ciyun Puhu (refined parametric 3D model, not a survey): five bays wide, double-eave yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “慈雲普護” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        -16.0,
-        0.2
+        1.11,
+        1.05
       ],
       "norm": [
         0,
@@ -2291,16 +2291,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "xinghuachunguan": [
     {
       "pos": [
         -8.0,
-        4.0,
-        9.0
+        5.92,
+        -4.0
       ],
       "norm": [
         0,
@@ -2309,14 +2309,14 @@
       ],
       "label": "杏花春馆主殿",
       "labelEn": "Xinghua Chunguan main hall",
-      "note": "杏花春馆主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Xinghua Chunguan, the primary building of the 3D massing model."
+      "note": "杏花春馆主殿（精修三维参数化模型，非测绘）：面阔三间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「杏花春館」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Xinghua Chunguan (refined parametric 3D model, not a survey): three bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “杏花春館” under the front eaves."
     },
     {
       "pos": [
         -8.0,
-        4.0,
-        0.2
+        1.11,
+        1.9
       ],
       "norm": [
         0,
@@ -2325,16 +2325,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "ruguhanjin": [
     {
       "pos": [
         0.0,
-        2.0,
-        9.0
+        10.1,
+        -2.0
       ],
       "norm": [
         0,
@@ -2343,14 +2343,14 @@
       ],
       "label": "茹古涵今主殿",
       "labelEn": "Rugu Hanjin main hall",
-      "note": "茹古涵今主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Rugu Hanjin, the primary building of the 3D massing model."
+      "note": "茹古涵今主殿（精修三维参数化模型，非测绘）：面阔五间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「茹古涵今」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Rugu Hanjin (refined parametric 3D model, not a survey): five bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “茹古涵今” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        2.0,
-        0.2
+        1.11,
+        5.3
       ],
       "norm": [
         0,
@@ -2359,16 +2359,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "wulingchunse": [
     {
       "pos": [
         10.0,
-        0.0,
-        9.0
+        6.56,
+        -0.0
       ],
       "norm": [
         0,
@@ -2377,14 +2377,14 @@
       ],
       "label": "武陵春色主殿",
       "labelEn": "Wuling Chunse main hall",
-      "note": "武陵春色主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Wuling Chunse, the primary building of the 3D massing model."
+      "note": "武陵春色主殿（精修三维参数化模型，非测绘）：面阔三间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「武陵春色」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Wuling Chunse (refined parametric 3D model, not a survey): three bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “武陵春色” under the front eaves."
     },
     {
       "pos": [
         10.0,
-        0.0,
-        0.2
+        1.11,
+        6.4
       ],
       "norm": [
         0,
@@ -2393,16 +2393,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "yuediyunju": [
     {
       "pos": [
         0.0,
-        -16.0,
-        9.0
+        9.75,
+        -6.0
       ],
       "norm": [
         0,
@@ -2411,14 +2411,14 @@
       ],
       "label": "月地云居主殿",
       "labelEn": "Yuedi Yunju main hall",
-      "note": "月地云居主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Yuedi Yunju, the primary building of the 3D massing model."
+      "note": "月地云居主殿（精修三维参数化模型，非测绘）：面阔五间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「月地雲居」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Yuedi Yunju (refined parametric 3D model, not a survey): five bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “月地雲居” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        -16.0,
-        0.2
+        1.11,
+        1.3
       ],
       "norm": [
         0,
@@ -2427,16 +2427,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "hongciyonghu": [
     {
       "pos": [
         0.0,
-        -16.0,
-        9.0
+        10.66,
+        -8.0
       ],
       "norm": [
         0,
@@ -2445,14 +2445,14 @@
       ],
       "label": "鸿慈永祜主殿",
       "labelEn": "Hongci Yonghu main hall",
-      "note": "鸿慈永祜主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Hongci Yonghu, the primary building of the 3D massing model."
+      "note": "鸿慈永祜主殿（精修三维参数化模型，非测绘）：面阔五间，重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「鴻慈永祜」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Hongci Yonghu (refined parametric 3D model, not a survey): five bays wide, double-eave yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “鴻慈永祜” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        -16.0,
-        0.2
+        1.11,
+        0.05
       ],
       "norm": [
         0,
@@ -2461,16 +2461,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "ritianlinyu": [
     {
       "pos": [
         0.0,
-        -16.0,
-        9.0
+        9.75,
+        -4.0
       ],
       "norm": [
         0,
@@ -2479,14 +2479,14 @@
       ],
       "label": "日天琳宇主殿",
       "labelEn": "Ritian Linyu main hall",
-      "note": "日天琳宇主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Ritian Linyu, the primary building of the 3D massing model."
+      "note": "日天琳宇主殿（精修三维参数化模型，非测绘）：面阔五间，重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「日天琳宇」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Ritian Linyu (refined parametric 3D model, not a survey): five bays wide, double-eave yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “日天琳宇” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        -16.0,
-        0.2
+        1.11,
+        3.3
       ],
       "norm": [
         0,
@@ -2495,16 +2495,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "yingshuilanxiang": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        7.2,
+        -0.0
       ],
       "norm": [
         0,
@@ -2513,14 +2513,14 @@
       ],
       "label": "映水兰香主殿",
       "labelEn": "Yingshui Lanxiang main hall",
-      "note": "映水兰香主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Yingshui Lanxiang, the primary building of the 3D massing model."
+      "note": "映水兰香主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「映水蘭香」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Yingshui Lanxiang (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “映水蘭香” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        7.05
       ],
       "norm": [
         0,
@@ -2529,16 +2529,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "duojiaruyun": [
     {
       "pos": [
         -8.0,
-        2.0,
-        9.0
+        9.41,
+        -2.0
       ],
       "norm": [
         0,
@@ -2547,14 +2547,14 @@
       ],
       "label": "多稼如云主殿",
       "labelEn": "Duojia Ruyun main hall",
-      "note": "多稼如云主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Duojia Ruyun, the primary building of the 3D massing model."
+      "note": "多稼如云主殿（精修三维参数化模型，非测绘）：面阔三间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「多稼如雲」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Duojia Ruyun (refined parametric 3D model, not a survey): three bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “多稼如雲” under the front eaves."
     },
     {
       "pos": [
         -8.0,
-        2.0,
-        0.2
+        1.11,
+        4.8
       ],
       "norm": [
         0,
@@ -2563,16 +2563,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "xifengxiuse": [
     {
       "pos": [
         10.0,
-        4.0,
-        9.0
+        7.03,
+        -4.0
       ],
       "norm": [
         0,
@@ -2581,14 +2581,14 @@
       ],
       "label": "西峰秀色主殿",
       "labelEn": "Xifeng Xiuse main hall",
-      "note": "西峰秀色主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Xifeng Xiuse, the primary building of the 3D massing model."
+      "note": "西峰秀色主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「西峰秀色」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Xifeng Xiuse (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “西峰秀色” under the front eaves."
     },
     {
       "pos": [
         10.0,
-        4.0,
-        0.2
+        1.11,
+        2.8
       ],
       "norm": [
         0,
@@ -2597,16 +2597,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "siyishuwu": [
     {
       "pos": [
         0.0,
-        4.0,
-        9.0
+        7.6,
+        -4.0
       ],
       "norm": [
         0,
@@ -2615,14 +2615,14 @@
       ],
       "label": "四宜书屋主殿",
       "labelEn": "Siyi Shuwu main hall",
-      "note": "四宜书屋主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Siyi Shuwu, the primary building of the 3D massing model."
+      "note": "四宜书屋主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「四宜書屋」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Siyi Shuwu (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “四宜書屋” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        1.11,
+        3.05
       ],
       "norm": [
         0,
@@ -2631,16 +2631,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "zaoshenyude": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        7.47,
+        -0.0
       ],
       "norm": [
         0,
@@ -2649,14 +2649,14 @@
       ],
       "label": "澡身浴德主殿",
       "labelEn": "Zaoshen Yude main hall",
-      "note": "澡身浴德主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Zaoshen Yude, the primary building of the 3D massing model."
+      "note": "澡身浴德主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「澡身浴德」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Zaoshen Yude (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “澡身浴德” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        7.3
       ],
       "norm": [
         0,
@@ -2665,16 +2665,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "pinghuqiuyue": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        9.8,
+        -0.0
       ],
       "norm": [
         0,
@@ -2683,14 +2683,14 @@
       ],
       "label": "平湖秋月主殿",
       "labelEn": "Pinghu Qiuyue main hall",
-      "note": "平湖秋月主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Pinghu Qiuyue, the primary building of the 3D massing model."
+      "note": "平湖秋月主殿（精修三维参数化模型，非测绘）：面阔五间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「平湖秋月」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Pinghu Qiuyue (refined parametric 3D model, not a survey): five bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “平湖秋月” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        7.55
       ],
       "norm": [
         0,
@@ -2699,16 +2699,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "jiexiushanfang": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        7.3,
+        -0.0
       ],
       "norm": [
         0,
@@ -2717,14 +2717,14 @@
       ],
       "label": "接秀山房主殿",
       "labelEn": "Jiexiu Shanfang main hall",
-      "note": "接秀山房主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Jiexiu Shanfang, the primary building of the 3D massing model."
+      "note": "接秀山房主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「接秀山房」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Jiexiu Shanfang (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “接秀山房” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        7.05
       ],
       "norm": [
         0,
@@ -2733,16 +2733,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "bieyoudongtian": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        6.69,
+        -0.0
       ],
       "norm": [
         0,
@@ -2751,14 +2751,14 @@
       ],
       "label": "别有洞天主殿",
       "labelEn": "Bieyou Dongtian main hall",
-      "note": "别有洞天主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Bieyou Dongtian, the primary building of the 3D massing model."
+      "note": "别有洞天主殿（精修三维参数化模型，非测绘）：面阔三间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「別有洞天」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Bieyou Dongtian (refined parametric 3D model, not a survey): three bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “別有洞天” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        6.6
       ],
       "norm": [
         0,
@@ -2767,16 +2767,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "hanxulangjian": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        9.41,
+        -0.0
       ],
       "norm": [
         0,
@@ -2785,14 +2785,14 @@
       ],
       "label": "涵虚朗鉴主殿",
       "labelEn": "Hanxu Langjian main hall",
-      "note": "涵虚朗鉴主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Hanxu Langjian, the primary building of the 3D massing model."
+      "note": "涵虚朗鉴主殿（精修三维参数化模型，非测绘）：面阔五间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「涵虛朗鑒」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Hanxu Langjian (refined parametric 3D model, not a survey): five bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “涵虛朗鑒” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        7.05
       ],
       "norm": [
         0,
@@ -2801,16 +2801,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "dongtianshenchu": [
     {
       "pos": [
         0.0,
-        2.0,
-        9.0
+        7.43,
+        -2.0
       ],
       "norm": [
         0,
@@ -2819,14 +2819,14 @@
       ],
       "label": "洞天深处主殿",
       "labelEn": "Dongtian Shenchu main hall",
-      "note": "洞天深处主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Dongtian Shenchu, the primary building of the 3D massing model."
+      "note": "洞天深处主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「洞天深處」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Dongtian Shenchu (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “洞天深處” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        2.0,
-        0.2
+        1.11,
+        4.8
       ],
       "norm": [
         0,
@@ -2835,16 +2835,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "yulinglongguan": [
     {
       "pos": [
         10.0,
-        0.0,
-        9.0
+        6.86,
+        -0.0
       ],
       "norm": [
         0,
@@ -2853,14 +2853,14 @@
       ],
       "label": "玉玲珑馆主殿",
       "labelEn": "Yulinglong Guan main hall",
-      "note": "玉玲珑馆主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Yulinglong Guan, the primary building of the 3D massing model."
+      "note": "玉玲珑馆主殿（精修三维参数化模型，非测绘）：面阔三间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「玉玲瓏館」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Yulinglong Guan (refined parametric 3D model, not a survey): three bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “玉玲瓏館” under the front eaves."
     },
     {
       "pos": [
         10.0,
-        0.0,
-        0.2
+        1.11,
+        6.7
       ],
       "norm": [
         0,
@@ -2869,16 +2869,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "zelantang": [
     {
       "pos": [
         0.0,
-        4.0,
-        9.0
+        7.77,
+        -4.0
       ],
       "norm": [
         0,
@@ -2887,14 +2887,14 @@
       ],
       "label": "泽兰堂主殿",
       "labelEn": "Zelan Tang main hall",
-      "note": "泽兰堂主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Zelan Tang, the primary building of the 3D massing model."
+      "note": "泽兰堂主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「澤蘭堂」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Zelan Tang (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “澤蘭堂” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        1.11,
+        3.3
       ],
       "norm": [
         0,
@@ -2903,16 +2903,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "qianyuan": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        7.2,
+        -0.0
       ],
       "norm": [
         0,
@@ -2921,14 +2921,14 @@
       ],
       "label": "蒨园主殿",
       "labelEn": "Qian Garden main hall",
-      "note": "蒨园主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Qian Garden, the primary building of the 3D massing model."
+      "note": "蒨园主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「蒨園」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Qian Garden (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “蒨園” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        6.9
       ],
       "norm": [
         0,
@@ -2937,16 +2937,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "baoxiangsi": [
     {
       "pos": [
         0.0,
-        -16.0,
-        9.0
+        9.75,
+        -6.0
       ],
       "norm": [
         0,
@@ -2955,14 +2955,14 @@
       ],
       "label": "宝相寺主殿",
       "labelEn": "Baoxiang Temple main hall",
-      "note": "宝相寺主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Baoxiang Temple, the primary building of the 3D massing model."
+      "note": "宝相寺主殿（精修三维参数化模型，非测绘）：面阔五间，重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「寶相寺」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Baoxiang Temple (refined parametric 3D model, not a survey): five bays wide, double-eave yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “寶相寺” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        -16.0,
-        0.2
+        1.11,
+        1.3
       ],
       "norm": [
         0,
@@ -2971,16 +2971,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "fuchuntang": [
     {
       "pos": [
         0.0,
-        4.0,
-        9.0
+        7.77,
+        -4.0
       ],
       "norm": [
         0,
@@ -2989,14 +2989,14 @@
       ],
       "label": "敷春堂主殿",
       "labelEn": "Fuchun Tang main hall",
-      "note": "敷春堂主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Fuchun Tang, the primary building of the 3D massing model."
+      "note": "敷春堂主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「敷春堂」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Fuchun Tang (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “敷春堂” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        1.11,
+        3.3
       ],
       "norm": [
         0,
@@ -3005,16 +3005,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "qingxiazhai": [
     {
       "pos": [
         0.0,
-        2.0,
-        9.0
+        7.5,
+        -2.0
       ],
       "norm": [
         0,
@@ -3023,14 +3023,14 @@
       ],
       "label": "清夏斋主殿",
       "labelEn": "Qingxia Zhai main hall",
-      "note": "清夏斋主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Qingxia Zhai, the primary building of the 3D massing model."
+      "note": "清夏斋主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「清夏齋」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Qingxia Zhai (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “清夏齋” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        2.0,
-        0.2
+        1.11,
+        4.9
       ],
       "norm": [
         0,
@@ -3039,16 +3039,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "chengxintang": [
     {
       "pos": [
         0.0,
-        4.0,
-        9.0
+        7.7,
+        -4.0
       ],
       "norm": [
         0,
@@ -3057,14 +3057,14 @@
       ],
       "label": "澄心堂主殿",
       "labelEn": "Chengxin Tang main hall",
-      "note": "澄心堂主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Chengxin Tang, the primary building of the 3D massing model."
+      "note": "澄心堂主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「澄心堂」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Chengxin Tang (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “澄心堂” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        1.11,
+        3.2
       ],
       "norm": [
         0,
@@ -3073,16 +3073,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "yinghuidian": [
     {
       "pos": [
         0.0,
-        4.0,
-        9.0
+        10.15,
+        -4.0
       ],
       "norm": [
         0,
@@ -3091,14 +3091,14 @@
       ],
       "label": "迎晖殿主殿",
       "labelEn": "Yinghui Hall main hall",
-      "note": "迎晖殿主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Yinghui Hall, the primary building of the 3D massing model."
+      "note": "迎晖殿主殿（精修三维参数化模型，非测绘）：面阔五间，重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「迎暉殿」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Yinghui Hall (refined parametric 3D model, not a survey): five bays wide, double-eave yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “迎暉殿” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        1.11,
+        3.55
       ],
       "norm": [
         0,
@@ -3107,16 +3107,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "hanqiuguan": [
     {
       "pos": [
         0.0,
-        4.0,
-        9.0
+        7.57,
+        -4.0
       ],
       "norm": [
         0,
@@ -3125,14 +3125,14 @@
       ],
       "label": "涵秋馆主殿",
       "labelEn": "Hanqiu Guan main hall",
-      "note": "涵秋馆主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Hanqiu Guan, the primary building of the 3D massing model."
+      "note": "涵秋馆主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「涵秋館」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Hanqiu Guan (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “涵秋館” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        4.0,
-        0.2
+        1.11,
+        3.0
       ],
       "norm": [
         0,
@@ -3141,16 +3141,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "fenglinzhou": [
     {
       "pos": [
         0.0,
-        6.0,
-        9.0
+        7.2,
+        -6.0
       ],
       "norm": [
         0,
@@ -3159,14 +3159,14 @@
       ],
       "label": "凤麟洲主殿",
       "labelEn": "Fenglin Islet main hall",
-      "note": "凤麟洲主殿屋顶与屋檐，三维底稿主体建筑（面阔 5 间）。",
-      "noteEn": "Main hall roof and eaves of Fenglin Islet, the primary building of the 3D massing model."
+      "note": "凤麟洲主殿（精修三维参数化模型，非测绘）：面阔五间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「鳳麟洲」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Fenglin Islet (refined parametric 3D model, not a survey): five bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “鳳麟洲” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        6.0,
-        0.2
+        1.11,
+        1.05
       ],
       "norm": [
         0,
@@ -3175,16 +3175,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "lingxuge": [
     {
       "pos": [
         12.0,
-        0.0,
-        9.0
+        10.33,
+        -0.0
       ],
       "norm": [
         0,
@@ -3193,14 +3193,14 @@
       ],
       "label": "凌虚阁主殿",
       "labelEn": "Lingxu Pavilion main hall",
-      "note": "凌虚阁主殿屋顶与屋檐，三维底稿主体建筑（面阔 3 间）。",
-      "noteEn": "Main hall roof and eaves of Lingxu Pavilion, the primary building of the 3D massing model."
+      "note": "凌虚阁主殿（精修三维参数化模型，非测绘）：面阔三间，重檐青灰筒瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「凌虛閣」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Lingxu Pavilion (refined parametric 3D model, not a survey): three bays wide, double-eave grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “凌虛閣” under the front eaves."
     },
     {
       "pos": [
         12.0,
-        0.0,
-        0.2
+        1.11,
+        7.3
       ],
       "norm": [
         0,
@@ -3209,16 +3209,16 @@
       ],
       "label": "台基与踏跺",
       "labelEn": "Terrace and steps",
-      "note": "殿堂下承台基与踏跺，四周庭院铺地与植栽按清宫园林规制布置。",
-      "noteEn": "Platform and front steps beneath the hall, with courtyard paving and plantings arranged in Qing garden fashion."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "shangxiatiantian": [
     {
       "pos": [
         0.0,
-        12.0,
-        6.26
+        9.75,
+        -12.0
       ],
       "norm": [
         0,
@@ -3227,14 +3227,14 @@
       ],
       "label": "上下天光主体建筑",
       "labelEn": "Shangxia Tianguang main structure",
-      "note": "上下天光三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Shangxia Tianguang 3D massing (parametric massing, not a survey)."
+      "note": "上下天光主殿（精修三维参数化模型，非测绘）：面阔五间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「上下天光」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Shangxia Tianguang (refined parametric 3D model, not a survey): five bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “上下天光” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        12.0,
-        0.2
+        1.11,
+        -4.7
       ],
       "norm": [
         0,
@@ -3243,16 +3243,16 @@
       ],
       "label": "台基与地面",
       "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "tantandangdang": [
     {
       "pos": [
         0.0,
-        10.0,
-        6.26
+        9.75,
+        -10.0
       ],
       "norm": [
         0,
@@ -3261,14 +3261,14 @@
       ],
       "label": "坦坦荡荡主体建筑",
       "labelEn": "Tantan Dangdang main structure",
-      "note": "坦坦荡荡三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Tantan Dangdang 3D massing (parametric massing, not a survey)."
+      "note": "坦坦荡荡主殿（精修三维参数化模型，非测绘）：面阔五间，重檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「坦坦荡荡」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Tantan Dangdang (refined parametric 3D model, not a survey): five bays wide, double-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “坦坦荡荡” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        10.0,
-        0.2
+        1.11,
+        -2.7
       ],
       "norm": [
         0,
@@ -3277,16 +3277,16 @@
       ],
       "label": "台基与地面",
       "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "wanfang": [
     {
       "pos": [
         0.0,
-        0.0,
-        6.0
+        6.49,
+        -0.0
       ],
       "norm": [
         0,
@@ -3295,14 +3295,14 @@
       ],
       "label": "万方安和主体建筑",
       "labelEn": "Wanfang Anhe main structure",
-      "note": "万方安和三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Wanfang Anhe 3D massing (parametric massing, not a survey)."
+      "note": "万方安和主殿（精修三维参数化模型，非测绘）：面阔三间，单檐青灰筒瓦、绿琉璃剪边，卷棚屋面，前檐悬右起金字「萬方安和」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Wanfang Anhe (refined parametric 3D model, not a survey): three bays wide, single-eave rolled-ridge grey barrel-tile roof, green glazed trim, with a gilded right-to-left plaque reading “萬方安和” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        0.0,
-        0.2
+        1.45,
+        6.1
       ],
       "norm": [
         0,
@@ -3311,16 +3311,16 @@
       ],
       "label": "台基与地面",
       "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "fanghu": [
     {
       "pos": [
         2.0,
-        6.0,
-        6.36
+        9.92,
+        -6.0
       ],
       "norm": [
         0,
@@ -3329,14 +3329,14 @@
       ],
       "label": "方壶胜境主体建筑",
       "labelEn": "Fanghu Shengjing main structure",
-      "note": "方壶胜境三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Fanghu Shengjing 3D massing (parametric massing, not a survey)."
+      "note": "方壶胜境主殿（精修三维参数化模型，非测绘）：面阔三间，重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「方壺勝境」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Fanghu Shengjing (refined parametric 3D model, not a survey): three bays wide, double-eave yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “方壺勝境” under the front eaves."
     },
     {
       "pos": [
         2.0,
-        6.0,
-        0.2
+        1.11,
+        1.3
       ],
       "norm": [
         0,
@@ -3345,16 +3345,16 @@
       ],
       "label": "台基与地面",
       "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "pengdao": [
     {
       "pos": [
         0.0,
-        10.0,
-        6.06
+        7.2,
+        -10.0
       ],
       "norm": [
         0,
@@ -3363,14 +3363,14 @@
       ],
       "label": "蓬岛瑶台主体建筑",
       "labelEn": "Penglai Islet main structure",
-      "note": "蓬岛瑶台三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Penglai Islet 3D massing (parametric massing, not a survey)."
+      "note": "蓬岛瑶台主殿（精修三维参数化模型，非测绘）：面阔五间，单檐蓝琉璃瓦，起脊屋面，前檐悬右起金字「蓬島瑤臺」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Penglai Islet (refined parametric 3D model, not a survey): five bays wide, single-eave blue glazed-tile roof, with a gilded right-to-left plaque reading “蓬島瑤臺” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        10.0,
-        0.2
+        1.11,
+        -2.95
       ],
       "norm": [
         0,
@@ -3379,16 +3379,16 @@
       ],
       "label": "台基与地面",
       "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "tongleyuan": [
     {
       "pos": [
         0.0,
-        14.0,
-        6.26
+        13.62,
+        -14.0
       ],
       "norm": [
         0,
@@ -3397,14 +3397,14 @@
       ],
       "label": "同乐园·清音阁主体建筑",
       "labelEn": "Tongleyuan Theatre main structure",
-      "note": "同乐园·清音阁三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Tongleyuan Theatre 3D massing (parametric massing, not a survey)."
+      "note": "同乐园·清音阁主殿（精修三维参数化模型，非测绘）：面阔五间，三重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「同樂園」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Tongleyuan Theatre (refined parametric 3D model, not a survey): five bays wide, three-tier yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “同樂園” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        14.0,
-        0.2
+        1.11,
+        -6.45
       ],
       "norm": [
         0,
@@ -3413,8 +3413,8 @@
       ],
       "label": "台基与地面",
       "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "wanhuazhen": [
@@ -3995,8 +3995,8 @@
     {
       "pos": [
         0.0,
-        0.0,
-        6.8
+        14.05,
+        -0.0
       ],
       "norm": [
         0,
@@ -4005,14 +4005,14 @@
       ],
       "label": "海岳开襟主体建筑",
       "labelEn": "Haiyue Kaijin main structure",
-      "note": "海岳开襟三维底稿主体建筑（参数化体块，非测绘）。",
-      "noteEn": "Principal structure of the Haiyue Kaijin 3D massing (parametric massing, not a survey)."
+      "note": "海岳开襟主殿（精修三维参数化模型，非测绘）：面阔五间，三重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「海岳開襟」匾，檐下施彩画枋与斗栱。",
+      "noteEn": "Main hall of Haiyue Kaijin (refined parametric 3D model, not a survey): five bays wide, three-tier yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “海岳開襟” under the front eaves."
     },
     {
       "pos": [
         0.0,
-        0.0,
-        0.2
+        1.65,
+        7.3
       ],
       "norm": [
         0,
@@ -4021,8 +4021,8 @@
       ],
       "label": "台基与地面",
       "labelEn": "Terrace and ground",
-      "note": "台基、铺地与周边环境按彩绘本/铜版画/样式雷图档示意布置。",
-      "noteEn": "Terrace, paving and surroundings laid out schematically after the album, copperplates or Yangshi Lei drawings."
+      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
+      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
     }
   ],
   "zaoyuan": [

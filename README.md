@@ -3,13 +3,13 @@
 [![Deploy](https://github.com/Ivan666jjj/yuanmingyuan-restoration/actions/workflows/deploy.yml/badge.svg)](https://github.com/Ivan666jjj/yuanmingyuan-restoration/actions/workflows/deploy.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
 [![Images: CC BY-SA 4.0](https://img.shields.io/badge/images-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE-IMAGES)
-[![Scenes](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FIvan666jjj%2Fyuanmingyuan-restoration%2Fmain%2Fsrc%2Fdata%2Fscenes.json&query=%24.scenes.length&label=scenes%20listed&color=a52a20)](https://ivan666jjj.github.io/yuanmingyuan-restoration/)
+[![Scenes](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FIvan666jjj%2Fyuanmingyuan-restoration%2Fmain%2Fsrc%2Fdata%2Fscenes.json&query=%24.scenes.length&label=scenes%20listed&color=a52a20)](https://ymy-restoration.pages.dev/)
 
 把 1860 年前的圆明园，一块一块拼回来。
 
 > **进度（2026-12-22）：116 景开放 —— 107 景已复原 / 9 景待修复；107 景带可旋转 3D 模型**（数据见 `src/data/scenes.json`）。按圆明三园 108 景体系持续扩充；每一景公开参考图出处、提示词、生成模型与考据依据；图片标注「AI 考据级复原，非考古测绘」。
 
-> **Piecing the Yuanmingyuan back together, before 1860.** An open, checkable restoration atlas: 116 scenes listed, 107 restored and 9 open (107 with rotatable 3D models), continually expanding from the 108-scene register and rebuilt from the 1744 silk album, the 1786 copperplates and Lei-family drawings. Every image publishes its source, prompt and model. [English site](https://ivan666jjj.github.io/yuanmingyuan-restoration/en/) · [Corrections](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=revise-scene.yml)
+> **Piecing the Yuanmingyuan back together, before 1860.** An open, checkable restoration atlas: 116 scenes listed, 107 restored and 9 open (107 with rotatable 3D models), continually expanding from the 108-scene register and rebuilt from the 1744 silk album, the 1786 copperplates and Lei-family drawings. Every image publishes its source, prompt and model. [English site](https://ymy-restoration.pages.dev/en/) · [Corrections](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=revise-scene.yml)
 
 <p align="center">
   <img src="public/images/restorations/dashuifa.webp" width="49%" />
@@ -24,7 +24,7 @@
 
 一个开放的、可核验的圆明园数字复原图册：以《圆明园四十景图咏》绢本彩绘（1744）、《西洋楼二十景》铜版画（1786）、样式雷图档与考古照片为依据，逐景复原已毁的园林与建筑。每一景都附带参考图出处、提示词与生成模型，并标注“AI 考据级复原，非考古测绘”。
 
-- 站点：https://Ivan666jjj.github.io/yuanmingyuan-restoration/
+- 站点：https://ymy-restoration.pages.dev/
 - 图册：`/gallery`
 - 三维：`/3d`
 - 方法：`/method`
@@ -39,7 +39,7 @@
 
 ## 社区
 
-- [参与共建指南](https://ivan666jjj.github.io/yuanmingyuan-restoration/contribute/) · [贡献说明](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
+- [参与共建指南](https://ymy-restoration.pages.dev/contribute/) · [贡献说明](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
 - 正在被认领的景：[`label:claim`](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim)
 - 适合第一次参与的任务：[`good first issue`](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 - 有参与方式、评审机制或合作方面的想法：[开一个提案](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=proposal.yml)

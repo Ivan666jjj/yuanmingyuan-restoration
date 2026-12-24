@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-24（Zenodo v1.1.0 · 无障碍修正）
+- 发布 Zenodo 数据快照 v1.1.0：DOI `10.5281/zenodo.25588944`（https://zenodo.org/records/25588944），补充 37 景精修脚本与数据、热点坐标/文案、LOD 报告；v1.0.0 版本保留。
+- 修复 Lighthouse 移动端发现的问题：页脚版权行对比度（0.48→0.74）、页头品牌链接移除与可见文本不一致的 `aria-label`。
+
+## 2026-12-24（LOD 先行 · OG 卡片 · 热点文案）
+- 场景详情页与 `/3d/` 的三维查看器改为 **LOD 先行**：先载入 `models-lod/<id>.glb`（约 200 KB）显示轻量预览，再后台换取精修 GLB；切换时保持用户当前方位角与相对缩放，精模就绪前隐藏热点，精模失败时保留轻量预览并提示。
+- 沙盘 `LOD_SHA` 更新为 `2790875b`（包含 37 景精修后的 GLB 与 LOD）。
+- 37 景三维热点说明按精修模型重写：面阔/单檐重檐/瓦色剪边/卷棚起脊/金字匾额，以及台基、丹陛石、石灯与庭院布置，中英同步。
+- 新增每景 1200×630 Open Graph 分享图 `public/og/<id>.jpg`（共 116 张）与 `scripts/gen-og.py`；场景页 `og:image` 指向各自分享图，并补 `og:image:width/height/type` 与 `twitter:image:alt`。
+
+## 2026-12-24 (37 景三维精修)
+- 早期 37 景（宝相寺、别有洞天、方壶胜境、海岳开襟、万方安和等）三维模型由参数化简模升级为精修版：保留原考据布局与相机机位，统一补入金字匾额、隔扇门窗、丹陛踏跺、楼层栏杆、游廊挂落、宫墙石基与墙帽、桥栏板、层次化松/柳/银杏、太湖石叠山、田畴条带、荷叶芦苇与远景山峦。
+- 新增 `scripts/3d/batch37_refine_20261224.py`（读取旧脚本 `SCENE_SPEC` 重建，含主图金色天光与纸色三视图）；`ymy_kit.export_render.render_standard_views` 支持 `studio_hide`，三视图隐藏远景山峦。
+- 重新生成 37 套 GLB、主图＋三视图与 LOD，更新 `lod_report.json` 与 `scenes.json` 的建模工具标注。
+- 修正这 37 景的三维热点坐标为 glTF (x, 高程, -y) 并按精修后的主殿屋脊与踏跺位置重算（原坐标沿用 Blender z-up 轴向，导致热点落在地面以下/偏离建筑）。
+
 ## 2026-12-24
 - Added unofficial-project identity strip, About page and unified canonical domain (ymy-restoration.pages.dev).
 - Added JSON-LD, Twitter/Open Graph metadata, sitemap hreflang/lastmod, `/llms.txt`, versioned `/api/v1/scenes.json` and single-scene JSON endpoints, RSS feed.
