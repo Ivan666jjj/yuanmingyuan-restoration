@@ -12,3 +12,6 @@
 ## 2026-12-25 (patch)
 - Added strict CSP allowlist and HSTS includeSubDomains on Cloudflare Pages.
 - 3D viewer: pause rendering when hidden/out of view, WebGL context-lost fallback message, load progress and slow-network hint, geometry/material/texture disposal.
+
+## 2026-12-25 (visit)
+- `/visit` 开放时间改为淡季/旺季分栏：旺季 4/1–10/31（大门 6:00–21:00，19:00 停止售票入园；西洋楼与全景模型展 7:00–19:00/21:00），淡季 11/1–3/31（大门 6:30–19:30，17:30 停止售票入园；园中园 7:00–17:30/19:30），补充通票停售与园中园售票规则。
