@@ -34,3 +34,22 @@ blender --background --python scripts/3d/template_scene.py
 ```
 
 > 规范提醒：脚本内禁止写死本机绝对路径（须基于 `Path(__file__).resolve().parent`），提交前可运行 `npm run check` 检查路径洁净度与 GLB 体积规格。
+
+## 早期 37 景精修重建
+
+`scripts/3d/batch37_refine_20261224.py` 是宝相寺、别有洞天、方壶胜境等 37 景（原带 `Scene_Far_Env` 的早期参数化简模）的统一精修构建脚本。它从各旧脚本读取考据过的 `SCENE_SPEC`（院落布局、建筑尺寸、朝向与相机机位保持不变），重建时统一补入：
+
+- 主殿金字匾额（右起繁体、贴图嵌入 GLB）、隔扇门窗竖梃与横枋、丹陛石与汉白玉石灯；
+- 重檐楼阁楼层栏杆、亭榭坐凳栏杆、游廊挂落与矮栏、宫墙石基/墙帽/壁柱、石桥栏板与扶手；
+- 层次化松/柳/银杏与灌木、太湖石叠山、田畴条带、水面荷叶与芦苇、远景雾色山峦（仅主图可见，不进 GLB）。
+
+```bash
+# 全量重跑 37 景（约 20 分钟）与 LOD
+blender --background --python scripts/3d/batch37_refine_20261224.py -- --all
+blender --background --python scripts/3d/make_lod.py -- <37 个 id>
+
+# 单个场景
+blender --background --python scripts/3d/batch37_refine_20261224.py -- --id baoxiangsi
+```
+
+三视图渲染时远景山峦会被隐藏（`render_standard_views(..., studio_hide=[env_obj])`），保持 #F2EFE9 纸色底；旧单景脚本保留作为 `SCENE_SPEC` 来源与最初版本记录。
