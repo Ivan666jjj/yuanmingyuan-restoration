@@ -722,6 +722,20 @@ export function mountThreeViewer(container, options = {}) {
   renderer.domElement.setAttribute('role', 'img');
   renderer.domElement.setAttribute('aria-label', en ? 'Interactive 3D model. Drag to rotate; arrow keys rotate; plus and minus zoom; Home resets.' : '可交互三维模型。拖动旋转；方向键旋转；加减号缩放；Home 重置视角。');
   container.appendChild(renderer.domElement);
+  let contextLost = false;
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    contextLost = true;
+    const el = container.querySelector('.tv-loading');
+    if (el) {
+      el.style.display = '';
+      el.textContent = en ? 'WebGL context lost — reload the page to restore the 3D view.' : 'WebGL 上下文丢失，请刷新页面恢复三维视图。';
+    }
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    dirty = true;
+  });
 
   const scene = new THREE.Scene();
   const initL = LIGHT_PRESETS[initialLight] || LIGHT_PRESETS.afternoon;
@@ -777,6 +791,23 @@ export function mountThreeViewer(container, options = {}) {
   let disposed = false;
   let dirty = true;
   let rafId = 0;
+  const apiCleanup = [];
+  let inView = true;
+  let pageVisible = typeof document === 'undefined' ? true : !document.hidden;
+  if (typeof document !== 'undefined') {
+    const onVis = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) scheduleRender();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    apiCleanup.push(() => document.removeEventListener('visibilitychange', onVis));
+  }
+  const viewIO = typeof IntersectionObserver !== 'undefined'
+    ? new IntersectionObserver((entries) => {
+        inView = Boolean(entries[0] && entries[0].isIntersecting);
+        if (inView) scheduleRender();
+      }, { threshold: 0.01 })
+    : null;
 
   // Post-processing (AgX OutputPass + GTAOPass + very subtle bloom)
   let composer = null;
@@ -965,6 +996,7 @@ export function mountThreeViewer(container, options = {}) {
   function scheduleRender() {
     dirty = true;
   }
+  if (viewIO) { viewIO.observe(container); apiCleanup.push(() => viewIO.disconnect()); }
   controls.addEventListener('change', scheduleRender);
 
   function applyLightPreset(key) {
@@ -1154,6 +1186,7 @@ export function mountThreeViewer(container, options = {}) {
   function animate(now) {
     if (disposed) return;
     rafId = requestAnimationFrame(animate);
+    if (contextLost || !inView || !pageVisible) return;
     if (mixer) {
       mixer.update(clock.getDelta());
       dirty = true;
@@ -1256,12 +1289,25 @@ export function mountThreeViewer(container, options = {}) {
     if (onLoad) onLoad({ box, size, center: modelCenter, radius: modelRadius, isWaterside: envInfo.isWaterside });
   };
 
+  const slowTimer = setTimeout(() => {
+    if (!isReady && !disposed) {
+      loadingEl.textContent = en ? 'Still loading — you can switch back to the still image if the network is slow.' : '模型加载较慢，可先切回复原图查看。';
+    }
+  }, 12000);
+  apiCleanup.push(() => clearTimeout(slowTimer));
+
   const loadFrom = (url) => {
     loader.load(
       url,
-      handleLoadSuccess,
-      undefined,
+      (gltf) => { clearTimeout(slowTimer); handleLoadSuccess(gltf); },
+      (ev) => {
+        if (ev && ev.total && !isReady) {
+          const pct = Math.min(99, Math.round((ev.loaded / ev.total) * 100));
+          loadingEl.textContent = en ? `Loading 3D scene… ${pct}%` : `正在加载高精度实景三维模型… ${pct}%`;
+        }
+      },
       (err) => {
+        clearTimeout(slowTimer);
         if (disposed) return;
         if (!triedFallback && fallbackUrl && fallbackUrl !== url) {
           triedFallback = true;
@@ -1307,6 +1353,19 @@ export function mountThreeViewer(container, options = {}) {
       disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      apiCleanup.forEach((fn) => { try { fn(); } catch {} });
+      if (modelRoot) {
+        modelRoot.traverse((o) => {
+          if (o.isMesh) {
+            o.geometry?.dispose();
+            const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+            mats.forEach((m) => {
+              Object.values(m).forEach((v) => { if (v && v.isTexture) v.dispose(); });
+              m.dispose?.();
+            });
+          }
+        });
+      }
       controls.dispose();
       if (outerWaterMat) {
         outerWaterMat.normalMap?.dispose();
