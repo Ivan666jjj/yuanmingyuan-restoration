@@ -36,6 +36,7 @@ const scanLocalAssets = (dir, prefix) => {
 };
 const localAssets = [
   ...scanLocalAssets('models', 'models'),
+  ...scanLocalAssets('models-web', 'models-web'),
   ...scanLocalAssets('models-lod', 'models-lod'),
   ...scanLocalAssets('images/restorations', 'images/restorations'),
   ...scanLocalAssets('images/thumbs', 'images/thumbs'),
