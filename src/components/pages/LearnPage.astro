@@ -1,0 +1,205 @@
+---
+import Base from '../../layouts/Base.astro';
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const L = (p) => u((en ? 'en/' : '') + p.replace(/^\//, ''));
+const lessons = en
+  ? [
+      {
+        no: 'LESSON 01', title: 'Reading evidence: confirmed, inferred, uncertain',
+        audience: 'Ages 12+ · 45 min · Humanities / history / art',
+        goal: 'Separate what is documented from what is reconstructed, and explain why the difference matters.',
+        materials: ['Detail page of Zhengda Guangming', 'Detail page of Dashuifa', 'Worksheet below'],
+        steps: [
+          'Warm-up (5 min): show the restoration image and ask what the class can actually know from it.',
+          'Read (10 min): open the two scene pages, read the confirmed and inferred sections, note one source each.',
+          'Sort (15 min): in pairs or groups, sort five short statements into Confirmed / Inferred / Uncertain, citing which section supports the choice.',
+          'Share (15 min): compare answers, then rewrite one “inferred” statement as a question for future research.',
+        ],
+        questions: ['Which detail in the picture is documented, and by which source?', 'What would you need to find to move an inference into confirmed?', 'Why does the site grade scenes A or B?'],
+        homework: 'Pick one scene and produce a three-column evidence table with at least three entries per column.',
+      },
+      {
+        no: 'LESSON 02', title: 'Copperplate and 3D model: two kinds of evidence for one building',
+        audience: 'Ages 12+ · 45 min · History / visual culture / digital humanities',
+        goal: 'Compare a 1786 copperplate, a view-matched restoration and a 3D massing model; understand perspective and reconstruction limits.',
+        materials: ['Dashuifa page: original, restoration, compare slider, 3D', 'Haiyantang page', 'Projector or tablets'],
+        steps: [
+          'Observe (8 min): look at the 1786 copperplate and list visible features of the fountain and facade.',
+          'Compare (12 min): switch to restoration and 3D views; find what matches and what changes with viewpoint.',
+          'Discuss (10 min): which parts are form (documented) and which are material, ornament or colour (inferred)?',
+          'Write (15 min): write a 150-word museum label that states one fact, one inference and one open question.',
+        ],
+        questions: ['What can a copperplate tell us that a photo cannot — and vice versa?', 'Where does the 3D model stop being evidence?', 'How does a different camera angle change your reading?'],
+        homework: 'Compare one scene’s three views and mark two details whose evidence grade you would like to challenge.',
+      },
+      {
+        no: 'LESSON 03', title: 'Curate a five-minute mini-exhibition',
+        audience: 'Ages 10+ · 45 min · Any subject · Pair or individual',
+        goal: 'Select, sequence and justify objects using evidence labels and sources.',
+        materials: ['Restoration gallery', 'Routes page', 'Mini-exhibition brief below'],
+        steps: [
+          'Choose (8 min): pick one scene, one primary source (album leaf, copperplate or photograph) and one detail.',
+          'Frame (12 min): write a title and a 60-character curatorial question for your mini-exhibition.',
+          'Label (15 min): write three labels — what you see, why it matters, and what is uncertain — with a source and evidence level.',
+          'Present (10 min): walk a partner through the three objects in one minute; revise one label from feedback.',
+        ],
+        questions: ['Why did you choose this detail over another?', 'What does the visitor need to know first?', 'Which label is strongest — and why?'],
+        homework: 'Turn the plan into a one-page exhibition sheet or a shareable poster.',
+      },
+    ]
+  : [
+      {
+        no: '课例 01', title: '一眼看懂证据：确证、推断、存疑',
+        audience: '12 岁以上 · 45 分钟 · 历史 / 语文 / 美术',
+        goal: '分清“有据可查”与“合理推断”，理解复原为什么需要标注边界。',
+        materials: ['正大光明详情页', '大水法详情页', '下方分类作业单'],
+        steps: [
+          '导入（5 分钟）：先展示复原图，问学生“这张图里哪些东西你能确定是真的？”',
+          '阅读（10 分钟）：打开两景详情页，读“确证 / 推断”栏目，各记一条来源。',
+          '分类（15 分钟）：两人或小组合作，把 5 条描述分别放入“确证 / 推断 / 存疑”，并写明依据来自哪一栏。',
+          '分享（15 分钟）：对比答案；把一条“推断”改写成一条可继续查证的问题。',
+        ],
+        questions: ['图中哪个细节有明确来源？来源是什么？', '要找到什么材料，才能把一条推断变成确证？', '站内为什么给景点分 A / B 级？'],
+        homework: '任选一景，做一张三列表：每列至少写 3 条，并附来源或理由。',
+      },
+      {
+        no: '课例 02', title: '铜版画与三维模型：同一座建筑的两种证据',
+        audience: '12 岁以上 · 45 分钟 · 历史 / 视觉文化 / 数字人文',
+        goal: '比较 1786 铜版画、同视角复原图与三维模型，理解透视、视角与复原边界。',
+        materials: ['大水法详情页：原作、复原图、对比滑块、三维模型', '海晏堂详情页', '投影或平板'],
+        steps: [
+          '观察（8 分钟）：看铜版画，列出喷泉与立面上可见的特征。',
+          '对比（12 分钟）：切到复原图与三维，记下哪些一致、哪些随视角变化。',
+          '讨论（10 分钟）：哪些属于形制（有据），哪些属于材质、纹样或色彩（推断）？',
+          '写作（15 分钟）：写一段 150 字展签，包含一个事实、一个推断、一个未解问题。',
+        ],
+        questions: ['铜版画能告诉我们什么而照片不能？反过来呢？', '三维模型在哪里不再是“证据”？', '换一个相机视角，你的判断有什么变化？'],
+        homework: '比较同一景的三种视图，标出两处你想质疑证据等级的细节。',
+      },
+      {
+        no: '课例 03', title: '给同学策一个 5 分钟微型展',
+        audience: '10 岁以上 · 45 分钟 · 任意学科 · 个人或两人',
+        goal: '用证据标签与来源，完成选件、排序与解释。',
+        materials: ['复原图册', '主题路线页', '下方“微型展项目书”'],
+        steps: [
+          '选件（8 分钟）：选 1 景、1 件原作（图咏/铜版画/老照片）和 1 个细节。',
+          '定题（12 分钟）：写一个展名和一句 60 字以内的策展问题。',
+          '写签（15 分钟）：写三条展签——你看到什么、为什么重要、哪里还不确定——附来源与证据等级。',
+          '互讲（10 分钟）：用一分钟向同伴讲完三件展品，根据反馈修改一条展签。',
+        ],
+        questions: ['为什么选这个细节而不是另一个？', '观众最先需要知道什么？', '哪条展签最有说服力，为什么？'],
+        homework: '把方案做成一页展板或一张分享海报。',
+      },
+    ];
+const T = en
+  ? {
+      title: 'Teaching & learning · Yuanmingyuan Restoration',
+      desc: 'Three ready-to-use 45-minute lesson plans, a printable evidence-sorting worksheet and a mini-exhibition brief for classroom use.',
+      kicker: 'TEACHING', h1: 'Teaching & learning',
+      lead: 'Three classroom-ready 45-minute lessons built on the site’s evidence tiers, original images and 3D models. Free to use and adapt for teaching under CC BY-SA 4.0 with attribution; all restoration images are AI-assisted scholarly illustrations, not archaeological surveys or primary historical evidence.',
+      lessonMeta: 'For', goal: 'Goal', materials: 'Materials', steps: 'Lesson flow', discuss: 'Discussion', homework: 'Homework / extension',
+      worksheetTitle: 'Worksheet: Confirmed / Inferred / Uncertain',
+      worksheetLead: 'Print this table or copy it into a notebook. Write one short statement per row and note the source or reason.',
+      colStatement: 'Statement / detail', colNote: 'Source or reason',
+      worksheetRows: 6,
+      briefTitle: 'Brief: Five-minute mini-exhibition',
+      briefFields: ['Exhibition title + one-sentence curatorial question', 'Object 1: scene + primary source + detail', 'Three labels: See / Why it matters / Uncertain', 'Sources & evidence levels for each label', 'One-minute talk outline'],
+      linksTitle: 'Useful pages',
+      links: [['/gallery/zhengdaguangming/', 'Zhengda Guangming'], ['/gallery/dashuifa/', 'Dashuifa'], ['/gallery/haiyantang/', 'Haiyantang'], ['/routes/', 'Thematic routes'], ['/method/', 'Method & evidence tiers'], ['/cite/', 'How to cite']],
+      print: 'Print worksheet',
+    }
+  : {
+      title: '课堂与研学 · 圆明园数字复原计划',
+      desc: '三份可直接使用的 45 分钟课例、一张可打印的“确证 / 推断 / 存疑”分类作业单与“5 分钟微型展”项目书。',
+      kicker: 'TEACHING', h1: '课堂与研学',
+      lead: '三份 45 分钟课例，直接建立在站内的证据分级、原作图像与三维模型上，可免费用于课堂教学与改编（CC BY-SA 4.0，请署名）。所有复原图均为 AI 考据级示意，非考古测绘，也不是史料原件。',
+      lessonMeta: '适用', goal: '目标', materials: '材料', steps: '课堂流程', discuss: '讨论问题', homework: '作业 / 延伸',
+      worksheetTitle: '作业单：确证 / 推断 / 存疑',
+      worksheetLead: '可打印本表，或抄进笔记本。每行写一条描述或细节，并注明来源或理由。',
+      colStatement: '描述 / 细节', colNote: '来源或理由',
+      worksheetRows: 6,
+      briefTitle: '项目书：5 分钟微型展',
+      briefFields: ['展名 + 一句策展问题（60 字以内）', '展品 1：1 景 + 1 件原作 + 1 个细节', '三条展签：看到什么 / 为什么重要 / 哪里不确定', '每条展签的来源与证据等级', '一分钟讲解提纲'],
+      linksTitle: '常用页面',
+      links: [['/gallery/zhengdaguangming/', '正大光明'], ['/gallery/dashuifa/', '大水法'], ['/gallery/haiyantang/', '海晏堂'], ['/routes/', '主题路线'], ['/method/', '复原方法与证据分级'], ['/cite/', '如何引用']],
+      print: '打印作业单',
+    };
+const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: T.title, description: T.desc, educationalUse: 'Teaching' };
+---
+<Base lang={lang} title={T.title} desc={T.desc} jsonLd={ld}>
+  <article class="learn-page">
+    <p class="kicker">{T.kicker}</p>
+    <h1>{T.h1}</h1>
+    <p class="lead">{T.lead}</p>
+
+    <div class="lesson-list">
+      {lessons.map((l) => (
+        <section class="lesson">
+          <p class="lesson-no">{l.no}</p>
+          <h2>{l.title}</h2>
+          <p class="lesson-meta"><b>{T.lessonMeta}</b>：{l.audience}</p>
+          <p><b>{T.goal}</b>：{l.goal}</p>
+          <p><b>{T.materials}</b>：{l.materials.join(' · ')}</p>
+          <h3>{T.steps}</h3>
+          <ol>{l.steps.map((st) => <li>{st}</li>)}</ol>
+          <h3>{T.discuss}</h3>
+          <ul>{l.questions.map((q) => <li>{q}</li>)}</ul>
+          <p class="hw"><b>{T.homework}</b>：{l.homework}</p>
+        </section>
+      ))}
+    </div>
+
+    <section class="worksheet">
+      <h2>{T.worksheetTitle}</h2>
+      <p>{T.worksheetLead}</p>
+      <table>
+        <thead><tr><th>#</th><th>{T.colStatement}</th><th>{T.colNote}</th></tr></thead>
+        <tbody>{Array.from({ length: T.worksheetRows }).map((_, i) => <tr><td>{i + 1}</td><td></td><td></td></tr>)}</tbody>
+      </table>
+      <button type="button" class="print-btn" onclick="window.print()">{T.print}</button>
+    </section>
+
+    <section class="brief">
+      <h2>{T.briefTitle}</h2>
+      <ol>{T.briefFields.map((f) => <li>{f}<div class="blank"></div></li>)}</ol>
+    </section>
+
+    <section>
+      <h2>{T.linksTitle}</h2>
+      <ul class="learn-links">{T.links.map(([href, label]) => <li><a href={L(href)}>{label} →</a></li>)}</ul>
+    </section>
+  </article>
+  <style>
+    .learn-page{max-width:880px;margin:0 auto;padding:56px 20px 72px}
+    h1{font-family:var(--serif);font-size:clamp(28px,4.4vw,42px);margin:12px 0 16px;line-height:1.3}
+    h2{font-family:var(--serif);font-size:22px;margin:0 0 10px}
+    h3{font-family:var(--serif);font-size:16px;margin:16px 0 6px}
+    .lead{font-size:16.5px;line-height:1.85;color:var(--ink-soft)}
+    .lesson-list{margin-top:28px;display:grid;gap:28px}
+    .lesson{border-top:2px solid var(--ink);padding-top:18px}
+    .lesson-no{font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--brass);margin:0 0 6px}
+    .lesson p,.lesson li{line-height:1.85;color:var(--ink-soft);font-size:14.5px}
+    .lesson ol,.lesson ul{padding-left:20px;margin:0}
+    .hw{margin-top:12px!important;padding-top:10px;border-top:1px solid var(--line)}
+    section{margin-top:30px}
+    .worksheet table{width:100%;border-collapse:collapse;margin:12px 0}
+    .worksheet th,.worksheet td{border:1px solid var(--line);padding:9px 10px;height:36px;text-align:left;font-size:13.5px}
+    .worksheet th{background:var(--brass-tint);font-family:var(--serif)}
+    .worksheet td:first-child{width:36px;text-align:center;color:var(--brass)}
+    .print-btn{border:1px solid var(--line);background:transparent;color:var(--red);padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit;font-size:13.5px}
+    .print-btn:hover{background:var(--red);color:#fff}
+    .brief ol{padding-left:20px;line-height:1.9;color:var(--ink-soft)}
+    .blank{height:22px;border-bottom:1px dashed var(--line);margin:4px 0 10px}
+    .learn-links{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none}
+    .learn-links a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+    @media print{
+      .identity-strip,.site,.sg,.back-top,.print-btn{display:none!important}
+      .learn-page{padding:0;max-width:none}
+      .lesson{break-inside:avoid}
+      .worksheet table{page-break-inside:auto}
+    }
+  </style>
+</Base>

@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import scenes from '../../data/scenes.json';
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const example = scenes.scenes.find((s) => s.id === 'zhengdaguangming') || scenes.scenes[0];
+const site = 'https://ymy-restoration.pages.dev';
+const T = en
+  ? {
+      title: 'How to cite · Yuanmingyuan Digital Restoration',
+      desc: 'Citation formats, licence and usage guidance for the Yuanmingyuan Digital Restoration project.',
+      kicker: 'CITE', h1: 'How to cite this project',
+      lead: 'Cite the project or a single scene as an AI-assisted scholarly reconstruction — not as a historical photograph or an archaeological survey. Suggested formats below; always include the access date and the AI-restoration note.',
+      cards: [
+        ['Project · APA', `Yan, Y. (2026). Yuanmingyuan Digital Restoration [AI-assisted digital restoration project]. ${site}/`],
+        ['Project · GB/T 7714', `严毓焕. 圆明园数字复原计划[EB/OL]. (2026)[${new Date().toISOString().slice(0,10)}]. ${site}/.`],
+        ['Single scene · APA', `Yan, Y. (2026). ${example.en} [AI-assisted digital restoration]. Yuanmingyuan Digital Restoration. ${site}/en/gallery/${example.id}/`],
+      ],
+      bibTitle: 'BibTeX', bib: `@misc{ymy_restoration_2026,\n  author = {Yan, Yuhuan},\n  title = {Yuanmingyuan Digital Restoration},\n  year = {2026},\n  howpublished = {${site}/},\n  note = {AI-assisted scholarly reconstruction; CC BY-SA 4.0 images and models; MIT code}\n}`,
+      notesTitle: 'Usage notes',
+      notes: [
+        'Images and 3D models: CC BY-SA 4.0. Credit the project and author, link the page, mark AI-assisted restoration, and share adaptations alike.',
+        'Do not present restoration images as historical photographs, measured drawings, or archaeological evidence.',
+        'A machine-readable citation file lives in the repository (CITATION.cff). Versioned snapshots and citation metadata will be archived with a DOI.',
+        'Found an error or a better source? Open an issue or see ERRATA.md in the repository.',
+      ],
+      copy: 'Copy', linkRepo: 'Repository citation file', linkErrata: 'Errata',
+    }
+  : {
+      title: '引用本站 · 圆明园数字复原计划',
+      desc: '圆明园数字复原计划的引用格式、许可与使用说明。',
+      kicker: 'CITE', h1: '如何引用本项目',
+      lead: '引用时请把本站成果视为 AI 辅助的学术复原示意，而非历史照片或考古测绘。以下为建议格式；请附访问日期与 AI 复原属性说明。',
+      cards: [
+        ['项目 · GB/T 7714', `严毓焕. 圆明园数字复原计划[EB/OL]. (2026)[${new Date().toISOString().slice(0,10)}]. ${site}/.`],
+        ['项目 · APA', `Yan, Y. (2026). Yuanmingyuan Digital Restoration [AI-assisted digital restoration project]. ${site}/`],
+        ['单景 · GB/T 7714', `严毓焕. ${example.name}[EB/OL]//圆明园数字复原计划. (2026)[${new Date().toISOString().slice(0,10)}]. ${site}/gallery/${example.id}/.`],
+      ],
+      bibTitle: 'BibTeX', bib: `@misc{ymy_restoration_2026,\n  author = {严毓焕},\n  title = {圆明园数字复原计划},\n  year = {2026},\n  howpublished = {${site}/},\n  note = {AI 考据级复原示意；图像与三维模型 CC BY-SA 4.0；代码 MIT}\n}`,
+      notesTitle: '使用说明',
+      notes: [
+        '图像与三维模型：CC BY-SA 4.0。请署名“圆明园数字复原计划 / 严毓焕”、附页面链接、标注 AI 复原属性，并以相同方式共享改编。',
+        '不要把复原图当作历史照片、测绘图或考古/修复依据。',
+        '仓库内提供机器可读的引用文件 CITATION.cff；后续会以 Zenodo 快照发布 DOI。',
+        '发现错误或补充来源：欢迎在 GitHub Issues 提出，或查看仓库 ERRATA.md。',
+      ],
+      copy: '复制', linkRepo: '仓库引用文件', linkErrata: '勘误表',
+    };
+const _ = T; // keep template readable
+const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: T.title, description: T.desc };
+---
+<Base lang={lang} title={T.title} desc={T.desc} jsonLd={ld}>
+  <article class="cite-page">
+    <p class="kicker">{T.kicker}</p>
+    <h1>{T.h1}</h1>
+    <p class="lead">{T.lead}</p>
+    <div class="cite-grid">
+      {T.cards.map(([h, body]) => (
+        <section class="cite-card">
+          <h2>{h}</h2>
+          <pre>{body}</pre>
+          <button type="button" class="copy-btn" data-copy={body}>{T.copy}</button>
+        </section>
+      ))}
+    </div>
+    <section class="cite-bib">
+      <h2>{T.bibTitle}</h2>
+      <pre id="cite-bibtex">{T.bib}</pre>
+      <button type="button" class="copy-btn" data-copy-select="#cite-bibtex">{T.copy}</button>
+    </section>
+    <section>
+      <h2>{T.notesTitle}</h2>
+      <ul>{T.notes.map((n) => <li>{n}</li>)}</ul>
+    </section>
+    <p class="cite-foot">
+      <a href={repo} target="_blank" rel="noopener">{T.linkRepo} ↗</a>
+      <a href={`${repo}/blob/main/ERRATA.md`} target="_blank" rel="noopener">{T.linkErrata} ↗</a>
+      <a href={u((en ? 'en/' : '') + 'data')}>{en ? 'Data & API →' : '数据与 API →'}</a>
+    </p>
+  </article>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const sel = btn.getAttribute('data-copy-select');
+        const text = sel ? (document.querySelector(sel)?.textContent || '') : (btn.getAttribute('data-copy') || '');
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制';
+          setTimeout(() => (btn.textContent = old), 1600);
+        } catch {}
+      });
+    });
+  </script>
+  <style>
+    .cite-page{max-width:860px;margin:0 auto;padding:56px 20px 72px}
+    h1{font-family:var(--serif);font-size:clamp(28px,4.4vw,42px);margin:12px 0 16px;line-height:1.3}
+    .lead{font-size:16.5px;line-height:1.85;color:var(--ink-soft)}
+    h2{font-family:var(--serif);font-size:19px;margin:0 0 10px}
+    .cite-grid{display:grid;gap:16px;margin:26px 0}
+    .cite-card,.cite-bib{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:rgba(255,255,255,.35)}
+    pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;margin:0 0 12px}
+    .copy-btn{border:1px solid var(--line);background:transparent;color:var(--red);padding:5px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}
+    .copy-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+    section{margin-top:28px}
+    ul{padding-left:20px;line-height:1.9;color:var(--ink-soft)}
+    .cite-foot{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+    .cite-foot a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+  </style>
+</Base>
