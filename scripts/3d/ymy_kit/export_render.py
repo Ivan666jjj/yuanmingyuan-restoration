@@ -35,7 +35,10 @@ def setup_cycles(samples=36):
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = "AgX - Medium High Contrast"
+    try:
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    except Exception:
+        pass
     scene.view_settings.exposure = 0.0
 
 
@@ -49,14 +52,43 @@ def setup_hero_world(sun_elevation_deg=20.0, sun_rotation_deg=142.0):
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
     sky = nt.nodes.new("ShaderNodeTexSky")
-    sky.sky_type = "MULTIPLE_SCATTERING"
-    sky.sun_disc = True
-    sky.sun_elevation = math.radians(sun_elevation_deg)
-    sky.sun_rotation = math.radians(sun_rotation_deg)
-    sky.air_density = 1.2
-    sky.aerosol_density = 1.15
-    sky.ozone_density = 1.3
-    bg.inputs["Strength"].default_value = 0.22
+    # Blender 5.x uses MULTIPLE_SCATTERING; Blender 4.5 LTS falls back to NISHITA.
+    modern_sky = True
+    try:
+        sky.sky_type = "MULTIPLE_SCATTERING"
+    except TypeError:
+        modern_sky = False
+        # Blender 4.5 LTS: use a clean blue sky + warm sun instead of Nishita defaults.
+        bg.inputs["Color"].default_value = (0.58, 0.74, 0.93, 1.0)
+        bg.inputs["Strength"].default_value = 1.05
+        nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+        sun_data = bpy.data.lights.new("Hero_Sun", type="SUN")
+        sun_data.energy = 3.4
+        sun_data.angle = math.radians(2.2)
+        sun_data.color = (1.0, 0.90, 0.76)
+        sun_obj = bpy.data.objects.new("Hero_Sun", sun_data)
+        bpy.context.collection.objects.link(sun_obj)
+        sun_obj.rotation_euler = (
+            math.radians(90.0 - sun_elevation_deg),
+            math.radians(18.0),
+            math.radians(-sun_rotation_deg + 180.0),
+        )
+        return
+    for attr, value in (
+        ("sun_disc", True),
+        ("sun_elevation", math.radians(sun_elevation_deg)),
+        ("sun_rotation", math.radians(sun_rotation_deg)),
+        ("air_density", 1.2),
+        ("aerosol_density", 1.15),
+        ("dust_density", 1.15),
+        ("ozone_density", 1.3),
+    ):
+        if hasattr(sky, attr):
+            try:
+                setattr(sky, attr, value)
+            except Exception:
+                pass
+    bg.inputs["Strength"].default_value = 0.22 if modern_sky else 0.62
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 

@@ -23,16 +23,24 @@ const cdnVer = isUpstreamMainDeploy ? ghSha.slice(0, 10) : localShortSha;
 const deployTarget = process.env.DEPLOY_TARGET || '';
 const isCloudflare = deployTarget === 'cloudflare';
 
-// Models present in public/models are served same-origin on Cloudflare Pages; others stay on jsDelivr.
-let localModels = [];
-try {
-  localModels = fs
-    .readdirSync(path.join(process.cwd(), 'public', 'models'))
-    .filter((f) => f.endsWith('.glb'))
-    .map((f) => `/models/${f}`);
-} catch {
-  localModels = [];
-}
+// Assets present locally under public/ are served same-origin on Cloudflare Pages; others stay on jsDelivr.
+const scanLocalAssets = (dir, prefix) => {
+  try {
+    return fs
+      .readdirSync(path.join(process.cwd(), 'public', dir))
+      .filter((f) => !f.startsWith('.'))
+      .map((f) => `/${prefix}/${f}`);
+  } catch {
+    return [];
+  }
+};
+const localAssets = [
+  ...scanLocalAssets('models', 'models'),
+  ...scanLocalAssets('models-lod', 'models-lod'),
+  ...scanLocalAssets('images/restorations', 'images/restorations'),
+  ...scanLocalAssets('images/thumbs', 'images/thumbs'),
+  ...scanLocalAssets('images/3d', 'images/3d'),
+];
 
 export default defineConfig({
   site: isCloudflare ? 'https://ymy-restoration.pages.dev' : 'https://Ivan666jjj.github.io',
@@ -43,7 +51,7 @@ export default defineConfig({
     define: {
       __CDN_REF__: JSON.stringify(cdnRef),
       __CDN_VER__: JSON.stringify(cdnVer),
-      __LOCAL_MODELS__: JSON.stringify(isCloudflare ? localModels : []),
+      __LOCAL_ASSETS__: JSON.stringify(isCloudflare ? localAssets : []),
     },
     build: {
       chunkSizeWarningLimit: 650,
