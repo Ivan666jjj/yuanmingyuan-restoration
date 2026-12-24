@@ -2,7 +2,7 @@
 // GitHub issue updated when something fails or the daily quota runs high.
 // Run: GITHUB_TOKEN=... GITHUB_REPOSITORY=owner/repo node scripts/ops/monitor.mjs
 
-const SITE = 'https://ivan666jjj.github.io/yuanmingyuan-restoration';
+const SITE = 'https://ymy-restoration.pages.dev';
 const HEALTH = 'https://ymy-ai-guide.pages.dev/api/health';
 const DRY = process.env.DRY_RUN === '1';
 const REPO = 'Ivan666jjj/yuanmingyuan-restoration';

@@ -20,8 +20,8 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           issue_message: |
             谢谢你的第一条 Issue！参与前建议先看：
-            - [参与共建指南](https://ivan666jjj.github.io/yuanmingyuan-restoration/contribute/)
-            - [复原方法与三条标准](https://ivan666jjj.github.io/yuanmingyuan-restoration/3d/)
+            - [参与共建指南](https://ymy-restoration.pages.dev/contribute/)
+            - [复原方法与三条标准](https://ymy-restoration.pages.dev/3d/)
             - [社区行为准则](https://github.com/Ivan666jjj/yuanmingyuan-restoration/blob/main/CODE_OF_CONDUCT.md)
 
             不清楚的地方直接在本帖追问即可。

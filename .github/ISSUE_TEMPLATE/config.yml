@@ -1,13 +1,13 @@
 blank_issues_enabled: true
 contact_links:
   - name: 参与共建指南（先读这个）
-    url: https://ivan666jjj.github.io/yuanmingyuan-restoration/contribute/
+    url: https://ymy-restoration.pages.dev/contribute/
     about: 认领、提交清单、照片贡献与贡献者墙
   - name: 复原方法与三条标准
-    url: https://ivan666jjj.github.io/yuanmingyuan-restoration/method/
+    url: https://ymy-restoration.pages.dev/method/
     about: 证据分级、四步流程、三维复原标准与许可边界
   - name: 三维页与示范
-    url: https://ivan666jjj.github.io/yuanmingyuan-restoration/3d/
+    url: https://ymy-restoration.pages.dev/3d/
     about: 正大光明（标准图）与文源阁（环境示范）
   - name: 社区讨论（Discussions）
     url: https://github.com/Ivan666jjj/yuanmingyuan-restoration/discussions
