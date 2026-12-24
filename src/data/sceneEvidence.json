@@ -6490,5 +6490,262 @@
         "noteEn": "Grounded in the 108-scene register (three-sided pond setting and 3.52 m square-pavilion gate); detailed gazetteer pages and inner-hall measurements pending."
       }
     ]
+  },
+  "siyishuwu-qichun": {
+    "confirmed": [
+      "四宜书屋位于生冬室之西长河对岸；宫门至北墙南北长75.04米，宫门前井至六方亭48米，东西宽62.72米，总占地约2万平方米，建筑面积1400平方米。",
+      "四宜书屋建成于嘉庆十年（1805），为“绮春园三十景”之一；南向宫门三间，外檐悬“四宜书屋”匾，内为垂花门及回廊院，再北为前殿、后殿，东西各有跨院。",
+      "宫门正南为六方亭“夕霏榭”，倚山而建、位置略高；东墙向南至山顶添砌虎皮石墙，角门外一孔石券桥跨水。"
+    ],
+    "inferred": [
+      "各殿开间、屋顶形制、游廊与跨院布局依复原图与平面图推演。",
+      "长河、板桥、松树、土山与湖石为环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Siyi Shuwu (Qichun) lies across the long river west of Shengdong Shi: 75.04 m north-south from gate to north wall, 62.72 m east-west, about 2 ha with 1,400 m2 of buildings.",
+      "Built in 1805 and one of the Thirty Scenes of Qichun Yuan: a three-bay south gate, inner gate and corridor court, five-bay front and rear halls with east/west courts.",
+      "South of the gate stands the hexagonal Xifei pavilion on higher ground; the east wall climbs the hill and a stone arch bridge crosses the water outside the corner gate."
+    ],
+    "inferredEn": [
+      "Bay counts, roofs, corridors and courts are inferred from the painting and plan.",
+      "River, plank bridge, pines, hills and rockery are environmental supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 四宜书屋（第 470–473 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Siyi Shuwu (Qichun) (pp. 470–473)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "tianxinshuimian": {
+    "confirmed": [
+      "天心水面居鉴碧亭以北小岛外端，为南北向屋宇五间，前后有廊，并前后各接抱厦三间。",
+      "该殿北俯河池，外檐悬“天心水面”匾；南临方沼，外檐额曰“玩鹤亭”。",
+      "中国国家图书馆藏道光二年（1822）《天心水面三分准底》画样，似为这一年新建。"
+    ],
+    "inferred": [
+      "屋顶举折、抱厦细部、驳岸与桥位依鉴碧亭条目平面图与复原图推演。",
+      "垂柳、荷花、湖石与远岸树山为环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Tianxin Shuimian stands at the outer tip of the islet north of Jianbi Ting: a five-bay north-south hall with front and rear verandas and three-bay porches at both ends.",
+      "It overlooks the river pond to the north (plaque Tianxin Shuimian) and a square pond to the south (plaque Wanhe Ting).",
+      "An 1822 drawing in the National Library of China suggests the hall was built that year."
+    ],
+    "inferredEn": [
+      "Roof profiles, porch details, banks and bridge are inferred from the Jianbi Ting entry plan and painting.",
+      "Willows, lotus, rockery and distant trees are environmental supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》相关条目（第 436–439 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Tianxin Shuimian (pp. 436–439)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "weizaotang": {
+    "confirmed": [
+      "蔚藻堂居敷春堂后殿西北，为山石高台南向殿三间，有后廊，外檐悬“蔚藻堂”匾。",
+      "堂西北为四方“点黛亭”；西侧一孔石券桥跨溪，北与镜绿亭相望，溪池环绕。",
+      "嘉庆七、八年（1802—1803）已见御制诗，为嘉庆《绮春园三十景》之一。"
+    ],
+    "inferred": [
+      "高台叠石、桥位与周围殿宇/水系细部依敷春堂平面图推演。",
+      "古松、垂柳、太湖石与溪池形态为环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Weizao Tang stands north-west of the Fuchun Tang rear hall: a three-bay south-facing hall on a rockery terrace with rear veranda and the Weizao Tang plaque.",
+      "A square Diandai pavilion lies to its north-west; a single-arch stone bridge crosses the stream to the west, facing Jinglv Ting across the water.",
+      "Celebrated in imperial poems in 1802–1803 and one of Jiaqing’s Thirty Scenes of Qichun Yuan."
+    ],
+    "inferredEn": [
+      "Terrace rockery, bridge position and surrounding buildings/water are inferred from the Fuchun Tang plan.",
+      "Pines, willows, Taihu rocks and stream pools are environmental supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》相关条目（第 428–433 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Weizao Tang (pp. 428–433)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "pinxiangxie": {
+    "confirmed": [
+      "频香榭东邻庄严法界，西、北为冈阜，南临清溪；占地4000平方米，建筑面积500平方米。",
+      "西部为条石砌长方形水池，南北长36.20米、东西宽约6米，池周白石栏杆；池南北各建三间四围廊敞厅，南榭悬“频香榭”匾。",
+      "南榭为悬山式，明间面宽2.88米、次间各2.56米、进深3.20米、周围廊深0.96米、柱高2.72米；北榭进深3.84米；东侧为值房库房院，西南、东南各一座石墩木盖板桥。"
+    ],
+    "inferred": [
+      "敞厅屋面、色彩、栏杆与西北冈阜形态依平面图与清式园林惯例推演。",
+      "垂柳、古松、溪岸湖石与远景湖面为环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Pinxiang Xie lies east of Zhuangyan Fajie, backed by low hills to the west and north and fronting a stream to the south; 4,000 m2 with 500 m2 of buildings.",
+      "A long stone-lined rectangular pool (36.2 m north-south by about 6 m) has white stone balustrades, with a three-bay open hall at each end; the south hall bears the Pinxiang Xie plaque.",
+      "The south hall is 3.20 m deep with 0.96 m verandas and 2.72 m columns; the north hall is 3.84 m deep; an east service court and two timber bridges complete the scene."
+    ],
+    "inferredEn": [
+      "Roof forms, colours, balustrades and hills are inferred from the plan and Qing garden conventions.",
+      "Willows, pines, rocks and distant water are environmental supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 频香榭（第 468–469 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Pinxiang Xie (pp. 468–469)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "woyunxuan": {
+    "confirmed": [
+      "卧云轩居生冬室前池对岸小岛上，为山石间北向三间敞厅，前后有廊，外檐挂“卧云轩”匾。",
+      "此轩南倚土山；西侧似为六方亭，外檐额曰“蔚霞”；《绮春园平面全图》上此地标名“四面云山”。"
+    ],
+    "inferred": [
+      "屋顶、山石驳岸、跨水石桥与植物布局依生冬室平面图与复原图推演。",
+      "西侧六方亭位置及荷叶、垂柳形态为环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Woyun Xuan sits on the islet across the pond before Shengdong Shi: a three-bay north-facing open hall among rockery with front and rear verandas and the Woyun Xuan plaque.",
+      "It backs onto an earthen hill to the south; a hexagonal pavilion to the west is probably the one inscribed Weixia; the islet is marked Siyun Yunshan on an old Qichun Yuan plan."
+    ],
+    "inferredEn": [
+      "Roof, rockery banks, bridge and planting are inferred from the Shengdong Shi plan and painting.",
+      "The west hexagonal pavilion position, lotus and willows are environmental supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》相关条目（第 456–459 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Woyun Xuan (pp. 456–459)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "handeyuan": {
+    "confirmed": [
+      "含德园位于生冬室、春泽斋一带时登楼西山口，为三间西向门殿，额曰“含德园”。",
+      "门前为南北长河；门殿向南向北之大墙，即道光二年（1822）新砌绮春园东西两路界墙。",
+      "《圆明园匾额略节》将时登楼、含德园列入生冬室一景。"
+    ],
+    "inferred": [
+      "门殿形制、墙体与河道驳岸依文字与平面图推演。",
+      "周边时登楼、春泽斋/生冬室院落与河岸垂柳为环境示意。"
+    ],
+    "confirmedEn": [
+      "Hande Yuan is a three-bay west-facing gate hall at the western mouth beside Shideng Lou, inscribed Hande Yuan.",
+      "In front lies the long north-south river; the great wall running south and north is the 1822 boundary between the east and west routes of Qichun Yuan.",
+      "The plaque register lists Shideng Lou and Hande Yuan under Shengdong Shi."
+    ],
+    "inferredEn": [
+      "Gate form, walls and river banks are inferred from text and plan.",
+      "Shideng Lou, Chunze Zhai / Shengdong Shi courts and willows are environmental context."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》相关条目（第 452–459 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Hande Yuan (pp. 452–459)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "xiyushanfang": {
+    "confirmed": [
+      "喜雨山房位于绮春园西路最东北隅，东北邻圆明园秀清村门，东为长河和东西路界墙，西墙外即升平署；南北长210米、东西宽170米，占地2.5万平方米，建筑面积1300平方米。",
+      "本景由喜雨山房、知乐轩（假表盘）、烟雨楼等组成；喜雨山房为北向五间殿，前后有廊，北接抱厦三间，外檐悬“喜雨山房”匾，南倚冈阜，北俯清池。",
+      "烟雨楼居北侧小岛西部南岸，为南向楼五间，前接抱厦三间；知乐轩门殿三间。嘉庆十年（1805）见御制诗，为绮春园三十景之一。"
+    ],
+    "inferred": [
+      "各殿屋顶举折、游廊、驳岸与植物布局依平面图与复原图推演。",
+      "知乐轩库房院内部格局与远山梁架为示意补充。"
+    ],
+    "confirmedEn": [
+      "Xiyu Shanfang occupies the north-east corner of Qichun Yuan’s west side beside Xiuqing Village Gate, west of the long river and boundary wall: 210 m by 170 m (2.5 ha) with 1,300 m2 of buildings.",
+      "The scene comprises Xiyu Shanfang, Zhile Xuan and Yanyu Lou; Xiyu Shanfang is a five-bay north-facing hall with front/rear verandas and a three-bay north porch, backed by hills and facing a pond.",
+      "Yanyu Lou is a five-bay two-storey building with a three-bay porch on the north islet; Zhile Xuan has a three-bay gate hall. First imperial poem in 1805."
+    ],
+    "inferredEn": [
+      "Roof profiles, corridors, banks and planting are inferred from the plan and painting.",
+      "Zhile Xuan service court layout and distant hills are schematic supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 喜雨山房（第 474–477 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Xiyu Shanfang (pp. 474–477)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "huixinch": {
+    "confirmed": [
+      "会心处居后湖西岸，为东向高台房三间，悬“会心处”匾。",
+      "高台南北皆有踏跺；道咸时期平面图皆载此景。"
+    ],
+    "inferred": [
+      "高台形制、湖岸驳岸与周围松柳依松风萝月条目及平面图推演。",
+      "远岸殿宇与后湖水面为环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Huixin Chu stands on the west bank of the rear lake: a three-bay east-facing hall on a raised terrace, inscribed Huixin Chu.",
+      "Steps descend from the terrace to north and south; the scene appears on Daoguang–Xianfeng period plans."
+    ],
+    "inferredEn": [
+      "Terrace form, lake bank and surrounding pines/willows are inferred from the Songfeng Luoyue entry and plan.",
+      "Distant buildings and the rear lake are environmental supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》相关条目（第 460–463 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Huixin Chu (pp. 460–463)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
+  },
+  "xinjingxuan": {
+    "confirmed": [
+      "心镜轩位于绮春园宫门东侧、二宫门与迎晖殿东配殿正东小岛上，为绮春园东南隅山水景观；东西宽160米、南北长110米，占地1.75万平方米，建筑面积约800平方米。",
+      "心镜轩为池中小岛南向屋宇三间，前有廊，外檐悬“心镜轩”匾；前有东西廊，西廊外为三间西向临水殿，东廊南端疑为花台或方亭。",
+      "嘉庆十四年（1809）深秋见御制诗，似与绮春园新宫门同年建成；东北园墙处为五孔出水闸。"
+    ],
+    "inferred": [
+      "轩亭廊榭的具体开间、屋顶举折与驳岸山石依《百景图志》平面图与复原图推演。",
+      "池岸垂柳、古松、荷花及值房院为环境意象补充。"
+    ],
+    "confirmedEn": [
+      "Xinjing Xuan lies on an islet east of the Qichun Yuan gate and the eastern side hall of Yinghui Dian: 160 m east-west by 110 m north-south (1.75 ha) with about 800 m2 of buildings.",
+      "A three-bay south-facing hall with front veranda and the Xinjing Xuan plaque, flanked by east/west corridors, a three-bay west-facing waterside hall and a possible pavilion at the east corridor end.",
+      "First imperial poem in 1809; a five-arch water sluice stood by the north-east garden wall."
+    ],
+    "inferredEn": [
+      "Bay counts, roof profiles and rockery banks are inferred from the plan and restoration painting.",
+      "Willows, pines, lotus and service rooms are environmental supplements."
+    ],
+    "sources": [
+      {
+        "type": "archive",
+        "title": "《圆明园百景图志》· 心镜轩（第 434–435 页）",
+        "titleEn": "Yuanmingyuan Baijing Tuzhi: Xinjing Xuan (pp. 434–435)",
+        "note": "基准志书条目：沿革、平面图、建筑尺度、匾额与遗址信息（圆明园管理处编，中国大百科全书出版社，2010年9月第1版，ISBN 978-7-5000-8403-7）。",
+        "noteEn": "Baseline gazetteer entry: history, plan, dimensions, plaques and site records (Yuanmingyuan Management Office, Encyclopaedia of China Publishing House, 1st ed., 2010, ISBN 978-7-5000-8403-7)."
+      }
+    ]
   }
 }

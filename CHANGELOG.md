@@ -12,3 +12,14 @@
 ## 2026-12-25 (patch)
 - Added strict CSP allowlist and HSTS includeSubDomains on Cloudflare Pages.
 - 3D viewer: pause rendering when hidden/out of view, WebGL context-lost fallback message, load progress and slow-network hint, geometry/material/texture disposal.
+
+## 2026-12-25 (visit)
+- `/visit` 开放时间改为淡季/旺季分栏：旺季 4/1–10/31（大门 6:00–21:00，19:00 停止售票入园；西洋楼与全景模型展 7:00–19:00/21:00），淡季 11/1–3/31（大门 6:30–19:30，17:30 停止售票入园；园中园 7:00–17:30/19:30），补充通票停售与园中园售票规则。
+
+## 2026-12-24 (九景收尾)
+- 完成绮春园最后 9 景（心镜轩、天心水面、蔚藻堂、频香榭、卧云轩、含德园、喜雨山房、会心处、四宜书屋）的 2D 写实复原图与 3D 模型；百景图志中有复原图者以复原图为布局参考转译为写实摄影，无复原图者据条目文字与平面图生成；全部匾额素面、无文字/绘本重画。
+- 新增 ymy_kit 场景脚本 `scripts/3d/batch9_20261225.py`，补齐 9 景 GLB、LOD、3D 三视图与热点、证据条目；ymy_kit 渲染兼容 Blender 4.5 LTS（Nishita/蓝天空回退）。
+- 全站 116 条记录全部 done（108 景体系 108/108 + 8 补充景）；cdn 支持本地图像/模型/LOD 同源。
+
+## 2026-12-24 (Zenodo)
+- Published data snapshot v1.0.0 on Zenodo: DOI 10.5281/zenodo.25586891 (https://zenodo.org/records/25586891).
