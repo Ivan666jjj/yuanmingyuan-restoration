@@ -1018,6 +1018,8 @@ const ldItems = [
       if (btn3d) btn3d.disabled = true;
 
       try {
+        // yield one frame so the 3D stage paints (and e2e checks see it) before the heavy three.js module evaluates
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
         const { mountThreeViewer } = await import('../../utils/threeViewer.js');
         if (viewer3d) {
           viewer3d.dispose();
