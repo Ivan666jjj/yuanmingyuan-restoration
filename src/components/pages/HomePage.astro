@@ -74,7 +74,7 @@ const T = en
   ? {
       title: 'Yuanmingyuan Digital Restoration',
       heroAlt: 'Restored Great Fountain (Dashuifa)',
-      sub: `The 108-scene register of the three gardens — rebuilt from the 1744 album, the 1786 Xiyang Lou copperplates, Yangshi Lei drawings and historic photographs. Restored ${doneReg.length} of ${totalReg}${supplements.length ? ` (plus ${supplements.length} supplementary restored scenes)` : ''}; every piece stays checkable and revisable.`,
+      sub: `The 108-scene register of the three gardens — rebuilt from the 1744 album, the 1786 Xiyang Lou copperplates, Yangshi Lei drawings and historic photographs. Restored ${doneReg.length} of ${totalReg} in the register${supplements.length ? `, plus ${supplements.length} supplementary scenes (${done.length} restored in all)` : ''}${open.length ? `, with ${open.length} still open` : ''}; every piece stays checkable and revisable.`,
       statDone: 'restored',
       statSupp: 'supplementary restored',
       statClaimed: 'in progress',
@@ -84,21 +84,21 @@ const T = en
       statSrc: 'public-domain sources',
       scroll: 'Scroll',
       mileKicker: 'MILESTONE · 2026-12',
-      mileTitle: `All ${totalReg} scenes, completed`,
+      mileTitle: `All ${done.length} scenes, completed`,
       mileDesc: 'Every scene now carries its sources, prompt, model note and a rotatable 3D massing model. The map is whole — and corrections stay open.',
       mileScenes: 'scenes restored',
       mile3d: 'with 3D models',
       milePeople: 'contributors',
       mileNote: 'Yuanming · Changchun · Qichun: the 1744 album, the Xiyang Lou copperplates, Yangshi Lei drawings and the ruins. Sources are cited; inferences are labelled.',
       premiseLead:
-        `The Yuanmingyuan left no photographs from before its destruction — only images: the 1744 silk album, the 1786 Xiyang Lou copperplates, the Yangshi Lei drawings and scale models. Scattered, yet exact. This project is assembling them into the ${totalReg}-scene register: ${doneReg.length} restored and ${open.length} awaiting restoration.`,
+        `The Yuanmingyuan left no photographs from before its destruction — only images: the 1744 silk album, the 1786 Xiyang Lou copperplates, the Yangshi Lei drawings and scale models. Scattered, yet exact. This project is assembling them into the ${totalReg}-scene register: ${doneReg.length} restored${supplements.length ? ` plus ${supplements.length} supplementary scenes` : ''}${open.length ? ` and ${open.length} awaiting restoration` : ''}.`,
       premiseSub:
         'Not imagining a garden: fix bays, materials, colours and orientation first, then keep the generation inside them. Every scene cites its sources; what is inference is labelled as inference.',
       quote:
         "“In the sea three isles were made, after the manner of Li Sixun's immortal mountains — towering, like five halls of gold and twelve towers of jade.”",
       quoteBy: '— Qianlong, preface to “Penglai Islet”, Forty Views of the Yuanmingyuan',
-      progressLabel: complete ? 'Restoration complete' : 'Restoration progress',
-      progressTail: complete ? `${pct}% · all ${totalReg} scenes restored` : `${pct}% · ${open.length} scenes still awaiting restoration`,
+      progressLabel: complete ? `${totalReg}-scene register complete` : 'Restoration progress',
+      progressTail: complete ? `${pct}% · ${doneReg.length}/${totalReg} register scenes restored, ${done.length} scenes in all` : `${pct}% · ${open.length} scenes still awaiting restoration`,
       puzzleTitle: complete ? 'The completed map of the Three Gardens' : 'A 108-scene map still being pieced together',
       puzzleDesc: complete
         ? `Three gardens: Yuanming, Changchun, Qichun. All ${done.length} scenes are restored — solid marks a restored scene; select any for its sources and 3D model.`
@@ -145,7 +145,7 @@ const T = en
   : {
       title: undefined,
       heroAlt: '大水法复原图',
-      sub: `以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片为据，按圆明三园 108 景体系逐景复原已毁的园林与建筑。已复原 ${doneReg.length} / ${totalReg}，还有 ${open.length} 景待修复${supplements.length ? `（另 ${supplements.length} 处补充景已复原）` : ''}——每一块都可核验、可讨论、可替换。`,
+      sub: `以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片为据，按圆明三园 108 景体系逐景复原已毁的园林与建筑。已复原 ${doneReg.length} / ${totalReg} 景体系${supplements.length ? `，另 ${supplements.length} 处补充景亦已复原（共 ${done.length} 景）` : ''}${open.length ? `，还有 ${open.length} 景待修复` : ''}——每一块都可核验、可讨论、可替换。`,
       statDone: '景已复原',
       statSupp: '补充景已复原',
       statClaimed: '景认领中',
@@ -155,21 +155,21 @@ const T = en
       statSrc: '依据公有领域图像',
       scroll: '向下浏览',
       mileKicker: '竣工 · 2026-12',
-      mileTitle: `${totalReg} 景，全部复原完成`,
+      mileTitle: `${done.length} 景，全部复原完成`,
       mileDesc: '每一景都有出处、提示词、生成模型与推断边界，并配可旋转的三维底模。地图整幅拼合，纠错与修订仍然敞开。',
       mileScenes: '景已复原',
       mile3d: '景带三维模型',
       milePeople: '位贡献者',
       mileNote: '圆明园 · 长春园 · 绮春园三园合璧：四十景图咏、西洋楼铜版画、样式雷图档与遗址实测；有据者标出处，无据者标推断。',
       premiseLead:
-        `1860 年焚毁前的圆明园没有留下照片，只留下一套图像：1744 年四十景绢本彩绘、1786 年二十幅西洋楼铜版画、样式雷的图纸与烫样。零散却精确——这个项目正把它们重新拼成 ${totalReg} 景可以看见的画面：已复原 ${doneReg.length} 景，还有 ${open.length} 景待修复。`,
+        `1860 年焚毁前的圆明园没有留下照片，只留下一套图像：1744 年四十景绢本彩绘、1786 年二十幅西洋楼铜版画、样式雷的图纸与烫样。零散却精确——这个项目正把它们重新拼成 ${totalReg} 景体系可以看见的画面：${doneReg.length} 景体系已复原${supplements.length ? `，另有 ${supplements.length} 处补充景` : ''}${open.length ? `，还有 ${open.length} 景待修复` : ''}。`,
       premiseSub:
         '不凭想象：先定开间、材料、色彩与朝向，再让图像生成回到这些约束里。每一景都标注参照文献，有据的写出出处，无据的标为推断。',
       quote:
         '“海中作大小三岛，仿李思训画意，为仙山楼阁之状。岧岧亭亭，望之若金堂五所、玉楼十二也。”',
       quoteBy: '—— 乾隆《圆明园四十景·蓬岛瑶台》诗序',
-      progressLabel: complete ? '复原完成' : '复原进度',
-      progressTail: complete ? `${pct}% · ${totalReg} 景全部复原` : `${pct}% · 还有 ${open.length} 景待修复`,
+      progressLabel: complete ? `${totalReg} 景体系复原完成` : '复原进度',
+      progressTail: complete ? `${pct}% · ${doneReg.length}/${totalReg} 景体系已复原，共 ${done.length} 景` : `${pct}% · 还有 ${open.length} 景待修复`,
       puzzleTitle: complete ? '一幅完整拼合的圆明三园地图' : '一张还在拼的 108 景地图',
       puzzleDesc: complete
         ? `按圆明园、长春园、绮春园分区。${done.length} 景已全部复原——实心为已完成，点选任意景点，查看依据、三维模型与复原说明。`
@@ -241,14 +241,16 @@ const T = en
       </p>
       <div class="foot">
         <div class="stats">
-          <span><b>{doneReg.length}</b> {T.statDone}</span>
           {complete ? (
             <>
+              <span><b>{done.length}</b> {T.statDone}</span>
+              {supplements.length > 0 && <span><b>{doneReg.length}/{totalReg}</b> {en ? 'register' : '景体系'}</span>}
               <span><b>{done3d}</b> {T.stat3d}</span>
               <span class="complete-tag">{T.completeTag}</span>
             </>
           ) : (
             <>
+              <span><b>{doneReg.length}</b> {T.statDone}</span>
               {claimedScenes.length > 0 && <span><b>{claimedScenes.length}</b> {T.statClaimed}</span>}
               <span><b>{openLeft}</b> {T.statOpen}</span>
               {supplements.length > 0 && <span><b>{supplements.length}</b> {T.statSupp}</span>}
