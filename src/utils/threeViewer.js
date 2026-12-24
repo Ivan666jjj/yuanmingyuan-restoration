@@ -718,6 +718,9 @@ export function mountThreeViewer(container, options = {}) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.domElement.className = 'tv-canvas';
+  renderer.domElement.tabIndex = 0;
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('aria-label', en ? 'Interactive 3D model. Drag to rotate; arrow keys rotate; plus and minus zoom; Home resets.' : '可交互三维模型。拖动旋转；方向键旋转；加减号缩放；Home 重置视角。');
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -754,6 +757,7 @@ export function mountThreeViewer(container, options = {}) {
   const clock = new THREE.Clock();
 
   const controls = new OrbitControls(camera, renderer.domElement);
+  renderer.domElement.style.touchAction = 'pan-y';
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
@@ -839,6 +843,26 @@ export function mountThreeViewer(container, options = {}) {
     hsCard.hidden = true;
   };
   renderer.domElement.addEventListener('pointerdown', () => clearActiveHotspot());
+  renderer.domElement.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const delta = e.key === 'ArrowLeft' ? 15 : -15;
+      const cur = THREE.MathUtils.radToDeg(controls.getAzimuthalAngle());
+      setAzimuthDeg(cur + delta);
+    } else if (e.key === '+' || e.key === '=' || e.key === '-') {
+      e.preventDefault();
+      const dist = controls.getDistance();
+      const next = Math.max(controls.minDistance, Math.min(controls.maxDistance, dist * (e.key === '-' ? 1.12 : 0.9)));
+      const polar = degToRad(ELEVATION_PRESETS[currentElevation].polarDeg);
+      const off = new THREE.Vector3().setFromSphericalCoords(next, polar, controls.getAzimuthalAngle());
+      camera.position.copy(controls.target).add(off);
+      controls.update();
+      renderOnce();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setCameraView({ elevation: currentElevation, azimuthDeg: startAzimuth, distanceMul: ELEVATION_PRESETS[currentElevation].distMul });
+    }
+  });
 
   if (Array.isArray(hotspots)) {
     hotspots.forEach((h, i) => {
@@ -1103,12 +1127,16 @@ export function mountThreeViewer(container, options = {}) {
       if (!visible) {
         item.btn.style.opacity = '0';
         item.btn.style.pointerEvents = 'none';
+        item.btn.tabIndex = -1;
+        item.btn.setAttribute('aria-hidden', 'true');
         continue;
       }
       const sx = (tmpProj.x * 0.5 + 0.5) * w;
       const sy = (-tmpProj.y * 0.5 + 0.5) * h;
       item.btn.style.opacity = '1';
       item.btn.style.pointerEvents = 'auto';
+      item.btn.tabIndex = 0;
+      item.btn.removeAttribute('aria-hidden');
       item.btn.style.left = `${sx.toFixed(1)}px`;
       item.btn.style.top = `${sy.toFixed(1)}px`;
     }

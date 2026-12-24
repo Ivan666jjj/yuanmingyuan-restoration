@@ -1,0 +1,612 @@
+---
+import Base from '../../layouts/Base.astro';
+import scenesData from '../../data/scenes.json';
+import { tGarden, tCategory } from '../../data/i18n.js';
+import { routes } from '../../data/routes.js';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+
+const visitHref = u(en ? 'en/visit/' : 'visit/');
+const galleryHref = u(en ? 'en/gallery/' : 'gallery/');
+const contributeHref = u(en ? 'en/contribute/' : 'contribute/');
+
+const byId = Object.fromEntries(scenesData.scenes.map((s) => [s.id, s]));
+
+// 按 scenes.json 校验每一站的 scene id：不存在的景直接过滤掉，不报错；景名与链接都取自数据。
+const resolvedRoutes = routes
+  .map((route) => {
+    const stops = route.stops
+      .map((stop) => {
+        const scene = byId[stop.id];
+        if (!scene) return null;
+        return {
+          id: stop.id,
+          name: en ? scene.en || scene.name : scene.name,
+          alt: en ? scene.name : scene.en || '',
+          meta: `${tGarden(scene.garden, lang)} · ${tCategory(scene.category, lang)}`,
+          why: en ? stop.en : stop.zh,
+          href: u(`${en ? 'en/' : ''}gallery/${stop.id}/`),
+        };
+      })
+      .filter(Boolean);
+    return { ...route, stops };
+  })
+  .filter((route) => route.stops.length > 0);
+
+const T = en
+  ? {
+      title: 'Three thematic routes · Yuanmingyuan Restoration',
+      desc: 'Three unofficial curated routes from the Yuanmingyuan Digital Restoration: Waterworks of Xiyang Lou, Names and Poems, and After 1860. About 20 minutes and 8 stops each — browse by theme, print or save as PDF.',
+      kicker: 'CURATED ROUTES',
+      heading: 'Three thematic routes',
+      lead: 'Three routes put together by an individual, not an official tour: about 20 minutes and 8 stops each. Pick a theme and walk through.',
+      badgeUnofficial: 'Unofficial curated routes',
+      badgeDuration: 'About 20 minutes each',
+      badgeBrowse: 'Browse by theme',
+      badgePrint: 'Printable / save as PDF',
+      printBtn: 'Print / save as PDF',
+      printNote: 'Unofficial curated routes, compiled by an individual · about 20 minutes each · names, sources and licences on each scene page · all images are AI-assisted scholarly reconstructions, not archaeological surveys.',
+      jumpAria: 'Routes on this page',
+      stopsUnit: ' stops',
+      whyLabel: 'Why stop here',
+      open: (name) => `Open ${name}`,
+      nextKicker: 'KEEP GOING',
+      nextHeading: 'Keep going',
+      next: [
+        { href: visitHref, k: '01', title: 'Visit the site', desc: 'Before you go: match the routes on screen with what survives in the park.' },
+        { href: galleryHref, k: '02', title: 'Gallery', desc: 'Browse every restored scene by garden and type, with its evidence notes.' },
+        { href: contributeHref, k: '03', title: 'Contribute', desc: 'Corrections, new evidence, or claiming a scene that is still unfinished.' },
+      ],
+      disclaimer: 'Images on this site are AI-assisted scholarly reconstructions, not archaeological surveys; they cannot be used as a basis for restoration work or academic citation.',
+    }
+  : {
+      title: '三条主题路线 · 圆明园数字复原计划',
+      desc: '圆明园数字复原计划的非官方策展路线：西洋楼水法、题名与诗、1860 之后。每条约 20 分钟、8 站，可按主题浏览，并可打印或存为 PDF。',
+      kicker: 'CURATED ROUTES',
+      heading: '三条主题路线',
+      lead: '三条由个人整理的策展路线，不是官方导览：每条约 20 分钟、8 站，任选一个主题，顺着看下去。',
+      badgeUnofficial: '非官方策展路线',
+      badgeDuration: '每条约 20 分钟',
+      badgeBrowse: '可按主题浏览',
+      badgePrint: '可打印 / 存为 PDF',
+      printBtn: '打印 / 存为 PDF',
+      printNote: '非官方策展路线（个人整理）· 每条约 20 分钟 · 景名、来源与许可见各景详情页 · 本站图像为 AI 考据级复原，非考古测绘。',
+      jumpAria: '本页路线',
+      stopsUnit: ' 站',
+      whyLabel: '为什么停在这里',
+      open: (name) => `打开「${name}」`,
+      nextKicker: 'KEEP GOING',
+      nextHeading: '接着走',
+      next: [
+        { href: visitHref, k: '01', title: '到访圆明园', desc: '去园里之前，先把线上路线和遗址现场对上。' },
+        { href: galleryHref, k: '02', title: '复原图册', desc: '按园区与类型浏览全部已复原景观，看复原图与考据依据。' },
+        { href: contributeHref, k: '03', title: '参与共建', desc: '纠错、补图、认领还没完成的景观，把复原继续做下去。' },
+      ],
+      disclaimer: '本站图像为 AI 考据级复原，非考古测绘，不可作为修复或论文依据。',
+    };
+---
+
+<Base lang={lang} title={T.title} desc={T.desc}>
+  <div class="page-head rt-head">
+    <div class="wrap">
+      <div class="rt-head-row">
+        <div>
+          <p class="kicker">{T.kicker}</p>
+          <h1>{T.heading}</h1>
+        </div>
+        <p class="rt-head-lead">{T.lead}</p>
+      </div>
+      <div class="rt-bar">
+        <ul class="rt-badges">
+          <li>{T.badgeUnofficial}</li>
+          <li>{T.badgeDuration}</li>
+          <li>{T.badgeBrowse}</li>
+          <li>{T.badgePrint}</li>
+        </ul>
+        <div class="rt-actions">
+          <button type="button" class="btn rt-print" data-print>{T.printBtn}</button>
+          <a class="btn rt-print" href={u(en ? 'routes/yuanmingyuan-routes-en.pdf' : 'routes/yuanmingyuan-routes.pdf')} download>{en ? 'Download PDF' : '下载打印版 PDF'}</a>
+        </div>
+      </div>
+      <p class="rt-printnote">{T.printNote}</p>
+    </div>
+  </div>
+
+  <div class="wrap rt-body">
+    <nav class="rt-jump" aria-label={T.jumpAria}>
+      {resolvedRoutes.map((r, i) => (
+        <a href={`#${r.id}`}>
+          <span class="rt-jump-n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="rt-jump-t">{r[lang].title}</span>
+          <span class="rt-jump-m">{r.stops.length}{T.stopsUnit} · {r[lang].duration}</span>
+        </a>
+      ))}
+    </nav>
+
+    {resolvedRoutes.map((route) => (
+      <section class="rt-route" id={route.id} aria-labelledby={`${route.id}-title`}>
+        <header class="rt-route-head">
+          <p class="rt-label">
+            {route[lang].label} <span aria-hidden="true">·</span> {route.stops.length}{T.stopsUnit} <span aria-hidden="true">·</span> {route[lang].duration}
+          </p>
+          <h2 id={`${route.id}-title`}>{route[lang].title}</h2>
+          <p class="rt-lead">{route[lang].lead}</p>
+        </header>
+        <ol class="rt-stops">
+          {route.stops.map((stop, si) => (
+            <li class="rt-stop">
+              <span class="rt-num" aria-hidden="true">{String(si + 1).padStart(2, '0')}</span>
+              <div class="rt-stop-main">
+                <h3>{stop.name}</h3>
+                <p class="rt-alt" lang={en ? 'zh-CN' : 'en'}>{stop.alt}</p>
+                <p class="rt-meta">{stop.meta}</p>
+                <p class="rt-why"><span class="rt-why-tag">{T.whyLabel}</span>{stop.why}</p>
+              </div>
+              <a class="rt-open link-arrow" href={stop.href}>{T.open(stop.name)}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <section class="rt-next" aria-labelledby="rt-next-title">
+      <p class="kicker">{T.nextKicker}</p>
+      <h2 id="rt-next-title">{T.nextHeading}</h2>
+      <div class="rt-next-grid">
+        {T.next.map((c) => (
+          <a class="rt-next-card" href={c.href}>
+            <span class="rt-next-k">{c.k}</span>
+            <b>{c.title}</b>
+            <span class="rt-next-d">{c.desc}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <p class="note rt-note">{T.disclaimer}</p>
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll('[data-print]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        window.print();
+      });
+    });
+  </script>
+</Base>
+
+<style>
+  @page {
+    margin: 14mm 13mm 16mm;
+  }
+
+  .rt-head {
+    padding-bottom: clamp(18px, 2.6vw, 28px);
+  }
+  .rt-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px 40px;
+    flex-wrap: wrap;
+  }
+  .rt-head .rt-head-lead {
+    max-width: 44ch;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+  .rt-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .rt-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .rt-badges li {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: var(--paper-card);
+    letter-spacing: 0.03em;
+  }
+  .rt-badges li:first-child {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-tint);
+  }
+  .rt-print {
+    flex: 0 0 auto;
+  }
+  .rt-printnote {
+    display: none;
+  }
+
+  .rt-body {
+    padding-top: clamp(26px, 4vw, 48px);
+    padding-bottom: clamp(48px, 7vw, 96px);
+  }
+
+  .rt-jump {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 clamp(30px, 4.4vw, 54px);
+  }
+  .rt-jump a {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 15px 18px 16px;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
+    border-radius: var(--r-frame);
+    background: var(--paper-card);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .rt-jump a:hover {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-plate);
+    transform: translateY(-2px);
+  }
+  .rt-jump-n {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--red);
+  }
+  .rt-jump-t {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .rt-jump-m {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .rt-route {
+    border-top: 1px solid var(--ink);
+    padding-top: clamp(22px, 3.2vw, 38px);
+  }
+  .rt-route + .rt-route {
+    margin-top: clamp(40px, 5.4vw, 76px);
+  }
+  .rt-label {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 8px;
+  }
+  .rt-route-head h2 {
+    font-size: clamp(28px, 3.8vw, 46px);
+    margin: 0 0 10px;
+  }
+  .rt-lead {
+    max-width: 62ch;
+    margin: 0;
+    font-size: clamp(16px, 1.35vw, 18.5px);
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .rt-stops {
+    list-style: none;
+    margin: clamp(18px, 2.4vw, 28px) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .rt-stop {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 4px 20px;
+    align-items: start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rt-num {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    padding-top: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rt-stop h3 {
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.25;
+    margin: 0;
+  }
+  .rt-alt {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    margin: 3px 0 0;
+  }
+  .rt-meta {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+  .rt-why {
+    margin: 9px 0 0;
+    max-width: 66ch;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+  .rt-why-tag {
+    font-family: var(--serif);
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+    white-space: nowrap;
+    margin-right: 9px;
+    padding-right: 9px;
+    border-right: 1px solid var(--line-strong);
+  }
+  .rt-open {
+    align-self: center;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .rt-next {
+    margin-top: clamp(44px, 6vw, 84px);
+    border-top: 1px solid var(--ink);
+    padding-top: clamp(22px, 3vw, 34px);
+  }
+  .rt-next h2 {
+    font-size: clamp(26px, 3.2vw, 38px);
+    margin: 0 0 20px;
+  }
+  .rt-next-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .rt-next-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-frame);
+    background: var(--paper-card);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .rt-next-card:hover {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-plate);
+    transform: translateY(-2px);
+  }
+  .rt-next-k {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--red);
+  }
+  .rt-next-card b {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .rt-next-d {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .rt-note {
+    margin: 26px 0 0;
+    font-size: 13px;
+  }
+
+  @media (max-width: 860px) {
+    .rt-jump,
+    .rt-next-grid {
+      grid-template-columns: 1fr;
+    }
+    .rt-jump a {
+      padding: 13px 16px 14px;
+    }
+    .rt-next-card {
+      padding: 15px 16px 17px;
+    }
+  }
+  @media (max-width: 720px) {
+    .rt-stop {
+      grid-template-columns: 38px minmax(0, 1fr);
+    }
+    .rt-open {
+      grid-column: 2;
+      justify-self: start;
+      align-self: start;
+      margin-top: 4px;
+    }
+    .rt-print {
+      width: 100%;
+    }
+  }
+
+  @media print {
+    :global(html),
+    :global(html[data-theme='dark']) {
+      --paper: #fff !important;
+      --paper-card: #fff !important;
+      --paper-deep: #fff !important;
+      --paper-rgb: 255, 255, 255 !important;
+      --card-rgb: 255, 255, 255 !important;
+      --ink-rgb: 0, 0, 0 !important;
+      --ink: #000 !important;
+      --ink-soft: #111 !important;
+      --muted: #333 !important;
+      --line: rgba(0, 0, 0, 0.35) !important;
+      --line-strong: rgba(0, 0, 0, 0.7) !important;
+      --line-soft: rgba(0, 0, 0, 0.15) !important;
+      --red: #000 !important;
+      --red-deep: #000 !important;
+      --red-tint: transparent !important;
+      --brass: #000 !important;
+      --brass-tint: transparent !important;
+      --shadow-plate: none !important;
+      --shadow-lift: none !important;
+    }
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    :global(body::after) {
+      display: none !important;
+    }
+    :global(header.site),
+    :global(footer.site),
+    :global(.back-top),
+    :global(.mob-drawer),
+    :global(.cmdk-modal),
+    :global(.sg),
+    :global(.skip-link),
+    :global(.scroll-progress) {
+      display: none !important;
+    }
+
+    .rt-head {
+      padding: 0 0 9px;
+      border-bottom: 1.5px solid #000;
+    }
+    .rt-head .kicker {
+      display: none;
+    }
+    .rt-head h1 {
+      font-size: 25px;
+      line-height: 1.2;
+    }
+    .rt-head .rt-head-lead {
+      max-width: none;
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #000;
+    }
+    .rt-bar,
+    .rt-jump,
+    .rt-next,
+    .rt-print,
+    .rt-note {
+      display: none !important;
+    }
+    .rt-printnote {
+      display: block;
+      margin: 7px 0 0;
+      font-size: 10px;
+      line-height: 1.55;
+      color: #222;
+    }
+    .rt-body {
+      max-width: none;
+      padding: 0;
+    }
+    .rt-route {
+      border-top: 0;
+      padding-top: 14px;
+    }
+    .rt-route + .rt-route {
+      margin-top: 0;
+      break-before: page;
+      page-break-before: always;
+    }
+    .rt-route-head {
+      break-after: avoid;
+      page-break-after: avoid;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .rt-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      margin-bottom: 3px;
+    }
+    .rt-route-head h2 {
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+    .rt-lead {
+      max-width: none;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #000;
+    }
+    .rt-stops {
+      margin-top: 10px;
+      border-top: 1px solid #000;
+    }
+    .rt-stop {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 2px 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #999;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .rt-num {
+      font-size: 11px;
+      padding-top: 3px;
+    }
+    .rt-stop h3 {
+      font-size: 15px;
+    }
+    .rt-alt {
+      font-size: 10.5px;
+      margin-top: 1px;
+    }
+    .rt-meta {
+      font-size: 9.5px;
+      margin-top: 1px;
+    }
+    .rt-why {
+      max-width: none;
+      margin-top: 4px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #000;
+    }
+    .rt-why-tag {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+      padding-right: 6px;
+      border-right-color: #000;
+    }
+    .rt-open {
+      display: none !important;
+    }
+  }
+.rt-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rt-actions .btn{text-decoration:none}
+</style>
