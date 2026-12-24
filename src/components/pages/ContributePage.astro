@@ -288,6 +288,27 @@ const T = en
       )}
       <p class="small"><a href={`${repo}/issues/new?template=submit-photo.yml`} target="_blank" rel="noopener">{T.photoLink}</a>　{T.photoLinkNote}</p>
 
+      <h2 id="micro">{en ? 'Micro-tasks: 15–60 minutes, no modelling needed' : '微任务：15–60 分钟，不需要建模'}</h2>
+      <p class="small">{en ? 'Not ready to restore a whole scene? These small, checkable contributions improve the evidence base and are credited on the scene page and contributor wall.' : '还没准备好认领一整景？这些小而可核的任务同样能提升证据质量，完成后会在景点页与贡献者墙署名。'}</p>
+      <ul>
+        {(en ? [
+          ['15 min · Source check', 'Verify a page number or one source citation for a scene in sceneEvidence.json.'],
+          ['30 min · Commons / archive link', 'Find a public-domain image or archive record and confirm its licence and URL.'],
+          ['30 min · Term translation', 'Suggest an English rendering for a Chinese architectural or garden term.'],
+          ['30 min · Alt text', 'Write a short, accurate description for a restoration image or 3D model.'],
+          ['45 min · Coordinate / hotspot check', 'Compare a scene position or hotspot against a map or site plan and report drift.'],
+          ['60 min · Evidence review', 'Check that a scene’s confirmed / inferred statements match its cited sources.'],
+        ] : [
+          ['15 分钟 · 来源核对', '核对一景的图注页码或一条出处（sceneEvidence.json）。'],
+          ['30 分钟 · Commons / 档案链接', '找一张公有领域图像或档案记录，确认许可与链接。'],
+          ['30 分钟 · 术语翻译', '为一个中国建筑/园林术语给出英文译名建议。'],
+          ['30 分钟 · Alt 文本', '为一张复原图或三维模型写一句准确的替代描述。'],
+          ['45 分钟 · 坐标 / 热点复核', '把一景位置或热点与地图/平面图对照，报告偏差。'],
+          ['60 分钟 · 证据复核', '检查一景的确证/推断表述是否与所引来源一致。'],
+        ]).map(([h, d]) => <li><b>{h}</b>：{d}</li>)}
+      </ul>
+      <p class="small">{en ? 'Pick one, then open an issue with the label ' : '选一项后，开一个带标签 '}<a href={`${repo}/issues/new`} target="_blank" rel="noopener">micro-task / source-check / translation / alt-text</a>{en ? ' — or reply in the roadmap discussion.' : ' 的 issue，或在路线图讨论里回复即可。'}</p>
+
       {!complete && (
         <>
         <h2 id="list">{T.listHeading}</h2>

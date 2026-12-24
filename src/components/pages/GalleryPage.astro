@@ -145,7 +145,7 @@ const T = en
   <section class="tight">
     <div class="wrap">
       <div class="gallery" id="grid">
-        {done.map((s) => {
+        {done.map((s, idx) => {
           const sName = en ? s.en : s.name;
           const gardenLabel = tGarden(s.garden, lang);
           const catLabel = tCategory(s.category, lang);
@@ -168,7 +168,7 @@ const T = en
             >
               <figure class="g">
                 <div class="ph">
-                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading="lazy" decoding="async" />
+                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading={idx < 6 ? "eager" : "lazy"} fetchpriority={idx < 3 ? "high" : undefined} decoding="async" />
                   {(s.model3d || hasSrc || isSilk) && (
                     <div class="ph-badges">
                       {s.model3d && <span class="badge-3d">3D</span>}

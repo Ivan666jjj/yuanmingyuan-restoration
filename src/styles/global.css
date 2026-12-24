@@ -3,7 +3,7 @@
   --paper-rgb:244,239,228; --card-rgb:250,246,237; --ink-rgb:23,21,17;
   --muted:#6c6559; --line:rgba(var(--ink-rgb),.14); --line-strong:rgba(var(--ink-rgb),.28); --line-soft:rgba(var(--ink-rgb),.07);
   --red:#a52a20; --red-deep:#7f1d16; --red-tint:rgba(165,42,32,.07);
-  --brass:#9e783f; --brass-tint:rgba(158,120,63,.10);
+  --brass:#7a5a24; --brass-tint:rgba(122,90,36,.10);
   --night:#12110e; --night-elev:#1b1915; --night-text:#f0e9db;
   --glass:rgba(var(--card-rgb),.72); --glass-line:rgba(255,255,255,.55);
   --shadow-plate:0 10px 30px rgba(18,16,12,.07); --shadow-lift:0 20px 52px rgba(18,16,12,.14);
@@ -23,7 +23,7 @@ html[data-theme="dark"]{
   --ink:#efe8d9; --ink-soft:#c8bfac; --muted:#978d7b;
   --ink-rgb:239,232,217;
   --line:rgba(239,232,217,.16); --line-strong:rgba(239,232,217,.34); --line-soft:rgba(239,232,217,.07);
-  --red:#c8604a; --red-deep:#a63a2b; --red-tint:rgba(200,96,74,.14);
+  --red:#b04632; --red-deep:#8f3525; --red-tint:rgba(176,70,50,.14);
   --brass:#b58c46; --brass-tint:rgba(181,140,70,.15);
   --glass:rgba(28,25,20,.72); --glass-line:rgba(255,255,255,.08);
   --shadow-plate:0 10px 30px rgba(0,0,0,.45); --shadow-lift:0 20px 52px rgba(0,0,0,.62);
@@ -1303,3 +1303,11 @@ html[lang="en"] nav.main{gap:20px}
 @media (prefers-reduced-motion:reduce){
   .mob-drawer,.mob-drawer-panel,.back-top,.mk.active .dot,.panel.is-swap{transition:none;animation:none}
 }
+
+/* Global identity strip (unofficial project disclosure) */
+.identity-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:6px 16px;background:var(--brass-tint);border-bottom:1px solid rgba(158,120,63,.25);color:var(--ink-soft);font-size:11.5px;line-height:1.5;text-align:center}
+.identity-strip a{color:var(--red);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#cmdk-input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media print{.identity-strip{display:none}}
+.hero-quicklinks{display:flex;flex-wrap:wrap;gap:6px 10px;margin:14px 0 0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.82)}
+.hero-quicklinks a{color:#fff;text-decoration:underline;text-underline-offset:3px}

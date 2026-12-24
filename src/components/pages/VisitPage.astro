@@ -1,0 +1,257 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const lp = (p = '') => u((en ? 'en/' : '') + p.replace(/^\//, ''));
+
+const COLLECTED = '2026-12-24';
+const OFFICIAL_URL = 'https://www.yuanmingyuanpark.cn';
+
+// 一段话里夹站内链接：普通字符串原样输出，{ href, text } 渲染为链接
+type Part = string | { href: string; text: string };
+
+const T = en
+  ? {
+      title: 'Before You Visit · Yuanmingyuan Restoration',
+      desc: `Unofficial visitor notes for the Yuanmingyuan Ruins Park: opening hours, ticket prices, how to buy tickets through official channels, and how to compare the reconstructions with the ruins on site. Collected ${COLLECTED}; official announcements prevail.`,
+      kicker: 'VISIT',
+      heading: 'Before you visit',
+      lead: 'For anyone planning a trip to the Yuanmingyuan Ruins Park: opening hours, ticket prices, the official way to buy tickets, and how to read the reconstructions against the ruins in front of you.',
+      bannerBold: 'Unofficial personal compilation · not an official site',
+      bannerText: `This site is not an official website of the Yuanmingyuan Management Office and does not speak for it. Everything below was compiled by an individual and collected on ${COLLECTED}, for reference only. Official announcements always prevail.`,
+      officialLabel: 'Official site: yuanmingyuanpark.cn ↗',
+      tocAria: 'Contents',
+      toc: [
+        ['info', 'Basic information'],
+        ['tickets', 'Official tickets'],
+        ['onsite', 'Comparing on site'],
+        ['more', 'More from this site'],
+      ],
+      infoHeading: 'Basic information',
+      infoLead: `Collected on ${COLLECTED}. Holiday hours, event days and bad weather can change things at short notice — check official announcements before you set out.`,
+      hoursTitle: 'Opening hours',
+      hours: [
+        { time: '7:00', text: 'Park opens; ticket sales begin' },
+        { time: '17:30', text: 'Ticket sales stop; no entry after this time' },
+        { time: '19:30', text: 'Park closes' },
+      ],
+      hoursNote: `Collected ${COLLECTED} from official public notices; these are the regular hours. Any temporary change follows official announcements.`,
+      facts: [
+        { k: 'Tickets (reference)', v: 'General admission ¥10 / combined ticket ¥25. Concessions, reservation and sales rules follow official announcements.' },
+        { k: 'Address', v: '28 Qinghua West Road, Haidian District, Beijing' },
+        { k: 'Metro', v: 'Line 4, Yuanmingyuan Station — the south gate is within walking distance (follow official signs).' },
+        { k: 'Bus / parking / hotline', v: 'Bus routes, car parks and on-site services follow official notices and live map information. Enquiry line: 010-62543673 (subject to official announcement).' },
+      ],
+      ticketsHeading: 'Official tickets',
+      ticketsLead: 'This site does not sell tickets, does not make bookings on anyone’s behalf, and collects no ID numbers, phone numbers or other personal information. There is deliberately no checkout, payment or personal-data form on this page.',
+      ticketSteps: [
+        'WeChat: search for the official account “圆明园遗址公园” (Yuanmingyuan Ruins Park), follow it, and buy or book through its menu as instructed.',
+        'Or go to the official website yuanmingyuanpark.cn and follow its instructions to scan into the official ticketing channel.',
+        'On-site sales, concessions and reservation rules follow official announcements.',
+      ],
+      ticketsNote: 'Beware of unofficial resellers, “insider tickets” and paid “walk-in” offers. This site only provides information: it cannot buy, hold or refund a ticket for you, and anyone acting in its name has no authority to sell tickets, take bookings or ask for your ID.',
+      onsiteHeading: 'Comparing on site',
+      onsiteLead: 'The reconstructions show Yuanmingyuan as it was before 1860; today you walk through the ruins. A few ways to read the two together:',
+      onsite: [
+        ['Start with the ', { href: lp('routes/'), text: 'themed routes' }, ' — pick one that suits your time, and save the restored scenes along it to your phone before you leave.'],
+        ['Open the ', { href: lp('gallery/'), text: 'restoration gallery' }, ' to see each reconstruction with its evidence tier and sources, so you know what you are looking at before you look at the stones.'],
+        ['Take Xiyanglou as an example: ', { href: lp('gallery/xieqiqu/'), text: 'Xieqiqu' }, ', ', { href: lp('gallery/haiyantang/'), text: 'Haiyantang' }, ' and ', { href: lp('gallery/dashuifa/'), text: 'Dashuifa' }, ' are all restored — see what they looked like before 1860. The stone shell and broken columns you see today stand on the very spots those images show.'],
+        ['Mobile signal is weak in parts of the park — by the water, under trees, in crowded places. Screenshot or save the pages you plan to use; images may load slowly on site.'],
+        ['Stay on open roads and in open areas. Do not enter fenced ruins, closed areas or dangerous waterside ground; do not climb, carve or take anything away.'],
+        ['The reconstructions are AI-assisted scholarly restorations, not an archaeological survey. Where an image and the stone disagree, the stone is right.'],
+      ] as Part[][],
+      moreHeading: 'More from this site',
+      moreLead: 'Where to go next:',
+      more: [
+        { href: lp('about/'), label: 'About the project', desc: 'Who runs it, and why it is unofficial and open.' },
+        { href: lp('method/'), label: 'Method & evidence tiers', desc: 'What tiers A and B mean, and what confirmed, inferred and uncertain stand for.' },
+        { href: lp('start/'), label: 'Yuanmingyuan in five minutes', desc: 'New here? Start with the short introduction.' },
+        { href: lp('routes/'), label: 'Themed routes', desc: 'Suggested routes for reading the ruins alongside the reconstructions.' },
+        { href: lp('gallery/'), label: 'Restoration gallery', desc: 'Every restored scene, with its evidence and sources.' },
+        { href: lp('3d/'), label: '3D models', desc: 'Rotate the restored scenes in your browser.' },
+      ],
+      footNote: `Compiled on ${COLLECTED} by an individual, unofficial project. Nothing on this page is an official statement of the Yuanmingyuan Management Office; where this page and the official channels differ, the official channels prevail.`,
+    }
+  : {
+      title: '到访前 · 圆明园数字复原计划',
+      desc: `圆明园遗址公园到访信息卡：开放时间、门票参考、官方购票路径与实地对照建议。个人非官方整理，采集于 ${COLLECTED}，以官方公告为准。`,
+      kicker: 'VISIT',
+      heading: '到访前',
+      lead: '给准备去圆明园遗址公园的人：开放时间、票价、官方购票路径，以及怎么把复原图和眼前的遗址对照着看。',
+      bannerBold: '个人非官方信息整理 · 非官方站点',
+      bannerText: `本站不是圆明园管理处官方站点，也不代表其立场。以下信息由个人整理，采集于 ${COLLECTED}，仅供参考；一切以官方公告为准。`,
+      officialLabel: '圆明园遗址公园官网：yuanmingyuanpark.cn ↗',
+      tocAria: '本页目录',
+      toc: [
+        ['info', '基础信息'],
+        ['tickets', '官方购票'],
+        ['onsite', '实地对照'],
+        ['more', '延伸链接'],
+      ],
+      infoHeading: '基础信息',
+      infoLead: `以下内容采集于 ${COLLECTED}。节假日、活动日与特殊天气可能临时调整，请以官方公告为准。`,
+      hoursTitle: '开放时间',
+      hours: [
+        { time: '7:00', text: '开园售票' },
+        { time: '17:30', text: '停止售票，禁止入园' },
+        { time: '19:30', text: '闭园' },
+      ],
+      hoursNote: `采集于 ${COLLECTED}，为常规开放时间；如有临时调整，以官方公告为准。`,
+      facts: [
+        { k: '门票参考', v: '大门票 10 元 / 通票 25 元。优惠减免、预约与购票规则以官方公告为准。' },
+        { k: '地址', v: '北京市海淀区清华西路28号' },
+        { k: '地铁', v: '地铁 4 号线圆明园站，出站步行可达南门（以官方指引为准）。' },
+        { k: '公交 / 停车 / 热线', v: '公交线路、停车场与园内服务安排以官方及地图实时信息为准；咨询服务电话 010-62543673（以官方公布为准）。' },
+      ],
+      ticketsHeading: '官方购票',
+      ticketsLead: '本站不售票、不代预约，也不收集身份证号、手机号等任何个人信息。页面没有下单、支付或填写证件信息的入口。',
+      ticketSteps: [
+        '微信搜索并关注“圆明园遗址公园”公众号，在公众号菜单中按官方指引购票或预约。',
+        '或访问官网 yuanmingyuanpark.cn，按官网指引扫码进入官方购票渠道。',
+        '现场售票、优惠减免与预约规则，以官方公告为准。',
+      ],
+      ticketsNote: '谨防加价代购、所谓“内部票”和收费“带进园”等非官方渠道。本站只提供信息，无法代为购票、占位或退款；任何以本站名义售票、代预约或索要证件信息的个人与机构，都与本站无关。',
+      onsiteHeading: '实地对照',
+      onsiteLead: '复原图画的是 1860 年以前的圆明园，今天你走在遗址上。可以这样把两者对照着看：',
+      onsite: [
+        ['出发前先看', { href: lp('routes/'), text: '主题路线' }, '，挑一条顺路的，把沿路几处复原景的页面提前存到手机里。'],
+        ['到', { href: lp('gallery/'), text: '复原图册' }, '看对应景的复原图、证据等级与出处，心里有数再去看实物。'],
+        ['以西洋楼为例：', { href: lp('gallery/xieqiqu/'), text: '谐奇趣' }, '、', { href: lp('gallery/haiyantang/'), text: '海晏堂' }, '、', { href: lp('gallery/dashuifa/'), text: '大水法' }, '都已复原，可以点进去看它们 1860 年前的样子；今天遗址上的石龛与残柱，正是这些图里喷泉与宫殿所在的位置。'],
+        ['园内部分区域（水边、林下、人流密集处）手机信号较弱，建议提前截图或离线保存；现场加载图片可能较慢。'],
+        ['只走开放道路和开放区域，不进入围栏内、未开放区域或水边危险地带；不攀爬、不刻画、不带走任何遗物。'],
+        ['复原图是 AI 考据级复原示意，不是考古测绘；图与实物不一致时，以实物和官方标识为准。'],
+      ] as Part[][],
+      moreHeading: '延伸链接',
+      moreLead: '接着可以看：',
+      more: [
+        { href: lp('about/'), label: '关于项目', desc: '谁在做、为什么是非官方与开放的。' },
+        { href: lp('method/'), label: '方法与证据分级', desc: 'A / B 证据等级，确证、推断、存疑分别指什么。' },
+        { href: lp('start/'), label: '5 分钟读懂', desc: '第一次听说圆明园复原，从这里开始。' },
+        { href: lp('routes/'), label: '主题路线', desc: '把复原图和遗址串起来看的建议路线。' },
+        { href: lp('gallery/'), label: '复原图册', desc: '全部已复原景点与各自的考据依据。' },
+        { href: lp('3d/'), label: '三维模型', desc: '在浏览器里旋转查看三维复原。' },
+      ],
+      footNote: `本页由个人非官方项目整理，采集于 ${COLLECTED}。内容不构成圆明园管理处的官方说明；如与官方渠道不一致，以官方为准。`,
+    };
+---
+
+<Base lang={lang} title={T.title} desc={T.desc}>
+  <div class="page-head">
+    <div class="wrap row">
+      <div><p class="kicker">{T.kicker}</p><h1>{T.heading}</h1></div>
+      <p>{T.lead}</p>
+    </div>
+  </div>
+
+  <div class="wrap article">
+    <div class="complete-banner vp-banner" role="note">
+      <b>{T.bannerBold}</b>
+      <span>{T.bannerText}</span>
+      <a class="vp-official" href={OFFICIAL_URL} target="_blank" rel="noopener">{T.officialLabel}</a>
+    </div>
+
+    <nav class="toc" aria-label={T.tocAria}>
+      {T.toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <div class="prose">
+      <h2 id="info">{T.infoHeading}</h2>
+      <p>{T.infoLead}</p>
+
+      <h3>{T.hoursTitle}</h3>
+      <ol class="vp-hours">
+        {T.hours.map((h) => (
+          <li><span class="vp-time">{h.time}</span><span class="vp-hour-text">{h.text}</span></li>
+        ))}
+      </ol>
+      <p class="vp-small">{T.hoursNote}</p>
+
+      <dl class="vp-facts">
+        {T.facts.map((f) => (
+          <div class="vp-fact"><dt>{f.k}</dt><dd>{f.v}</dd></div>
+        ))}
+      </dl>
+
+      <h2 id="tickets">{T.ticketsHeading}</h2>
+      <p>{T.ticketsLead}</p>
+      <ol class="vp-steps">
+        {T.ticketSteps.map((s) => <li>{s}</li>)}
+      </ol>
+      <div class="note">{T.ticketsNote}</div>
+      <p class="vp-official-line">
+        <a class="vp-official" href={OFFICIAL_URL} target="_blank" rel="noopener">{T.officialLabel}</a>
+      </p>
+
+      <h2 id="onsite">{T.onsiteHeading}</h2>
+      <p>{T.onsiteLead}</p>
+      <ol class="vp-points">
+        {T.onsite.map((parts) => (
+          <li>{Array.isArray(parts) ? parts.map((p) => (typeof p === 'string' ? p : <a class="vp-inline" href={p.href}>{p.text}</a>)) : parts}</li>
+        ))}
+      </ol>
+
+      <h2 id="more">{T.moreHeading}</h2>
+      <p>{T.moreLead}</p>
+      <ul class="vp-more">
+        {T.more.map((l) => (
+          <li><a href={l.href}>{l.label}</a><span class="vp-more-desc">{l.desc}</span></li>
+        ))}
+      </ul>
+      <div class="note">{T.footNote}</div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .vp-banner{gap:6px 14px}
+  .vp-official{font-family:var(--serif);font-size:13px;letter-spacing:.03em;color:var(--red);
+    border-bottom:1px solid rgba(165,42,32,.45);padding-bottom:1px;white-space:nowrap;
+    transition:color .2s,border-color .2s}
+  .vp-official:hover{color:var(--red-deep);border-color:var(--red-deep)}
+  .vp-official-line{margin:14px 0 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+
+  .vp-hours{list-style:none;padding:0;margin:10px 0 8px;border-top:1px solid var(--ink)}
+  .vp-hours li{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;gap:0 18px;
+    margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .vp-time{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.05;letter-spacing:.02em;
+    color:var(--ink);font-variant-numeric:tabular-nums}
+  .vp-hour-text{font-size:15.5px;line-height:1.65;color:var(--ink-soft)}
+  .vp-small{margin:0 0 24px;font-size:13px;line-height:1.7;color:var(--muted)}
+
+  .vp-facts{margin:4px 0 8px;border-top:1px solid var(--ink)}
+  .vp-fact{display:grid;grid-template-columns:minmax(104px,158px) minmax(0,1fr);gap:0 20px;
+    padding:14px 0;border-bottom:1px solid var(--line)}
+  .vp-fact dt{margin:0;font-family:var(--serif);font-size:13px;line-height:1.7;letter-spacing:.08em;color:var(--brass)}
+  .vp-fact dd{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
+
+  .vp-steps{list-style:none;padding:0;margin:10px 0 20px;counter-reset:vpstep}
+  .vp-steps li{counter-increment:vpstep;position:relative;margin:0;padding:0 0 16px 44px;line-height:1.78}
+  .vp-steps li::before{content:"0" counter(vpstep);position:absolute;left:0;top:1px;font-family:var(--serif);
+    font-size:12.5px;letter-spacing:.12em;color:var(--red);font-variant-numeric:tabular-nums}
+
+  .vp-points{padding-left:22px;margin:12px 0 8px}
+  .vp-points li{margin:10px 0;line-height:1.8}
+  .vp-inline{color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:1px;transition:color .2s}
+  .vp-inline:hover{color:var(--red)}
+
+  .vp-more{list-style:none;padding:0;margin:10px 0 24px;border-top:1px solid var(--ink)}
+  .vp-more li{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:4px 22px;
+    align-items:baseline;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+  .vp-more a{display:inline-flex;align-items:baseline;gap:8px;width:fit-content;font-family:var(--serif);
+    font-size:16.5px;letter-spacing:.04em;color:var(--ink);transition:color .2s}
+  .vp-more a::after{content:"→";font-size:13px;color:var(--red);transition:transform .2s}
+  .vp-more a:hover{color:var(--red)}
+  .vp-more a:hover::after{transform:translateX(3px)}
+  .vp-more-desc{font-size:13.5px;line-height:1.65;color:var(--muted)}
+
+  @media (max-width:640px){
+    .vp-hours li{grid-template-columns:74px minmax(0,1fr);gap:0 14px}
+    .vp-fact{grid-template-columns:1fr;gap:2px 0}
+    .vp-more li{grid-template-columns:1fr;gap:3px 0}
+    .vp-official{white-space:normal}
+  }
+</style>

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this project or its restoration images/models, please cite it as below. Reconstructions are AI-assisted scholarly illustrations, not archaeological surveys."
+title: "圆明园数字复原计划 / Yuanmingyuan Digital Restoration"
+type: software
+authors:
+  - family-names: Yan
+    given-names: Yuhuan
+    alias: 严毓焕
+version: "1.0"
+date-released: 2026-12-24
+url: "https://ymy-restoration.pages.dev/"
+repository-code: "https://github.com/Ivan666jjj/yuanmingyuan-restoration"
+license: "CC-BY-SA-4.0"
+keywords:
+  - Yuanmingyuan
+  - digital humanities
+  - cultural heritage
+  - 3D reconstruction
+abstract: "An independent, unofficial open-source project restoring pre-1860 Yuanmingyuan scene by scene from public-domain imagery, with published methods, prompts and evidence grades."

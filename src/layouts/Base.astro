@@ -7,7 +7,7 @@ import SceneGuide from '../components/SceneGuide.astro';
 
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
-const { lang = 'zh', title, desc, ogImage: ogImageProp } = Astro.props;
+const { lang = 'zh', title, desc, ogImage: ogImageProp, ogType = 'website', jsonLd = null } = Astro.props;
 const en = lang === 'en';
 const T = en ? {
   brand: 'Yuanmingyuan Restoration', sub: '圆明园数字复原计划',
@@ -15,11 +15,13 @@ const T = en ? {
   defaultTitle: 'Yuanmingyuan Digital Restoration',
   defaultDesc: 'Rebuilding the pre-1860 Yuanmingyuan scene by scene from public-domain albums, engravings, Yangshi Lei drawings, and historic photographs — open for anyone to complete.',
   footerAbout: 'An open, individual-led restoration project: reconstructing the pre-1860 Yuanmingyuan from public-domain imagery, publishing the method, prompts and sources alongside every image.',
+  identity: 'Independent, unofficial open-source project · not an official Yuanmingyuan Administration site · official info prevails',
+  about: 'About', visit: 'Before you visit', start: 'Start here', learn: 'Teaching', cite: 'Cite', data: 'Data', accessibility: 'Accessibility & privacy', rss: 'RSS',
   links: 'Explore', links2: 'Project',
   gallery: 'Gallery', models3d: '3D Models', method: 'Method', contribute: 'Contribute', app: 'App',
   repo: 'GitHub repo ↗', issues: 'Claims & discussion ↗',
   copy: '© 2026 Yan Yuhuan',
-  disclaimer: 'Images are AI-assisted scholarly reconstructions, not an archaeological survey; not for restoration or academic citation.',
+  disclaimer: 'Images are AI-assisted scholarly reconstructions, not an archaeological survey or evidence for restoration. With attribution, AI-restoration labelling and share-alike, they may be used for teaching, commentary and research.',
   switch: '中文',
   theme: 'Theme', themeAria: 'Toggle dark / light theme', audio: 'Sound', audioAria: 'Toggle ambient music', audioVol: 'Ambient volume',
   menuOpen: 'Open navigation menu',
@@ -44,11 +46,13 @@ const T = en ? {
   defaultTitle: '圆明园数字复原计划',
   defaultDesc: '以《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档与历史照片等公有领域资料为据，逐景复原 1860 年前的圆明园，并开放给所有人共同拼完。',
   footerAbout: '一个个人发起的开放复原项目：以公有领域图像为据，逐景重建 1860 年前的圆明园，并把方法、提示词与出处一并公开。',
+  identity: '个人非官方开源项目 · 非圆明园管理处官方站点 · 信息以官方为准',
+  about: '关于项目', visit: '到访前', start: '5 分钟读懂', learn: '课堂与研学', cite: '引用', data: '数据', accessibility: '无障碍与隐私', rss: 'RSS',
   links: '浏览', links2: '项目',
   gallery: '复原图册', models3d: '三维模型', method: '复原方法', contribute: '参与共建', app: '客户端',
   repo: 'GitHub 仓库 ↗', issues: '认领与讨论 ↗',
   copy: '© 2026 严毓焕 / Yan Yuhuan',
-  disclaimer: '本站图像为 AI 考据级复原，非考古测绘，不可作为修复或论文依据。',
+  disclaimer: '本站图像为 AI 考据级复原示意，非考古测绘，不作为考古或修复依据；可在署名、标注 AI 复原属性并以相同方式共享的前提下用于教学、评论与研究。',
   switch: 'EN',
   theme: '夜色', themeAria: '切换深色 / 浅色模式', audio: '背景音', audioAria: '开关背景音', audioVol: '背景音音量',
   menuOpen: '打开导航菜单',
@@ -111,12 +115,29 @@ const zhPath = u(zhRel ? `${zhRel}/` : '');
 const enPath = u(zhRel ? `en/${zhRel}/` : 'en/');
 const zhUrl = pageUrl(zhRel);
 const enUrl = pageUrl(zhRel ? `en/${zhRel}` : 'en');
-const canonicalUrl = en ? enUrl : zhUrl;
+const CANON_ORIGIN = 'https://ymy-restoration.pages.dev';
+const canonZh = `${CANON_ORIGIN}/${zhRel ? `${zhRel}/` : ''}`;
+const canonEn = `${CANON_ORIGIN}/${zhRel ? `en/${zhRel}/` : 'en/'}`;
+const canonicalUrl = en ? canonEn : canonZh;
 const switchHref = is404 ? u(en ? '' : 'en/') : en ? zhPath : enPath;
 const targetLangOnSwitch = en ? 'zh' : 'en';
 const ogImage = ogImageProp
-  ? (/^https?:\/\//.test(ogImageProp) ? ogImageProp : new URL(u(ogImageProp), Astro.site).href)
-  : new URL(u('og-cover.jpg'), Astro.site).href;
+  ? (/^https?:\/\//.test(ogImageProp) ? ogImageProp : `${CANON_ORIGIN}/${ogImageProp.replace(/^\//, '')}`)
+  : `${CANON_ORIGIN}/og-cover.jpg`;
+const ldItems = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: T.brand,
+    alternateName: 'Yuanmingyuan Restoration',
+    url: `${CANON_ORIGIN}/`,
+    inLanguage: ['zh-CN', 'en'],
+    description: desc || T.defaultDesc,
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    creator: { '@type': 'Person', name: '严毓焕 / Yan Yuhuan', url: 'https://github.com/Ivan666jjj' },
+  },
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+];
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
 const isNavActive = (href) => {
   const target = ((en ? 'en/' : '') + href).replace(/\/$/, '');
@@ -149,7 +170,13 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
     <meta name="description" content={desc || T.defaultDesc} />
     <meta property="og:title" content={title || T.defaultTitle} />
     <meta property="og:description" content={desc || T.defaultDesc} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={T.brand} />
+    <meta property="og:locale" content={en ? 'en_US' : 'zh_CN'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title || T.defaultTitle} />
+    <meta name="twitter:description" content={desc || T.defaultDesc} />
+    <meta name="twitter:image" content={ogImage} />
     {!is404 && (
       <>
         <meta property="og:url" content={canonicalUrl} />
@@ -166,7 +193,11 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
         <meta property="og:image:height" content="630" />
       </>
     )}
+    {!is404 && <script type="application/ld+json" set:html={safeJson(ldItems)} />}
+    <meta name="theme-color" content="#f6f2e9" />
     <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+    <link rel="manifest" href={u('manifest.webmanifest')} />
+    <link rel="alternate" type="application/rss+xml" title="Yuanmingyuan Restoration" href={u('rss.xml')} />
     <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin />
     <style is:inline set:html={`
       @font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;size-adjust:106%;unicode-range:${NR_RANGE};src:${fontSrc('Newsreader-400.v1.woff2')}}
@@ -208,6 +239,10 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
   </head>
   <body>
     <a class="skip-link" href="#main-content">{T.skipToContent}</a>
+    <div class="identity-strip" role="note">
+      <span>{T.identity}</span>
+      <a href={u((en ? 'en/' : '') + 'about')}>{T.about} →</a>
+    </div>
     <header class="site">
       <div class="wrap">
         <a class="brand" href={u(en ? 'en/' : '')} aria-label={T.brand}>
@@ -313,7 +348,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       <div class="cmdk-panel">
         <div class="cmdk-top">
           <svg class="cmdk-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="20" y1="20" x2="16.2" y2="16.2" /></svg>
-          <input type="search" id="cmdk-input" class="cmdk-input" placeholder={T.searchPlaceholder} aria-label={T.searchLabel} autocomplete="off" spellcheck="false" />
+          <input type="search" id="cmdk-input" class="cmdk-input" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-activedescendant="" placeholder={T.searchPlaceholder} aria-label={T.searchLabel} autocomplete="off" spellcheck="false" />
           <button type="button" class="cmdk-close" id="cmdk-close" aria-label={T.cmdkClose}>Esc</button>
         </div>
         <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label={T.searchLabel}></div>
@@ -343,11 +378,19 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
             <a href={u((en ? 'en/' : '') + 'method')}>{T.method}</a>
             <a href={u((en ? 'en/' : '') + 'contribute')}>{T.contribute}</a>
             <a href={u((en ? 'en/' : '') + 'app')}>{T.app}</a>
+            <a href={u((en ? 'en/' : '') + 'visit')}>{T.visit}</a>
+            <a href={u((en ? 'en/' : '') + 'start')}>{T.start}</a>
+            <a href={u((en ? 'en/' : '') + 'learn')}>{T.learn}</a>
           </div>
           <div class="links2">
+            <a href={u((en ? 'en/' : '') + 'about')}>{T.about}</a>
+            <a href={u((en ? 'en/' : '') + 'cite')}>{T.cite}</a>
+            <a href={u((en ? 'en/' : '') + 'data')}>{T.data}</a>
+            <a href={u((en ? 'en/' : '') + 'accessibility')}>{T.accessibility}</a>
             <a href={repo} target="_blank" rel="noopener">{T.repo}</a>
             <a href={`${repo}/issues`} target="_blank" rel="noopener">{T.issues}</a>
             <span>CC BY-SA 4.0 · MIT</span>
+            <a href={u('rss.xml')}>{T.rss}</a>
             <a href={u((en ? 'en/' : '') + 'method') + '#license'}>{en ? 'Audio credits' : '音频来源'}</a>
           </div>
         </div>
@@ -676,7 +719,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
             const badge3d = it.has3d ? '<span class="cmdk-tag cmdk-3d">3D</span>' : '';
             const stCls = it.status === 'done' ? 'cmdk-st done' : 'cmdk-st open';
             const stTxt = it.status === 'done' ? cmdkI18n.statusDone : cmdkI18n.statusOpen;
-            return `<a class="cmdk-item${idx === cmdkActive ? ' active' : ''}" role="option" aria-selected="${idx === cmdkActive}" data-idx="${idx}" href="${escHtml(it.href)}">
+            return `<a class="cmdk-item${idx === cmdkActive ? ' active' : ''}" id="cmdk-opt-${idx}" role="option" aria-selected="${idx === cmdkActive}" data-idx="${idx}" href="${escHtml(it.href)}">
               <div class="cmdk-item-main">
                 <b>${escHtml(it.name)}</b>
                 ${it.sub ? `<span class="cmdk-sub">${escHtml(it.sub)}</span>` : ''}
@@ -686,6 +729,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
             </a>`;
           })
           .join('');
+        syncCmdkActive();
       };
 
       const syncCmdkActive = () => {
@@ -697,6 +741,11 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
           n.setAttribute('aria-selected', String(on));
           if (on) n.scrollIntoView({ block: 'nearest' });
         });
+        if (cmdkInput) {
+          const current = cmdkActive >= 0 ? document.getElementById(`cmdk-opt-${cmdkActive}`) : null;
+          if (current) cmdkInput.setAttribute('aria-activedescendant', current.id);
+          else cmdkInput.removeAttribute('aria-activedescendant');
+        }
       };
 
       const setCmdkOpen = (open) => {
@@ -725,6 +774,15 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       cmdkInput?.addEventListener('input', () => {
         cmdkActive = 0;
         renderCmdk();
+      });
+      cmdkModal?.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = [...cmdkModal.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });
       cmdkInput?.addEventListener('keydown', (e) => {
         const rendered = Math.min(cmdkMatches.length, 24);

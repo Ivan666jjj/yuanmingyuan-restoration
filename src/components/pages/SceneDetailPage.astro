@@ -250,7 +250,7 @@ const T = en
       prevLabel: '上一景',
       nextLabel: '下一景',
       allScenes: '全部复原景观',
-      kbdHint: `快捷键：← / → 切换上下景 · ${kbdRange} 切换视图`,
+      kbdHint: `快捷键：Alt + ← / → 或分页处 ← / → 切换上下景 · ${kbdRange} 切换视图`,
       zoomMain: '放大看图',
       relatedHeading: `同属${gardenLabel}的其他已复原景观`,
       commentsHeading: '讨论与纠错',
@@ -284,9 +284,37 @@ const imgAltLabel = isSilkRedraw
 const imgLbTitle = isSilkRedraw
   ? `${sName} · ${en ? 'Silk-painting redraw' : '绢本界画复原图'}`
   : `${sName} · ${en ? 'Photorealistic restoration' : '写实复原图'}`;
+const CANON = 'https://ymy-restoration.pages.dev';
+const canonUrl = `${CANON}${en ? '/en' : ''}/gallery/${scene.id}/`;
+const canonicalImg = `${CANON}${scene.image}`;
+const ldItems = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VisualArtwork',
+    name: sName,
+    alternateName: subName,
+    url: canonUrl,
+    image: [canonicalImg, ...(m3d?.views || []).map((v) => `${CANON}${v}`)],
+    description: T.desc,
+    artform: scene.category,
+    creator: { '@type': 'Person', name: '严毓焕 / Yan Yuhuan', url: 'https://github.com/Ivan666jjj' },
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    creditText: '圆明园数字复原计划 · AI 考据级复原示意，非考古测绘',
+    isBasedOn: scene.ref,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: en ? 'Home' : '首页', item: `${CANON}${en ? '/en/' : '/'}` },
+      { '@type': 'ListItem', position: 2, name: en ? 'Gallery' : '复原图册', item: `${CANON}${en ? '/en/' : ''}/gallery/` },
+      { '@type': 'ListItem', position: 3, name: sName, item: canonUrl },
+    ],
+  },
+];
 ---
 
-<Base lang={lang} title={T.title} desc={T.desc} ogImage={scene.image}>
+<Base lang={lang} title={T.title} desc={T.desc} ogImage={scene.image} ogType="article" jsonLd={ldItems}>
   <div class="sd-head">
     <div class="wrap">
       <div class="sd-crumb">
@@ -421,6 +449,7 @@ const imgLbTitle = isSilkRedraw
       </div>
 
       <div class="sd-actions">
+        <a class="sd-act-btn" href={`${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((en ? '[Revision] ' : '[修订] ') + sName)}`} target="_blank" rel="noopener">{en ? 'Report an issue / revision ↗' : '本页需复核 / 提出修订 ↗'}</a>
         <a class="sd-act-btn" href={asset(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
         <a class="sd-act-btn" href={asset(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
         {silkImg && <a class="sd-act-btn" href={asset(silkImg)} target="_blank" rel="noopener">{en ? '1744 silk-album redraw ↗' : '绢本界画重绘 ↗'}</a>}
@@ -444,6 +473,7 @@ const imgLbTitle = isSilkRedraw
         {has3d && <a class="sd-act-btn" href={asset(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
         <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
         <button type="button" class="sd-act-btn" id="sd-copy-cite">{T.copyCite}</button>
+        <button type="button" class="sd-act-btn" id="sd-share-poster" data-poster-img={cdn(scene.image)} data-poster-title={sName} data-poster-sub={subName} data-poster-id={scene.id}>{en ? "Share poster" : "生成分享海报"}</button>
       </div>
       {has3d && <div class="sd-ar-note" id="sd-ar-note" role="status" aria-live="polite" hidden></div>}
 
@@ -1137,8 +1167,61 @@ const imgLbTitle = isSilkRedraw
       }, 1800));
     };
 
+    const posterBtn = document.getElementById('sd-share-poster');
+    posterBtn?.addEventListener('click', async () => {
+      const label = posterBtn.textContent;
+      posterBtn.disabled = true;
+      posterBtn.textContent = SD.en ? 'Building…' : '生成中…';
+      try {
+        const imgUrl = posterBtn.dataset.posterImg || '';
+        const res = await fetch(imgUrl);
+        if (!res.ok) throw new Error('img');
+        const blob = await res.blob();
+        const bmp = await createImageBitmap(blob);
+        const W = 1080, H = 1440;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#f6f2e9'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#a52a20'; ctx.fillRect(0, 0, W, 12);
+        const pad = 56, titleY = 112;
+        const ih = 1000, iw = W - pad * 2;
+        const scale = Math.max(iw / bmp.width, ih / bmp.height);
+        const sw = iw / scale, sh = ih / scale;
+        const sx = (bmp.width - sw) / 2, sy = (bmp.height - sh) / 2;
+        ctx.drawImage(bmp, sx, sy, sw, sh, pad, 64, iw, ih);
+        ctx.fillStyle = '#1f1c18';
+        ctx.font = '600 62px "Songti SC", "Noto Serif SC", serif';
+        ctx.fillText(posterBtn.dataset.posterTitle || '', pad, 1148);
+        ctx.fillStyle = '#6d6253';
+        ctx.font = '400 30px Georgia, serif';
+        ctx.fillText(posterBtn.dataset.posterSub || '', pad, 1198);
+        ctx.fillStyle = '#7a5a24';
+        ctx.font = '400 25px "PingFang SC", sans-serif';
+        ctx.fillText(SD.en ? 'AI-assisted scholarly reconstruction — not an archaeological survey' : 'AI 考据级复原示意 · 非考古测绘', pad, 1280);
+        ctx.fillStyle = '#1f1c18';
+        ctx.font = '500 27px "PingFang SC", sans-serif';
+        ctx.fillText(SD.en ? 'Yuanmingyuan Digital Restoration · ymy-restoration.pages.dev' : '圆明园数字复原计划 · ymy-restoration.pages.dev', pad, 1332);
+        ctx.fillStyle = '#6d6253';
+        ctx.font = '400 22px "PingFang SC", sans-serif';
+        ctx.fillText('CC BY-SA 4.0 · ' + (SD.en ? 'Unofficial open project' : '个人非官方开源项目'), pad, 1376);
+        const png = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+        if (!png) throw new Error('encode');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(png);
+        a.download = `poster-${posterBtn.dataset.posterId || 'scene'}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      } catch {
+        alert(SD.en ? 'Could not generate the poster on this browser.' : '当前浏览器无法生成分享海报，可改用“下载此图”。');
+      } finally {
+        posterBtn.disabled = false;
+        posterBtn.textContent = label || (SD.en ? 'Share poster' : '生成分享海报');
+      }
+    });
+
     copyBtn?.addEventListener('click', () => {
-      copyWithFeedback(copyBtn, `${location.origin}${location.pathname}`, SD.copied, SD.copyLink);
+      copyWithFeedback(copyBtn, `${location.origin}${location.pathname}${location.search || ''}${location.hash || ''}`, SD.copied, SD.copyLink);
     });
 
     citeBtn?.addEventListener('click', () => {
@@ -1147,7 +1230,7 @@ const imgLbTitle = isSilkRedraw
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || lightbox?.open) return;
+      if (e.metaKey || e.ctrlKey || e.defaultPrevented || lightbox?.open) return;
       const target = e.target;
       if (target instanceof HTMLElement) {
         const tag = target.tagName;
@@ -1162,10 +1245,11 @@ const imgLbTitle = isSilkRedraw
           return;
         }
       }
-      if (e.key === 'ArrowLeft') {
+      const arrowNavAllowed = e.altKey || (target instanceof Element && Boolean(target.closest('.sd-pager')));
+      if (arrowNavAllowed && e.key === 'ArrowLeft') {
         const prevHref = document.querySelector('.sd-pager-link.prev')?.getAttribute('href');
         if (prevHref) location.href = prevHref;
-      } else if (e.key === 'ArrowRight') {
+      } else if (arrowNavAllowed && e.key === 'ArrowRight') {
         const nextHref = document.querySelector('.sd-pager-link.next')?.getAttribute('href');
         if (nextHref) location.href = nextHref;
       } else if (/^[1-4]$/.test(e.key)) {
