@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24（高精度模型加速）
+- 新增 Web 专用压缩模型 `public/models-web/<id>.glb`（116 景，WebP 贴图 + Meshopt 几何压缩）：模型总量 146.8 MB → 33.7 MB（-77%），最大景正大光明 8.24 → 2.49 MB；原始 `public/models/` 保留用于 GLB 下载、手机 AR 与数字沙盘。
+- `threeViewer` 接入 `MeshoptDecoder`（three 自带模块，内嵌 wasm）；场景详情页与 `/3d/` 优先加载 `models-web`，失败自动回退原模型；`_headers` 为 `/models-web/*` 设置一年 immutable 缓存，CSP 增加 `'wasm-unsafe-eval'`。
+
 ## 2026-12-24（3D 生长复原）
 - 3D 查看器新增「生长复原」模式（用户主动点开，默认关闭）：按模型高度由下而上逐层揭示（台基 → 墙柱 → 梁架 → 屋顶 → 落成），配金色生长环与进度条；支持播放/暂停、拖动进度、退出完整态、Esc 退出与 `#growth` 深链；适用于全部 116 景，生长中热点随揭示高度出现。
 - 场景详情页与 `/3d/` 三维卡片同步生效；移动端生长条自适应；`prefers-reduced-motion` 下不自动播放，仅保留手动拖动。

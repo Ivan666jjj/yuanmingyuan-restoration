@@ -438,6 +438,7 @@ const ldItems = [
                 aria-label={`${sName} · ${en ? '3D model' : '三维模型'}`}
                 data-glb={cdn(m3d.glb)}
                 data-glb-local={asset(m3d.glb)}
+                data-web={asset(`/models-web/${scene.id}.glb`)}
                 data-lod={asset(`/models-lod/${scene.id}.glb`)}
                 data-camera={m3d.camera || '195deg 62deg auto'}
                 data-target={m3d.target || ''}
@@ -1027,8 +1028,8 @@ const ldItems = [
         }
         const gRaw = stage3d.dataset.groundY;
         viewer3d = mountThreeViewer(stage3d, {
-          glbUrl: stage3d.dataset.glb,
-          fallbackUrl: stage3d.dataset.glbLocal,
+          glbUrl: stage3d.dataset.web || stage3d.dataset.glb,
+          fallbackUrl: stage3d.dataset.glbLocal || stage3d.dataset.glb,
           lodUrl: stage3d.dataset.lod || null,
           hotspots: HOTSPOTS,
           en: SD.en,
