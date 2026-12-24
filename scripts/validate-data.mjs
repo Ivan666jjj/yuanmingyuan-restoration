@@ -157,6 +157,20 @@ async function inspectGlb(filePath, scope, relUrl) {
       if (jsonBuf.includes('KHR_draco_mesh_compression')) {
         warn(scope, `GLB 含 Draco 压缩（建议新模型改用精简几何无压缩导出，避免境外解码器瓶颈）：${relUrl}`);
       }
+      try {
+        const gltf = JSON.parse(jsonBuf.toString('utf8'));
+        const scene = gltf.scenes?.[gltf.scene ?? 0];
+        const activeNodes = (scene?.nodes || []).map((i) => gltf.nodes?.[i]?.name || '');
+        const backdrop = activeNodes.filter((n) => /Far_Env/i.test(n));
+        if (backdrop.length) {
+          err(
+            scope,
+            `GLB 场景包含远景背景节点（${backdrop.join('、')}），会把包围盒撑到数百米，网页三维视图只剩灰色地面；远景仅限渲染图使用，不可进入 GLB：${relUrl}`,
+          );
+        }
+      } catch {
+        warn(scope, `GLB JSON 块无法解析，跳过场景节点检查：${relUrl}`);
+      }
     }
   } finally {
     await fh.close();

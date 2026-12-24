@@ -23,7 +23,9 @@ const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 const cdn = cdnUrl;
 const fb = (p) => imgFallback(u(p));
+const asset = (p) => (!p ? '' : (/^https?:\/\//.test(p) ? p : (import.meta.env.BASE_URL === '/' ? cdn(p) : u(p))));
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
+const giscusTerm = `/yuanmingyuan-restoration/${en ? 'en/' : ''}gallery/${scene.id}/`;
 
 const galleryHref = u(en ? 'en/gallery/' : 'gallery/');
 const sceneHref = (id) => u((en ? 'en/gallery/' : 'gallery/') + id + '/');
@@ -331,11 +333,11 @@ const imgLbTitle = isSilkRedraw
               onerror={fb(scene.image)}
               alt={imgAltLabel}
               data-lb-src={cdn(scene.image)}
-              data-lb-local={u(scene.image)}
+              data-lb-local={asset(scene.image)}
               data-lb-title={imgLbTitle}
               data-lb-inst={`${gardenLabel} · ${catLabel}`}
               data-lb-note={en ? (scene.refEn || scene.ref) : scene.ref}
-              data-lb-url={u(scene.image)}
+              data-lb-url={asset(scene.image)}
               data-lb-url-label={T.fullImg}
               fetchpriority="high"
               decoding="async"
@@ -352,12 +354,12 @@ const imgLbTitle = isSilkRedraw
               id="sd-compare"
               hidden
               data-cmp3d-src={cdn(m3d.hero)}
-              data-cmp3d-local={u(m3d.hero)}
+              data-cmp3d-local={asset(m3d.hero)}
               data-cmp3d-left={T.cmpLeft}
               data-cmp3d-right={cmpRightLabel}
               data-cmp3d-aria={cmpAriaLabel}
               data-source-src={sourceCmp ? cdn(sourceCmp.image) : ''}
-              data-source-local={sourceCmp ? u(sourceCmp.image) : ''}
+              data-source-local={sourceCmp ? asset(sourceCmp.image) : ''}
               data-source-left={srcCmpLeft}
               data-source-right={T.cmpSrcRight}
               data-source-aria={T.cmpSrcAria}
@@ -366,7 +368,7 @@ const imgLbTitle = isSilkRedraw
                 class="sd-cmp-base"
                 id="sd-cmp-base"
                 data-src={cdn(scene.image)}
-                data-local={u(scene.image)}
+                data-local={asset(scene.image)}
                 alt={`${sName} (${cmpRightLabel})`}
                 draggable="false"
               />
@@ -374,7 +376,7 @@ const imgLbTitle = isSilkRedraw
                 class="sd-cmp-top"
                 id="sd-cmp-top"
                 data-src={cdn(m3d.hero)}
-                data-local={u(m3d.hero)}
+                data-local={asset(m3d.hero)}
                 alt={`${sName} (${T.cmpLeft})`}
                 draggable="false"
               />
@@ -407,7 +409,7 @@ const imgLbTitle = isSilkRedraw
                 role="region"
                 aria-label={`${sName} · ${en ? '3D model' : '三维模型'}`}
                 data-glb={cdn(m3d.glb)}
-                data-glb-local={u(m3d.glb)}
+                data-glb-local={asset(m3d.glb)}
                 data-camera={m3d.camera || '195deg 62deg auto'}
                 data-target={m3d.target || ''}
                 data-ground-y={scene.id === 'zhengdaguangming' ? '-0.05' : ''}
@@ -419,16 +421,16 @@ const imgLbTitle = isSilkRedraw
       </div>
 
       <div class="sd-actions">
-        <a class="sd-act-btn" href={u(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
-        <a class="sd-act-btn" href={u(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
-        {silkImg && <a class="sd-act-btn" href={u(silkImg)} target="_blank" rel="noopener">{en ? '1744 silk-album redraw ↗' : '绢本界画重绘 ↗'}</a>}
+        <a class="sd-act-btn" href={asset(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
+        <a class="sd-act-btn" href={asset(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
+        {silkImg && <a class="sd-act-btn" href={asset(silkImg)} target="_blank" rel="noopener">{en ? '1744 silk-album redraw ↗' : '绢本界画重绘 ↗'}</a>}
         {has3d && (
           <button
             type="button"
             class="sd-act-btn sd-ar-btn"
             id="sd-ar-btn"
             data-glb={cdn(m3d.glb)}
-            data-glb-local={u(m3d.glb)}
+            data-glb-local={asset(m3d.glb)}
             data-title={sName}
             data-id={scene.id}
           >
@@ -439,7 +441,7 @@ const imgLbTitle = isSilkRedraw
             <span>{T.arBtn}</span>
           </button>
         )}
-        {has3d && <a class="sd-act-btn" href={u(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
+        {has3d && <a class="sd-act-btn" href={asset(m3d.glb)} download={`${dlPrefix}.glb`}>{T.dlGlb}</a>}
         <button type="button" class="sd-act-btn" id="sd-copy-link">{T.copyLink}</button>
         <button type="button" class="sd-act-btn" id="sd-copy-cite">{T.copyCite}</button>
       </div>
@@ -526,7 +528,7 @@ const imgLbTitle = isSilkRedraw
                         type="button"
                         class:list={['sd-src-thumb', { 'is-local': !isExternalImg, loaded: !isExternalImg }]}
                         data-lb-src={isExternalImg ? src.image : cdn(src.image)}
-                        data-lb-local={isExternalImg ? src.image : u(src.image)}
+                        data-lb-local={asset(src.image)}
                         data-lb-title={srcTitle}
                         data-lb-inst={srcInst || ''}
                         data-lb-note={srcNote || ''}
@@ -548,7 +550,7 @@ const imgLbTitle = isSilkRedraw
                             alt={srcTitle}
                             decoding="async"
                             onload="this.parentElement?.classList.add('loaded')"
-                            onerror={`if(!this.dataset.fb){this.dataset.fb='1';this.src='${u(src.image)}';}else{this.closest('.sd-src-thumb')?.remove();}`}
+                            onerror={`if(!this.dataset.fb){this.dataset.fb='1';this.src='${asset(src.image)}';}else{this.closest('.sd-src-thumb')?.remove();}`}
                           />
                         )}
                         <span class="sd-src-zoom" aria-hidden="true">{T.srcZoom}</span>
@@ -593,15 +595,15 @@ const imgLbTitle = isSilkRedraw
                 return (
                   <a
                     class="sd-view-card"
-                    href={u(v)}
+                    href={asset(v)}
                     target="_blank"
                     rel="noopener"
                     data-lb-src={cdn(v)}
-                    data-lb-local={u(v)}
+                    data-lb-local={asset(v)}
                     data-lb-title={`${sName} · ${lbl}`}
                     data-lb-inst={en ? '3D orthographic / reference view' : '三维多视角底稿'}
                     data-lb-note={en ? (m3d.toolEn || m3d.tool || '') : (m3d.tool || '')}
-                    data-lb-url={u(v)}
+                    data-lb-url={asset(v)}
                     data-lb-url-label={T.fullImg}
                   >
                     <img src={cdn(v)} onerror={fb(v)} alt={`${sName} · ${lbl}`} loading="lazy" decoding="async" />
@@ -740,7 +742,8 @@ const imgLbTitle = isSilkRedraw
         data-repo-id="R_kgDOV1QD4g"
         data-category="General"
         data-category-id="DIC_kwDOV1QD4s4DLkWX"
-        data-mapping="pathname"
+        data-mapping="specific"
+        data-term={giscusTerm}
         data-lang={en ? 'en' : 'zh-CN'}
       ></div>
     </div>
