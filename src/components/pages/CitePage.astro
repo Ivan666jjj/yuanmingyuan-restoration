@@ -27,7 +27,7 @@ const T = en
         'Found an error or a better source? Open an issue or see ERRATA.md in the repository.',
       ],
       copy: 'Copy', linkRepo: 'Repository citation file', linkErrata: 'Errata',
-      doiNote: 'Archived data snapshot (v1.0.0): DOI 10.5281/zenodo.25586891',
+      doiNote: 'Archived data snapshot (v1.1.0): DOI 10.5281/zenodo.25588944',
     }
   : {
       title: '引用本站 · 圆明园数字复原计划',
@@ -48,7 +48,7 @@ const T = en
         '发现错误或补充来源：欢迎在 GitHub Issues 提出，或查看仓库 ERRATA.md。',
       ],
       copy: '复制', linkRepo: '仓库引用文件', linkErrata: '勘误表',
-      doiNote: '数据快照 v1.0.0 已归档：DOI 10.5281/zenodo.25586891',
+      doiNote: '数据快照 v1.1.0 已归档：DOI 10.5281/zenodo.25588944',
     };
 const _ = T; // keep template readable
 const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
@@ -59,7 +59,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: T.title
     <p class="kicker">{T.kicker}</p>
     <h1>{T.h1}</h1>
     <p class="lead">{T.lead}</p>
-    <p class="doi-note"><a href="https://doi.org/10.5281/zenodo.25586891" target="_blank" rel="noopener">{T.doiNote} ↗</a></p>
+    <p class="doi-note"><a href="https://doi.org/10.5281/zenodo.25588944" target="_blank" rel="noopener">{T.doiNote} ↗</a></p>
     <div class="cite-grid">
       {T.cards.map(([h, body]) => (
         <section class="cite-card">
