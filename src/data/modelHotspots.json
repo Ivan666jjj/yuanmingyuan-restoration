@@ -6500,5 +6500,599 @@
       "note": "跨三面环绕的荷池直通方亭山门。",
       "noteEn": "Single-arch white-marble bridge crossing the south lotus pond to the gate."
     }
+  ],
+  "siyishuwu-qichun": [
+    {
+      "pos": [
+        0.0,
+        5.0,
+        6.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五间前殿",
+      "labelEn": "Five-bay Front Hall",
+      "note": "回廊院后五间前殿。",
+      "noteEn": "Five-bay front hall beyond the corridor court."
+    },
+    {
+      "pos": [
+        0.0,
+        4.6,
+        34.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "宫门三间",
+      "labelEn": "Three-bay Gate Hall",
+      "note": "南向宫门，外檐悬「四宜书屋」匾。",
+      "noteEn": "Three-bay south gate with the Siyi Shuwu plaque."
+    },
+    {
+      "pos": [
+        0.0,
+        5.0,
+        -16.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "五间后殿",
+      "labelEn": "Five-bay Rear Hall",
+      "note": "后部五间后殿。",
+      "noteEn": "Five-bay rear hall."
+    },
+    {
+      "pos": [
+        0.0,
+        4.5,
+        52.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "夕霏榭",
+      "labelEn": "Xifei Pavilion",
+      "note": "宫门正南六方亭，倚山而建。",
+      "noteEn": "Hexagonal pavilion south of the gate on higher ground."
+    }
+  ],
+  "tianxinshuimian": [
+    {
+      "pos": [
+        0.0,
+        5.0,
+        -10.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "天心水面五间殿",
+      "labelEn": "Tianxin Shuimian Main Hall",
+      "note": "南北向屋宇五间，前后有廊。",
+      "noteEn": "Five-bay north-south hall with front and rear verandas."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        12.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "玩鹤亭方亭",
+      "labelEn": "Wanhe Ting Pavilion",
+      "note": "南临方沼的方亭，外额「玩鹤亭」。",
+      "noteEn": "Square pavilion facing the south pond, inscribed Wanhe Ting."
+    },
+    {
+      "pos": [
+        0.0,
+        4.0,
+        -15.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "北抱厦",
+      "labelEn": "North Porch",
+      "note": "主殿北侧三间抱厦。",
+      "noteEn": "Three-bay north porch of the main hall."
+    },
+    {
+      "pos": [
+        10.0,
+        2.2,
+        -24.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "湖岸垂柳",
+      "labelEn": "Lakeside Willows",
+      "note": "小岛外端湖岸垂柳与湖石。",
+      "noteEn": "Willows and rockery at the islet edge."
+    }
+  ],
+  "weizaotang": [
+    {
+      "pos": [
+        24.0,
+        4.8,
+        -8.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "蔚藻堂三间殿",
+      "labelEn": "Weizao Tang Hall",
+      "note": "高台南向殿三间，有后廊。",
+      "noteEn": "Three-bay south-facing hall on a rockery terrace with rear veranda."
+    },
+    {
+      "pos": [
+        8.0,
+        4.5,
+        -24.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "点黛亭",
+      "labelEn": "Diandai Pavilion",
+      "note": "堂西北四方点黛亭。",
+      "noteEn": "Square Diandai pavilion north-west of the hall."
+    },
+    {
+      "pos": [
+        -4.0,
+        1.6,
+        12.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西侧石券桥",
+      "labelEn": "West Stone Arch Bridge",
+      "note": "西侧一孔石券桥跨溪。",
+      "noteEn": "Single-arch stone bridge crossing the stream to the west."
+    },
+    {
+      "pos": [
+        52.0,
+        4.8,
+        10.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "镜绿亭",
+      "labelEn": "Jinglv Pavilion",
+      "note": "重檐方亭，北与蔚藻堂相望。",
+      "noteEn": "Double-eaved square pavilion facing Weizao Tang."
+    }
+  ],
+  "pinxiangxie": [
+    {
+      "pos": [
+        0.0,
+        4.2,
+        20.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南敞厅（频香榭）",
+      "labelEn": "South Open Hall (Pinxiang Xie)",
+      "note": "三间四围廊悬山敞厅，悬「频香榭」匾。",
+      "noteEn": "Three-bay open hall with veranda, bearing the Pinxiang Xie plaque."
+    },
+    {
+      "pos": [
+        0.0,
+        4.2,
+        -28.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "北敞厅",
+      "labelEn": "North Open Hall",
+      "note": "水池北侧三间四围廊敞厅。",
+      "noteEn": "Three-bay open hall with veranda at the north end of the pool."
+    },
+    {
+      "pos": [
+        0.0,
+        0.9,
+        -4.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "条石水池",
+      "labelEn": "Stone-lined Pool",
+      "note": "长方形条石水池，白石栏杆。",
+      "noteEn": "Long stone-lined pool with white stone balustrade."
+    },
+    {
+      "pos": [
+        20.0,
+        4.2,
+        -4.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "东侧值房院",
+      "labelEn": "East Service Court",
+      "note": "水池东侧值房、库房院。",
+      "noteEn": "Service and store rooms east of the pool."
+    }
+  ],
+  "woyunxuan": [
+    {
+      "pos": [
+        0.0,
+        4.5,
+        8.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "卧云轩敞厅",
+      "labelEn": "Woyun Xuan Open Hall",
+      "note": "山石间北向三间敞厅，前后有廊。",
+      "noteEn": "Three-bay north-facing open hall among rockery with verandas."
+    },
+    {
+      "pos": [
+        -18.0,
+        4.5,
+        10.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "六方亭（蔚霞）",
+      "labelEn": "Hexagonal Pavilion",
+      "note": "西侧六方亭，额曰「蔚霞」。",
+      "noteEn": "Hexagonal pavilion to the west, inscribed Weixia."
+    },
+    {
+      "pos": [
+        0.0,
+        1.5,
+        -20.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "跨水石桥",
+      "labelEn": "Stone Bridge",
+      "note": "连接小岛与北岸的单孔石桥。",
+      "noteEn": "Single-arch bridge linking the islet to the north bank."
+    },
+    {
+      "pos": [
+        8.0,
+        2.4,
+        -4.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "南倚土山",
+      "labelEn": "Earthen Hill",
+      "note": "小岛南侧土山与湖石。",
+      "noteEn": "Earthen hill and rockery south of the hall."
+    }
+  ],
+  "handeyuan": [
+    {
+      "pos": [
+        -8.0,
+        4.6,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "含德园门殿",
+      "labelEn": "Hande Yuan Gate Hall",
+      "note": "三间西向门殿，额曰含德园。",
+      "noteEn": "Three-bay west-facing gate hall inscribed Hande Yuan."
+    },
+    {
+      "pos": [
+        20.0,
+        7.8,
+        -22.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "时登楼",
+      "labelEn": "Shideng Lou",
+      "note": "东西向三间二层小楼，前后廊。",
+      "noteEn": "Two-storey three-bay tower with verandas."
+    },
+    {
+      "pos": [
+        -34.0,
+        1.6,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "跨河石桥",
+      "labelEn": "River Bridge",
+      "note": "南北长河上的跨水通道。",
+      "noteEn": "Crossing over the long north-south river."
+    },
+    {
+      "pos": [
+        -16.0,
+        2.0,
+        0.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "东西界墙",
+      "labelEn": "Boundary Wall",
+      "note": "道光二年新砌东西两路界墙。",
+      "noteEn": "The 1822 boundary wall between east and west routes."
+    }
+  ],
+  "xiyushanfang": [
+    {
+      "pos": [
+        12.0,
+        5.0,
+        -34.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "喜雨山房主殿",
+      "labelEn": "Xiyu Shanfang Main Hall",
+      "note": "北向五间殿，前后廊并北接三间抱厦。",
+      "noteEn": "Five-bay north-facing hall with verandas and a north porch."
+    },
+    {
+      "pos": [
+        -30.0,
+        5.0,
+        38.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "烟雨楼",
+      "labelEn": "Yanyu Lou",
+      "note": "池北小岛南向五间楼，前接抱厦三间。",
+      "noteEn": "Five-bay two-storey tower on the north islet with a porch."
+    },
+    {
+      "pos": [
+        -66.0,
+        4.2,
+        -30.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "知乐轩",
+      "labelEn": "Zhile Xuan",
+      "note": "西侧院门殿三间。",
+      "noteEn": "Three-bay gate hall in the west court."
+    },
+    {
+      "pos": [
+        -30.0,
+        1.6,
+        18.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "烟雨楼石桥",
+      "labelEn": "Yanyu Lou Bridge",
+      "note": "跨池连接北侧小岛。",
+      "noteEn": "Bridge across the pond to the north islet."
+    }
+  ],
+  "huixinch": [
+    {
+      "pos": [
+        -20.0,
+        5.5,
+        0.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "会心处高台房",
+      "labelEn": "Huixin Chu Terrace Hall",
+      "note": "后湖西岸东向高台房三间。",
+      "noteEn": "Three-bay east-facing hall on a raised terrace."
+    },
+    {
+      "pos": [
+        -14.2,
+        1.2,
+        4.6
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "南踏跺",
+      "labelEn": "South Steps",
+      "note": "高台南侧踏跺。",
+      "noteEn": "Steps descending on the south side of the terrace."
+    },
+    {
+      "pos": [
+        -6.0,
+        1.8,
+        -20.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "临湖垂柳",
+      "labelEn": "Lakeside Willows",
+      "note": "后湖岸垂柳与湖石。",
+      "noteEn": "Willows and rockery on the lake shore."
+    },
+    {
+      "pos": [
+        -30.0,
+        2.6,
+        -12.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "太湖石山",
+      "labelEn": "Taihu Rockery",
+      "note": "高台周围湖石叠山。",
+      "noteEn": "Taihu rockery around the terrace."
+    }
+  ],
+  "xinjingxuan": [
+    {
+      "pos": [
+        6.0,
+        4.8,
+        -12.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "心镜轩主殿",
+      "labelEn": "Xinjing Xuan Main Hall",
+      "note": "池中小岛三间南向轩宇，前有廊。",
+      "noteEn": "Three-bay south-facing hall on the pond islet with front veranda."
+    },
+    {
+      "pos": [
+        6.0,
+        4.2,
+        -7.8
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "心镜轩匾位",
+      "labelEn": "Plaque position",
+      "note": "外檐素面匾位，对应「心镜轩」额。",
+      "noteEn": "Plain plaque board under the eaves for the Xinjing Xuan name."
+    },
+    {
+      "pos": [
+        -24.0,
+        4.2,
+        4.0
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西廊外临水殿",
+      "labelEn": "Waterside Hall",
+      "note": "西廊外三间西向临水殿。",
+      "noteEn": "Three-bay west-facing waterside hall outside the west corridor."
+    },
+    {
+      "pos": [
+        22.0,
+        4.5,
+        16.0
+      ],
+      "norm": [
+        1,
+        0,
+        0
+      ],
+      "label": "东南方亭",
+      "labelEn": "South-east Pavilion",
+      "note": "小岛东南方亭，可望湖面。",
+      "noteEn": "Square pavilion at the south-east of the islet."
+    }
   ]
 }
