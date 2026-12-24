@@ -1062,6 +1062,20 @@ const ldItems = [
           btnHs.setAttribute('aria-pressed', 'true');
           btnHs.textContent = SD.hsHide;
         }
+        if (location.hash === '#growth') {
+          const growTarget = viewer3d;
+          let growTries = 0;
+          const tryGrow = () => {
+            if (!growTarget || growTries > 80) return;
+            growTries += 1;
+            if (growTarget.isGrowthAvailable()) {
+              growTarget.startGrowth(true);
+            } else {
+              setTimeout(tryGrow, 200);
+            }
+          };
+          tryGrow();
+        }
       } catch {
         modelLoaded = false;
         if (status3d) {
@@ -1264,7 +1278,7 @@ const ldItems = [
     });
 
     const syncFromHash = () => {
-      if (location.hash === '#3d' && btn3d) show3dMode({ syncHash: false });
+      if ((location.hash === '#3d' || location.hash === '#growth') && btn3d) show3dMode({ syncHash: false });
       else if (location.hash === '#compare' && btnCmp) showCompareMode({ kind: '3d', syncHash: false });
       else if (location.hash === '#source' && btnSrc) showCompareMode({ kind: 'source', syncHash: false });
       else showImgMode({ syncHash: false });
