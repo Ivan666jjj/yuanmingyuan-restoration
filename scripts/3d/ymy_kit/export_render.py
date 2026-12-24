@@ -200,8 +200,13 @@ def render_standard_views(
     oblique_cam,
     hero_samples=42,
     studio_samples=32,
+    studio_hide=None,
 ):
-    """Render hero (2940x1912) plus front/side/oblique #F2EFE9 studio views (1920x1200)."""
+    """Render hero (2940x1912) plus front/side/oblique #F2EFE9 studio views (1920x1200).
+
+    Objects in `studio_hide` (e.g. hero-only distant hills) are hidden for the three
+    studio views so the ortho views keep a clean paper-colour backdrop.
+    """
     rdir = Path(renders_dir)
     rdir.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
@@ -219,6 +224,8 @@ def render_standard_views(
     bpy.ops.render.render(write_still=True)
     convert_png_to_webp(tmp_hero, rdir / f"{scene_slug}-hero.webp", quality=90)
 
+    for o in (studio_hide or []):
+        o.hide_render = True
     setup_cycles(samples=studio_samples)
     setup_studio_world()
     scene.render.film_transparent = True

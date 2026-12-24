@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (37 景三维精修)
+- 早期 37 景（宝相寺、别有洞天、方壶胜境、海岳开襟、万方安和等）三维模型由参数化简模升级为精修版：保留原考据布局与相机机位，统一补入金字匾额、隔扇门窗、丹陛踏跺、楼层栏杆、游廊挂落、宫墙石基与墙帽、桥栏板、层次化松/柳/银杏、太湖石叠山、田畴条带、荷叶芦苇与远景山峦。
+- 新增 `scripts/3d/batch37_refine_20261224.py`（读取旧脚本 `SCENE_SPEC` 重建，含主图金色天光与纸色三视图）；`ymy_kit.export_render.render_standard_views` 支持 `studio_hide`，三视图隐藏远景山峦。
+- 重新生成 37 套 GLB、主图＋三视图与 LOD，更新 `lod_report.json` 与 `scenes.json` 的建模工具标注。
+- 修正这 37 景的三维热点坐标为 glTF (x, 高程, -y) 并按精修后的主殿屋脊与踏跺位置重算（原坐标沿用 Blender z-up 轴向，导致热点落在地面以下/偏离建筑）。
+
 ## 2026-12-24
 - Added unofficial-project identity strip, About page and unified canonical domain (ymy-restoration.pages.dev).
 - Added JSON-LD, Twitter/Open Graph metadata, sitemap hreflang/lastmod, `/llms.txt`, versioned `/api/v1/scenes.json` and single-scene JSON endpoints, RSS feed.
