@@ -176,7 +176,7 @@ const L = en ? {
   const byId = Object.fromEntries(scenes.map((s) => [s.id, s]));
   const panel = document.getElementById('panel');
   const repo = 'https://github.com/Ivan666jjj/yuanmingyuan-restoration';
-  const asset = (p) => BASE.replace(/\/$/, '') + p;
+  const asset = (p) => (/^\/?(images|models|models-lod)\//.test(p) ? cdnUrl(p) : BASE.replace(/\/$/, '') + p);
   const doneCount = scenes.filter((s) => s.status === 'done' && !s.supplement).length;
   const totalReg = doneCount + scenes.filter((s) => s.status === 'open').length;
   const pct = Math.round((doneCount / totalReg) * 100);

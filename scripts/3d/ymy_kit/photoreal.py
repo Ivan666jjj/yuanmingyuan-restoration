@@ -679,8 +679,8 @@ def export_photoreal_glb(
     out_p.parent.mkdir(parents=True, exist_ok=True)
     if objects is None:
         objects = [
-            o for o in bpy.data.objects
-            if o.type == "MESH" and not any(ex in o.name for ex in exclude_names)
+            o for o in bpy.context.scene.objects
+            if o.type == "MESH" and not o.hide_render and not any(ex in o.name for ex in exclude_names)
         ]
 
     # Temporarily hide excluded backdrop meshes so AO ray-cast doesn't hit them

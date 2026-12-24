@@ -128,7 +128,11 @@ from .photoreal import export_photoreal_glb
 
 
 def export_glb(glb_path, warn_mb=7.0, skip_ao=False):
-    """Export photoreal core glTF 2.0 Y-up uncompressed GLB (world UVs + BVH AO + alpha MASK)."""
+    """Export photoreal core glTF 2.0 Y-up uncompressed GLB (world UVs + BVH AO + alpha MASK).
+
+    Only render-visible, non-backdrop scene meshes are exported so hero-only far terrain
+    never enters the GLB and blows up the web viewer bounding box.
+    """
     return export_photoreal_glb(glb_path, warn_mb=warn_mb, skip_ao=skip_ao)
 
 
