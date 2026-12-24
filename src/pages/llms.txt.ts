@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
 - 仓库：https://github.com/Ivan666jjj/yuanmingyuan-restoration
 - 已复原 ${done.length} 景，待修复 ${open.length} 景；共 ${scenes.scenes.length} 条记录。
 - 图像许可：CC BY-SA 4.0；代码许可：MIT。
-- 数据快照 DOI：10.5281/zenodo.25586891（https://doi.org/10.5281/zenodo.25586891）。
+- 数据快照 v1.1.0 DOI：10.5281/zenodo.25588944（https://doi.org/10.5281/zenodo.25588944）。
 - 重要声明：站点图片为 AI 考据级复原示意，非考古测绘，不作为考古或修复依据；若用于教学、评论或研究，请署名、标注 AI 复原属性并以相同方式共享。
 
 ## 核心页面
