@@ -33,13 +33,32 @@ const T = en
       ],
       infoHeading: 'Basic information',
       infoLead: `Collected on ${COLLECTED}. Holiday hours, event days and bad weather can change things at short notice — check official announcements before you set out.`,
-      hoursTitle: 'Opening hours',
-      hours: [
-        { time: '7:00', text: 'Park opens; ticket sales begin' },
-        { time: '17:30', text: 'Ticket sales stop; no entry after this time' },
-        { time: '19:30', text: 'Park closes' },
+      hoursTitle: 'Opening hours (peak / off season)',
+      seasons: [
+        {
+          name: 'Peak season', date: '1 April – 31 October',
+          rows: [
+            { time: '6:00', text: 'Park gate opens' },
+            { time: '7:00', text: 'Ticket sales begin' },
+            { time: '19:00', text: 'Ticket sales stop; no entry after this time' },
+            { time: '21:00', text: 'Park closes' },
+            { time: '7:00–19:00', text: 'Xiyang Lou ruins area: opens 7:00, last entry 19:00, closes 21:00' },
+            { time: '7:00–19:00', text: 'Shengshi Panorama Model exhibition: opens 7:00, closes 19:00' },
+          ],
+        },
+        {
+          name: 'Off season', date: '1 November – 31 March',
+          rows: [
+            { time: '6:30', text: 'Park gate opens' },
+            { time: '7:00', text: 'On-site ticket sales begin' },
+            { time: '17:30', text: 'Ticket sales stop; no entry after this time' },
+            { time: '19:30', text: 'Park closes' },
+            { time: '7:00–17:30', text: 'Xiyang Lou ruins area: opens 7:00, last entry 17:30, closes 19:30' },
+            { time: '7:00–17:30', text: 'Shengshi Panorama Model exhibition: opens 7:00, closes 17:30' },
+          ],
+        },
       ],
-      hoursNote: `Collected ${COLLECTED} from official public notices; these are the regular hours. Any temporary change follows official announcements.`,
+      hoursNote: `Collected ${COLLECTED} from official public notices. Combined tickets stop selling two hours before ticket sales end; garden-within-garden ticket times match the main gate; no entry after sales stop. Any temporary change follows official announcements.`,
       facts: [
         { k: 'Tickets (reference)', v: 'General admission ¥10 / combined ticket ¥25. Concessions, reservation and sales rules follow official announcements.' },
         { k: 'Address', v: '28 Qinghua West Road, Haidian District, Beijing' },
@@ -94,13 +113,32 @@ const T = en
       ],
       infoHeading: '基础信息',
       infoLead: `以下内容采集于 ${COLLECTED}。节假日、活动日与特殊天气可能临时调整，请以官方公告为准。`,
-      hoursTitle: '开放时间',
-      hours: [
-        { time: '7:00', text: '开园售票' },
-        { time: '17:30', text: '停止售票，禁止入园' },
-        { time: '19:30', text: '闭园' },
+      hoursTitle: '开放时间（淡季 / 旺季）',
+      seasons: [
+        {
+          name: '旺季', date: '4 月 1 日 – 10 月 31 日',
+          rows: [
+            { time: '6:00', text: '公园大门开园' },
+            { time: '7:00', text: '开始售票' },
+            { time: '19:00', text: '停止售票、停止入园' },
+            { time: '21:00', text: '闭园' },
+            { time: '7:00–19:00', text: '西洋楼遗址景区：7:00 开门，19:00 停止进入，21:00 关门' },
+            { time: '7:00–19:00', text: '盛时全景模型展景区：7:00 开门，19:00 关门' },
+          ],
+        },
+        {
+          name: '淡季', date: '11 月 1 日 – 次年 3 月 31 日',
+          rows: [
+            { time: '6:30', text: '公园大门开园' },
+            { time: '7:00', text: '开始现场售票' },
+            { time: '17:30', text: '停止售票、停止入园' },
+            { time: '19:30', text: '闭园' },
+            { time: '7:00–17:30', text: '西洋楼遗址景区：7:00 开门，17:30 停止进入，19:30 关门' },
+            { time: '7:00–17:30', text: '盛时全景模型展景区：7:00 开门，17:30 关门' },
+          ],
+        },
       ],
-      hoursNote: `采集于 ${COLLECTED}，为常规开放时间；如有临时调整，以官方公告为准。`,
+      hoursNote: `采集于 ${COLLECTED}，来自官方公开信息。停止售票前两小时停售通票；园中园售票时间与公园首道门一致；停止售票后不能再入园。如有临时调整，以官方公告为准。`,
       facts: [
         { k: '门票参考', v: '大门票 10 元 / 通票 25 元。优惠减免、预约与购票规则以官方公告为准。' },
         { k: '地址', v: '北京市海淀区清华西路28号' },
@@ -163,11 +201,16 @@ const T = en
       <p>{T.infoLead}</p>
 
       <h3>{T.hoursTitle}</h3>
-      <ol class="vp-hours">
-        {T.hours.map((h) => (
-          <li><span class="vp-time">{h.time}</span><span class="vp-hour-text">{h.text}</span></li>
-        ))}
-      </ol>
+      {T.seasons.map((sec) => (
+        <div class="vp-season">
+          <div class="vp-season-head"><b>{sec.name}</b><span>{sec.date}</span></div>
+          <ol class="vp-hours">
+            {sec.rows.map((h) => (
+              <li><span class="vp-time">{h.time}</span><span class="vp-hour-text">{h.text}</span></li>
+            ))}
+          </ol>
+        </div>
+      ))}
       <p class="vp-small">{T.hoursNote}</p>
 
       <dl class="vp-facts">
@@ -214,10 +257,14 @@ const T = en
   .vp-official:hover{color:var(--red-deep);border-color:var(--red-deep)}
   .vp-official-line{margin:14px 0 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
 
+  .vp-season{margin:14px 0 18px}
+  .vp-season-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 2px}
+  .vp-season-head b{font-family:var(--serif);font-size:17px;letter-spacing:.06em;color:var(--red)}
+  .vp-season-head span{font-size:13px;color:var(--muted)}
   .vp-hours{list-style:none;padding:0;margin:10px 0 8px;border-top:1px solid var(--ink)}
-  .vp-hours li{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;gap:0 18px;
+  .vp-hours li{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:baseline;gap:0 18px;
     margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
-  .vp-time{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.05;letter-spacing:.02em;
+  .vp-time{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);line-height:1.05;letter-spacing:.01em;white-space:nowrap;
     color:var(--ink);font-variant-numeric:tabular-nums}
   .vp-hour-text{font-size:15.5px;line-height:1.65;color:var(--ink-soft)}
   .vp-small{margin:0 0 24px;font-size:13px;line-height:1.7;color:var(--muted)}
@@ -249,7 +296,7 @@ const T = en
   .vp-more-desc{font-size:13.5px;line-height:1.65;color:var(--muted)}
 
   @media (max-width:640px){
-    .vp-hours li{grid-template-columns:74px minmax(0,1fr);gap:0 14px}
+    .vp-hours li{grid-template-columns:108px minmax(0,1fr);gap:0 14px}
     .vp-fact{grid-template-columns:1fr;gap:2px 0}
     .vp-more li{grid-template-columns:1fr;gap:3px 0}
     .vp-official{white-space:normal}
