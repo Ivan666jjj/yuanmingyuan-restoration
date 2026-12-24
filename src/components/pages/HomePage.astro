@@ -213,7 +213,7 @@ const T = en
       ctaBtn: complete ? '纠错与参与 →' : '参与共建 →',
     };
 ---
-<Base lang={lang} title={T.title}>
+<Base lang={lang} title={T.title} desc={T.desc}>
   <section class="hero">
     <img class="bg" src={cdn('images/hero/dashuifa-hero-1800.webp')} srcset={heroSrcsetCdn} sizes="100vw" onerror={fbHero} alt={T.heroAlt} fetchpriority="high" decoding="async" />
     <div class="top">
@@ -232,6 +232,13 @@ const T = en
         <a class="hero-cta-primary" href={lp('gallery/')}>{T.heroCtaGallery}</a>
         <a class="hero-cta-secondary" href="#map">{T.heroCtaMap}</a>
       </div>
+      <p class="hero-quicklinks">
+        <a href={lp('start/')}>{en ? 'Start here · 5 min' : '5 分钟读懂'}</a>
+        <span aria-hidden="true">·</span>
+        <a href={lp('routes/')}>{en ? 'Themed routes' : '主题路线'}</a>
+        <span aria-hidden="true">·</span>
+        <a href={lp('visit/')}>{en ? 'Before you visit' : '到访前'}</a>
+      </p>
       <div class="foot">
         <div class="stats">
           <span><b>{doneReg.length}</b> {T.statDone}</span>
@@ -424,6 +431,7 @@ const T = en
       try { slides = JSON.parse(slidesEl.textContent || '[]'); } catch {}
       if (Array.isArray(slides) && slides.length > 1) {
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = Boolean(navigator.connection && navigator.connection.saveData);
         const INTERVAL = 8000;
         let lastId = 'dashuifa';
         let pool = [];
@@ -493,7 +501,7 @@ const T = en
           loader.src = slide.cdn.src;
           setTimeout(() => finish(false), 7000);
         };
-        schedule();
+        if (!reduce && !saveData) schedule();
       }
     }
   </script>

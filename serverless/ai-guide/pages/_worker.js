@@ -495,7 +495,7 @@ function hasYmyTerm(q, digest) {
 
 function sceneBlock(s) {
   const parts = [
-    `【${s.name}${s.en ? ' / ' + s.en : ''}】（id: ${s.id}｜${s.garden}｜${s.category}｜${s.status === 'done' ? '已复原' : '待修复'}${s.tier ? '｜' + s.tier + ' 级' : ''}${s.has3d ? '｜有 3D 模型' : ''}）`,
+    `【${s.name}${s.en ? ' / ' + s.en : ''}】（id: ${s.id}｜${s.garden}｜${s.category}｜${s.status === 'done' ? '已复原' : '待修复'}${s.tier ? '｜' + s.tier + ' 级' : ''}${s.has3d ? '｜有 3D 模型' : ''}｜路径: /gallery/${s.id}/）`,
   ];
   if (s.annotation) parts.push('简介：' + String(s.annotation).slice(0, 600));
   if (s.ref) parts.push('参照：' + String(s.ref).slice(0, 300));
@@ -524,6 +524,7 @@ function buildSystemPrompt(digest, question, opts) {
   lines.push('6. 区分「确证」与「推断」；如涉及复原可靠性，简要说明本站是 AI 考据级数字复原，不是考古测绘。');
   lines.push('7. 简洁准确，通常 60–260 字，最多约 400 字；不要客套、不要复述问题、不要使用 emoji。' + (lang === 'en' ? ' Reply in English.' : ' 用简体中文回答（用户用英文提问时用英文）。'));
   lines.push('8. 【当前查看景点】存在时，用户说的「这里」「这个」「它」都指该景点，围绕它回答。');
+  lines.push('8b. 涉及开放时间、票价、预约、游船、活动或官方政策时，本站不提供票务或官方口径：只提示以圆明园遗址公园官方发布为准，并引导查看 /visit/ 信息卡；站内资料没有明确写出时，不要给出具体价格或时段。');
   if (useWeb) {
     lines.push('9. 联网搜索已开启：可参考联网结果补充站外或较新信息，但搜索与回答都必须围绕圆明园；与站内资料冲突时以站内考据为准并说明差异；引用联网信息时说明「据联网信息」，不要编造来源网址。');
   } else {
@@ -532,6 +533,8 @@ function buildSystemPrompt(digest, question, opts) {
   lines.push('');
   lines.push('【输出格式（必须遵守）】');
   lines.push('10. 只输出纯文本，禁止任何 Markdown 语法：不要使用 ** 加粗、# 标题、反引号或代码块、表格、- 或 * 开头的列表符号、Markdown 链接；不要输出 HTML 标签。需要分点时用「1. 2. 3.」或自然分段，用换行分段。');
+  lines.push('11. 回答末尾另起一行输出「依据：」，列出最多 3 个实际用到的站内景点，格式为「景名 /gallery/id/」；路径只能使用【当前查看景点】或【站内资料】中给出的 id，不得编造。若只是站点概况或没有明确条目，写「依据：站内资料暂无明确条目」。');
+  if (useWeb) lines.push('12. 联网信息必须谨慎：只在站内资料之外补充，并在末行注明「联网信息未经站内考据，请以官方发布为准」；不要编造来源网址。');
   lines.push('');
   lines.push('【站点概况】');
   lines.push(`圆明三园 108 景体系：已复原 ${st.registerDone}/${st.registerTotal}；另有 ${st.supplements} 处补充景；站内共 ${st.total} 个条目（已复原 ${st.done}，待修复 ${st.open}），其中 ${st.with3d} 景带可旋转三维模型。`);

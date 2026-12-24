@@ -1,0 +1,384 @@
+---
+import Base from '../../layouts/Base.astro';
+import scenes from '../../data/scenes.json';
+
+const { lang = 'zh' } = Astro.props;
+const en = lang === 'en';
+
+const base = import.meta.env.BASE_URL;
+const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
+const lp = (p = '') => u((en ? 'en/' : '') + p.replace(/^\//, ''));
+
+const total = scenes.scenes.length;
+const done = scenes.scenes.filter((s) => s.status === 'done').length;
+const open = scenes.scenes.filter((s) => s.status === 'open').length;
+const models3d = scenes.scenes.filter((s) => s.status === 'done' && s.model3d).length;
+
+const T = en
+  ? {
+      title: 'Yuanmingyuan in Five Minutes · Yuanmingyuan Restoration',
+      desc: 'Yuanmingyuan in five minutes: what the Qing imperial garden was (and why “Summer Palace” is a mistranslation), what happened in 1860, how the ruins relate to the restorations on this site, how the method and evidence tiers work, and twelve key terms.',
+      kicker: 'START HERE',
+      heading: 'Yuanmingyuan in five minutes',
+      lead: 'What Yuanmingyuan was, what happened in 1860, how the ruins relate to restoration, and how this site does it — the whole thing in about five minutes.',
+      tocAria: 'Contents',
+      toc: [
+        ['what', 'What it was'],
+        ['year-1860', '1860'],
+        ['method', 'How this site restores'],
+        ['browse', 'How to explore'],
+        ['glossary', 'Glossary'],
+        ['next', 'Start exploring'],
+      ],
+      meta: 'About 5 minutes · written for first-time visitors · scene names link to their gallery pages',
+      whatHeading: 'What Yuanmingyuan was',
+      whatP1: 'Yuanmingyuan was the principal residence and workplace of the Qing emperors for much of the year — not merely a summer retreat. From the Yongzheng reign onward, emperors lived, ruled, received officials and foreign envoys here for long stretches, and the garden served as a second political centre of the empire alongside the Forbidden City.',
+      whatP2: 'It is often rendered as “Summer Palace” in English, but that is a mistranslation. The Summer Palace (Yiheyuan) is a different garden, built on the site of Qingyiyuan, which was also burned in 1860 and later rebuilt as an imperial retreat. Yuanmingyuan was never rebuilt: it is the ruin you see today.',
+      whatP3: 'The complex lies in the north-west of Beijing and joins three gardens — Yuanmingyuan proper, Changchunyuan to the east and Qichunyuan to the south-east. Founded around 1707 as a gift garden for the future Yongzheng Emperor, it was enlarged over more than 150 years under five reigns into more than a hundred scenic features and a thousand halls, pavilions and towers. Its designers borrowed famous water landscapes from southern China, and in the 1750s–1760s the Qianlong Emperor added the European-style palaces of Xiyanglou in northern Changchunyuan.',
+      y1860Heading: '1860: the burning',
+      y1860P1: 'In October 1860, during the Second Opium War, British and French troops entered Beijing and occupied Yuanmingyuan. The imperial collections — gold, silver, paintings, bronzes and jewels — were looted; Lord Elgin, the British plenipotentiary, then ordered the gardens burned, and the fire burned for days. Yuanmingyuan, nearby Qingyiyuan (the forerunner of today’s Summer Palace) and Jingyiyuan were all destroyed.',
+      y1860P2: 'Later repairs were local at best: a rebuilding attempt in the Tongzhi era was abandoned, and in 1900, during the Boxer crisis, what remained was damaged again. Over the following decades stone, brick and timber were carted away, and the gardens lay in ruins.',
+      y1860P3: 'In 1988 the site was designated a Major Historical and Cultural Site Protected at the National Level and opened as a ruins park. What survives today is chiefly the site itself: foundations, stone shells such as the Great Fountain and Haiyantang at Xiyanglou, earth mounds, lakes and streams. “Restoration” on this site does not mean rebuilding on the ground; it means recovering from evidence what the gardens looked like before 1860.',
+      methodHeading: 'How this site restores it',
+      methodLead: 'This site rebuilds nothing in stone or brick. It makes what it calls AI evidence-based restorations: scene by scene, public-domain images and archives are gathered as evidence, AI-assisted image generation and 3D modelling show the pre-1860 appearance, and the sources, prompts and evidence tier of every scene are published.',
+      sourcesTitle: 'What the reconstructions are based on',
+      sources: [
+        ['Forty Views of Yuanmingyuan (1744)', ' — forty silk paintings of the garden by the court painters Shen Yuan and Tang Dai, each with a poem by the Qianlong Emperor; the original album is held in the Bibliothèque nationale de France.'],
+        ['The Twenty Views of Xiyanglou copperplate engravings (printed 1786)', ' — the most direct visual record of the European-style palaces and fountains.'],
+        ['Yangshi Lei Archives', ' — architectural drawings, scale models (tangyang) and building records of the Lei family, hereditary architects to the Qing court, used to check layout, bays and dimensions.'],
+        ['Historic photographs', ' — views of the Xiyanglou ruins taken from the late 19th century onward, used to check composition, members and scale.'],
+        ['Yuanmingyuan Baijing Tuzhi (Illustrated Gazetteer of a Hundred Scenes, 2010)', ', edited by the Yuanmingyuan Management Office — the baseline reference for history, layout, plaques and site records; only text and page references are cited, never the book’s plates.'],
+      ],
+      flowTitle: 'How a scene is made',
+      flow: [
+        'Collect evidence: extract form and dimensions from the gazetteer entry and page, then cross-check against the 1744 album, the 1786 copperplates, Yangshi Lei drawings, historic photographs and site survey.',
+        'Write the evidence into a prompt: parameters item by item, not atmosphere.',
+        'Generate with AI, reference-driven: public-domain images guide the form, and the output is rendered as a photograph — no engraving lines, paper or seals.',
+        'Model in 3D: volumes and members are built (for example in Blender) and can be rotated in the browser.',
+        'Correct: fountains get outlets and falling water, water sits below the pool rim, one light source casts every shadow, members have thickness, and tile rows run one by one.',
+      ],
+      tiersTitle: 'Evidence tiers and labels',
+      tiers: [
+        { badge: 'A', name: 'Tier A', text: 'Primary imagery (the 1744 album, the 1786 copperplates) cross-checked against Yangshi Lei drawings, dimensioned plans, scale models or site survey — enough for form-level reconstruction, as with the Xiyanglou scenes.' },
+        { badge: 'B', name: 'Tier B', text: 'Based mainly on the gazetteer entry and plan, historic photographs or excavated foundations: outline and layout are reliable, while parts of the elevation and ornament are reasoned inference.' },
+      ],
+      tiersNote: 'Scenes supported only by text or modern drawings are treated as schematic (tier C) and kept out of the main gallery.',
+      labelsTitle: 'Three labels',
+      labels: [
+        { k: 'Confirmed', v: 'Direct evidence: an explicit record in the 1744 album, the 1786 copperplates, Yangshi Lei drawings or historic photographs.' },
+        { k: 'Inferred', v: 'No direct record; derived from comparable buildings, documents or proportion.' },
+        { k: 'Uncertain', v: 'Not enough evidence; shown only as a placeholder, to be corrected when new evidence appears.' },
+      ],
+      limitsNote: 'Limits: images and models here are AI evidence-based restorations, not an archaeological survey, and are not a basis for restoration works or academic citation. Form and colour are sourced; ornament, proportion and detail are not guaranteed inch by inch. Images are released under CC BY-SA 4.0 and code under MIT.',
+      methodMorePre: 'The full evidence hierarchy, four-step workflow, delivery spec and licence are on the ',
+      methodMoreLink: 'Method',
+      methodMorePost: ' page.',
+      browseHeading: 'How to explore',
+      stats: `${done} of ${total} registered scenes restored · ${models3d} with rotatable 3D models · ${open} awaiting restoration`,
+      doors: [
+        { href: lp('gallery/'), label: 'Restoration gallery', desc: 'Browse every restored scene by garden, type and evidence tier, with its evidence and sources.' },
+        { href: lp('3d/'), label: '3D models', desc: 'Rotate and zoom through the restored scenes in your browser.' },
+        { href: lp('method/'), label: 'Method', desc: 'Evidence tiers, the four-step workflow, the delivery spec, and licence and limits.' },
+        { href: lp('visit/'), label: 'Before you visit', desc: 'Opening hours, ticket prices, the official ticketing route, and how to compare the reconstructions with the ruins.' },
+        { href: lp('contribute/'), label: 'Contribute', desc: 'Claim an un-restored scene, or send a restoration, 3D model, historic photograph or correction.' },
+      ],
+      browseNote: 'A suggested order: finish this page, open the gallery and look at a scene or two, then check the method page and sources wherever a detail surprises you.',
+      glossaryHeading: 'Glossary',
+      glossaryLead: 'Twelve terms you will meet on this site. Scene names link straight to their gallery pages.',
+      ctaHeading: 'Start exploring',
+      ctaLead: 'No need to follow an order — pick a door and go in.',
+      cta: [
+        { href: lp('gallery/'), label: 'Restoration gallery' },
+        { href: lp('3d/'), label: '3D models' },
+        { href: lp('visit/'), label: 'Before you visit' },
+        { href: lp('method/'), label: 'Method' },
+        { href: lp('contribute/'), label: 'Contribute' },
+      ],
+    }
+  : {
+      title: '5 分钟读懂圆明园 · 圆明园数字复原计划',
+      desc: '五分钟读懂圆明园：它是什么样的皇家园林、1860 年发生了什么、今天的遗址与复原是什么关系、本站用什么方法和证据分级来复原，以及 12 个常用术语。',
+      kicker: 'START HERE',
+      heading: '5 分钟读懂圆明园',
+      lead: '圆明园是什么、1860 年发生了什么、今天的遗址和“复原”是什么关系、本站又是怎么做复原的——用五分钟把这几件事说清楚。',
+      tocAria: '本页目录',
+      toc: [
+        ['what', '圆明园是什么'],
+        ['year-1860', '1860 年'],
+        ['method', '本站怎么复原'],
+        ['browse', '如何浏览'],
+        ['glossary', '术语表'],
+        ['next', '从这里开始'],
+      ],
+      meta: '全文约 5 分钟 · 写给第一次听说圆明园复原的人 · 文中的景名可以直接点进图册',
+      whatHeading: '圆明园是什么',
+      whatP1: '圆明园是清代皇帝长期居住、理政的皇家园林，位于北京西北郊，由圆明园、长春园、绮春园三园相连组成，习称“圆明三园”。它不只是“夏宫”：雍正以后，皇帝一年中的大部分时间在这里居住、批阅奏章、接见臣工与外国使节，圆明园实际上是紫禁城之外清廷的另一个政治中心。',
+      whatP2: '三园各有侧重：圆明园是主体，前朝后寝、景致最盛，著名的“四十景”就在这里；长春园在圆明园东侧，北部的西洋楼景区是乾隆年间仿欧洲风格兴建的宫殿与喷泉群；绮春园在东南部，嘉庆以后经大规模修缮扩建，多作皇太后居所。',
+      whatP3: '圆明园始建于康熙末年（约 1707 年），最初是康熙赐给皇四子胤禛（后来的雍正帝）的园子；此后经雍正、乾隆、嘉庆、道光、咸丰五朝一百五十余年的不断扩建，成为拥有百余处景致、上千座殿阁楼宇的大型皇家园林。它既有仿江南名园的水景，也有西洋楼这样独树一帜的欧式建筑，素有“万园之园”之称。',
+      y1860Heading: '1860 年：园毁于火',
+      y1860P1: '1860 年 10 月，第二次鸦片战争期间，英法联军攻入北京并占领圆明园。园内收藏的金银、书画、珍宝被大量劫掠；随后英国全权代表额尔金下令焚园，大火延烧数日。圆明园与附近的清漪园（今颐和园的前身）、静宜园等皇家园林均遭焚毁或严重破坏。',
+      y1860P2: '此后清廷财力不济，同治年间开工的重修工程未几即告停工，只余零星修缮；1900 年庚子事变中，残存的建筑与林木再遭破坏。此后数十年间，石料、砖瓦不断被拆运，园址日渐荒芜。',
+      y1860P3: '1988 年，圆明园遗址被国务院公布为全国重点文物保护单位，并辟为遗址公园向公众开放。今天园中以遗址为主：西洋楼大水法、海晏堂的石龛与残柱，九洲清晏等处的台基、水系与山形仍在。所谓“复原”，不是在地面上照着旧样重建，更不是盖假古董，而是依据证据，把 1860 年以前的样貌重新“看”回来。',
+      methodHeading: '本站怎么复原',
+      methodLead: '本站不做实体复建，而是做“考据级复原”：以公有领域图像与档案为据，借助 AI 辅助生成图像、用三维软件建模，逐景把 1860 年以前的样貌画出来、建出来，并把出处、提示词与证据等级一并公开。',
+      sourcesTitle: '依据什么',
+      sources: [
+        ['《圆明园四十景图咏》（1744）', '——乾隆九年宫廷画家沈源、唐岱绘制的四十景绢本设色图，每景配乾隆御题诗，原件现藏法国国家图书馆。'],
+        ['《西洋楼二十景》铜版画（1786 年印成）', '——乾隆年间绘制的西洋楼景区图，是复原西洋楼诸景最直接的图像依据。'],
+        ['样式雷图档', '——清代样式房雷氏家族留下的建筑图样、烫样与工程记录，用来核对平面格局、开间与尺度。'],
+        ['历史照片', '——19 世纪后期以来拍摄的西洋楼残迹等照片，用来校对构图、构件与规模。'],
+        ['《圆明园百景图志》（圆明园管理处编，2010）', '——各景沿革、格局、匾额与遗址信息的基准志书；本站只引用文字与页码出处，不转载书内图版。'],
+      ],
+      flowTitle: '一景是怎么做出来的',
+      flow: [
+        '查证据：按《圆明园百景图志》的条目与页码提取形制参数，再与 1744 年图咏、1786 年铜版画、样式雷图档、历史照片和遗址实测互证；',
+        '写提示词：把形制逐项写进提示词，而不是描述氛围；',
+        'AI 辅助生成：以公有领域图像作参考，只取形制，重绘成写实照片，不保留版画刻线、纸张与印章；',
+        '三维建模：用 Blender 等工具重建体量与构件，可在浏览器里旋转查看；',
+        '复核校正：喷泉要有出水口并呈抛物线落水，水面低于池沿，单一光源、阴影同向，构件有厚度、瓦垄逐片分明。',
+      ],
+      tiersTitle: '证据分级与标注',
+      tiers: [
+        { badge: 'A', name: 'A 级', text: '有原始图像依据（1744 年《四十景图咏》、1786 年铜版画），并与样式雷图档、尺寸图、烫样或遗址实测互证，可支撑形制级复原，如西洋楼诸景。' },
+        { badge: 'B', name: 'B 级', text: '以《圆明园百景图志》条目与平面图、历史照片或遗址基址为主要依据：轮廓格局可靠，局部立面与装饰细节属合理推演。' },
+      ],
+      tiersNote: '只有文字档案或现代复原绘图、缺少原始图像互证的，只作示意（C 级），不进入正式图册。',
+      labelsTitle: '三个标注',
+      labels: [
+        { k: '确证', v: '有直接证据：1744 年图咏、1786 年铜版画、样式雷图档或历史照片中有明确记载。' },
+        { k: '推断', v: '没有直接证据，依据同类建筑、文献记载或比例关系推得。' },
+        { k: '存疑', v: '证据不足，仅作示意，待新证据出现后修正。' },
+      ],
+      limitsNote: '边界：本站图像与模型均为 AI 考据级复原示意，不是考古测绘，不能作为论文插图或修复施工依据；形制与配色力求有据，纹样、比例与细节不保证逐寸对应。复原图以 CC BY-SA 4.0 发布，代码以 MIT 发布。',
+      methodMorePre: '完整的证据层级、四步流程、交付规格与许可说明，见',
+      methodMoreLink: '复原方法',
+      methodMorePost: '页。',
+      browseHeading: '如何浏览',
+      stats: `登记在册 ${total} 景，已复原 ${done} 景（其中 ${models3d} 景有可旋转的三维模型），另有 ${open} 景待认领。`,
+      doors: [
+        { href: lp('gallery/'), label: '复原图册', desc: '按园林、类型与 A / B 证据等级浏览每一景的复原图、考据依据与出处。' },
+        { href: lp('3d/'), label: '三维模型', desc: '在浏览器里旋转、缩放查看三维复原模型。' },
+        { href: lp('method/'), label: '复原方法', desc: '证据分级、四步流程、交付规格，以及许可与边界。' },
+        { href: lp('visit/'), label: '到访前', desc: '开放时间、门票参考、官方购票路径，以及怎么在实地对照复原图。' },
+        { href: lp('contribute/'), label: '参与共建', desc: '认领待修复的景，或提交复原图、三维模型、历史照片与纠错。' },
+      ],
+      browseNote: '一个建议的顺序：读完这一页，先打开图册随便看两三景；遇到拿不准的细节，再去翻方法页与出处。',
+      glossaryHeading: '术语表',
+      glossaryLead: '读本站最常遇到的 12 个词。景名可以直接点进图册。',
+      ctaHeading: '从这里开始',
+      ctaLead: '不必按顺序来，挑一扇门进去就行。',
+      cta: [
+        { href: lp('gallery/'), label: '去复原图册' },
+        { href: lp('3d/'), label: '去三维模型' },
+        { href: lp('visit/'), label: '到访前' },
+        { href: lp('method/'), label: '复原方法' },
+        { href: lp('contribute/'), label: '参与共建' },
+      ],
+    };
+
+type GlossEntry = {
+  id: string;
+  n: string;
+  name: string;
+  py: string;
+  alt: string;
+  def: string;
+  link: { href: string; label: string } | null;
+};
+
+const GLOSS: GlossEntry[] = (en
+  ? [
+      { id: 'yuanmingyuan', n: '01', name: 'Yuanmingyuan', py: 'Yuánmíngyuán', alt: '', def: 'The Qing imperial garden complex in north-west Beijing; strictly the largest of its three gardens, loosely the whole complex of Yuanmingyuan, Changchunyuan and Qichunyuan.', link: { href: lp('gallery/'), label: 'Open the gallery' } },
+      { id: 'changchunyuan', n: '02', name: 'Changchunyuan', py: 'Chángchūnyuán', alt: 'Garden of Eternal Spring', def: 'The eastern garden of the three; the European-style palaces of Xiyanglou stand in its north.', link: null },
+      { id: 'qichunyuan', n: '03', name: 'Qichunyuan', py: 'Qǐchūnyuán', alt: 'Garden of Blossoming Spring', def: 'The south-eastern garden of the three; from the Daoguang era it served mainly as the empress dowager’s residence.', link: null },
+      { id: 'xiyanglou', n: '04', name: 'Xiyanglou', py: 'Xīyánglóu', alt: 'European-style Palaces', def: 'A group of European Baroque-style palaces, fountains and gardens in northern Changchunyuan, designed by Jesuit missionaries such as Giuseppe Castiglione and built by Chinese craftsmen in the 1750s–1760s.', link: null },
+      { id: 'dashuifa', n: '05', name: 'Dashuifa', py: 'Dàshuǐfǎ', alt: 'Great Fountain', def: 'The grand fountain of Xiyanglou; its carved stone shell survives as the most recognisable ruin of the site.', link: { href: lp('gallery/dashuifa/'), label: 'See the restoration' } },
+      { id: 'haiyantang', n: '06', name: 'Haiyantang', py: 'Hǎiyàntáng', alt: 'Hall of Calm Seas', def: 'The largest building of Xiyanglou, fronted by the twelve-animal zodiac fountain clock; its shell-shaped stone carving and foundations survive.', link: { href: lp('gallery/haiyantang/'), label: 'See the restoration' } },
+      { id: 'xieqiqu', n: '07', name: 'Xieqiqu', py: 'Xiéqíqù', alt: 'Harmony and Delight', def: 'The first European-style palace and fountain group built at Xiyanglou, in the north-east of Changchunyuan.', link: { href: lp('gallery/xieqiqu/'), label: 'See the restoration' } },
+      { id: 'yangshi-lei', n: '08', name: 'Yangshi Lei', py: 'Yàngshì Léi', alt: 'The Lei family of imperial architects', def: 'Seven generations of hereditary architects to the Qing court; their drawings, scale models and building records are known as the Yangshi Lei Archives.', link: null },
+      { id: 'forty-views', n: '09', name: 'Forty Views of Yuanmingyuan', py: 'Sìshí Jǐng Túyǒng', alt: '', def: 'An album of forty silk paintings of the garden by the court painters Shen Yuan and Tang Dai (1744), each with a poem by the Qianlong Emperor; the original is held in the Bibliothèque nationale de France.', link: { href: lp('method/#evidence'), label: 'How evidence is graded' } },
+      { id: 'copperplates', n: '10', name: 'Copperplate engravings', py: 'Tóngbǎnhuà', alt: 'The Twenty Views of Xiyanglou', def: 'Drawn in the Qianlong period and printed in 1786, these engravings are the most direct visual record of the European-style palaces and fountains.', link: { href: lp('method/#evidence'), label: 'How evidence is graded' } },
+      { id: 'tangyang', n: '11', name: 'Tangyang', py: 'Tàngyàng', alt: 'Dummy models', def: 'Scaled architectural models made by the Lei family from board, wood and sorghum stalks, with roofs that lift off to show the interior, for imperial approval.', link: null },
+      { id: 'ai-restoration', n: '12', name: 'AI evidence-based restoration', py: 'AI kǎojù jí fùyuán', alt: '', def: 'This site’s term for an AI-assisted reconstruction grounded in public-domain imagery and archives, labelled scene by scene with an evidence tier and sources — not an archaeological survey.', link: null },
+    ]
+  : [
+      { id: 'yuanmingyuan', n: '01', name: '圆明园', py: 'Yuánmíngyuán', alt: 'Yuanmingyuan', def: '清代皇家园林，圆明三园（圆明园、长春园、绮春园）的总称；狭义指三园中最大、最主体的那一园。', link: { href: lp('gallery/'), label: '打开图册' } },
+      { id: 'changchunyuan', n: '02', name: '长春园', py: 'Chángchūnyuán', alt: 'Changchunyuan · Garden of Eternal Spring', def: '圆明三园之一，在圆明园东侧；西洋楼景区就在长春园北部。', link: null },
+      { id: 'qichunyuan', n: '03', name: '绮春园', py: 'Qǐchūnyuán', alt: 'Qichunyuan · Garden of Blossoming Spring', def: '圆明三园之一，在东南部；嘉庆以后多作皇太后居所。', link: null },
+      { id: 'xiyanglou', n: '04', name: '西洋楼', py: 'Xīyánglóu', alt: 'Xiyanglou · European-style Palaces', def: '长春园北部一组仿欧洲巴洛克风格的宫殿、喷泉与园林，乾隆年间由郎世宁等西洋传教士设计、中国匠师建造。', link: null },
+      { id: 'dashuifa', n: '05', name: '大水法', py: 'Dàshuǐfǎ', alt: 'Dashuifa · Great Fountain', def: '西洋楼最著名的喷泉景观，今存石龛残迹，是圆明园遗址最醒目的标志。', link: { href: lp('gallery/dashuifa/'), label: '看复原图' } },
+      { id: 'haiyantang', n: '06', name: '海晏堂', py: 'Hǎiyàntáng', alt: 'Haiyantang · Hall of Calm Seas', def: '西洋楼体量最大的建筑，门前为十二生肖兽首报时喷泉；今存贝壳形石雕与基址。', link: { href: lp('gallery/haiyantang/'), label: '看复原图' } },
+      { id: 'xieqiqu', n: '07', name: '谐奇趣', py: 'Xiéqíqù', alt: 'Xieqiqu · Harmony and Delight', def: '西洋楼景区最早建成的欧式宫殿与喷泉群，在长春园东北部。', link: { href: lp('gallery/xieqiqu/'), label: '看复原图' } },
+      { id: 'yangshi-lei', n: '08', name: '样式雷', py: 'Yàngshì Léi', alt: 'Yangshi Lei · the Lei family of imperial architects', def: '清代七代主持皇家建筑设计的雷氏家族；其图样、烫样与工程记录合称“样式雷图档”。', link: null },
+      { id: 'forty-views', n: '09', name: '四十景图咏', py: 'Sìshí Jǐng Túyǒng', alt: 'Forty Views of Yuanmingyuan', def: '乾隆九年（1744）宫廷画家沈源、唐岱所绘的圆明园四十景绢本设色图，每景配乾隆御题诗，原件现藏法国国家图书馆。', link: { href: lp('method/#evidence'), label: '看证据分级' } },
+      { id: 'copperplates', n: '10', name: '铜版画', py: 'Tóngbǎnhuà', alt: 'Copperplate engravings', def: '乾隆年间绘制的《西洋楼二十景》铜版画，1786 年印成，是复原西洋楼诸景最直接的图像依据。', link: { href: lp('method/#evidence'), label: '看证据分级' } },
+      { id: 'tangyang', n: '11', name: '烫样', py: 'Tàngyàng', alt: 'Tangyang · dummy models', def: '样式雷用纸板、木片、秫秸等按比例制作的建筑模型，屋顶可以掀开查看内部，供皇帝审定方案。', link: null },
+      { id: 'ai-restoration', n: '12', name: 'AI 考据级复原', py: 'AI kǎojù jí fùyuán', alt: 'AI evidence-based restoration', def: '本站用语：以公有领域图像与档案为据，借助 AI 辅助生成并逐景标注证据等级与出处的复原示意，不是考古测绘。', link: null },
+    ]
+);
+---
+
+<Base lang={lang} title={T.title} desc={T.desc}>
+  <div class="page-head">
+    <div class="wrap row">
+      <div><p class="kicker">{T.kicker}</p><h1>{T.heading}</h1></div>
+      <p>{T.lead}</p>
+    </div>
+  </div>
+
+  <div class="wrap article">
+    <nav class="toc" aria-label={T.tocAria}>
+      {T.toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <div class="prose">
+      <p class="sp-meta">{T.meta}</p>
+
+      <h2 id="what">{T.whatHeading}</h2>
+      <p>{T.whatP1}</p>
+      <p>{T.whatP2}</p>
+      <p>{T.whatP3}</p>
+
+      <h2 id="year-1860">{T.y1860Heading}</h2>
+      <p>{T.y1860P1}</p>
+      <p>{T.y1860P2}</p>
+      <p>{T.y1860P3}</p>
+
+      <h2 id="method">{T.methodHeading}</h2>
+      <p>{T.methodLead}</p>
+
+      <h3>{T.sourcesTitle}</h3>
+      <ul class="sp-sources">
+        {T.sources.map(([name, rest]) => <li><b>{name}</b>{rest}</li>)}
+      </ul>
+
+      <h3>{T.flowTitle}</h3>
+      <ol class="sp-flow">
+        {T.flow.map((s) => <li>{s}</li>)}
+      </ol>
+
+      <h3>{T.tiersTitle}</h3>
+      <ul class="sp-tiers">
+        {T.tiers.map((t) => (
+          <li>
+            <span class="sp-badge" aria-hidden="true">{t.badge}</span>
+            <div><b>{t.name}</b><p>{t.text}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p class="sp-small">{T.tiersNote}</p>
+
+      <h3>{T.labelsTitle}</h3>
+      <dl class="sp-labels">
+        {T.labels.map((l) => (
+          <div class="sp-label"><dt>{l.k}</dt><dd>{l.v}</dd></div>
+        ))}
+      </dl>
+
+      <div class="note">{T.limitsNote}</div>
+      <p class="sp-small sp-method-more">
+        {T.methodMorePre}<a class="sp-inline" href={lp('method/')}>{T.methodMoreLink}</a>{T.methodMorePost}
+      </p>
+
+      <h2 id="browse">{T.browseHeading}</h2>
+      <p class="sp-stats">{T.stats}</p>
+      <ul class="sp-doors">
+        {T.doors.map((d) => (
+          <li><a href={d.href}>{d.label}</a><span class="sp-door-desc">{d.desc}</span></li>
+        ))}
+      </ul>
+      <p class="sp-small">{T.browseNote}</p>
+
+      <h2 id="glossary">{T.glossaryHeading}</h2>
+      <p>{T.glossaryLead}</p>
+      <ol class="sp-gloss">
+        {GLOSS.map((g) => (
+          <li class="sp-term" id={g.id}>
+            <div class="sp-term-head">
+              <span class="sp-term-num" aria-hidden="true">{g.n}</span>
+              <span class="sp-term-name">{g.name}</span>
+              <span class="sp-term-py">{g.py}</span>
+              {g.alt ? <span class="sp-term-alt">{g.alt}</span> : null}
+            </div>
+            <p class="sp-term-def">
+              {g.def}{g.link ? <> <a class="sp-inline" href={g.link.href}>{g.link.label} →</a></> : null}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <h2 id="next">{T.ctaHeading}</h2>
+      <p>{T.ctaLead}</p>
+      <div class="sp-cta">
+        {T.cta.map((l) => <a class="link-arrow" href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .sp-meta{margin:0 0 34px;padding-bottom:14px;border-bottom:1px solid var(--line);
+    font-family:var(--serif);font-size:12.5px;letter-spacing:.06em;line-height:1.6;color:var(--muted)}
+  .sp-small{margin:0 0 10px;font-size:13px;line-height:1.7;color:var(--muted)}
+
+  .sp-sources{list-style:none;padding:0;margin:8px 0 6px}
+  .sp-sources li{position:relative;margin:9px 0;padding-left:18px;line-height:1.8}
+  .sp-sources li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:1px;background:var(--brass)}
+  .sp-sources li b{color:var(--ink);font-weight:600}
+
+  .sp-flow{list-style:none;padding:0;margin:8px 0 6px;counter-reset:spflow}
+  .sp-flow li{counter-increment:spflow;position:relative;margin:0;padding:0 0 12px 40px;line-height:1.8}
+  .sp-flow li::before{content:"0" counter(spflow);position:absolute;left:0;top:0;font-family:var(--serif);
+    font-size:12.5px;letter-spacing:.12em;color:var(--red);font-variant-numeric:tabular-nums}
+
+  .sp-tiers{list-style:none;padding:0;margin:12px 0 10px}
+  .sp-tiers li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 14px;align-items:start;margin:0 0 14px;padding:0}
+  .sp-badge{display:inline-grid;place-items:center;width:32px;height:32px;margin-top:1px;
+    border:1px solid var(--ink);border-radius:var(--r-frame);background:var(--paper-card);
+    font-family:var(--serif);font-size:16px;line-height:1;color:var(--ink)}
+  .sp-tiers li:first-child .sp-badge{color:var(--red);border-color:var(--red)}
+  .sp-tiers li b{display:block;font-family:var(--serif);font-size:16px;font-weight:500;line-height:1.55;color:var(--ink);margin:2px 0 0}
+  .sp-tiers li p{margin:2px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+
+  .sp-labels{margin:8px 0 22px;border-top:1px solid var(--ink)}
+  .sp-label{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .sp-label dt{margin:0;font-family:var(--serif);font-size:14.5px;letter-spacing:.06em;line-height:1.7;color:var(--red)}
+  .sp-label dd{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+
+  .sp-method-more{margin:0 0 8px}
+  .sp-inline{color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:1px;transition:color .2s}
+  .sp-inline:hover{color:var(--red)}
+
+  .sp-stats{margin:0 0 18px;padding:10px 14px;border-left:2px solid var(--red);background:var(--red-tint);
+    border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:13.5px;line-height:1.7;color:var(--ink)}
+
+  .sp-doors{list-style:none;padding:0;margin:0 0 14px;border-top:1px solid var(--ink)}
+  .sp-doors li{display:grid;grid-template-columns:minmax(130px,200px) minmax(0,1fr);gap:4px 22px;
+    align-items:baseline;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+  .sp-doors a{display:inline-flex;align-items:baseline;gap:8px;width:fit-content;font-family:var(--serif);
+    font-size:17px;letter-spacing:.04em;color:var(--ink);transition:color .2s}
+  .sp-doors a::after{content:"→";font-size:13px;color:var(--red);transition:transform .2s}
+  .sp-doors a:hover{color:var(--red)}
+  .sp-doors a:hover::after{transform:translateX(3px)}
+  .sp-door-desc{font-size:13.5px;line-height:1.65;color:var(--muted)}
+
+  .sp-gloss{list-style:none;padding:0;margin:14px 0 10px;border-top:1px solid var(--ink)}
+  .sp-term{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:6px 24px;
+    align-items:start;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .sp-term-head{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .sp-term-num{font-family:var(--serif);font-size:11px;letter-spacing:.16em;line-height:1.4;color:var(--red);font-variant-numeric:tabular-nums}
+  .sp-term-name{font-family:var(--serif);font-size:20px;line-height:1.32;letter-spacing:.03em;color:var(--ink);overflow-wrap:anywhere}
+  .sp-term-py{font-family:var(--serif);font-size:12.5px;line-height:1.5;letter-spacing:.05em;color:var(--brass)}
+  .sp-term-alt{font-size:11.5px;line-height:1.5;letter-spacing:.03em;color:var(--muted)}
+  .sp-term-def{margin:0;font-size:14.5px;line-height:1.78;color:var(--ink-soft)}
+
+  .sp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin:22px 0 34px}
+
+  @media (max-width:640px){
+    .sp-doors li{grid-template-columns:1fr;gap:3px 0}
+    .sp-term{grid-template-columns:1fr;gap:6px 0}
+    .sp-label{grid-template-columns:64px minmax(0,1fr);gap:0 12px}
+    .sp-cta{gap:14px 24px}
+    .sp-meta{font-size:12px}
+  }
+</style>

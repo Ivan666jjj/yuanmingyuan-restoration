@@ -200,6 +200,23 @@ const G = en
         .replace(/\*\*/g, '')
         .replace(/\n{3,}/g, '\n\n');
 
+    const renderAnswer = (body, text) => {
+      body.textContent = '';
+      const re = /(\/(?:en\/)?gallery\/[a-z0-9-]+\/)/g;
+      let last = 0;
+      let m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) body.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const a = document.createElement('a');
+        a.href = m[1];
+        a.textContent = m[1];
+        a.className = 'sg-cite-link';
+        body.appendChild(a);
+        last = m.index + m[1].length;
+      }
+      if (last < text.length) body.appendChild(document.createTextNode(text.slice(last)));
+    };
+
     const addMsg = (role, text, cls = '') => {
       const wrap = document.createElement('div');
       wrap.className = 'sg-msg ' + role + (cls ? ' ' + cls : '');
@@ -439,13 +456,13 @@ const G = en
         });
         const finalText = plainify(answer || acc).trim();
         if (!finalText) throw new Error(I.errEmptyAnswer || I.errUpstream);
-        body.textContent = finalText;
+        renderAnswer(body, finalText);
         wrap.classList.remove('pending');
         history.push({ role: 'assistant', content: finalText.slice(0, 900) });
         if (history.length > 8) history.splice(0, history.length - 8);
       } catch (e) {
         if (acc) {
-          body.textContent = plainify(acc);
+          renderAnswer(body, plainify(acc));
         } else {
           let msg = (e && e.message) || I.errUpstream;
           if (e instanceof TypeError) msg = I.errNetwork || I.errUpstream;
@@ -837,4 +854,5 @@ const G = en
       display: none !important;
     }
   }
+.sg-text .sg-cite-link{color:var(--red);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 </style>

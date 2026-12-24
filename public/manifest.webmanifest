@@ -1,0 +1,13 @@
+{
+  "name": "圆明园数字复原计划",
+  "short_name": "圆明园复原",
+  "description": "逐景复原 1860 年前的圆明园：复原图册、三维模型、证据与开放数据。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f2e9",
+  "theme_color": "#f6f2e9",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
