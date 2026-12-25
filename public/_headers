@@ -4,7 +4,7 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://testingcf.jsdelivr.net https://gcore.jsdelivr.net; media-src 'self' https://testingcf.jsdelivr.net https://gcore.jsdelivr.net; connect-src 'self' https://ymy-ai-guide.pages.dev https://api.deepseek.com https://cloudflareinsights.com https://giscus.app https://api.github.com https://testingcf.jsdelivr.net https://gcore.jsdelivr.net https://cdn.jsdelivr.net; frame-src https://giscus.app; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://testingcf.jsdelivr.net https://gcore.jsdelivr.net; media-src 'self' https://testingcf.jsdelivr.net https://gcore.jsdelivr.net; connect-src 'self' blob: https://ymy-ai-guide.pages.dev https://api.deepseek.com https://cloudflareinsights.com https://giscus.app https://api.github.com https://testingcf.jsdelivr.net https://gcore.jsdelivr.net https://cdn.jsdelivr.net; frame-src https://giscus.app; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com; frame-ancestors 'self'
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
@@ -20,6 +20,9 @@
 
 /models/*
   Cache-Control: public, max-age=604800
+
+/models-web/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /models-lod/*
   Cache-Control: public, max-age=604800
