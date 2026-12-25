@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -690,6 +691,7 @@ export function mountThreeViewer(container, options = {}) {
     autoRotate = false,
     showControls = true,
     showHotspotToggle = true,
+    growth: growthOption = true,
     compact = false,
     onLoad = null,
     onError = null,
@@ -719,6 +721,7 @@ export function mountThreeViewer(container, options = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
+  renderer.localClippingEnabled = true;
   renderer.domElement.className = 'tv-canvas';
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute('role', 'img');
@@ -798,6 +801,47 @@ export function mountThreeViewer(container, options = {}) {
   let rafId = 0;
   const apiCleanup = [];
   let inView = true;
+
+  // 生长复原（Growth restoration）：按模型高度由下而上逐层揭示，适用于任意 GLB 结构。
+  const growth = {
+    enabled: growthOption !== false,
+    active: false,
+    playing: false,
+    progress: 1,
+    available: false,
+    minY: 0,
+    maxY: 1,
+    cutY: 1,
+    box: null,
+    center: new THREE.Vector3(),
+    radius: 10,
+    meshes: [],
+    saved: new Map(),
+    clippingOn: false,
+    lastTick: 0,
+    sweep: null,
+    ringMat: null,
+    discMat: null,
+    reduced: typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  };
+  const growthPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6);
+  const GROWTH_MS = 7600;
+  const growthText = en
+    ? {
+        start: 'Growth', play: 'Play growth restoration', pause: 'Pause growth restoration', exit: 'Complete',
+        range: 'Growth progress (reveals the model bottom-up)',
+        stages: ['Base', 'Walls', 'Beams', 'Roof', 'Complete'],
+        cuts: [0.15, 0.4, 0.65, 0.9, 1.01],
+      }
+    : {
+        start: '生长复原', play: '播放生长复原', pause: '暂停生长复原', exit: '完整',
+        range: '生长复原进度（由下而上逐层揭示）',
+        stages: ['台基', '墙柱', '梁架', '屋顶', '落成'],
+        cuts: [0.15, 0.4, 0.65, 0.9, 1.01],
+      };
+
   let pageVisible = typeof document === 'undefined' ? true : !document.hidden;
   if (typeof document !== 'undefined') {
     const onVis = () => {
@@ -998,6 +1042,71 @@ export function mountThreeViewer(container, options = {}) {
   loadingEl.textContent = en ? 'Loading 3D scene…' : '正在加载高精度实景三维模型…';
   container.appendChild(loadingEl);
 
+  // 生长复原控件（用户主动开启）
+  const growthUI = document.createElement('div');
+  growthUI.className = 'tv-growth';
+  growthUI.hidden = true;
+  let gStartBtn = null;
+  let gPanel = null;
+  let gPlayBtn = null;
+  let gRange = null;
+  let gStageEl = null;
+  let gPctEl = null;
+  let gExitBtn = null;
+  if (growth.enabled) {
+    gStartBtn = document.createElement('button');
+    gStartBtn.type = 'button';
+    gStartBtn.className = 'tv-growth-start';
+    gStartBtn.textContent = `▷ ${growthText.start}`;
+    gStartBtn.setAttribute('aria-label', en ? 'Start growth restoration' : '开始生长复原');
+    gStartBtn.addEventListener('click', () => startGrowth(!growth.reduced));
+
+    gPanel = document.createElement('div');
+    gPanel.className = 'tv-growth-panel';
+    gPanel.hidden = true;
+
+    gPlayBtn = document.createElement('button');
+    gPlayBtn.type = 'button';
+    gPlayBtn.className = 'tv-growth-play';
+    gPlayBtn.textContent = '▶';
+    gPlayBtn.setAttribute('aria-label', growthText.play);
+    gPlayBtn.addEventListener('click', () => {
+      if (!growth.active) return;
+      if (growth.progress >= 0.999) growth.progress = 0;
+      growth.playing = !growth.playing;
+      growth.lastTick = performance.now();
+      updateGrowthVisual();
+      updateGrowthUI();
+      scheduleRender();
+    });
+
+    gRange = document.createElement('input');
+    gRange.type = 'range';
+    gRange.min = '0';
+    gRange.max = '1000';
+    gRange.step = '1';
+    gRange.value = '0';
+    gRange.className = 'tv-growth-range';
+    gRange.setAttribute('aria-label', growthText.range);
+    gRange.addEventListener('input', () => setGrowthProgress(Number(gRange.value) / 1000, true));
+
+    gStageEl = document.createElement('span');
+    gStageEl.className = 'tv-growth-stage';
+    gPctEl = document.createElement('output');
+    gPctEl.className = 'tv-growth-pct';
+
+    gExitBtn = document.createElement('button');
+    gExitBtn.type = 'button';
+    gExitBtn.className = 'tv-growth-exit';
+    gExitBtn.textContent = growthText.exit;
+    gExitBtn.setAttribute('aria-label', en ? 'Exit growth mode and show the complete model' : '退出生长模式，显示完整模型');
+    gExitBtn.addEventListener('click', () => exitGrowth());
+
+    gPanel.append(gPlayBtn, gRange, gStageEl, gPctEl, gExitBtn);
+    growthUI.append(gStartBtn, gPanel);
+    container.appendChild(growthUI);
+  }
+
   function scheduleRender() {
     dirty = true;
   }
@@ -1161,7 +1270,8 @@ export function mountThreeViewer(container, options = {}) {
     const h = container.clientHeight || 720;
     for (const item of hsItems) {
       tmpProj.copy(item.worldPos).project(camera);
-      const visible = tmpProj.z >= -1 && tmpProj.z <= 1 && tmpProj.x >= -1.04 && tmpProj.x <= 1.04 && tmpProj.y >= -1.04 && tmpProj.y <= 1.04;
+      const cutOff = growth.active && item.worldPos.y > growth.cutY + 0.02;
+      const visible = !cutOff && tmpProj.z >= -1 && tmpProj.z <= 1 && tmpProj.x >= -1.04 && tmpProj.x <= 1.04 && tmpProj.y >= -1.04 && tmpProj.y <= 1.04;
       if (!visible) {
         item.btn.style.opacity = '0';
         item.btn.style.pointerEvents = 'none';
@@ -1178,6 +1288,198 @@ export function mountThreeViewer(container, options = {}) {
       item.btn.style.left = `${sx.toFixed(1)}px`;
       item.btn.style.top = `${sy.toFixed(1)}px`;
     }
+  }
+
+  function growthStageName(p) {
+    const cuts = growthText.cuts;
+    let idx = 0;
+    while (idx < cuts.length - 1 && p >= cuts[idx]) idx += 1;
+    return growthText.stages[Math.min(idx, growthText.stages.length - 1)];
+  }
+
+  function updateGrowthUI() {
+    if (!growth.enabled || !growthUI) return;
+    growthUI.hidden = !growth.available;
+    if (!growth.available) return;
+    const on = growth.active;
+    if (gStartBtn) gStartBtn.hidden = on;
+    if (gPanel) gPanel.hidden = !on;
+    if (!on) return;
+    const pct = Math.round(growth.progress * 100);
+    if (gRange) {
+      gRange.value = String(Math.round(growth.progress * 1000));
+      gRange.setAttribute('aria-valuetext', `${growthStageName(growth.progress)}，${pct}%`);
+    }
+    if (gStageEl) gStageEl.textContent = growthStageName(growth.progress);
+    if (gPctEl) gPctEl.textContent = `${pct}%`;
+    if (gPlayBtn) {
+      gPlayBtn.textContent = growth.playing ? '❚❚' : '▶';
+      gPlayBtn.setAttribute('aria-label', growth.playing ? growthText.pause : growthText.play);
+    }
+  }
+
+  function ensureGrowthSweep() {
+    if (growth.sweep) return;
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xf0c069, transparent: true, opacity: 0.58, depthWrite: false,
+      blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide,
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.0026, 8, 160), ringMat);
+    ring.rotation.x = Math.PI / 2;
+    const discMat = new THREE.MeshBasicMaterial({
+      color: 0xf0c069, transparent: true, opacity: 0.03, depthWrite: false,
+      blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide,
+    });
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 96), discMat);
+    disc.rotation.x = -Math.PI / 2;
+    const g = new THREE.Group();
+    g.add(disc, ring);
+    g.visible = false;
+    g.renderOrder = 6;
+    scene.add(g);
+    growth.sweep = g;
+    growth.ringMat = ringMat;
+    growth.discMat = discMat;
+  }
+
+  function updateGrowthVisual() {
+    if (!growth.available) return;
+    const p = growth.progress;
+    const h = growth.maxY - growth.minY;
+    const pad = h * 0.004;
+    growth.cutY = growth.minY - pad + (h + pad * 2) * p;
+    if (!growth.active) return;
+    growthPlane.constant = growth.cutY;
+    if (growth.sweep) {
+      const show = p > 0.001 && p < 0.999;
+      growth.sweep.visible = show;
+      if (show) {
+        growth.sweep.position.set(growth.center.x, growth.cutY, growth.center.z);
+        growth.sweep.scale.setScalar(growth.radius);
+        if (growth.discMat) growth.discMat.opacity = 0.025 + 0.015 * Math.sin(p * Math.PI);
+      }
+    }
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  function setGrowthProgress(p, fromUser = false) {
+    if (!growth.available) return;
+    growth.progress = Math.max(0, Math.min(1, Number(p) || 0));
+    if (fromUser) growth.playing = false;
+    growth.lastTick = performance.now();
+    updateGrowthVisual();
+    updateGrowthUI();
+    scheduleRender();
+  }
+
+  function startGrowth(autoPlay = true) {
+    if (!growth.available || !fullReady) return;
+    growth.active = true;
+    growth.progress = 0;
+    growth.playing = Boolean(autoPlay) && !growth.reduced;
+    growth.lastTick = performance.now();
+    if (!growth.clippingOn) {
+      for (const mesh of growth.meshes) {
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        mats.forEach((m) => {
+          if (!m) return;
+          if (!growth.saved.has(m)) {
+            growth.saved.set(m, {
+              planes: m.clippingPlanes,
+              clipShadows: m.clipShadows,
+              clipIntersection: m.clipIntersection,
+            });
+          }
+          m.clippingPlanes = [growthPlane];
+          m.clipShadows = true;
+          m.needsUpdate = true;
+        });
+      }
+      growth.clippingOn = true;
+    }
+    ensureGrowthSweep();
+    container.classList.add('growth-mode');
+    clearActiveHotspot();
+    updateGrowthVisual();
+    updateGrowthUI();
+    scheduleRender();
+  }
+
+  function exitGrowth() {
+    if (!growth.active) return;
+    growth.active = false;
+    growth.playing = false;
+    growth.progress = 1;
+    growth.cutY = 1e6;
+    growthPlane.constant = 1e6;
+    if (growth.clippingOn) {
+      for (const mesh of growth.meshes) {
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        mats.forEach((m) => {
+          const saved = m && growth.saved.get(m);
+          if (!saved) return;
+          m.clippingPlanes = saved.planes === undefined ? null : saved.planes;
+          m.clipShadows = Boolean(saved.clipShadows);
+          if (saved.clipIntersection !== undefined) m.clipIntersection = saved.clipIntersection;
+          m.needsUpdate = true;
+        });
+      }
+      growth.saved.clear();
+      growth.clippingOn = false;
+    }
+    if (growth.sweep) growth.sweep.visible = false;
+    container.classList.remove('growth-mode');
+    renderer.shadowMap.needsUpdate = true;
+    updateGrowthUI();
+    scheduleRender();
+  }
+
+  function setupGrowthForModel() {
+    growth.active = false;
+    growth.playing = false;
+    growth.progress = 1;
+    growth.meshes = [];
+    growth.saved.clear();
+    growth.clippingOn = false;
+    container.classList.remove('growth-mode');
+    if (growth.sweep) growth.sweep.visible = false;
+    if (!growth.enabled || !modelRoot) {
+      growth.available = false;
+      growthUI.hidden = true;
+      return;
+    }
+    const box = new THREE.Box3();
+    const meshes = [];
+    modelRoot.updateMatrixWorld(true);
+    modelRoot.traverse((o) => {
+      if (!o.isMesh || !o.geometry) return;
+      let n = o;
+      let far = false;
+      while (n) {
+        if (/far[_\- ]?env/i.test(n.name || '')) { far = true; break; }
+        n = n.parent;
+      }
+      if (far) return;
+      const b = new THREE.Box3().setFromObject(o);
+      if (!b.isEmpty()) { box.union(b); meshes.push(o); }
+    });
+    const h = box.max.y - box.min.y;
+    if (!meshes.length || box.isEmpty() || !(h > 0.05)) {
+      growth.available = false;
+      growthUI.hidden = true;
+      return;
+    }
+    growth.available = true;
+    growth.meshes = meshes;
+    growth.minY = box.min.y;
+    growth.maxY = box.max.y;
+    growth.box = box;
+    box.getCenter(growth.center);
+    const size = new THREE.Vector3();
+    box.getSize(size);
+    growth.radius = Math.max(4, Math.hypot(size.x, size.z) * 0.46);
+    growthPlane.constant = 1e6;
+    updateGrowthUI();
   }
 
   function renderOnce() {
@@ -1208,6 +1510,18 @@ export function mountThreeViewer(container, options = {}) {
       if (t >= 1) transition = null;
     } else if (controls.enableDamping || controls.autoRotate) {
       controls.update();
+    }
+
+    if (growth.active && growth.playing) {
+      const dt = Math.min(0.06, Math.max(0, (now - growth.lastTick) / 1000));
+      growth.lastTick = now;
+      growth.progress = Math.min(1, growth.progress + (dt * 1000) / GROWTH_MS);
+      if (growth.progress >= 1) growth.playing = false;
+      updateGrowthVisual();
+      updateGrowthUI();
+      dirty = true;
+    } else if (growth.active) {
+      growth.lastTick = now;
     }
 
     if (
@@ -1241,6 +1555,7 @@ export function mountThreeViewer(container, options = {}) {
   applyLightPreset(currentLight);
 
   const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
   let isReady = false;
   let previewLoaded = false;
 
@@ -1261,6 +1576,15 @@ export function mountThreeViewer(container, options = {}) {
 
   const handleLoadSuccess = (gltf, { preview = false } = {}) => {
     if (disposed) return;
+    growth.active = false;
+    growth.playing = false;
+    growth.progress = 1;
+    growth.clippingOn = false;
+    growth.saved.clear();
+    growth.meshes = [];
+    container.classList.remove('growth-mode');
+    if (growth.sweep) growth.sweep.visible = false;
+    if (growth.enabled) growthUI.hidden = true;
     const wasPreview = previewActive && Boolean(modelRoot) && !preview;
     const keepAz = wasPreview ? controls.getAzimuthalAngle() : null;
     const keepRatio = wasPreview ? controls.getDistance() / Math.max(1e-6, modelRadius) : null;
@@ -1334,6 +1658,8 @@ export function mountThreeViewer(container, options = {}) {
         distanceMul: ELEVATION_PRESETS[currentElevation].distMul,
       });
       loadingEl.textContent = en ? 'Lightweight preview ready · loading full model…' : '轻量预览已就绪，正在加载精细模型…';
+      growth.available = false;
+      updateGrowthUI();
       renderOnce();
       return;
     }
@@ -1364,6 +1690,7 @@ export function mountThreeViewer(container, options = {}) {
     isReady = true;
     lastCamPos.copy(camera.position);
     lastTarget.copy(controls.target);
+    setupGrowthForModel();
     renderOnce();
     if (onLoad) onLoad({ box, size, center: modelCenter, radius: modelRadius, isWaterside: envInfo.isWaterside });
   };
@@ -1456,6 +1783,11 @@ export function mountThreeViewer(container, options = {}) {
     setAzimuthDeg,
     setCameraView,
     setHotspotsVisible,
+    startGrowth,
+    exitGrowth,
+    setGrowthProgress,
+    isGrowthActive: () => growth.active,
+    isGrowthAvailable: () => growth.available,
     renderOnce,
     getCameraState: () => ({
       elevation: currentElevation,
@@ -1490,6 +1822,17 @@ export function mountThreeViewer(container, options = {}) {
         });
       }
       controls.dispose();
+      if (growth.sweep) {
+        growth.sweep.traverse((o) => {
+          if (o.isMesh) {
+            o.geometry?.dispose();
+            if (Array.isArray(o.material)) o.material.forEach((m) => m?.dispose?.());
+            else o.material?.dispose?.();
+          }
+        });
+        scene.remove(growth.sweep);
+        growth.sweep = null;
+      }
       if (outerWaterMat) {
         outerWaterMat.normalMap?.dispose();
         outerWaterMat.dispose();
@@ -1502,6 +1845,12 @@ export function mountThreeViewer(container, options = {}) {
       delete container.__threeViewer;
     },
   };
+  container.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && growth.active) {
+      e.preventDefault();
+      exitGrowth();
+    }
+  });
   container.__threeViewer = api;
   return api;
 }
