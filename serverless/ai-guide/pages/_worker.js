@@ -102,6 +102,16 @@ export default {
 
     const base = (env.AI_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1').replace(/\/+$/, '');
     const model = env.AI_MODEL || 'qwen3.6-flash';
+    const ansKey = 'ans:' + (await sha256hex(`${digest.updatedAt || ''}|${sceneId}|${lang}|${useWeb ? 1 : 0}|${question}`));
+    if (env.RATE) {
+      try {
+        const cachedAns = await env.RATE.get(ansKey);
+        if (cachedAns) {
+          if (!wantStream) return json({ answer: cachedAns, model, web: useWeb, cached: true }, 200, { ...cors, 'Cache-Control': 'no-store', 'X-Answer-Cache': 'hit' });
+          return sseAnswer(cachedAns, cors, model, useWeb);
+        }
+      } catch {}
+    }
     const messages = [
       { role: 'system', content: buildSystemPrompt(digest, question, { lang, focus: promptFocus, useWeb }) },
       ...history,
@@ -142,9 +152,10 @@ export default {
       }
       const answer = finalizeAnswer(String(data?.choices?.[0]?.message?.content || ''), digest, lang);
       if (!answer) return json({ error: 'empty_answer' }, 502, cors);
+      if (env.RATE && ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(env.RATE.put(ansKey, answer, { expirationTtl: 259200 }).catch(() => {}));
       return json({ answer, model, web: useWeb }, 200, { ...cors, 'Cache-Control': 'no-store' });
     }
-    return streamSanitized(upstream, cors, model, digest, lang, { web: useWeb });
+    return streamSanitized(upstream, cors, model, digest, lang, { web: useWeb }, { env, ctx, key: ansKey });
   },
 };
 
@@ -186,7 +197,7 @@ function cleanStreamBody(s) {
   t = t.replace(/\n[ \t]*\n(?=[ \t]*(?:\d+[.、)）]|[一二三四五六七八九十]+[、.）)]|·))/g, '\n');
   return t;
 }
-function streamSanitized(upstream, cors, model, digest, lang, extra) {
+function streamSanitized(upstream, cors, model, digest, lang, extra, cache) {
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   const reader = upstream.body.getReader();
@@ -233,6 +244,9 @@ function streamSanitized(upstream, cors, model, digest, lang, extra) {
           if (add) controller.enqueue(enc({ delta: add }));
         } else if (final && final !== emitted) {
           controller.enqueue(enc({ replace: final }));
+        }
+        if (final && cache && cache.env && cache.key && cache.ctx && typeof cache.ctx.waitUntil === 'function' && cache.env.RATE) {
+          cache.ctx.waitUntil(cache.env.RATE.put(cache.key, final, { expirationTtl: 259200 }).catch(() => {}));
         }
         controller.enqueue(enc({ done: true, model, ...(extra || {}) }));
         controller.enqueue(encoder.encode('data: [DONE]\n\n'));
