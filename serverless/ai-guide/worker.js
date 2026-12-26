@@ -29,7 +29,7 @@ export default {
       const direct = url.searchParams.get('direct') === '1';
       try { return await handleTts(request, env, ctx, src.cors, text, true, direct); } catch (e) { return json({ error: 'tts_internal' }, 500, src.cors); }
     }
-    if (request.method !== 'POST' || (url.pathname !== '/api/ask' && url.pathname !== '/api/tts')) {
+    if (request.method !== 'POST' || (url.pathname !== '/api/ask' && url.pathname !== '/api/tts' && url.pathname !== '/api/warm')) {
       return json({ error: 'not_found' }, 404, cors);
     }
     if (!cors) return json({ error: 'forbidden_origin' }, 403, {});
@@ -54,6 +54,9 @@ export default {
     if (url.pathname === '/api/tts') {
       const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, 360);
       try { return await handleTts(request, env, ctx, cors, text, false, false); } catch (e) { return json({ error: 'tts_internal' }, 500, cors); }
+    }
+    if (url.pathname === '/api/warm') {
+      try { return await handleWarm(request, env, ctx, cors, body); } catch (e) { return json({ error: 'warm_internal' }, 500, cors); }
     }
 
     const question = String(body.question || '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -938,6 +941,79 @@ function refusalResponse(cors, lang, stream, model) {
   });
 }
 
+const WARM_SCENE_Q = ['这处景点有什么特点？', '它的考据依据是什么？', '它属于哪一园、什么类型？'];
+const WARM_GLOBAL_Q = ['现在复原了多少景？', '还剩哪些景待修复？', '哪几景有三维模型？'];
+async function handleWarm(request, env, ctx, cors, body) {
+  const question = String(body.question || '').replace(/\s+/g, ' ').trim();
+  const lang = body.lang === 'en' ? 'en' : 'zh';
+  const sceneId = typeof body.sceneId === 'string' && /^[a-z0-9_-]{1,48}$/i.test(body.sceneId) ? body.sceneId : '';
+  const allowed = (sceneId && WARM_SCENE_Q.includes(question)) || WARM_GLOBAL_Q.includes(question);
+  if (!allowed) return json({ error: 'not_allowed' }, 400, cors);
+  if (!env.AI_API_KEY) return json({ error: 'not_configured' }, 503, cors);
+  let digest;
+  try { digest = await getDigest(env); } catch { return json({ error: 'digest_unavailable' }, 502, cors); }
+  const focus = sceneId ? digest.scenes.find((s) => s.id === sceneId) || null : null;
+  if (sceneId && !focus) return json({ error: 'unknown_scene' }, 404, cors);
+  const ansKey = 'ans:' + (await sha256hex(`${digest.updatedAt || ''}|${sceneId}|${lang}|0|${question}`));
+  if (env.RATE) {
+    try {
+      const hit = await env.RATE.get(ansKey);
+      if (hit) return json({ ok: true, cached: true }, 200, { ...cors, 'Cache-Control': 'no-store' });
+    } catch {}
+  }
+  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'unknown';
+  const wr = await checkWarmRate(env, ip);
+  if (!wr.ok) return json({ error: 'rate_limited' }, 429, cors);
+  const isGlobalQuestion = /待修复|未复原|还剩|剩哪|哪些景|哪几景|几景|多少景|总数|统计|进度|全部|名单|列表|一共|哪一园|哪个园/i.test(question);
+  const promptFocus = focus && !isGlobalQuestion ? focus : null;
+  const base = (env.AI_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1').replace(/\/+$/, '');
+  const model = env.AI_MODEL || 'qwen3.6-flash';
+  const run = async () => {
+    try {
+      const r = await fetch(`${base}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.AI_API_KEY}` },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: 'system', content: buildSystemPrompt(digest, question, { lang, focus: promptFocus, useWeb: false }) },
+            { role: 'user', content: question },
+          ],
+          temperature: 0.25,
+          top_p: 0.8,
+          max_tokens: 480,
+          stream: false,
+          enable_thinking: false,
+        }),
+        signal: AbortSignal.timeout(25000),
+      });
+      if (!r.ok) return;
+      const data = await r.json();
+      const raw = String(data?.choices?.[0]?.message?.content || '');
+      const ans = finalizeAnswer(raw, digest, lang);
+      if (ans && env.RATE) await env.RATE.put(ansKey, ans, { expirationTtl: 259200 });
+    } catch {}
+  };
+  if (ctx && typeof ctx.waitUntil === 'function') {
+    ctx.waitUntil(run());
+    return json({ ok: true, warming: true }, 202, { ...cors, 'Cache-Control': 'no-store' });
+  }
+  await run();
+  return json({ ok: true }, 200, { ...cors, 'Cache-Control': 'no-store' });
+}
+async function checkWarmRate(env, ip) {
+  if (!env.RATE) return { ok: true };
+  const WINDOW = 600, LIMIT = 12, now = Date.now(), bucket = Math.floor(now / 1000 / WINDOW);
+  try {
+    const key = `warm:${ip}:${bucket}`;
+    const cur = Number((await env.RATE.get(key)) || 0);
+    if (cur >= LIMIT) return { ok: false };
+    await env.RATE.put(key, String(cur + 1), { expirationTtl: WINDOW + 60 });
+    return { ok: true };
+  } catch {
+    return { ok: true };
+  }
+}
 function hasYmyTerm(q, digest) {
   const s = String(q || '').toLowerCase();
   if (/圆明|长春园|绮春|西洋楼|三园|yuanmingyuan|old summer palace|复原|景点|景观|图册|三维|3d|模型|建筑|园林|文物|遗址|喷泉|十二生肖|兽首|方壶|海晏|大水法|流散|遗址公园|门票|开放时间|预约|游览|参观|导览|导游|待修复|未复原|剩余|修复|进展|进度|统计|多少景|几景|哪些景|1860|英法|圆明园四十景|四十景|样式雷|铜版画|兽首|回归|流失|劫掠|烧毁|御园|皇家园林|清代|qing dynasty|restoration|reconstruction/.test(s)) {
