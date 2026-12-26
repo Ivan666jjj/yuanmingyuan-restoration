@@ -887,6 +887,22 @@ const G = en
         localStorage.setItem(WEB_KEY, webChk.checked ? '1' : '0');
       } catch {}
     });
+    if (sceneId && Array.isArray(I.suggestionsScene) && I.suggestionsScene.length) {
+      setTimeout(async () => {
+        try {
+          const c = await loadConfig();
+          const apiBase = String((c && c.apiBase) || '').trim().replace(/\/+$/, '');
+          if (!apiBase) return;
+          for (const q of I.suggestionsScene) {
+            fetch(apiBase + '/api/warm', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sceneId, question: q, lang: LANG }),
+            }).catch(() => {});
+          }
+        } catch {}
+      }, 400);
+    }
   }
 </script>
 
