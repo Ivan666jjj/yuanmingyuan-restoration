@@ -26,7 +26,8 @@ export default {
       const src = allowedSource(request, env);
       if (!src) return json({ error: 'forbidden_origin' }, 403, {});
       const text = String(url.searchParams.get('text') || '').replace(/\s+/g, ' ').trim().slice(0, 360);
-      return handleTts(request, env, ctx, src.cors, text, true);
+      const direct = url.searchParams.get('direct') === '1';
+      try { return await handleTts(request, env, ctx, src.cors, text, true, direct); } catch (e) { return json({ error: 'tts_internal' }, 500, src.cors); }
     }
     if (request.method !== 'POST' || (url.pathname !== '/api/ask' && url.pathname !== '/api/tts')) {
       return json({ error: 'not_found' }, 404, cors);
@@ -52,7 +53,7 @@ export default {
 
     if (url.pathname === '/api/tts') {
       const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, 360);
-      return handleTts(request, env, ctx, cors, text, false);
+      try { return await handleTts(request, env, ctx, cors, text, false, false); } catch (e) { return json({ error: 'tts_internal' }, 500, cors); }
     }
 
     const question = String(body.question || '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -132,7 +133,6 @@ export default {
     if (!upstream.ok) return json({ error: 'upstream_error' }, 502, cors);
 
     const ct = upstream.headers.get('content-type') || '';
-    let rawAnswer = '';
     if (!wantStream || !ct.includes('text/event-stream')) {
       let data;
       try {
@@ -140,16 +140,11 @@ export default {
       } catch {
         return json({ error: 'upstream_bad_json' }, 502, cors);
       }
-      rawAnswer = String(data?.choices?.[0]?.message?.content || '');
-    } else {
-      try { rawAnswer = await collectAnswer(upstream); } catch { return json({ error: 'upstream_error' }, 502, cors); }
-    }
-    const answer = finalizeAnswer(rawAnswer, digest, lang);
-    if (!answer) return json({ error: 'empty_answer' }, 502, cors);
-    if (!wantStream || !ct.includes('text/event-stream')) {
+      const answer = finalizeAnswer(String(data?.choices?.[0]?.message?.content || ''), digest, lang);
+      if (!answer) return json({ error: 'empty_answer' }, 502, cors);
       return json({ answer, model, web: useWeb }, 200, { ...cors, 'Cache-Control': 'no-store' });
     }
-    return sseAnswer(answer, cors, model, useWeb);
+    return streamSanitized(upstream, cors, model, digest, lang, { web: useWeb });
   },
 };
 
@@ -175,6 +170,78 @@ function sseAnswer(answer, cors, model, web) {
   for (const delta of parts) body += `data: ${JSON.stringify({ delta })}\n\n`;
   body += `data: ${JSON.stringify({ done: true, model, web })}\n\n` + 'data: [DONE]\n\n';
   return new Response(body, {
+    status: 200,
+    headers: { ...cors, ...secHeaders(), 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' },
+  });
+}
+function cleanStreamBody(s) {
+  let t = String(s || '').replace(/\r\n/g, '\n');
+  t = t.replace(/```[a-zA-Z0-9_-]*\n?/g, '').replace(/`([^`\n]+)`/g, '$1')
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1').replace(/__([^_\n]+)__/g, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '').replace(/<\/?[a-zA-Z][^>]*>/g, '')
+    .replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g, '$1')
+    .replace(/^\s{0,3}[-*+]\s+/gm, '· ')
+    .replace(/\*\*/g, '');
+  t = t.replace(/\n[ \t]*\n{2,}/g, '\n\n');
+  t = t.replace(/\n[ \t]*\n(?=[ \t]*(?:\d+[.、)）]|[一二三四五六七八九十]+[、.）)]|·))/g, '\n');
+  return t;
+}
+function streamSanitized(upstream, cors, model, digest, lang, extra) {
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  const reader = upstream.body.getReader();
+  let raw = '', sseBuf = '', emitted = '';
+  const enc = (obj) => encoder.encode(`data: ${JSON.stringify(obj)}\n\n`);
+  const stream = new ReadableStream({
+    async start(controller) {
+      let closed = false;
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          sseBuf += decoder.decode(value, { stream: true });
+          const lines = sseBuf.split('\n');
+          sseBuf = lines.pop() || '';
+          for (const line of lines) {
+            const t = line.trim();
+            if (t.indexOf('data:') !== 0) continue;
+            const payload = t.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+            let delta = '';
+            try {
+              const obj = JSON.parse(payload);
+              delta = obj?.choices?.[0]?.delta?.content || '';
+            } catch {}
+            if (typeof delta !== 'string' || !delta) continue;
+            raw += delta;
+            const m = raw.search(/\n[ \t]*(?:依据|Sources?)[ \t]*[：:]/i);
+            let bodyRaw = m >= 0 ? raw.slice(0, m) : raw;
+            bodyRaw = bodyRaw.replace(/(?:\n\s*)?(?:依|依据|依据\s*[：:]?|sources?)\s*$/i, '');
+            const safe = cleanStreamBody(bodyRaw).replace(/\s+$/g, '').replace(/[*_`<\[]+$/g, '');
+            if (safe.length > emitted.length && safe.startsWith(emitted)) {
+              const add = safe.slice(emitted.length);
+              emitted += add;
+              controller.enqueue(enc({ delta: add }));
+            }
+          }
+        }
+      } catch {}
+      try {
+        const final = finalizeAnswer(raw, digest, lang);
+        if (final && final.startsWith(emitted)) {
+          const add = final.slice(emitted.length);
+          if (add) controller.enqueue(enc({ delta: add }));
+        } else if (final && final !== emitted) {
+          controller.enqueue(enc({ replace: final }));
+        }
+        controller.enqueue(enc({ done: true, model, ...(extra || {}) }));
+        controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+      } catch {}
+      if (!closed) { closed = true; try { controller.close(); } catch {} }
+    },
+    cancel() { try { reader.cancel(); } catch {} },
+  });
+  return new Response(stream, {
     status: 200,
     headers: { ...cors, ...secHeaders(), 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' },
   });
@@ -314,16 +381,30 @@ function allowedSource(request, env) {
   }
   return null;
 }
-async function handleTts(request, env, ctx, cors, text, isGet) {
+async function handleTts(request, env, ctx, cors, text, isGet, direct) {
   if (!text) return json({ error: 'empty_text' }, 400, cors);
   const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'unknown';
   if (!env.AI_API_KEY) return json({ error: 'not_configured' }, 503, cors);
   const model = env.TTS_MODEL || 'qwen-audio-3.0-tts-plus';
   const voice = env.TTS_VOICE || 'longanhuan_v3.6';
-  const cacheKey = 'ttsc:' + (await sha256hex(model + '|' + voice + '|mp3|' + text));
+  const hash = await sha256hex(model + '|' + voice + '|mp3|' + text);
+  const cacheKey = 'ttsc:' + hash;
+  const urlKey = 'ttsu:' + hash;
   const rateP = checkTtsRate(env, ip, ctx);
   if (env.RATE) {
     try {
+      if (direct) {
+        const cachedUrl = await env.RATE.get(urlKey);
+        if (cachedUrl) {
+          try {
+            const info = JSON.parse(cachedUrl);
+            if (info && info.url && info.exp > Math.floor(Date.now() / 1000) + 120) {
+              if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(rateP.catch(() => {}));
+              return redirectResponse(info.url, cors);
+            }
+          } catch {}
+        }
+      }
       const cached = await env.RATE.get(cacheKey, { type: 'arrayBuffer', cacheTtl: 86400 });
       if (cached && cached.byteLength > 256) {
         if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(rateP.catch(() => {}));
@@ -355,10 +436,20 @@ async function handleTts(request, env, ctx, cors, text, isGet) {
   if (!tr.ok) return json({ error: 'tts_upstream_error' }, 502, cors);
   let td;
   try { td = await tr.json(); } catch { return json({ error: 'tts_bad_json' }, 502, cors); }
-  const audioUrl = td?.output?.audio?.url;
-  if (!audioUrl) return json({ error: 'tts_no_audio' }, 502, cors);
+  const audioInfo = td?.output?.audio || {};
+  const rawUrl = audioInfo.url;
+  if (!rawUrl) return json({ error: 'tts_no_audio' }, 502, cors);
+  const audioUrl = rawUrl.replace(/^http:\/\//i, 'https://');
+  if (direct) {
+    const exp = Number(audioInfo.expires_at) || (Math.floor(Date.now() / 1000) + 3600);
+    if (env.RATE && ctx && typeof ctx.waitUntil === 'function') {
+      const ttl = Math.max(60, Math.min(exp - Math.floor(Date.now() / 1000) - 300, 43200));
+      ctx.waitUntil(env.RATE.put(urlKey, JSON.stringify({ url: audioUrl, exp }), { expirationTtl: ttl }).catch(() => {}));
+    }
+    return redirectResponse(audioUrl, cors);
+  }
   let ar = null;
-  for (const u of [audioUrl.replace(/^http:\/\//i, 'https://'), audioUrl]) {
+  for (const u of [audioUrl, rawUrl]) {
     try {
       const r = await fetch(u, { signal: AbortSignal.timeout(25000) });
       if (r.ok && r.body) { ar = r; break; }
@@ -384,6 +475,12 @@ async function handleTts(request, env, ctx, cors, text, isGet) {
     ctx.waitUntil(env.RATE.put(cacheKey, buf, { expirationTtl: 2592000 }).catch(() => {}));
   }
   return audioResponse(buf, cors, false, 'miss');
+}
+function redirectResponse(url, cors) {
+  return new Response(null, {
+    status: 302,
+    headers: { ...cors, ...secHeaders(), 'Location': url, 'Cache-Control': 'no-store', 'X-TTS-Cache': 'miss' },
+  });
 }
 function audioResponse(buf, cors, isGet, cacheState) {
   return new Response(buf, {
