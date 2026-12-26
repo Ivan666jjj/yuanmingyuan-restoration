@@ -150,7 +150,7 @@ const G = en
     const VOICE_KEY = 'ymy-guide-voice';
     const POS_KEY = 'ymy-bot-pos';
     let voiceOn = true;
-    let speech = { items: [], current: -1, stopped: true, loading: 0, nextLoad: 0, started: false };
+    let activeSpeech = null;
     let digest = null;
     let digestPromise = null;
     let cfg = null;
@@ -294,7 +294,10 @@ const G = en
           if (!p || p === '[DONE]') return;
           try {
             const j = JSON.parse(p);
-            if (typeof j.delta === 'string' && j.delta) {
+            if (typeof j.replace === 'string') {
+              acc = j.replace;
+              onDelta(acc);
+            } else if (typeof j.delta === 'string' && j.delta) {
               acc += j.delta;
               onDelta(acc);
             }
@@ -464,12 +467,19 @@ const G = en
       input.style.height = '';
       const { wrap, body } = addMsg('bot', I.thinking || '…', 'pending');
       let acc = '';
+      let speechCtl = null;
       try {
+        if (voiceOn) {
+          const c = await loadConfig().catch(() => ({}));
+          const apiBase = String((c && c.apiBase) || '').trim().replace(/\/+$/, '');
+          if (apiBase && !panel.hidden) speechCtl = createSpeech(apiBase);
+        }
         const answer = await ask(q, (text) => {
           acc = text;
           wrap.classList.remove('pending');
           body.textContent = plainify(text);
           scrollBottom();
+          if (speechCtl) speechCtl.push(plainify(text));
         });
         const finalText = plainify(answer || acc).trim();
         if (!finalText) throw new Error(I.errEmptyAnswer || I.errUpstream);
@@ -477,8 +487,8 @@ const G = en
         wrap.classList.remove('pending');
         history.push({ role: 'assistant', content: finalText.slice(0, 900) });
         if (history.length > 8) history.splice(0, history.length - 8);
-        botState('idle');
-        speak(finalText);
+        if (speechCtl) speechCtl.end(finalText);
+        else botState('idle');
       } catch (e) {
         if (acc) {
           renderAnswer(body, plainify(acc));
@@ -490,6 +500,7 @@ const G = en
         }
         wrap.classList.remove('pending');
         history.pop();
+        if (speechCtl) speechCtl.stop();
         botState('idle');
       } finally {
         busy = false;
@@ -590,166 +601,234 @@ const G = en
       voiceBtn.setAttribute('title', label);
       voiceBtn.classList.toggle('is-off', !voiceOn);
     };
+    const stripSpeechText = (full) => {
+      let raw = String(full || '');
+      const m = raw.search(/\n[ \t]*(?:依据|Sources?)[ \t]*[：:]/i);
+      if (m >= 0) raw = raw.slice(0, m);
+      return raw.replace(/\s+/g, ' ').trim()
+        .replace(/```[a-zA-Z0-9_-]*/g, '').replace(/`/g, '')
+        .replace(/\*\*/g, '').replace(/__/g, '');
+    };
     const stopAudio = () => {
-      speech.stopped = true;
-      for (const it of speech.items || []) {
+      if (activeSpeech) {
         try {
-          it.audio.pause();
+          activeSpeech.stop();
         } catch {}
-        try {
-          it.audio.removeAttribute('src');
-          it.audio.load();
-        } catch {}
+        activeSpeech = null;
       }
-      speech = { items: [], current: -1, stopped: true, loading: 0, nextLoad: 0, started: false };
       botState(busy ? 'thinking' : 'idle');
     };
-    const splitSpeech = (text) => {
-      const s = String(text || '').replace(/\s+/g, ' ').trim();
-      if (!s) return [];
-      if (s.length <= 24) return [s];
-      const clauses = s.match(/[^。！？；!?;]+[。！？；!?;]?/g) || [s];
-      const pieces = [];
-      const addClause = (c) => {
-        c = String(c || '').trim();
-        if (!c) return;
-        if (c.length <= 46) {
-          pieces.push(c);
-          return;
-        }
-        const parts = c.split(/([，,、：:])/);
-        let buf = '';
-        for (const p of parts) {
-          if (!p) continue;
-          if (/^[，,、：:]$/.test(p)) {
-            buf += p;
-            continue;
-          }
-          if ((buf + p).length > 46 && buf) {
-            pieces.push(buf.trim());
-            buf = p;
-          } else buf += p;
-        }
-        if (buf.trim()) pieces.push(buf.trim());
+    const createSpeech = (apiBase) => {
+      const state = {
+        stopped: false, items: [], loading: 0, nextLoad: 0,
+        started: false, current: -1, waitingNext: false, allEnded: false,
+        spokenUpTo: 0, normText: '',
       };
-      for (const c of clauses) addClause(c);
-      if (pieces.length && pieces[0].length > 26) {
-        const first = pieces[0];
-        let cut = -1;
-        for (let k = 12; k < Math.min(28, first.length); k++) {
-          if (/[，,、：:；;]/.test(first[k])) {
-            cut = k + 1;
-            break;
+      activeSpeech = state;
+      const addSeg = (text) => {
+        if (state.stopped) return;
+        const seg = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!seg) return;
+        const q = '/api/tts?text=' + encodeURIComponent(seg);
+        const it = {
+          idx: state.items.length,
+          url: apiBase + q + '&direct=1',
+          fallbackUrl: apiBase + q,
+          audio: new Audio(),
+          ready: false,
+          failed: false,
+          triedFallback: false,
+        };
+        state.items.push(it);
+        if (!state.started) botState('thinking');
+        startLoad();
+        if (state.waitingNext && state.started) {
+          state.waitingNext = false;
+          playFrom(it.idx);
+        }
+      };
+      const playFrom = (i) => {
+        if (state.stopped) return;
+        if (i >= state.items.length) {
+          if (!state.allEnded) {
+            state.waitingNext = true;
+            return;
           }
-        }
-        if (cut < 0) cut = Math.min(22, Math.max(12, Math.floor(first.length / 2)));
-        const tail = first.slice(cut).trim();
-        pieces.splice(0, 1, first.slice(0, cut).trim(), tail);
-      }
-      while (pieces.length > 4) {
-        const last = pieces.pop();
-        pieces[pieces.length - 1] += last;
-      }
-      return pieces.filter((x) => x);
-    };
-    const speak = async (text) => {
-      if (!voiceOn) return;
-      let clean = String(text || '').split(/\n?\s*(?:依据：|Sources?:)/)[0].replace(/\s+/g, ' ').trim();
-      if (!clean) return;
-      if (clean.length > 320) clean = clean.slice(0, 320);
-      stopAudio();
-      try {
-        const c = await loadConfig();
-        const apiBase = String(c.apiBase || '').trim().replace(/\/+$/, '');
-        if (!apiBase || panel.hidden) {
-          if (!apiBase) botState('idle');
-          return;
-        }
-        const segs = splitSpeech(clean);
-        if (!segs.length) {
           botState('idle');
           return;
         }
-        const state = { items: [], current: -1, stopped: false, loading: 0, nextLoad: 0, started: false };
-        speech = state;
-        botState('thinking');
-        for (let i = 0; i < segs.length; i++) {
-          state.items.push({
-            idx: i,
-            url: apiBase + '/api/tts?text=' + encodeURIComponent(segs[i]),
-            audio: new Audio(),
-            ready: false,
-            failed: false,
+        const it = state.items[i];
+        if (it.failed) {
+          playFrom(i + 1);
+          return;
+        }
+        state.current = i;
+        if (!it.ready) return;
+        it.audio.addEventListener('playing', () => {
+          if (!state.stopped) botState('speaking');
+        }, { once: true });
+        it.audio.addEventListener('ended', () => {
+          if (!state.stopped) playFrom(i + 1);
+        }, { once: true });
+        it.audio.addEventListener('error', () => {
+          if (!state.stopped) playFrom(i + 1);
+        }, { once: true });
+        const p = it.audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (!state.stopped) botState('idle');
           });
         }
-        const playFrom = (i) => {
-          if (state.stopped) return;
-          if (i >= state.items.length) {
-            botState('idle');
-            return;
-          }
-          const it = state.items[i];
-          if (it.failed) {
-            playFrom(i + 1);
-            return;
-          }
-          state.current = i;
-          if (!it.ready) {
-            it.audio.addEventListener('canplay', () => {
-              if (!state.stopped && state.current === i) playFrom(i);
-            }, { once: true });
-            return;
-          }
-          it.audio.addEventListener('playing', () => {
-            if (!state.stopped) botState('speaking');
-          }, { once: true });
-          it.audio.addEventListener('ended', () => {
-            if (!state.stopped) playFrom(i + 1);
-          }, { once: true });
-          it.audio.addEventListener('error', () => {
-            if (!state.stopped) playFrom(i + 1);
-          }, { once: true });
-          const p = it.audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              if (!state.stopped) botState('idle');
-            });
-          }
-        };
-        const startLoad = () => {
-          while (!state.stopped && state.loading < 3 && state.nextLoad < state.items.length) {
-            const it = state.items[state.nextLoad++];
-            state.loading++;
-            let done = false;
-            const finish = (ok) => {
-              if (done) return;
-              done = true;
-              state.loading--;
-              it.ready = ok;
-              it.failed = !ok;
-              if (!state.started && ok) {
-                state.started = true;
-                playFrom(0);
-              }
-              startLoad();
-              if (!state.started && state.nextLoad >= state.items.length && state.loading === 0) {
-                const anyOk = state.items.some((x) => x.ready);
-                if (!anyOk) botState('idle');
+      };
+      const startLoad = () => {
+        while (!state.stopped && state.loading < 3 && state.nextLoad < state.items.length) {
+          const it = state.items[state.nextLoad++];
+          state.loading++;
+          let done = false;
+          const finish = (ok) => {
+            if (done) return;
+            done = true;
+            state.loading--;
+            it.ready = ok;
+            it.failed = !ok;
+            if (!state.started && ok) {
+              state.started = true;
+              playFrom(0);
+            } else if (!state.stopped && ok && state.current === it.idx) {
+              playFrom(it.idx);
+            }
+            startLoad();
+            if (!state.stopped && !state.started && state.nextLoad >= state.items.length && state.loading === 0) {
+              const anyOk = state.items.some((x) => x.ready);
+              if (!anyOk && state.allEnded) botState('idle');
+            }
+          };
+          const attach = (useFallback) => {
+            const cleanup = () => {
+              it.audio.removeEventListener('canplay', onCan);
+              it.audio.removeEventListener('error', onErr);
+            };
+            const onCan = () => {
+              cleanup();
+              finish(true);
+            };
+            const onErr = () => {
+              cleanup();
+              if (!useFallback && !it.triedFallback) {
+                it.triedFallback = true;
+                it.audio.src = it.fallbackUrl;
+                try {
+                  it.audio.load();
+                } catch {
+                  finish(false);
+                  return;
+                }
+                attach(true);
+              } else {
+                finish(false);
               }
             };
-            it.audio.preload = 'auto';
-            it.audio.addEventListener('canplay', () => finish(true), { once: true });
-            it.audio.addEventListener('error', () => finish(false), { once: true });
-            it.audio.src = it.url;
-            try {
-              it.audio.load();
-            } catch {}
+            it.audio.addEventListener('canplay', onCan);
+            it.audio.addEventListener('error', onErr);
+          };
+          it.audio.preload = 'auto';
+          attach(false);
+          it.audio.src = it.url;
+          try {
+            it.audio.load();
+          } catch {
+            finish(false);
           }
-        };
-        startLoad();
-      } catch {
-        botState('idle');
-      }
+        }
+      };
+      const extract = () => {
+        const s = state.normText;
+        while (!state.stopped && state.spokenUpTo < s.length) {
+          const rem = s.slice(state.spokenUpTo);
+          if (!rem.trim()) break;
+          const first = state.items.length === 0;
+          const maxSent = first ? 30 : 48;
+          const maxComma = first ? 24 : 42;
+          const minComma = first ? 6 : 10;
+          const minSent = first ? 5 : 8;
+          let cut = -1;
+          const lim = Math.min(rem.length, maxSent);
+          for (let i = 0; i < lim; i++) {
+            if ('。！？；!?;'.indexOf(rem[i]) >= 0 && i + 1 >= minSent) { cut = i + 1; break; }
+          }
+          if (cut < 0) {
+            const lim2 = Math.min(rem.length, maxComma);
+            for (let j = 0; j < lim2; j++) {
+              if ('，,、：:'.indexOf(rem[j]) >= 0 && j + 1 >= minComma) { cut = j + 1; break; }
+            }
+          }
+          if (cut < 0) {
+            const hard = first ? 26 : 44;
+            if (rem.length >= hard) cut = hard;
+          }
+          if (cut < 0) break;
+          const seg = rem.slice(0, cut).trim();
+          state.spokenUpTo += cut;
+          while (state.spokenUpTo < s.length && s[state.spokenUpTo] === ' ') state.spokenUpTo++;
+          if (seg) addSeg(seg);
+        }
+      };
+      const push = (fullText) => {
+        if (state.stopped) return;
+        const s = stripSpeechText(fullText);
+        if (s.length < state.spokenUpTo) return;
+        if (s === state.normText && s.length === state.spokenUpTo) return;
+        state.normText = s;
+        extract();
+      };
+      const end = (fullText) => {
+        if (state.stopped) return;
+        push(fullText);
+        if (state.stopped) return;
+        state.allEnded = true;
+        let rest = state.normText.slice(state.spokenUpTo).trim();
+        if (rest) {
+          while (rest.length > 54) {
+            let cut = -1;
+            for (let i = 42; i < Math.min(54, rest.length); i++) {
+              if ('，,、：:。！？；!?;'.indexOf(rest[i]) >= 0) { cut = i + 1; break; }
+            }
+            if (cut < 0) cut = 46;
+            addSeg(rest.slice(0, cut));
+            rest = rest.slice(cut).trim();
+            if (state.stopped) return;
+          }
+          if (rest) addSeg(rest);
+        }
+        state.spokenUpTo = state.normText.length;
+        if (!state.items.length) {
+          botState('idle');
+          return;
+        }
+        if (state.waitingNext) {
+          state.waitingNext = false;
+          botState('idle');
+          return;
+        }
+        if (!state.started && state.loading === 0 && state.nextLoad >= state.items.length && !state.items.some((x) => x.ready)) {
+          botState('idle');
+        }
+      };
+      const stop = () => {
+        state.stopped = true;
+        for (const it of state.items) {
+          try {
+            it.audio.pause();
+          } catch {}
+          try {
+            it.audio.removeAttribute('src');
+            it.audio.load();
+          } catch {}
+        }
+        state.items = [];
+        if (activeSpeech === state) activeSpeech = null;
+      };
+      return { push, end, stop };
     };
     updateVoiceUI();
     voiceBtn?.addEventListener('click', () => {
