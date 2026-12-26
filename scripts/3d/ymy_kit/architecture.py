@@ -11,6 +11,8 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+from .photoreal import add_feathered_tree, apply_world_box_uvs
+
 
 class MeshGroup:
     """Batch primitives into a single clean mesh object per architectural assembly."""
@@ -21,12 +23,24 @@ class MeshGroup:
         self.mat_order = []
         self.mat_idx = {}
         self.bm = bmesh.new()
+        self.uv_layer = self.bm.loops.layers.uv.new("UVMap")
 
     def _mi(self, mk):
         if mk not in self.mat_idx:
             self.mat_idx[mk] = len(self.mat_order)
             self.mat_order.append(mk)
         return self.mat_idx[mk]
+
+    def add_uv_quad(self, p00, p10, p11, p01, mk, u0=0.0, u1=1.0, v0=0.0, v1=1.0, smooth=False):
+        """Create a quad with explicit UV mapping (preserved by world-space box UV pass)."""
+        mi = self._mi(mk)
+        verts = [self.bm.verts.new(Vector(p)) for p in (p00, p10, p11, p01)]
+        f = self.bm.faces.new(verts)
+        f.material_index = mi
+        f.smooth = smooth
+        for loop, uv in zip(f.loops, ((u0, v0), (u1, v0), (u1, v1), (u0, v1))):
+            loop[self.uv_layer].uv = uv
+        return f
 
     def add_box(self, center, size, mk, rot_z=0.0, rot_y=0.0):
         mi = self._mi(mk)
@@ -107,18 +121,33 @@ class MeshGroup:
             rx1 = cx + w * 0.5 - 0.25
             ry0 = cy - d * 0.5 + 0.25
             ry1 = cy + d * 0.5 - 0.25
-            # Front stepped entry gap of 3.2 m
-            gap = min(3.2, w * 0.28)
-            for sx0, sx1 in [(rx0, cx - gap * 0.5), (cx + gap * 0.5, rx1)]:
-                if sx1 - sx0 > 0.6:
-                    self.add_box(((sx0 + sx1) * 0.5, ry0, top_z + 0.42), (sx1 - sx0, 0.12, 0.65), "marble_white")
-                    self.add_box((sx0, ry0, top_z + 0.54), (0.20, 0.20, 1.08), "marble_white")
-                    self.add_box((sx1, ry0, top_z + 0.54), (0.20, 0.20, 1.08), "marble_white")
-            self.add_box((cx, ry1, top_z + 0.42), (w - 0.5, 0.12, 0.65), "marble_white")
-            self.add_box((rx0, cy, top_z + 0.42), (0.12, d - 0.5, 0.65), "marble_white")
-            self.add_box((rx1, cy, top_z + 0.42), (0.12, d - 0.5, 0.65), "marble_white")
 
-        # South front steps + ramp
+            def rail_seg(p0, p1):
+                dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+                ln = math.hypot(dx, dy)
+                if ln < 0.45:
+                    return
+                ang = math.atan2(dy, dx)
+                mx, my = (p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5
+                # Marble slab panel (华板) + top handrail (寻杖)
+                self.add_box((mx, my, top_z + 0.36), (ln, 0.11, 0.52), "marble_white", rot_z=ang)
+                self.add_box((mx, my, top_z + 0.70), (ln + 0.08, 0.18, 0.10), "marble_white", rot_z=ang)
+                n_p = max(1, int(round(ln / 2.1)))
+                for i in range(n_p + 1):
+                    t = i / n_p
+                    px = p0[0] + dx * t
+                    py = p0[1] + dy * t
+                    self.add_box((px, py, top_z + 0.50), (0.20, 0.20, 1.00), "marble_white", rot_z=ang)
+                    self.add_box((px, py, top_z + 1.06), (0.24, 0.24, 0.14), "marble_aged", rot_z=ang)
+
+            gap = min(3.2, w * 0.28)
+            rail_seg((rx0, ry0), (cx - gap * 0.5, ry0))
+            rail_seg((cx + gap * 0.5, ry0), (rx1, ry0))
+            rail_seg((rx0, ry1), (rx1, ry1))
+            rail_seg((rx0, ry0), (rx0, ry1))
+            rail_seg((rx1, ry0), (rx1, ry1))
+
+        # South front steps + sloped marble cheek curbs (垂带石)
         steps = 4
         step_d = 1.4
         step_w = min(3.6, w * 0.34)
@@ -126,6 +155,10 @@ class MeshGroup:
             sh = h * (1.0 - i / steps)
             sy = cy - d * 0.5 - (i + 0.5) * (step_d / steps)
             self.add_box((cx, sy, z0 + sh * 0.5), (step_w, step_d / steps + 0.02, sh), "marble_white")
+        for sx in (-1.0, 1.0):
+            curb_x = cx + sx * (step_w * 0.5 + 0.18)
+            self.add_box((curb_x, cy - d * 0.5 - step_d * 0.5, z0 + h * 0.52), (0.32, step_d + 0.18, h * 0.96), "marble_aged")
+            self.add_box((curb_x, cy - d * 0.5 - step_d - 0.06, z0 + 0.42), (0.36, 0.36, 0.84), "marble_white")
         return top_z
 
     def add_column_grid(self, cx, cy, z_base, span_w, depth, bays, col_h=3.6, col_r=0.17, rot_z=0.0):
@@ -152,11 +185,31 @@ class MeshGroup:
             wx, wy = to_world(lx, 0.0)
             self.add_box((wx, wy, z_base + col_h - 0.16), (0.34, depth + 0.3, 0.38), "eave_painted", rot_z=rot_z)
 
-        # Recessed core wall & front lattice bays
+        # Recessed core wall & articulated front lattice bays (wainscot + mullions + warm paper)
         wx, wy = to_world(0.0, 0.0)
         self.add_box((wx, wy, z_base + col_h * 0.48), (span_w - 0.4, depth - 1.2, col_h * 0.94), "wall_palace_red", rot_z=rot_z)
-        wx_f, wy_f = to_world(0.0, -depth * 0.5 + 0.35)
-        self.add_box((wx_f, wy_f, z_base + col_h * 0.44), (span_w - 0.8, 0.16, col_h * 0.82), "timber_lattice", rot_z=rot_z)
+        ly_front = -depth * 0.5 + 0.38
+        has_paper = "window_paper" in self.mats_dict
+        for i in range(bays):
+            bx0 = -span_w * 0.5 + i * bay_w + 0.20
+            bx1 = bx0 + bay_w - 0.40
+            bxc = (bx0 + bx1) * 0.5
+            bw = bx1 - bx0
+            if bw < 0.5:
+                continue
+            # Lower solid wainscot sill (裙板) + transom rail (中槛)
+            w_p, w_y = to_world(bxc, ly_front)
+            self.add_box((w_p, w_y, z_base + col_h * 0.16), (bw, 0.14, col_h * 0.30), "timber_lattice", rot_z=rot_z)
+            self.add_box((w_p, w_y, z_base + col_h * 0.72), (bw, 0.16, 0.12), "timber_lattice", rot_z=rot_z)
+            # Warm translucent window paper behind upper lattice
+            p_x, p_y = to_world(bxc, ly_front + 0.06)
+            self.add_box((p_x, p_y, z_base + col_h * 0.56), (bw - 0.08, 0.05, col_h * 0.50), "window_paper" if has_paper else "marble_white", rot_z=rot_z)
+            # Vertical lattice mullions (隔扇边梃)
+            n_m = max(2, min(4, int(round(bw / 0.85))))
+            for m_i in range(n_m + 1):
+                mx = bx0 + (m_i / n_m) * bw
+                m_wx, m_wy = to_world(mx, ly_front)
+                self.add_box((m_wx, m_wy, z_base + col_h * 0.45), (0.075, 0.14, col_h * 0.84), "timber_lattice", rot_z=rot_z)
 
     def add_qing_roof(self, cx, cy, z_eave, w, d, ridge_h=3.2, tile_mk="glaze_yellow", trim_mk=None, rolled=False, rot_z=0.0, skip_ridge=False):
         """
@@ -308,20 +361,40 @@ class MeshGroup:
             return (cx + lx * cos_r - ly * sin_r, cy + lx * sin_r + ly * cos_r)
 
         self.add_box((cx, cy, z_eave - 0.32), (span_w + 1.25, depth + 1.25, 0.44), "eave_painted", rot_z=rot_z)
+        # Explicit UV-mapped Hexi painted architrave faces along front/rear/sides
+        if "hexi_beam" in self.mats_dict:
+            hw = (span_w + 1.27) * 0.5
+            hd = (depth + 1.27) * 0.5
+            zb, zt = z_eave - 0.54, z_eave - 0.10
+            u_rep_x = max(1.0, round(bays))
+            u_rep_y = max(1.0, round(depth / max(2.5, span_w / max(1, bays))))
+            p00 = (*W(-hw, -hd), zb); p10 = (*W(hw, -hd), zb); p11 = (*W(hw, -hd), zt); p01 = (*W(-hw, -hd), zt)
+            self.add_uv_quad(p00, p10, p11, p01, "hexi_beam", 0.0, u_rep_x, 0.0, 1.0)
+            p00 = (*W(hw, hd), zb); p10 = (*W(-hw, hd), zb); p11 = (*W(-hw, hd), zt); p01 = (*W(hw, hd), zt)
+            self.add_uv_quad(p00, p10, p11, p01, "hexi_beam", 0.0, u_rep_x, 0.0, 1.0)
+            p00 = (*W(-hw, hd), zb); p10 = (*W(-hw, -hd), zb); p11 = (*W(-hw, -hd), zt); p01 = (*W(-hw, hd), zt)
+            self.add_uv_quad(p00, p10, p11, p01, "hexi_beam", 0.0, u_rep_y, 0.0, 1.0)
+            p00 = (*W(hw, -hd), zb); p10 = (*W(hw, hd), zb); p11 = (*W(hw, hd), zt); p01 = (*W(hw, -hd), zt)
+            self.add_uv_quad(p00, p10, p11, p01, "hexi_beam", 0.0, u_rep_y, 0.0, 1.0)
         n = max(3, int(round((span_w + 0.9) / 1.35)))
+        has_gold = "bronze_gold" in self.mats_dict
         for i in range(n):
             t = (i + 0.5) / n - 0.5
             lx = t * (span_w + 1.0)
             for sy in (-1.0, 1.0):
                 wp = W(lx, sy * (depth * 0.5 + 0.62))
-                self.add_box((wp[0], wp[1], z_eave - 0.03), (0.34, 0.40, 0.32), "eave_painted", rot_z=rot_z)
+                self.add_box((wp[0], wp[1], z_eave - 0.07), (0.34, 0.42, 0.24), "eave_painted", rot_z=rot_z)
+                wp2 = W(lx, sy * (depth * 0.5 + 0.78))
+                self.add_box((wp2[0], wp2[1], z_eave + 0.06), (0.24, 0.34, 0.14), "bronze_gold" if has_gold else "eave_painted", rot_z=rot_z)
         m = max(2, int(round((depth + 0.9) / 1.35)))
         for i in range(m):
             t = (i + 0.5) / m - 0.5
             ly = t * (depth + 1.0)
             for sx in (-1.0, 1.0):
                 wp = W(sx * (span_w * 0.5 + 0.62), ly)
-                self.add_box((wp[0], wp[1], z_eave - 0.03), (0.40, 0.34, 0.32), "eave_painted", rot_z=rot_z)
+                self.add_box((wp[0], wp[1], z_eave - 0.07), (0.42, 0.34, 0.24), "eave_painted", rot_z=rot_z)
+                wp2 = W(sx * (span_w * 0.5 + 0.78), ly)
+                self.add_box((wp2[0], wp2[1], z_eave + 0.06), (0.34, 0.24, 0.14), "bronze_gold" if has_gold else "eave_painted", rot_z=rot_z)
 
     def add_courtyard_hall(self, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.5, col_h=3.8, tile_mk="glaze_yellow", trim_mk=None, rolled=False, rot_z=0.0):
         """Compose a complete Qing hall: Sumeru plinth + columns + eave band + pitched roof."""
@@ -372,21 +445,17 @@ class MeshGroup:
                 self.add_box((px, py, arch_z + 0.40), (0.16, 0.16, 0.80), "marble_white", rot_z=rot_z)
 
     def add_tree_cluster(self, spots, style="pine", seed=42):
-        """Populate procedural low-poly Qing garden trees (pine, willow, ginkgo) around coordinates."""
+        """Populate sculpted Qing garden trees with gnarled branches & RGBA feathered foliage cards."""
         rng = random.Random(seed)
-        leaf_mk = {"pine": "pine_leaf", "willow": "willow_leaf", "ginkgo": "ginkgo_autumn"}.get(style, "pine_leaf")
+        leaf_mk = {"pine": "pine_leaf", "willow": "willow_leaf", "ginkgo": "ginkgo_autumn", "autumn": "ginkgo_autumn"}.get(style, "pine_leaf")
+        bark_mi = self._mi("bark_brown")
+        leaf_mi = self._mi(leaf_mk)
         for x, y, z0 in spots:
-            h = rng.uniform(4.2, 7.0)
-            r = rng.uniform(1.5, 2.5)
-            self.add_cylinder((x, y, z0 + h * 0.28), rng.uniform(0.14, 0.22), h * 0.56, "bark_brown", segments=7)
-            for _ in range(3):
-                ox = rng.uniform(-0.7, 0.7)
-                oy = rng.uniform(-0.7, 0.7)
-                oz = rng.uniform(0.55, 0.85) * h
-                self.add_sphere((x + ox, y + oy, z0 + oz), r * rng.uniform(0.7, 1.0), (1.0, 1.0, 0.72), leaf_mk, seg=9, ring=6)
+            sc = rng.uniform(0.86, 1.18)
+            add_feathered_tree(self.bm, self.uv_layer, bark_mi, leaf_mi, x, y, z0, style=style, scale=sc, rng=rng)
 
     def finalize(self):
-        """Convert accumulated bmesh geometry into a Blender mesh object linked to the scene."""
+        """Convert accumulated bmesh geometry into a Blender mesh object with world-space UVs."""
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
         mesh = bpy.data.meshes.new(self.name)
         self.bm.to_mesh(mesh)
@@ -395,4 +464,5 @@ class MeshGroup:
         bpy.context.collection.objects.link(obj)
         for mk in self.mat_order:
             obj.data.materials.append(self.mats_dict[mk])
+        apply_world_box_uvs([obj])
         return obj

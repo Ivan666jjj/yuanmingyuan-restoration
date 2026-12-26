@@ -26,6 +26,16 @@ import bpy
 from mathutils import Euler, Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from ymy_kit.photoreal import (
+    add_feathered_tree,
+    export_photoreal_glb,
+    make_solid_pbr_mat,
+    make_textured_pbr_mat,
+)
 
 
 def parse_args():
@@ -114,50 +124,50 @@ def make_pbr_mat(
 
 def build_materials():
     return {
-        "marble_white": make_pbr_mat(
-            "Marble_White", (0.86, 0.83, 0.78), roughness=0.38, noise_scale=2.2, noise_strength=0.14
+        "marble_white": make_textured_pbr_mat(
+            "Marble_White", "marble_white", rough=0.42, normal_strength=0.90
         ),
-        "marble_carved": make_pbr_mat(
-            "Marble_Carved", (0.76, 0.73, 0.67), roughness=0.45, noise_scale=3.8, noise_strength=0.18
+        "marble_carved": make_textured_pbr_mat(
+            "Marble_Carved", "marble_aged", rough=0.50, normal_strength=1.15
         ),
-        "stone_rustic": make_pbr_mat(
-            "Stone_Masonry_Backing", (0.58, 0.56, 0.51), roughness=0.66, noise_scale=3.4, noise_strength=0.18
+        "stone_rustic": make_textured_pbr_mat(
+            "Stone_Masonry_Backing", "stone_revetment", rough=0.72, normal_strength=1.25
         ),
-        "brick_gray": make_pbr_mat(
-            "Brick_Garden_Wall", (0.44, 0.43, 0.40), roughness=0.78, noise_scale=4.5, noise_strength=0.16
+        "brick_gray": make_textured_pbr_mat(
+            "Brick_Garden_Wall", "gray_brick_wall", rough=0.80, normal_strength=1.05
         ),
-        "paving_light": make_pbr_mat(
-            "Paving_Limestone", (0.61, 0.59, 0.53), roughness=0.68, noise_scale=2.4, noise_strength=0.15
+        "paving_light": make_textured_pbr_mat(
+            "Paving_Limestone", "imperial_road", rough=0.66, normal_strength=1.05
         ),
-        "paving_dark": make_pbr_mat(
-            "Paving_Joint_Dark", (0.37, 0.36, 0.33), roughness=0.74, noise_scale=3.8, noise_strength=0.14
+        "paving_dark": make_textured_pbr_mat(
+            "Paving_Joint_Dark", "courtyard_brick", rough=0.80, normal_strength=1.10
         ),
-        "bronze": make_pbr_mat(
-            "Sculpture_Bronze", (0.22, 0.16, 0.10), roughness=0.35, metallic=0.85, noise_scale=4.5, noise_strength=0.15
+        "bronze": make_textured_pbr_mat(
+            "Sculpture_Bronze", "bronze_patina", rough=0.35, metallic=0.84, normal_strength=1.05
         ),
-        "water_pool": make_pbr_mat(
-            "Water_Pool", (0.04, 0.18, 0.18), roughness=0.09, specular=0.76, coat_weight=0.70, coat_roughness=0.05
+        "water_pool": make_solid_pbr_mat(
+            "Water_Pool", (0.04, 0.18, 0.18), roughness=0.07, specular=0.78, coat_weight=0.78, coat_roughness=0.04
         ),
-        "water_jet": make_pbr_mat(
+        "water_jet": make_solid_pbr_mat(
             "Water_Jet", (0.83, 0.92, 0.95), roughness=0.14, alpha=0.70, transmission=0.35
         ),
-        "rock_taihu": make_pbr_mat(
-            "Rock_Taihu", (0.33, 0.31, 0.29), roughness=0.82, noise_scale=3.0, noise_strength=0.22
+        "rock_taihu": make_textured_pbr_mat(
+            "Rock_Taihu", "rock_taihu", rough=0.82, normal_strength=1.40
         ),
-        "grass": make_pbr_mat(
-            "Grass_Lawn", (0.14, 0.22, 0.08), roughness=0.88, noise_scale=2.0, noise_strength=0.20
+        "grass": make_textured_pbr_mat(
+            "Grass_Lawn", "grass_ground", rough=0.90, normal_strength=1.05
         ),
-        "pine": make_pbr_mat(
-            "Pine_Xianfa", (0.06, 0.15, 0.06), roughness=0.78, noise_scale=2.4, noise_strength=0.20
+        "pine": make_textured_pbr_mat(
+            "Pine_Xianfa", "pine_bough", rough=0.84, normal_strength=1.0, alpha_clip=True, double_sided=True
         ),
-        "willow": make_pbr_mat(
-            "Willow_Foliage", (0.21, 0.28, 0.10), roughness=0.75, noise_scale=2.8, noise_strength=0.20
+        "willow": make_textured_pbr_mat(
+            "Willow_Foliage", "willow_bough", rough=0.82, normal_strength=0.90, alpha_clip=True, double_sided=True
         ),
-        "autumn": make_pbr_mat(
-            "Autumn_Canopy", (0.57, 0.41, 0.08), roughness=0.74, noise_scale=2.5, noise_strength=0.20
+        "autumn": make_textured_pbr_mat(
+            "Autumn_Canopy", "ginkgo_bough", rough=0.78, normal_strength=0.90, alpha_clip=True, double_sided=True
         ),
-        "bark": make_pbr_mat(
-            "Tree_Bark", (0.20, 0.15, 0.10), roughness=0.88, noise_scale=4.0, noise_strength=0.22
+        "bark": make_textured_pbr_mat(
+            "Tree_Bark", "tree_bark", rough=0.92, normal_strength=1.35, has_rough=False
         ),
     }
 
@@ -172,6 +182,7 @@ class MeshGroup:
         self.mats = mats
         self.mat_order = []
         self.mat_idx = {}
+        self.uv_layer = self.bm.loops.layers.uv.new("UVMap")
 
     def _idx(self, mk):
         if mk not in self.mat_idx:
@@ -532,27 +543,26 @@ def build_landscape(mats):
     env.add_box(-52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
     env.add_box(52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
 
-    # Clipped limestone plaza paving grid (strictly inside X=-30..30, Y=-23..14)
-    for px in range(-28, 30, 4):
-        env.add_box(float(px), -4.5, 0.012, 0.07, 37.0, 0.016, "paving_dark")
-    for py in range(-22, 14, 4):
-        env.add_box(0.0, float(py), 0.012, 58.0, 0.07, 0.016, "paving_dark")
-
-    # 2. Central north-south axial promenade & twin foreground floral parterres (Plate 15!)
+    # Clipped limestone plaza paving grid (subtle seams complementing imperial_road PBR)
     env.add_box(0.0, -10.5, 0.03, 3.4, 10.5, 0.04, "paving_light")
     for sx in (-1, 1):
-        px_c = sx * 7.0
-        py_c = -10.6
+        px_c, py_c = sx * 7.0, -10.6
         # Molded marble parterre border frame
         env.add_box(px_c, py_c, 0.08, 9.6, 6.8, 0.16, "marble_white")
         env.add_box(px_c, py_c, 0.12, 8.8, 6.0, 0.14, "grass")
-        # Stylized low trimmed scroll shrubs inside each parterre
-        for dx, dy in [(-2.4, -1.4), (0.0, -1.4), (2.4, -1.4), (-2.4, 1.4), (2.4, 1.4)]:
-            env.add_ico(px_c + dx, py_c + dy, 0.38, 0.55, 0.55, 0.35, "willow", subdiv=1)
 
-    # Twin signature multi-tiered umbrella Xianfa pines (Plate 15!)
-    add_xianfa_pine(env, -8.2, -11.4)
-    add_xianfa_pine(env, 8.2, -11.4)
+    # Twin signature multi-tiered umbrella Xianfa pines (Plate 15!) using feathered RGBA sprays
+    rng = random.Random(1765)
+    bark_mi = env._idx("bark")
+    pine_mi = env._idx("pine")
+    willow_mi = env._idx("willow")
+    autumn_mi = env._idx("autumn")
+    for sx in (-1, 1):
+        px_c, py_c = sx * 7.0, -10.6
+        for dx, dy in [(-2.4, -1.4), (0.0, -1.4), (2.4, -1.4), (-2.4, 1.4), (2.4, 1.4)]:
+            add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, px_c + dx, py_c + dy, 0.14, style="cypress", scale=0.38, height=2.2, rng=rng)
+    add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, -8.2, -11.4, 0.14, style="xianfa_pine", scale=1.0, height=11.6, rng=rng)
+    add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, 8.2, -11.4, 0.14, style="xianfa_pine", scale=1.0, height=11.6, rng=rng)
 
     # 3. Curved Brick-and-Marble Backdrop Perimeter Wall sweeping around rear & outer flanks (Plate 15!)
     n_wall = 16
@@ -577,26 +587,17 @@ def build_landscape(mats):
         ]:
             env.add_ico(rx, ry, 0.62 * rs, 1.35 * rs, 1.05 * rs, 0.88 * rs, "rock_taihu", subdiv=1)
 
-    # Flanking conical cypresses & framing deciduous trees behind curved wall
-    rng = random.Random(1765)
+    # Flanking conical cypresses & framing deciduous trees behind curved wall (RGBA feathered cards)
     for sx in (-1, 1):
         for cx, cy, h in [(sx * 15.2, 4.5, 4.8), (sx * 19.8, 3.2, 5.2), (sx * 23.5, -0.5, 4.6)]:
-            env.add_cyl(cx, cy, 0.45, 0.16, 0.12, 0.90, 6, "bark")
-            env.add_cyl(cx, cy, 0.80 + h * 0.45, 0.92, 0.10, h, 8, "pine")
+            add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, cx, cy, 0.0, style="cypress", scale=1.0, height=h, rng=rng)
 
-    for tx, ty, sc, mk in [
-        (-25.0, 9.5, 1.25, "autumn"), (-17.5, 13.5, 1.30, "pine"), (-7.5, 15.5, 1.35, "willow"),
-        (7.5, 15.5, 1.35, "autumn"), (17.5, 13.5, 1.30, "pine"), (25.0, 9.5, 1.25, "willow"),
-        (-26.5, -14.0, 1.20, "pine"), (26.5, -14.0, 1.20, "autumn"),
+    for tx, ty, sc, st, lmi in [
+        (-25.0, 9.5, 1.18, "ginkgo", autumn_mi), (-17.5, 13.5, 1.22, "pine", pine_mi), (-7.5, 15.5, 1.22, "willow", willow_mi),
+        (7.5, 15.5, 1.20, "ginkgo", autumn_mi), (17.5, 13.5, 1.22, "pine", pine_mi), (25.0, 9.5, 1.18, "willow", willow_mi),
+        (-26.5, -14.0, 1.12, "pine", pine_mi), (26.5, -14.0, 1.12, "ginkgo", autumn_mi),
     ]:
-        th = 4.4 * sc
-        env.add_cyl(tx, ty, th * 0.45, 0.28 * sc, 0.18 * sc, th, 7, "bark")
-        for dx, dy, dz, r in [
-            (0.0, 0.0, th + 1.6 * sc, 2.3 * sc),
-            (-1.2 * sc, 0.8 * sc, th + 1.0 * sc, 1.7 * sc),
-            (1.1 * sc, -0.9 * sc, th + 1.1 * sc, 1.6 * sc),
-        ]:
-            env.add_ico(tx + dx, ty + dy, dz, r, r, r * 0.82, mk, subdiv=2)
+        add_feathered_tree(env.bm, env.uv_layer, bark_mi, lmi, tx, ty, 0.0, style=st, scale=sc, rng=rng)
 
     env.finalize()
 
@@ -605,21 +606,24 @@ def build_hero_backdrop(mats):
     bd = MeshGroup("Hero_Backdrop", mats)
     bd.add_box(0.0, 5.0, -0.60, 520.0, 480.0, 0.24, "grass")
     rng = random.Random(1765)
-    for k in range(44):
-        bx = -68.0 + k * 3.1 + rng.uniform(-0.7, 0.7)
-        by = 20.0 + rng.uniform(0.0, 15.0)
-        sc = rng.uniform(1.3, 2.0)
-        mk = rng.choice(["pine", "pine", "willow", "autumn"])
-        bd.add_cyl(bx, by, 2.4 * sc, 0.28 * sc, 0.16 * sc, 4.8 * sc, 6, "bark")
-        bd.add_ico(bx, by, 5.2 * sc, 2.8 * sc, 2.8 * sc, 2.3 * sc, mk, subdiv=2)
+    bark_mi = bd._idx("bark")
+    pine_mi = bd._idx("pine")
+    willow_mi = bd._idx("willow")
+    autumn_mi = bd._idx("autumn")
+    choices = [("pine", pine_mi), ("pine", pine_mi), ("willow", willow_mi), ("ginkgo", autumn_mi)]
+    for k in range(28):
+        bx = -64.0 + k * 4.7 + rng.uniform(-0.9, 0.9)
+        by = 22.0 + rng.uniform(0.0, 14.0)
+        sc = rng.uniform(1.05, 1.48)
+        st, lmi = rng.choice(choices)
+        add_feathered_tree(bd.bm, bd.uv_layer, bark_mi, lmi, bx, by, -0.45, style=st, scale=sc, rng=rng)
     for sx in (-1, 1):
-        for k in range(18):
-            bx = sx * (33.0 + rng.uniform(0.0, 14.0))
-            by = -20.0 + k * 3.0
-            sc = rng.uniform(1.2, 1.8)
-            mk = rng.choice(["pine", "willow", "autumn"])
-            bd.add_cyl(bx, by, 2.2 * sc, 0.26 * sc, 0.16 * sc, 4.4 * sc, 6, "bark")
-            bd.add_ico(bx, by, 4.8 * sc, 2.5 * sc, 2.5 * sc, 2.1 * sc, mk, subdiv=2)
+        for k in range(10):
+            bx = sx * (34.0 + rng.uniform(0.0, 14.0))
+            by = -18.0 + k * 4.8
+            sc = rng.uniform(1.00, 1.38)
+            st, lmi = rng.choice(choices)
+            add_feathered_tree(bd.bm, bd.uv_layer, bark_mi, lmi, bx, by, -0.45, style=st, scale=sc, rng=rng)
     return bd.finalize()
 
 
@@ -739,19 +743,7 @@ def convert_png_to_webp(png_path, webp_path, quality=88, bg_hex=None):
 
 
 def export_glb():
-    bpy.ops.export_scene.gltf(
-        filepath=str(GLB_PATH),
-        export_format="GLB",
-        export_yup=True,
-        export_apply=True,
-        export_draco_mesh_compression_enable=False,
-        export_materials="EXPORT",
-        export_cameras=False,
-        export_lights=False,
-    )
-    size_mb = GLB_PATH.stat().st_size / (1024 * 1024)
-    tris = sum(sum(max(1, len(p.vertices) - 2) for p in o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
-    print(f"[EXPORT] {GLB_PATH.name}: {size_mb:.2f} MB (~{tris} tris)", flush=True)
+    export_photoreal_glb(GLB_PATH, exclude_names=("Hero_Backdrop",), image_quality=82, warn_mb=7.0)
 
 
 def main():

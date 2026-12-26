@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 """
-万方安和（wanfang）—— 圆明园数字复原计划 · 全环境三维底稿
-使用 scripts/3d/ymy_kit 公共库生成：须弥座台基、官式殿堂、游廊、石桥、树木与统一金秋/暖光渲染。
-运行：
-  blender --background --python scripts/3d/wanfang.py -- --glb-only --out /tmp/wanfang.glb
+万方安和（wanfang）—— 圆明园数字复原计划 · 拟真全环境三维精模 v0.6
+依据《圆明园四十景图咏·万方安和》（1744）与遗址实地河湖布局重构：
+- 真实连续「卍」字形三十三间水上殿宇（青灰筒瓦卷棚顶 + 翠绿琉璃剪边 + 和玺彩画额枋 + 隔扇棂花与糊窗素纸）
+- 同形「卍」字汉白玉须弥座水上台基 + 环池汉白玉望柱栏杆 + 阶梯青石驳岸入水
+- 南向明间悬传统右起金字「和安方萬」匾额
+- 东南单孔白石拱桥连通环湖低缓岗阜与垂柳古松岸线
+- 接入 ymy_kit 共享 glTF-native PBR 贴图 + 世界空间盒状 UV + BVH 顶点 AO + RGBA 羽状松柳银杏树冠
+  （彻底修复旧版把 520m Scene_Far_Env 导出进 GLB 导致 WebGL 视口被灰盒遮蔽的问题！）
+
+Usage:
   blender --background --python scripts/3d/wanfang.py
-输出（默认路径相对本脚本）：
-  ../../../public/models/wanfang.glb
-  ../../../public/images/3d/wanfang-hero.webp / -front.webp / -side.webp / -oblique.webp
+  blender --background --python scripts/3d/wanfang.py -- --glb-only --out /tmp/wanfang.glb
 """
+
 import argparse
-import json
-import bpy
 import math
 import random
 import sys
+import tempfile
 from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -26,268 +34,286 @@ from ymy_kit import (
     add_camera,
     build_standard_palette,
     clear_scene,
-    export_glb,
+    export_photoreal_glb,
+    generate_plaque_texture,
     render_standard_views,
 )
 
 REPO_ROOT = SCRIPT_DIR.parent.parent
 PUBLIC_DIR = REPO_ROOT / "public"
+TEX_TMP = Path(tempfile.gettempdir()) / "ymy_plaques" / "wanfang_plaque.png"
 
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
-    ap = argparse.ArgumentParser(description="万方安和 三维复原底稿")
+    ap = argparse.ArgumentParser(description="万方安和 拟真三维精模")
     ap.add_argument("--glb-only", action="store_true", help="只导出 GLB，不渲染")
     ap.add_argument("--out", default=str(PUBLIC_DIR / "models" / "wanfang.glb"), help="GLB 输出路径")
     ap.add_argument("--renders", default=str(PUBLIC_DIR / "images" / "3d"), help="渲染输出目录")
-    ap.add_argument("--samples", type=int, default=0, help="渲染采样覆盖（0 用默认）")
     return ap.parse_args(argv)
 
 
-def add_double_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3.6,
-                         tile_mk="glaze_yellow", trim_mk=None, rolled=False, rot_z=0.0,
-                         upper_scale=0.62):
-    """重檐殿：下层柱网 + 下层檐 + 上层收进（按 upper_scale 缩放）+ 上层檐。"""
-    span_w = bays * bay_w
-    top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
-    g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
-    # 下层檐：只做一圈较矮的坡檐（ridge_h 小；skip_ridge 去掉正脊与吻兽，避免穿进上层墙体）
-    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.1, tile_mk=tile_mk,
-                    trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
-    # 上层：收进一圈
-    up_w = span_w * upper_scale
-    up_d = depth * upper_scale
-    up_z = top_z + col_h + 1.05
-    up_h = col_h * 0.72
-    g.add_column_grid(cx, cy, up_z, up_w, up_d, bays, col_h=up_h, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, up_z + up_h, up_w, up_d, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, up_z + up_h, up_w, up_d, ridge_h=max(1.6, up_d * 0.28),
-                    tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
-    return top_z
+def add_plaque_board(name, center, width, height, mats, mat_key="plaque_main", facing="-Y"):
+    cx, cy, cz = center
+    hw, hh = width * 0.5, height * 0.5
+    thick = 0.08
+    frame = MeshGroup(f"{name}_Frame", mats)
+    frame.add_box((cx, cy, cz), (width + 0.16, thick, height + 0.14), "bronze_gold")
+    frame.finalize()
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    if facing == "-Y":
+        yf = -thick * 0.5 - 0.014
+        pts = [(cx - hw, cy + yf, cz - hh), (cx + hw, cy + yf, cz - hh), (cx + hw, cy + yf, cz + hh), (cx - hw, cy + yf, cz + hh)]
+    else:
+        yf = thick * 0.5 + 0.014
+        pts = [(cx + hw, cy + yf, cz - hh), (cx - hw, cy + yf, cz - hh), (cx - hw, cy + yf, cz + hh), (cx + hw, cy + yf, cz + hh)]
+    f = bm.faces.new([bm.verts.new(Vector(p)) for p in pts])
+    for loop, uv in zip(f.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
+        loop[uv_layer].uv = uv
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mats[mat_key])
+    return obj
 
 
-def add_three_eave_hall(g, cx, cy, z0=0.0, bays=5, bay_w=3.8, depth=9.0, col_h=3.4,
-                        tile_mk="roof_gray", trim_mk=None, rolled=False, rot_z=0.0):
-    """三层重檐楼阁（戏楼/楼阁通用）：下两层重檐 + 顶层小重檐。"""
-    span_w = bays * bay_w
-    top_z = g.add_xumizuo_platform(cx, cy, z0, span_w + 3.2, depth + 2.8, h=1.05, balustrades=(bays >= 5))
-    g.add_column_grid(cx, cy, top_z, span_w, depth, bays, col_h=col_h, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, top_z + col_h, span_w, depth, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, top_z + col_h, span_w, depth, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
-    z2 = top_z + col_h + 0.95
-    w2, d2 = span_w * 0.86, depth * 0.86
-    g.add_column_grid(cx, cy, z2, w2, d2, bays, col_h=col_h * 0.8, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, z2 + col_h * 0.8, w2, d2, bays, rot_z=rot_z)
-    g.add_qing_roof(cx, cy, z2 + col_h * 0.8, w2, d2, ridge_h=1.0, tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z, skip_ridge=True)
-    z3 = z2 + col_h * 0.8 + 0.9
-    w3, d3 = span_w * 0.62, depth * 0.62
-    g.add_column_grid(cx, cy, z3, w3, d3, max(3, bays - 2), col_h=col_h * 0.66, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, z3 + col_h * 0.66, w3, d3, max(3, bays - 2), rot_z=rot_z)
-    g.add_qing_roof(cx, cy, z3 + col_h * 0.66, w3, d3, ridge_h=max(1.6, d3 * 0.34), tile_mk=tile_mk, trim_mk=trim_mk, rolled=rolled, rot_z=rot_z)
-    return top_z
-
-
-def add_pavilion(g, cx, cy, z0=0.0, size=5.0, col_h=3.2, tile_mk="roof_gray",
-                 trim_mk=None, rot_z=0.0, raised=0.55, double_eave=False):
-    """攒尖方亭：低台基 + 四柱 + 真四角攒尖顶（add_pyramid_roof，无正脊吻兽）。"""
-    if raised > 0:
-        g.add_xumizuo_platform(cx, cy, z0, size + 1.8, size + 1.8, h=raised, balustrades=False)
-    base = z0 + raised
-    g.add_column_grid(cx, cy, base, size, size, 1, col_h=col_h, col_r=0.14, rot_z=rot_z)
-    g.add_eave_bracket_band(cx, cy, base + col_h, size, size, 1, rot_z=rot_z)
-    g.add_pyramid_roof(cx, cy, base + col_h, size, ridge_h=size * 0.62,
-                       tile_mk=tile_mk, trim_mk=trim_mk, rot_z=rot_z)
-    if double_eave:
-        u = size * 0.62
-        g.add_column_grid(cx, cy, base + col_h + 0.55, u, u, 1, col_h=col_h * 0.55, col_r=0.12, rot_z=rot_z)
-        g.add_pyramid_roof(cx, cy, base + col_h + 0.55 + col_h * 0.55, u, ridge_h=size * 0.42,
-                           tile_mk=tile_mk, trim_mk=trim_mk, rot_z=rot_z)
-    return base
-
-
-def add_wall_line(g, x1, y1, x2, y2, z0=0.0, h=2.8, thick=0.7, mat="wall_palace_red",
-                  cap="roof_gray"):
-    """宫墙线段：红墙身 + 灰瓦墙帽。"""
-    dx, dy = x2 - x1, y2 - y1
-    length = math.hypot(dx, dy)
-    if length < 0.3:
+def add_rail_segment(g, p0, p1, z_top):
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    ln = math.hypot(dx, dy)
+    if ln < 0.45:
         return
     ang = math.atan2(dy, dx)
-    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-    g.add_box((cx, cy, z0 + h / 2), (length, thick, h), mat, rot_z=ang)
-    g.add_box((cx, cy, z0 + h + 0.12), (length + 0.5, thick + 0.7, 0.26), cap, rot_z=ang)
+    mx, my = (p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5
+    g.add_box((mx, my, z_top + 0.34), (ln, 0.12, 0.50), "marble_white", rot_z=ang)
+    g.add_box((mx, my, z_top + 0.66), (ln + 0.08, 0.18, 0.10), "marble_white", rot_z=ang)
+    n_p = max(1, int(round(ln / 2.2)))
+    for i in range(n_p + 1):
+        t = i / n_p
+        px, py = p0[0] + dx * t, p0[1] + dy * t
+        g.add_box((px, py, z_top + 0.48), (0.20, 0.20, 0.96), "marble_white", rot_z=ang)
+        g.add_box((px, py, z_top + 1.02), (0.24, 0.24, 0.14), "marble_aged", rot_z=ang)
 
 
-def add_enclosure_wall(g, cx, cy, w, d, z0=0.0, h=2.8, gap_south=0.0, gap_north=0.0,
-                       gap_east=0.0, gap_west=0.0, mat="wall_palace_red", cap="roof_gray"):
-    """四面围合宫墙，可在各面中部留出豁口（用于宫门/门洞）。"""
-    x0, x1 = cx - w / 2, cx + w / 2
-    y0, y1 = cy - d / 2, cy + d / 2
-    # south (y0), north (y1)
-    for yv, gap in ((y0, gap_south), (y1, gap_north)):
-        if gap > 0:
-            add_wall_line(g, x0, yv, cx - gap / 2, yv, z0, h, mat=mat, cap=cap)
-            add_wall_line(g, cx + gap / 2, yv, x1, yv, z0, h, mat=mat, cap=cap)
-        else:
-            add_wall_line(g, x0, yv, x1, yv, z0, h, mat=mat, cap=cap)
-    for xv, gap in ((x0, gap_west), (x1, gap_east)):
-        if gap > 0:
-            add_wall_line(g, xv, y0, xv, cy - gap / 2, z0, h, mat=mat, cap=cap)
-            add_wall_line(g, xv, cy + gap / 2, xv, y1, z0, h, mat=mat, cap=cap)
-        else:
-            add_wall_line(g, xv, y0, xv, y1, z0, h, mat=mat, cap=cap)
+def add_wan_terrace_bar(g, x0, x1, y0, y1, z_water=0.0, z_top=1.35):
+    cx, cy = (x0 + x1) * 0.5, (y0 + y1) * 0.5
+    w, d = x1 - x0, y1 - y0
+    # Submerged dark stone revetment base stepping down into lake
+    g.add_box((cx, cy, z_water - 0.12), (w + 0.72, d + 0.72, 0.70), "stone_bank")
+    # Carved marble Sumeru lower plinth + waist + coping
+    g.add_box((cx, cy, z_water + 0.36), (w + 0.26, d + 0.26, 0.54), "marble_aged")
+    g.add_box((cx, cy, z_water + 0.76), (w - 0.12, d - 0.12, 0.30), "marble_white")
+    g.add_box((cx, cy, z_top - 0.19), (w + 0.14, d + 0.14, 0.38), "marble_white")
+    # Courtyard gray-brick deck surface
+    g.add_box((cx, cy, z_top - 0.03), (w - 0.24, d - 0.24, 0.08), "paving_court")
 
 
-def add_bamboo_grove(g, spots, z0=0.0, seed=7, height=6.5):
-    """竹林：细竹竿 + 小团竹叶（用 willow_leaf 材质）。"""
-    rng = random.Random(seed)
-    for (x, y) in spots:
-        for _ in range(4):
-            ox, oy = rng.uniform(-0.8, 0.8), rng.uniform(-0.8, 0.8)
-            h = height + rng.uniform(-1.0, 1.4)
-            g.add_cylinder((x + ox, y + oy, z0 + h / 2), 0.07, h, "bark_brown", segments=6)
-            for k in range(3):
-                zz = z0 + h * (0.62 + 0.13 * k)
-                g.add_sphere((x + ox + rng.uniform(-0.3, 0.3), y + oy + rng.uniform(-0.3, 0.3), zz),
-                             0.55, (1.0, 1.0, 0.7), "willow_leaf", seg=7, ring=5)
-
-
-def add_rockery(g, cx, cy, z0=0.0, spread=4.0, height=3.2, seed=11):
-    """太湖石叠石假山。"""
-    rng = random.Random(seed)
-    for i in range(9):
-        ox = rng.uniform(-spread, spread)
-        oy = rng.uniform(-spread * 0.6, spread * 0.6)
-        r = rng.uniform(0.7, 1.6)
-        hh = rng.uniform(0.7, 1.5) * (height / 3.2)
-        g.add_box((cx + ox, cy + oy, z0 + hh / 2 + rng.uniform(0, height * 0.35)),
-                  (r * 1.6, r * 1.3, hh), "rock_taihu", rot_z=rng.uniform(0, 3.14))
-
-
-def add_field_patch(g, cx, cy, w, d, z0=0.0, rows=7):
-    """稻田/菜圃：浅黄绿条带（用 ginkgo/lime 之外的绿色块近似）。"""
-    g.add_box((cx, cy, z0 + 0.03), (w, d, 0.08), "grass")
-    for i in range(rows):
-        yy = cy - d / 2 + (i + 0.5) * d / rows
-        g.add_box((cx, yy, z0 + 0.09), (w * 0.94, d / rows * 0.42, 0.08), "willow_leaf")
-
-
-def add_ground_and_sky_env(g, cx, cy, radius=260.0, z=-0.6):
-    """远山与大地（仅主图 hero 背景用）。"""
-    g.add_box((cx, cy, z), (radius * 2.2, radius * 2.2, 0.5), "grass")
-
-
-SCENE_SPEC = json.loads('{"water": [{"x": 0, "y": 0, "z": -0.35, "w": 160, "d": 160, "h": 0.6}], "land": [{"x": 0, "y": 0, "z": 0.1, "w": 74, "d": 74, "h": 0.8, "mat": "marble_white"}], "bank": [], "paving": [], "halls": [{"kind": "hall", "x": 0.0, "y": 0.0, "bays": 3, "bay_w": 2.8, "depth": 6.6, "col_h": 3.0, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.5}, {"kind": "hall", "x": 0.0, "y": 11.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.5}, {"kind": "hall", "x": 0.0, "y": 22.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.5}, {"kind": "hall", "x": -10.0, "y": 28.5, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.5}, {"kind": "hall", "x": 11.0, "y": 0.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.5}, {"kind": "hall", "x": 22.0, "y": 0.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.5}, {"kind": "hall", "x": 28.5, "y": -10.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.5}, {"kind": "hall", "x": 0.0, "y": -11.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.5}, {"kind": "hall", "x": 0.0, "y": -22.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.5}, {"kind": "hall", "x": 10.0, "y": -28.5, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.5}, {"kind": "hall", "x": -11.0, "y": 0.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.5}, {"kind": "hall", "x": -22.0, "y": 0.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 1.5707963267948966, "z0": 0.5}, {"kind": "hall", "x": -28.5, "y": 10.0, "bays": 3, "bay_w": 2.6, "depth": 5.8, "col_h": 2.9, "tile": "roof_gray", "trim": "glaze_green", "rolled": true, "rot": 0.0, "z0": 0.5}], "corridors": [], "wall_lines": [], "bridges": [], "trees": [{"spots": [[-30.0, -30.0, 0.5], [30.0, 30.0, 0.5], [30.0, -30.0, 0.5], [-30.0, 30.0, 0.5]], "style": "willow", "seed": 1921}], "bamboo": [], "rockery": [], "fields": [], "boxes": [{"x": 0, "y": 0, "z": 0.1, "w": 76, "d": 76, "h": 0.55, "mat": "stone_bank"}], "env": [{"x": 0, "y": 0, "z": -0.62, "w": 520, "d": 520, "h": 0.5, "mat": "grass"}, {"x": 40, "y": 190, "z": -0.45, "w": 520, "d": 120, "h": 20.0, "mat": "pine_leaf"}], "camera": {"hero": [[-68.0, -62.0, 42.0], [0.0, 0.0, 4.0]], "lens": 35.0, "front": [[0.0, -78.0, 8.0], [0.0, 0.0, 5.0]], "front_ortho": 88.0, "side": [[-78.0, 0.0, 8.0], [0.0, 0.0, 5.0]], "side_ortho": 88.0, "oblique": [[-56.0, -54.0, 70.0], [0.0, 0.0, 3.0]], "oblique_ortho": 96.0}, "id": "wanfang", "name": "万方安和"}')
+def add_wan_wing(g, cx, cy, z_base, length, width, bays, col_h=3.55, rot_z=0.0, tile_mk="roof_gray", trim_mk="glaze_green", raised_roof=0.0):
+    """Add one interconnected wing of the 卍 water palace with columns, lattice & rolled-ridge roof."""
+    g.add_column_grid(cx, cy, z_base, length, width, bays, col_h=col_h, col_r=0.16, rot_z=rot_z)
+    g.add_eave_bracket_band(cx, cy, z_base + col_h, length, width, bays, rot_z=rot_z)
+    g.add_qing_roof(
+        cx, cy, z_base + col_h, length, width,
+        ridge_h=width * 0.38 + raised_roof,
+        tile_mk=tile_mk, trim_mk=trim_mk, rolled=True, rot_z=rot_z,
+    )
 
 
 def build_scene(mats):
-    g = MeshGroup("Scene_Main", mats)
-    spec = SCENE_SPEC
-    # --- 地形与水面 ---
-    for w in spec.get("water", []):
-        g.add_box((w["x"], w["y"], w["z"]), (w["w"], w["d"], w["h"]), w.get("mat", "water_lake"))
-    for b in spec.get("land", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "grass"))
-    for b in spec.get("bank", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "stone_bank"))
-    for b in spec.get("paving", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "paving_court"))
-    # --- 殿堂 ---
-    for h in spec.get("halls", []):
-        if h.get("kind") == "double":
-            add_double_eave_hall(g, h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
-                                 bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.0),
-                                 col_h=h.get("col_h", 3.6), tile_mk=h.get("tile", "glaze_yellow"),
-                                 trim_mk=h.get("trim"), rolled=h.get("rolled", False),
-                                 rot_z=h.get("rot", 0.0), upper_scale=h.get("upper_scale", 0.62))
-        elif h.get("kind") == "triple":
-            add_three_eave_hall(g, h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
-                                bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.0),
-                                col_h=h.get("col_h", 3.4), tile_mk=h.get("tile", "glaze_yellow"),
-                                trim_mk=h.get("trim"), rolled=h.get("rolled", False),
-                                rot_z=h.get("rot", 0.0))
-        elif h.get("kind") == "pavilion":
-            add_pavilion(g, h["x"], h["y"], z0=h.get("z0", 0.0), size=h.get("size", 5.0),
-                         col_h=h.get("col_h", 3.2), tile_mk=h.get("tile", "roof_gray"),
-                         trim_mk=h.get("trim"), rot_z=h.get("rot", 0.0),
-                         raised=h.get("raised", 0.55), double_eave=h.get("double_eave", False))
-        else:
-            g.add_courtyard_hall(h["x"], h["y"], z0=h.get("z0", 0.0), bays=h.get("bays", 5),
-                                 bay_w=h.get("bay_w", 3.8), depth=h.get("depth", 9.5),
-                                 col_h=h.get("col_h", 3.8), tile_mk=h.get("tile", "glaze_yellow"),
-                                 trim_mk=h.get("trim"), rolled=h.get("rolled", False),
-                                 rot_z=h.get("rot", 0.0))
-    # --- 游廊 ---
-    for c in spec.get("corridors", []):
-        g.add_corridor((c["p0"][0], c["p0"][1]), (c["p1"][0], c["p1"][1]), z0=c.get("z0", 0.0),
-                       width=c.get("width", 2.4), height=c.get("height", 3.1),
-                       tile_mk=c.get("tile", "roof_gray"), trim_mk=c.get("trim", "glaze_green"))
-    # --- 宫墙 ---
-    for wl in spec.get("wall_lines", []):
-        add_wall_line(g, wl[0], wl[1], wl[2], wl[3], z0=wl[4] if len(wl) > 4 else 0.0,
-                      h=wl[5] if len(wl) > 5 else 2.8)
-    for en in spec.get("enclosures", []):
-        add_enclosure_wall(g, en["x"], en["y"], en["w"], en["d"], z0=en.get("z0", 0.0),
-                           h=en.get("h", 2.8), gap_south=en.get("gap_south", 0.0),
-                           gap_north=en.get("gap_north", 0.0), gap_east=en.get("gap_east", 0.0),
-                           gap_west=en.get("gap_west", 0.0))
-    # --- 桥 ---
-    for br in spec.get("bridges", []):
-        g.add_marble_bridge(br["x"], br["y"], z_water=br.get("z_water", -0.1),
-                            span=br.get("span", 9.0), width=br.get("width", 3.4),
-                            arch_rise=br.get("arch_rise", 1.45), rot_z=br.get("rot", 0.0))
-    # --- 植物与山石 ---
-    for t in spec.get("trees", []):
-        g.add_tree_cluster([tuple(s) for s in t["spots"]], style=t.get("style", "pine"),
-                           seed=t.get("seed", 42))
-    for bm in spec.get("bamboo", []):
-        add_bamboo_grove(g, [tuple(s) for s in bm["spots"]], z0=bm.get("z0", 0.0),
-                         seed=bm.get("seed", 7), height=bm.get("height", 6.5))
-    for rk in spec.get("rockery", []):
-        add_rockery(g, rk["x"], rk["y"], z0=rk.get("z0", 0.0), spread=rk.get("spread", 4.0),
-                    height=rk.get("height", 3.2), seed=rk.get("seed", 11))
-    for b in spec.get("boxes", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b["mat"], rot_z=b.get("rot", 0.0))
-    for cy in spec.get("cylinders", []):
-        g.add_cylinder((cy["x"], cy["y"], cy["z"]), cy["r"], cy["h"], cy["mat"],
-                       segments=cy.get("seg", 24), rot_x=cy.get("rot_x", 0.0))
-    for sp in spec.get("spheres", []):
-        g.add_sphere((sp["x"], sp["y"], sp["z"]), sp["r"], sp.get("scale", [1.0, 1.0, 1.0]),
-                     sp["mat"], seg=sp.get("seg", 12), ring=sp.get("ring", 8))
-    for cn in spec.get("cones", []):
-        g.add_cone((cn["x"], cn["y"], cn["z"]), cn["r1"], cn["r2"], cn["h"], cn["mat"], segments=cn.get("seg", 12))
-    for fd in spec.get("fields", []):
-        add_field_patch(g, fd["x"], fd["y"], fd["w"], fd["d"], z0=fd.get("z0", 0.0))
-    g.finalize()
+    z_water = 0.0
+    z_top = 1.35
 
-    # 远景大地/远山（仅 hero 渲染可见，不进 GLB）
-    env = MeshGroup("Scene_Far_Env", mats)
-    for e in spec.get("env", []):
-        env.add_box((e["x"], e["y"], e["z"]), (e["w"], e["d"], e["h"]), e.get("mat", "grass"))
-    env.finalize()
-    return bpy.data.objects.get("Scene_Far_Env")
+    # 1. Bounded lake water & natural landscaped surrounding shoreline embankments
+    env = MeshGroup("Wanfang_Lake_Shores", mats)
+    # Lake sheet (118 x 118 m, top at z=0.0)
+    env.add_box((0.0, 0.0, -0.35), (118.0, 118.0, 0.70), "water_lake")
+
+    # Low grassy banks & gentle embankments on N, E, W, and SE (keep SW hero sightline open!)
+    bank_specs = [
+        # (cx, cy, w, d, h, rot_z)
+        (0.0, 49.0, 114.0, 19.0, 1.35, 0.0),      # North bank
+        (-49.0, 10.0, 19.0, 88.0, 1.25, 0.0),     # West bank
+        (49.0, 6.0, 19.0, 96.0, 1.30, 0.0),       # East bank
+        (24.0, -49.0, 68.0, 18.0, 1.20, 0.0),     # South-East bank (bridge landing)
+        (-38.0, -47.0, 32.0, 16.0, 1.05, 0.18),   # Far SW bank corner
+    ]
+    for cx, cy, w, d, h, rot in bank_specs:
+        env.add_box((cx, cy, -0.18 + h * 0.40), (w, d, h), "grass", rot_z=rot)
+        env.add_box((cx, cy, 0.02), (w + 0.8, d + 0.8, 0.42), "stone_bank", rot_z=rot)
+
+    # Low organic garden mounds (岗阜) framing the north, west & east horizon
+    mound_specs = [
+        (-34.0, 48.0, -0.4, 22.0, 13.0, 5.2),
+        (-4.0, 52.0, -0.4, 26.0, 12.0, 4.6),
+        (30.0, 48.0, -0.4, 24.0, 13.0, 5.6),
+        (-50.0, 22.0, -0.4, 13.0, 20.0, 4.2),
+        (50.0, 26.0, -0.4, 14.0, 22.0, 4.5),
+        (48.0, -18.0, -0.4, 13.0, 18.0, 3.8),
+        (34.0, -48.0, -0.4, 18.0, 11.0, 3.4),
+    ]
+    for mx, my, mz, rx, ry, rz in mound_specs:
+        env.add_sphere((mx, my, mz), 1.0, (rx, ry, rz), "grass", seg=24, ring=12)
+
+    # Natural Taihu karst shoreline rockeries
+    rng_r = random.Random(1744)
+    for rx, ry, rs in [
+        (-28.0, 40.5, 1.3), (-12.0, 40.2, 1.1), (10.0, 40.2, 1.4), (32.0, 40.4, 1.3),
+        (-40.2, 18.0, 1.2), (-40.2, -4.0, 1.1), (40.2, 14.0, 1.3), (40.2, -14.0, 1.2),
+        (26.0, -40.5, 1.1), (6.5, -40.5, 1.2), (-29.0, -40.5, 1.2),
+    ]:
+        for k in range(3):
+            ox = rng_r.uniform(-1.6, 1.6)
+            oy = rng_r.uniform(-1.0, 1.0)
+            env.add_sphere((rx + ox, ry + oy, 0.45 * rs), rs * rng_r.uniform(0.7, 1.2), (1.3, 1.0, 0.85), "rock_taihu", seg=8, ring=6)
+
+    env_obj_shore = env.finalize()
+    if env_obj_shore:
+        grass_mi = env.mat_idx.get("grass", -1)
+        for poly in env_obj_shore.data.polygons:
+            if poly.material_index == grass_mi and poly.center.z > 1.05:
+                poly.use_smooth = True
+
+    # 2. Exact 卍-shaped white marble Sumeru water terrace (true swastika footprint!)
+    ARM = 19.2
+    HW = 4.95  # Terrace half-width (9.9 m wide)
+    ter = MeshGroup("Wanfang_Wan_Terrace", mats)
+    # Central cross arms (N-S & E-W)
+    add_wan_terrace_bar(ter, -HW, HW, -ARM, ARM, z_water, z_top)
+    add_wan_terrace_bar(ter, -ARM, ARM, -HW, HW, z_water, z_top)
+    # Four counterclockwise 卍 hooks: Top->West, Right->North, Bottom->East, Left->South
+    add_wan_terrace_bar(ter, -ARM, HW, ARM - 2 * HW, ARM, z_water, z_top)      # Top -> West
+    add_wan_terrace_bar(ter, ARM - 2 * HW, ARM, -HW, ARM, z_water, z_top)      # Right -> North
+    add_wan_terrace_bar(ter, -HW, ARM, -ARM, -ARM + 2 * HW, z_water, z_top)    # Bottom -> East
+    add_wan_terrace_bar(ter, -ARM, -ARM + 2 * HW, -ARM, HW, z_water, z_top)    # Left -> South
+
+    # Crisp perimeter white-marble balustrades & 望柱 posts along outer water edges
+    pad = 0.22
+    bridge_x = 13.8
+    # Top edge (north)
+    add_rail_segment(ter, (-ARM + pad, ARM - pad), (ARM - pad, ARM - pad), z_top)
+    # Bottom edge (south, with gap at SE bridge landing!)
+    add_rail_segment(ter, (-ARM + pad, -ARM + pad), (-ARM + 2 * HW - pad, -ARM + pad), z_top)
+    add_rail_segment(ter, (-HW + pad, -ARM + pad), (bridge_x - 2.0, -ARM + pad), z_top)
+    add_rail_segment(ter, (bridge_x + 2.0, -ARM + pad), (ARM - pad, -ARM + pad), z_top)
+    # Left & right outer vertical edges
+    add_rail_segment(ter, (-ARM + pad, -ARM + pad), (-ARM + pad, HW - pad), z_top)
+    add_rail_segment(ter, (-ARM + pad, ARM - 2 * HW + pad), (-ARM + pad, ARM - pad), z_top)
+    add_rail_segment(ter, (ARM - pad, -HW + pad), (ARM - pad, ARM - pad), z_top)
+    add_rail_segment(ter, (ARM - pad, -ARM + pad), (ARM - pad, -ARM + 2 * HW - pad), z_top)
+    # Inner pocket edges (the 4 open water courtyards defining the 卍 silhouette!)
+    add_rail_segment(ter, (-HW + pad, HW - pad), (-HW + pad, ARM - 2 * HW + pad), z_top)
+    add_rail_segment(ter, (-ARM + pad, HW - pad), (-HW + pad, HW - pad), z_top)
+    add_rail_segment(ter, (HW - pad, HW - pad), (ARM - 2 * HW + pad, HW - pad), z_top)
+    add_rail_segment(ter, (HW - pad, HW - pad), (HW - pad, ARM - pad), z_top)
+    add_rail_segment(ter, (HW - pad, -HW + pad), (HW - pad, -ARM + 2 * HW - pad), z_top)
+    add_rail_segment(ter, (HW - pad, -HW + pad), (ARM - pad, -HW + pad), z_top)
+    add_rail_segment(ter, (-HW + pad, -HW + pad), (-ARM + 2 * HW - pad, -HW + pad), z_top)
+    add_rail_segment(ter, (-HW + pad, -HW + pad), (-HW + pad, -ARM + pad), z_top)
+    # Note: extra inner lip rails for the 4 hook inner corners
+    add_rail_segment(ter, (-ARM + pad, ARM - 2 * HW + pad), (-HW + pad, ARM - 2 * HW + pad), z_top)
+    add_rail_segment(ter, (ARM - 2 * HW + pad, HW - pad), (ARM - 2 * HW + pad, ARM - pad), z_top)
+    add_rail_segment(ter, (HW - pad, -ARM + 2 * HW - pad), (ARM - pad, -ARM + 2 * HW - pad), z_top)
+    add_rail_segment(ter, (-ARM + 2 * HW - pad, -ARM + pad), (-ARM + 2 * HW - pad, -HW + pad), z_top)
+    ter.finalize()
+
+    # 3. Interconnected 33-bay 卍-shaped water palace halls (rolled-ridge gray barrel tiles + emerald glazed trim)
+    pal = MeshGroup("Wanfang_Wan_Palace", mats)
+    h_w = 5.6
+    # Elevated central intersection hall
+    add_wan_wing(pal, 0.0, 0.0, z_top, 7.6, 7.6, 3, col_h=4.05, rot_z=0.0, tile_mk="roof_gray", trim_mk="glaze_green", raised_roof=0.55)
+    # Vertical (N-S) & Horizontal (E-W) main cross wings
+    add_wan_wing(pal, 0.0, 9.6, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=math.pi * 0.5)
+    add_wan_wing(pal, 0.0, -9.6, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=math.pi * 0.5)
+    add_wan_wing(pal, 9.6, 0.0, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=0.0)
+    add_wan_wing(pal, -9.6, 0.0, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=0.0)
+    # 4 Counterclockwise 卍 hook wings (Top->West, Right->North, Bottom->East, Left->South)
+    hook_c = ARM - HW  # 14.25 m
+    add_wan_wing(pal, -hook_c * 0.55, hook_c, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=0.0)         # Top -> West
+    add_wan_wing(pal, hook_c, hook_c * 0.55, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=math.pi * 0.5) # Right -> North
+    add_wan_wing(pal, hook_c * 0.55, -hook_c, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=0.0)        # Bottom -> East
+    add_wan_wing(pal, -hook_c, -hook_c * 0.55, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=math.pi * 0.5) # Left -> South
+    pal.finalize()
+
+    # Traditional right-to-left golden calligraphy plaque 「和安方萬」 on south-facing main hall
+    add_plaque_board(
+        "Wanfang_Plaque_Main",
+        (0.0, -3.95, z_top + 3.45),
+        2.7, 0.72, mats, mat_key="plaque_main", facing="-Y",
+    )
+    # Secondary south hook plaque facing the bridge approach
+    add_plaque_board(
+        "Wanfang_Plaque_SouthHook",
+        (hook_c * 0.55, -hook_c - 2.95, z_top + 2.95),
+        2.4, 0.64, mats, mat_key="plaque_main", facing="-Y",
+    )
+
+    # 4. South-East arched white-marble bridge connecting the 卍 terrace to the southern shore
+    br = MeshGroup("Wanfang_Marble_Bridge", mats)
+    br.add_marble_bridge(bridge_x, -29.8, z_water=0.15, span=21.2, width=3.6, arch_rise=1.75, rot_z=math.pi * 0.5)
+    # Stone bridge abutments at both ends
+    br.add_box((bridge_x, -19.2, 0.68), (4.4, 2.2, 1.40), "marble_aged")
+    br.add_box((bridge_x, -40.2, 0.62), (4.8, 2.6, 1.32), "marble_aged")
+    # Shoreline stone landing path
+    br.add_box((bridge_x, -44.2, 0.90), (4.0, 6.2, 0.14), "paving_path")
+    br.finalize()
+
+    # 5. Lakeside weeping willows, ancient oil-pines & early-autumn ginkgoes (RGBA feathered foliage cards)
+    trees = MeshGroup("Wanfang_Trees_Feathered", mats)
+    trees.add_tree_cluster([
+        (-42.5, 42.0, 0.85), (-22.0, 42.5, 0.95), (-2.0, 43.2, 1.00), (18.0, 42.5, 0.95), (39.0, 42.5, 0.90),
+        (42.8, 20.0, 0.95), (43.0, -4.0, 0.90), (42.5, -24.0, 0.90),
+        (24.0, -42.8, 0.95), (4.0, -42.5, 0.85), (-42.5, 12.0, 0.90), (-42.8, -14.0, 0.85),
+    ], style="willow", seed=1744)
+    trees.add_tree_cluster([
+        (-34.0, 49.0, 2.6), (-8.0, 51.0, 2.4), (24.0, 49.5, 2.8), (36.0, 48.0, 2.6),
+        (-49.0, 26.0, 2.2), (49.5, 28.0, 2.5), (48.0, -16.0, 2.0), (-38.0, -46.5, 0.8),
+    ], style="pine", seed=1750)
+    trees.add_tree_cluster([
+        (-16.0, 48.5, 1.8), (12.0, 49.0, 2.0), (47.0, 8.0, 1.4), (34.0, -47.0, 1.6),
+    ], style="ginkgo", seed=1760)
+    trees.finalize()
+
+    # 6. Far hero backdrop ONLY (never exported into GLB!)
+    env_far = MeshGroup("Scene_Far_Env", mats)
+    env_far.add_box((0.0, 0.0, -0.78), (620.0, 620.0, 0.30), "grass")
+    for hx, hy, rx, ry, rz in [
+        (-160.0, 185.0, 120.0, 58.0, 22.0),
+        (40.0, 210.0, 145.0, 68.0, 26.0),
+        (200.0, 170.0, 115.0, 52.0, 20.0),
+    ]:
+        env_far.add_sphere((hx, hy, -4.0), 1.0, (rx, ry, rz), "grass", seg=28, ring=14)
+    env_far_obj = env_far.finalize()
+    if env_far_obj:
+        for poly in env_far_obj.data.polygons:
+            if poly.material_index == env_far.mat_idx.get("grass", -1) and poly.center.z > 0.0:
+                poly.use_smooth = True
+    return env_far_obj
 
 
 def main():
     args = parse_args()
     clear_scene()
-    mats = build_standard_palette()
+    plaque_p = generate_plaque_texture(TEX_TMP, ["和", "安", "方", "萬"])
+    mats = build_standard_palette(plaque_path=plaque_p)
     env_obj = build_scene(mats)
+
     if env_obj is not None:
         env_obj.hide_render = True
-    spec = SCENE_SPEC
-    export_glb(args.out)
+    export_photoreal_glb(args.out, exclude_names=("Scene_Far_Env",), image_quality=82, warn_mb=7.0)
     if args.glb_only:
         return
+
     if env_obj is not None:
         env_obj.hide_render = False
-    cam = spec["camera"]
-    hero = add_camera("Cam_Hero", cam["hero"][0], cam["hero"][1], lens=cam.get("lens", 35.0))
-    front = add_camera("Cam_Front", cam["front"][0], cam["front"][1], ortho_scale=cam.get("front_ortho", 80.0))
-    side = add_camera("Cam_Side", cam["side"][0], cam["side"][1], ortho_scale=cam.get("side_ortho", 80.0))
-    oblique = add_camera("Cam_Oblique", cam["oblique"][0], cam["oblique"][1], ortho_scale=cam.get("oblique_ortho", 90.0))
-    render_standard_views(args.renders, "wanfang", hero, front, side, oblique)
+    hero = add_camera("Cam_Hero", (44.0, -64.0, 28.0), (0.0, -2.0, 3.0), lens=32.0)
+    front = add_camera("Cam_Front", (0.0, -76.0, 10.0), (0.0, 0.0, 3.5), ortho_scale=68.0)
+    side = add_camera("Cam_Side", (-76.0, 0.0, 10.0), (0.0, 0.0, 3.5), ortho_scale=68.0)
+    oblique = add_camera("Cam_Oblique", (-52.0, -52.0, 62.0), (0.0, 0.0, 2.5), ortho_scale=78.0)
+    render_standard_views(args.renders, "wanfang", hero, front, side, oblique, hero_samples=44, studio_samples=32)
 
 
 if __name__ == "__main__":
