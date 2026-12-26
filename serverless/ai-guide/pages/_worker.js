@@ -415,6 +415,9 @@ async function handleTts(request, env, ctx, cors, text, isGet, direct) {
   const trl = await rateP;
   if (!trl.ok) return json({ error: trl.daily ? 'daily_limit' : 'rate_limited', retryAfter: trl.retryAfter }, 429, { ...cors, 'Retry-After': String(trl.retryAfter) });
   const host = (env.TTS_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com').replace(/\/+$/, '');
+  if (isGet && !direct && new URL(request.url).searchParams.get('stream') === '1') {
+    return streamTtsFromUpstream(host, env, ctx, cors, text, model, voice, cacheKey);
+  }
   let tr = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -475,6 +478,97 @@ async function handleTts(request, env, ctx, cors, text, isGet, direct) {
     ctx.waitUntil(env.RATE.put(cacheKey, buf, { expirationTtl: 2592000 }).catch(() => {}));
   }
   return audioResponse(buf, cors, false, 'miss');
+}
+function streamTtsFromUpstream(host, env, ctx, cors, text, model, voice, cacheKey) {
+  const url = host + '/api/v1/services/audio/tts/SpeechSynthesizer';
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      let upstream = null;
+      try {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            upstream = await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${env.AI_API_KEY}`,
+                'X-DashScope-SSE': 'enable',
+                Accept: 'text/event-stream',
+              },
+              body: JSON.stringify({ model, input: { text, voice, format: 'mp3' } }),
+              signal: AbortSignal.timeout(28000),
+            });
+          } catch { upstream = null; }
+          if (upstream && upstream.ok) break;
+          if (upstream && (upstream.status === 429 || upstream.status === 502 || upstream.status === 503) && attempt < 2) {
+            await sleep(350 * (attempt + 1));
+            continue;
+          }
+          break;
+        }
+        if (!upstream || !upstream.ok || !upstream.body) {
+          controller.enqueue(new Uint8Array(0));
+          controller.close();
+          return;
+        }
+        const reader = upstream.body.getReader();
+        let buf = '';
+        const chunks = [];
+        let total = 0;
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split('\n');
+          buf = lines.pop() || '';
+          for (const line of lines) {
+            const t = line.trim();
+            if (t.indexOf('data:') !== 0) continue;
+            const payload = t.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+            let data = '';
+            try {
+              const obj = JSON.parse(payload);
+              const out = obj && obj.output;
+              const audio = out && out.audio;
+              data = (audio && audio.data) || '';
+            } catch {}
+            if (!data) continue;
+            let bytes;
+            try {
+              const bin = atob(data);
+              bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            } catch { continue; }
+            total += bytes.length;
+            if (total > 3 * 1024 * 1024) { try { await reader.cancel(); } catch {} break; }
+            chunks.push(bytes);
+            controller.enqueue(bytes);
+          }
+        }
+        if (chunks.length && env.RATE && ctx && typeof ctx.waitUntil === 'function') {
+          const out = new Uint8Array(total);
+          let off = 0;
+          for (const c of chunks) { out.set(c, off); off += c.length; }
+          ctx.waitUntil(env.RATE.put(cacheKey, out.buffer, { expirationTtl: 2592000 }).catch(() => {}));
+        }
+      } catch {}
+      try { controller.close(); } catch {}
+    },
+  });
+  return new Response(stream, {
+    status: 200,
+    headers: {
+      ...cors,
+      ...secHeaders(),
+      'Content-Type': 'audio/mpeg',
+      'Cache-Control': 'no-store, no-transform',
+      'X-Accel-Buffering': 'no',
+      'X-TTS-Cache': 'miss',
+    },
+  });
 }
 function redirectResponse(url, cors) {
   return new Response(null, {
