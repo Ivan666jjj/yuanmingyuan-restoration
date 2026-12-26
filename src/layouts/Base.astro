@@ -158,11 +158,19 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
     <script is:inline>
       (function () {
         try {
-          var t = localStorage.getItem('ymy-theme');
-          if (t !== 'dark' && t !== 'light') {
-            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+          function applyTheme() {
+            var t = null;
+            try { t = localStorage.getItem('ymy-theme'); } catch (e) {}
+            var dark = t === 'dark' || (t !== 'light' && mq && mq.matches);
+            if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+            else document.documentElement.removeAttribute('data-theme');
           }
-          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+          applyTheme();
+          if (mq) {
+            if (mq.addEventListener) mq.addEventListener('change', applyTheme);
+            else if (mq.addListener) mq.addListener(applyTheme);
+          }
         } catch (e) {}
       })();
     </script>
@@ -187,10 +195,12 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       </>
     )}
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta name="twitter:image:alt" content={title || T.defaultTitle} />
+    {!ogImageProp && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
     {!is404 && <script type="application/ld+json" set:html={safeJson(ldItems)} />}
     <meta name="theme-color" content="#f6f2e9" />
     <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
@@ -243,7 +253,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
     </div>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href={u(en ? 'en/' : '')}>
+        <a class="brand" href={u(en ? 'en/' : '')} aria-label={T.brand}>
           <span class="seal">圆</span>
           <span><b>{T.brand}</b><span>{T.sub}</span></span>
         </a>

@@ -36,6 +36,23 @@ html[data-theme="dark"] .gh:hover{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 
 html[data-theme="dark"] code{background:rgba(239,232,217,.10)}
 html[data-theme="dark"] ::selection{background:rgba(200,96,74,.35)}
 
+
+/* 2026-12-26: no-JS / first-paint system dark fallback (kept in sync with html[data-theme="dark"]) */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --paper: #14120e; --paper-card: #1c1914; --paper-deep: #241f17;
+    --paper-rgb: 20,18,14; --card-rgb: 28,25,20;
+    --ink: #efe8d9; --ink-soft: #c8bfac; --muted: #978d7b;
+    --ink-rgb: 239,232,217;
+    --line: rgba(239,232,217,.16); --line-strong: rgba(239,232,217,.34); --line-soft: rgba(239,232,217,.07);
+    --red: #b04632; --red-deep: #8f3525; --red-tint: rgba(176,70,50,.14);
+    --brass: #b58c46; --brass-tint: rgba(181,140,70,.15);
+    --glass: rgba(28,25,20,.72); --glass-line: rgba(255,255,255,.08);
+    --shadow-plate: 0 10px 30px rgba(0,0,0,.45); --shadow-lift: 0 20px 52px rgba(0,0,0,.62);
+  }
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--paper)}
 [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
@@ -1338,4 +1355,46 @@ html[lang="en"] nav.main{gap:20px}
   .tv-growth-panel{flex:1}
   .tv-growth-range{flex:1;width:auto}
   .tv-growth-stage{display:none}
+}
+
+
+/* ==========================================================================
+   2026-12-26 去模板化 / 去 AI 味：收掉药丸、毛玻璃、阴影与悬浮动效
+   保留圆明园站原有的纸本 + 衬线编辑式气质，只让控件层更安静
+   ========================================================================== */
+:root {
+  --r-pill: 2px;
+  --shadow-plate: 0 1px 2px rgba(18,16,12,.06);
+  --shadow-lift: 0 4px 14px rgba(18,16,12,.10);
+}
+html[data-theme="dark"] {
+  --shadow-plate: 0 1px 2px rgba(0,0,0,.3);
+  --shadow-lift: 0 4px 14px rgba(0,0,0,.4);
+}
+header.site,
+header.site.scrolled { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; background: var(--paper) !important; border-bottom: 1px solid var(--line) !important; }
+.gh, .theme-toggle, .hero .top span, .tier-pill, .badge-3d, .badge-src, .badge-silk,
+.complete-tag, .back-top, .std-tag, .d3-load, .sd-key, .hero-cta-primary, .hero-cta-secondary,
+.hero-quicklinks a, .feat-card, .viewtoggle, .map-mount-chip { border-radius: 2px !important; }
+.gh:hover, .theme-toggle:hover { box-shadow: none !important; }
+.hero .top span, .badge-3d, .badge-src, .badge-silk, .back-top, .d3-load { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+.hero { min-height: min(86svh, 780px) !important; }
+.hero .vertical, .hero .scroll { display: none !important; }
+.hero::after { background: linear-gradient(90deg, rgba(13,12,10,.86) 0%, rgba(13,12,10,.55) 48%, rgba(13,12,10,.18) 100%), linear-gradient(180deg, rgba(13,12,10,.35) 0%, transparent 30%, rgba(13,12,10,.55) 100%) !important; }
+.kicker { letter-spacing: .14em !important; }
+.kicker::before { width: 14px !important; background: var(--line-strong) !important; }
+.g, .feat-card { transition: none !important; }
+.g:hover, .feat-card:hover { transform: none !important; box-shadow: var(--shadow-plate) !important; }
+.g:hover img, .feat:hover img, .feat-card:hover img { transform: none !important; }
+.g img, .feat img, .feat-card img { transition: none !important; }
+[data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+.scroll-progress { background: var(--ink) !important; }
+.filter-bar, .filter-chips, .cmdk-modal { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.panel, .g-sheet, .sd-tier-box, .sd-samesite-box, .sd-ev-card, .sd-src-quote { box-shadow: none !important; }
+.sd-tier-box, .sd-samesite-box, .sd-src-quote { background: transparent !important; border-radius: 0 !important; }
+.sd-act-btn, .sd-mode-btn { border-radius: 2px !important; }
+body::after { opacity: .015 !important; }
+.cmdk-modal { box-shadow: 0 8px 28px rgba(0,0,0,.22) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .g, .feat-card, .g img, .feat img { transition: none !important; }
 }
