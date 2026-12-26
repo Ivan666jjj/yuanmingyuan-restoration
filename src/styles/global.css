@@ -1398,3 +1398,99 @@ body::after { opacity: .015 !important; }
 @media (prefers-reduced-motion: reduce) {
   .g, .feat-card, .g img, .feat img { transition: none !important; }
 }
+
+/* ==========================================================================
+   2026-12-26 二次大改版：Apple / Qwen 式产品界面
+   中性白/灰底 + 白卡片 + 系统无衬线 + 单一系统蓝；深浅色跟随
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #000000; --paper-card: #1D1D1F; --paper-deep: #2C2C2E;
+    --paper-rgb: 0,0,0; --card-rgb: 29,29,31;
+    --ink: #F5F5F7; --ink-soft: #D1D1D6; --muted: #86868B; --ink-rgb: 245,245,247;
+    --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.24); --line-soft: rgba(255,255,255,.07);
+    --red: #2997FF; --red-deep: #64B5FF; --red-tint: rgba(41,151,255,.14);
+    --brass: #2997FF; --brass-tint: rgba(41,151,255,.14);
+    --glass: rgba(29,29,31,.78); --glass-line: rgba(255,255,255,.10);
+    --shadow-plate: none; --shadow-lift: 0 12px 32px rgba(0,0,0,.5);
+  }
+}
+html[data-theme="dark"] {
+  --paper: #000000; --paper-card: #1D1D1F; --paper-deep: #2C2C2E;
+  --paper-rgb: 0,0,0; --card-rgb: 29,29,31;
+  --ink: #F5F5F7; --ink-soft: #D1D1D6; --muted: #86868B; --ink-rgb: 245,245,247;
+  --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.24); --line-soft: rgba(255,255,255,.07);
+  --red: #2997FF; --red-deep: #64B5FF; --red-tint: rgba(41,151,255,.14);
+  --brass: #2997FF; --brass-tint: rgba(41,151,255,.14);
+  --glass: rgba(29,29,31,.78); --glass-line: rgba(255,255,255,.10);
+  --shadow-plate: none; --shadow-lift: 0 12px 32px rgba(0,0,0,.5);
+}
+:root {
+  --paper: #F5F5F7; --paper-card: #FFFFFF; --paper-deep: #EDEDF0;
+  --paper-rgb: 245,245,247; --card-rgb: 255,255,255;
+  --ink: #1D1D1F; --ink-soft: #3A3A3C; --muted: #6E6E73; --ink-rgb: 29,29,31;
+  --line: rgba(0,0,0,.12); --line-strong: rgba(0,0,0,.24); --line-soft: rgba(0,0,0,.06);
+  --red: #0071E3; --red-deep: #005BB5; --red-tint: rgba(0,113,227,.08);
+  --brass: #6E6E73; --brass-tint: rgba(0,113,227,.08);
+  --glass: rgba(255,255,255,.78); --glass-line: rgba(255,255,255,.6);
+  --shadow-plate: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.12);
+  --shadow-lift: 0 12px 32px -14px rgba(0,0,0,.18);
+  --r-frame: 18px; --r-ctl: 10px; --r-pill: 980px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+body::after { display: none !important; }
+h1, h2, h3, h4, .hero h1, .night .big, .page-head h1, .gallery-head h1 { font-family: var(--sans) !important; font-weight: 700 !important; letter-spacing: -0.02em !important; }
+.kicker { display: none !important; }
+header.site { background: rgba(245,245,247,.78) !important; -webkit-backdrop-filter: saturate(180%) blur(20px) !important; backdrop-filter: saturate(180%) blur(20px) !important; border-bottom: 1px solid var(--line) !important; box-shadow: none !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) header.site { background: rgba(0,0,0,.72) !important; } }
+html[data-theme="dark"] header.site { background: rgba(0,0,0,.72) !important; }
+header.site.scrolled { box-shadow: none !important; }
+.brand b, .brand-text b { font-family: var(--sans); font-weight: 600; letter-spacing: -0.01em; }
+.brand-seal { border-radius: 8px; background: var(--red); color: #fff; box-shadow: none; }
+.gh, .theme-toggle { border-radius: 980px !important; border: 1px solid var(--line) !important; background: transparent !important; color: var(--ink-soft) !important; font-family: var(--sans); font-size: 12.5px; box-shadow: none !important; }
+.gh:hover, .theme-toggle:hover { border-color: var(--ink) !important; color: var(--ink) !important; }
+.nav-links a { font-family: var(--sans); font-size: 13.5px; letter-spacing: 0; }
+.hero { min-height: min(78svh, 720px) !important; margin: 0; }
+.hero::after { background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 46%, rgba(0,0,0,.12) 100%), linear-gradient(180deg, rgba(0,0,0,.28) 0%, transparent 32%, rgba(0,0,0,.45) 100%) !important; }
+.hero .top, .hero .vertical, .hero .scroll { display: none !important; }
+.hero .inner { padding-bottom: clamp(32px, 6vw, 64px); }
+.hero h1 { font-size: clamp(36px, 5vw, 64px) !important; line-height: 1.08 !important; }
+.hero .sub { font-size: 17px; line-height: 1.6; max-width: 58ch; color: rgba(245,245,247,.86); }
+.hero-cta-primary, .btn.red, .btn.primary { border-radius: 980px !important; background: #0071E3 !important; border-color: #0071E3 !important; color: #fff !important; font-family: var(--sans); font-weight: 500; padding: 10px 22px !important; }
+.hero-cta-primary:hover, .btn.red:hover, .btn.primary:hover { filter: brightness(1.08); }
+.hero-cta-secondary { border-radius: 980px !important; border: 1px solid rgba(255,255,255,.65) !important; color: #fff !important; background: transparent !important; font-family: var(--sans); padding: 10px 22px !important; }
+.hero-quicklinks a { font-family: var(--sans); font-size: 14px; color: rgba(245,245,247,.82); }
+.btn { border-radius: 980px; font-family: var(--sans); font-weight: 500; }
+.panel, .feat-card, .g, .std-card, .sd-ev-card, .cdk-modal, .cmdk-modal { border-radius: 20px !important; border: 1px solid var(--line) !important; background: var(--paper-card) !important; box-shadow: var(--shadow-plate) !important; }
+.feat-card-ph img, .feat-card .ph img, .g .ph, .g img { border-radius: 14px; }
+.feat-card, .g { overflow: hidden; }
+.feat-card-body b { font-family: var(--sans); font-weight: 600; }
+.g h3 { font-family: var(--sans); font-weight: 600; }
+.g .meta, .g .model { font-family: var(--sans); letter-spacing: 0; color: var(--muted); }
+.g .ref { font-family: var(--sans); }
+.g .samesite-note { border-left: 0; background: transparent; padding-left: 0; color: var(--muted); }
+.filters { background: rgba(245,245,247,.82) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .filters { background: rgba(0,0,0,.72) !important; } }
+html[data-theme="dark"] .filters { background: rgba(0,0,0,.72) !important; }
+.chip { font-family: var(--sans) !important; font-size: 13.5px; }
+.chip.ftoggle { border-radius: 980px !important; border: 1px solid var(--line) !important; }
+.chip.ftoggle[aria-pressed="true"] { background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important; }
+.badge-3d, .badge-src, .badge-silk, .tier-pill, .complete-tag, .back-top, .std-tag, .d3-load { border-radius: 980px !important; font-family: var(--sans); letter-spacing: 0; }
+.badges .badge-3d, .ph-badges .badge-3d, .badge-src, .badge-silk { border: 0; }
+.night { background: var(--paper-deep) !important; color: var(--ink) !important; }
+.night .big { color: var(--ink) !important; }
+.night .small, .night .cols p { color: var(--ink-soft) !important; }
+.night .hair, .night .cols { border-color: var(--line) !important; background-color: var(--line) !important; }
+.night .cols { border-top: 1px solid var(--line) !important; background: transparent !important; }
+.three .s, .method .s { border-radius: 20px !important; border: 1px solid var(--line) !important; background: var(--paper-card) !important; border-top: 1px solid var(--line) !important; box-shadow: var(--shadow-plate); }
+footer.site { background: var(--paper-deep) !important; color: var(--muted) !important; border-top: 1px solid var(--line); }
+footer.site .brandcol b, footer.site h4 { color: var(--ink) !important; font-family: var(--sans) !important; }
+footer.site a { color: var(--muted) !important; }
+footer.site a:hover { color: var(--red) !important; }
+.identity-strip { background: var(--paper-deep) !important; color: var(--muted) !important; border-bottom: 1px solid var(--line); }
+.sd-phase-tabs, .sd-mode-tabs, .viewtoggle { border-radius: 980px !important; }
+.sd-act-btn, .sd-mode-btn { border-radius: 980px !important; font-family: var(--sans); }
+.hero .sub, .hero .sub * { font-family: var(--sans) !important; }
+.hero .foot .stats, .hero .foot .stats b, .hero .foot .stats span { font-family: var(--sans); }
