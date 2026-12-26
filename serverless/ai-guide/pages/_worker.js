@@ -22,7 +22,7 @@ export default {
       if (!cors) return json({ error: 'forbidden_origin' }, 403, {});
       return recordHit(request, env, ctx, cors);
     }
-    if (request.method !== 'POST' || url.pathname !== '/api/ask') {
+    if (request.method !== 'POST' || (url.pathname !== '/api/ask' && url.pathname !== '/api/tts')) {
       return json({ error: 'not_found' }, 404, cors);
     }
     if (!cors) return json({ error: 'forbidden_origin' }, 403, {});
@@ -43,6 +43,36 @@ export default {
       return json({ error: 'bad_json' }, 400, cors);
     }
     if (!body || typeof body !== 'object') return json({ error: 'bad_json' }, 400, cors);
+
+    if (url.pathname === '/api/tts') {
+      const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, 360);
+      if (!text) return json({ error: 'empty_text' }, 400, cors);
+      const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+      const trl = await checkTtsRate(env, ip);
+      if (!trl.ok) return json({ error: trl.daily ? 'daily_limit' : 'rate_limited', retryAfter: trl.retryAfter }, 429, { ...cors, 'Retry-After': String(trl.retryAfter) });
+      if (!env.AI_API_KEY) return json({ error: 'not_configured' }, 503, cors);
+      const host = (env.TTS_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com').replace(/\/+$/, '');
+      let tr;
+      try {
+        tr = await fetch(host + '/api/v1/services/audio/tts/SpeechSynthesizer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.AI_API_KEY}` },
+          body: JSON.stringify({ model: env.TTS_MODEL || 'qwen-audio-3.0-tts-plus', input: { text, voice: env.TTS_VOICE || 'longanhuan_v3.6', format: 'mp3' } }),
+          signal: AbortSignal.timeout(28000),
+        });
+      } catch { return json({ error: 'tts_timeout' }, 504, cors); }
+      if (!tr.ok) return json({ error: 'tts_upstream_error' }, 502, cors);
+      let td;
+      try { td = await tr.json(); } catch { return json({ error: 'tts_bad_json' }, 502, cors); }
+      const audioUrl = td?.output?.audio?.url;
+      if (!audioUrl) return json({ error: 'tts_no_audio' }, 502, cors);
+      let ar;
+      try { ar = await fetch(audioUrl, { signal: AbortSignal.timeout(25000) }); } catch { return json({ error: 'tts_fetch_timeout' }, 504, cors); }
+      if (!ar.ok) return json({ error: 'tts_fetch_error' }, 502, cors);
+      const buf = await ar.arrayBuffer();
+      if (!buf || buf.byteLength > 3 * 1024 * 1024) return json({ error: 'tts_too_large' }, 502, cors);
+      return new Response(buf, { status: 200, headers: { ...cors, ...secHeaders(), 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store', 'Content-Length': String(buf.byteLength) } });
+    }
 
     const question = String(body.question || '').replace(/\s+/g, ' ').trim().slice(0, 300);
     if (!question) return json({ error: 'empty_question' }, 400, cors);
@@ -383,6 +413,23 @@ async function checkRate(env, ip) {
   memRate.set(k, n);
   if (memRate.size > 2000) for (const [ek] of memRate) if (!ek.endsWith(`:${bucket}`)) memRate.delete(ek);
   if (n > LIMIT) return { ok: false, retryAfter: WINDOW - (Math.floor(now / 1000) % WINDOW) };
+  return { ok: true };
+}
+
+async function checkTtsRate(env, ip) {
+  const WINDOW = 600, LIMIT = 30, DAILY_LIMIT = 800, now = Date.now();
+  const bucket = Math.floor(now / 1000 / WINDOW);
+  if (env.RATE) {
+    try {
+      const key = `tts:${ip}:${bucket}`, dkey = `ttsday:${dayKey(now)}`;
+      const [cur, used] = await Promise.all([env.RATE.get(key), env.RATE.get(dkey)]);
+      const usedN = Number(used || 0);
+      if (usedN >= DAILY_LIMIT) return { ok: false, retryAfter: secondsToUtcMidnight(now), daily: true };
+      if (Number(cur || 0) >= LIMIT) return { ok: false, retryAfter: WINDOW - (Math.floor(now / 1000) % WINDOW) };
+      await Promise.all([env.RATE.put(key, String(Number(cur || 0) + 1), { expirationTtl: WINDOW + 60 }), env.RATE.put(dkey, String(usedN + 1), { expirationTtl: 172800 })]);
+      return { ok: true };
+    } catch {}
+  }
   return { ok: true };
 }
 
