@@ -941,6 +941,25 @@ function refusalResponse(cors, lang, stream, model) {
   });
 }
 
+function firstSpeechSegment(text) {
+  let raw = String(text || '');
+  const m = raw.search(/\n[ \t]*(?:依据|Sources?)[ \t]*[：:]/i);
+  if (m >= 0) raw = raw.slice(0, m);
+  const s = raw.replace(/\s+/g, ' ').trim()
+    .replace(/```[a-zA-Z0-9_-]*/g, '').replace(/`/g, '')
+    .replace(/\*\*/g, '').replace(/__/g, '');
+  if (!s) return '';
+  let cut = -1;
+  const lim = Math.min(s.length, 30);
+  for (let i = 0; i < lim; i++) {
+    const ch = s[i];
+    if ('。！？；!?;'.indexOf(ch) >= 0 && i + 1 >= 5) { cut = i + 1; break; }
+    if ('，,、：:'.indexOf(ch) >= 0 && i + 1 >= 6) { cut = i + 1; break; }
+  }
+  if (cut < 0 && s.length >= 26) cut = 26;
+  if (cut < 0) return s.length <= 40 ? s : s.slice(0, 30);
+  return s.slice(0, cut).trim();
+}
 const WARM_SCENE_Q = ['这处景点有什么特点？', '它的考据依据是什么？', '它属于哪一园、什么类型？'];
 const WARM_GLOBAL_Q = ['现在复原了多少景？', '还剩哪些景待修复？', '哪几景有三维模型？'];
 async function handleWarm(request, env, ctx, cors, body) {
@@ -992,6 +1011,37 @@ async function handleWarm(request, env, ctx, cors, body) {
       const raw = String(data?.choices?.[0]?.message?.content || '');
       const ans = finalizeAnswer(raw, digest, lang);
       if (ans && env.RATE) await env.RATE.put(ansKey, ans, { expirationTtl: 259200 });
+      const firstSeg = firstSpeechSegment(ans);
+      if (firstSeg && env.RATE) {
+        try {
+          const ttsModel = env.TTS_MODEL || 'qwen-audio-3.0-tts-plus';
+          const ttsVoice = env.TTS_VOICE || 'longanhuan_v3.6';
+          const ttsKey = 'ttsc:' + (await sha256hex(`${ttsModel}|${ttsVoice}|mp3|${firstSeg}`));
+          const existing = await env.RATE.get(ttsKey, { type: 'arrayBuffer' });
+          if (!existing || existing.byteLength <= 256) {
+            const ttsHost = (env.TTS_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com').replace(/\/+$/, '');
+            const tr = await fetch(ttsHost + '/api/v1/services/audio/tts/SpeechSynthesizer', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.AI_API_KEY}` },
+              body: JSON.stringify({ model: ttsModel, input: { text: firstSeg, voice: ttsVoice, format: 'mp3' } }),
+              signal: AbortSignal.timeout(15000),
+            });
+            if (tr.ok) {
+              const td = await tr.json();
+              const audioUrl = td?.output?.audio?.url;
+              if (audioUrl) {
+                const ar = await fetch(audioUrl.replace(/^http:\/\//i, 'https://'), { signal: AbortSignal.timeout(15000) });
+                if (ar.ok) {
+                  const buf = await ar.arrayBuffer();
+                  if (buf && buf.byteLength > 256 && buf.byteLength <= 3 * 1024 * 1024) {
+                    await env.RATE.put(ttsKey, buf, { expirationTtl: 2592000 });
+                  }
+                }
+              }
+            }
+          }
+        } catch {}
+      }
     } catch {}
   };
   if (ctx && typeof ctx.waitUntil === 'function') {
