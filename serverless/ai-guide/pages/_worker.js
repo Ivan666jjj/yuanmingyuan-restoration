@@ -22,6 +22,12 @@ export default {
       if (!cors) return json({ error: 'forbidden_origin' }, 403, {});
       return recordHit(request, env, ctx, cors);
     }
+    if (request.method === 'GET' && url.pathname === '/api/tts') {
+      const src = allowedSource(request, env);
+      if (!src) return json({ error: 'forbidden_origin' }, 403, {});
+      const text = String(url.searchParams.get('text') || '').replace(/\s+/g, ' ').trim().slice(0, 360);
+      return handleTts(request, env, ctx, src.cors, text, true);
+    }
     if (request.method !== 'POST' || (url.pathname !== '/api/ask' && url.pathname !== '/api/tts')) {
       return json({ error: 'not_found' }, 404, cors);
     }
@@ -46,32 +52,7 @@ export default {
 
     if (url.pathname === '/api/tts') {
       const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, 360);
-      if (!text) return json({ error: 'empty_text' }, 400, cors);
-      const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-      const trl = await checkTtsRate(env, ip);
-      if (!trl.ok) return json({ error: trl.daily ? 'daily_limit' : 'rate_limited', retryAfter: trl.retryAfter }, 429, { ...cors, 'Retry-After': String(trl.retryAfter) });
-      if (!env.AI_API_KEY) return json({ error: 'not_configured' }, 503, cors);
-      const host = (env.TTS_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com').replace(/\/+$/, '');
-      let tr;
-      try {
-        tr = await fetch(host + '/api/v1/services/audio/tts/SpeechSynthesizer', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.AI_API_KEY}` },
-          body: JSON.stringify({ model: env.TTS_MODEL || 'qwen-audio-3.0-tts-plus', input: { text, voice: env.TTS_VOICE || 'longanhuan_v3.6', format: 'mp3' } }),
-          signal: AbortSignal.timeout(28000),
-        });
-      } catch { return json({ error: 'tts_timeout' }, 504, cors); }
-      if (!tr.ok) return json({ error: 'tts_upstream_error' }, 502, cors);
-      let td;
-      try { td = await tr.json(); } catch { return json({ error: 'tts_bad_json' }, 502, cors); }
-      const audioUrl = td?.output?.audio?.url;
-      if (!audioUrl) return json({ error: 'tts_no_audio' }, 502, cors);
-      let ar;
-      try { ar = await fetch(audioUrl, { signal: AbortSignal.timeout(25000) }); } catch { return json({ error: 'tts_fetch_timeout' }, 504, cors); }
-      if (!ar.ok) return json({ error: 'tts_fetch_error' }, 502, cors);
-      const buf = await ar.arrayBuffer();
-      if (!buf || buf.byteLength > 3 * 1024 * 1024) return json({ error: 'tts_too_large' }, 502, cors);
-      return new Response(buf, { status: 200, headers: { ...cors, ...secHeaders(), 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store', 'Content-Length': String(buf.byteLength) } });
+      return handleTts(request, env, ctx, cors, text, false);
     }
 
     const question = String(body.question || '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -316,6 +297,129 @@ function finalizeAnswer(raw, digest, lang) {
   return out;
 }
 
+function allowedSource(request, env) {
+  const origin = request.headers.get('Origin') || '';
+  const direct = corsHeaders(origin, env);
+  if (direct) return { cors: direct };
+  const ref = request.headers.get('Referer') || '';
+  if (ref) {
+    try {
+      const c = corsHeaders(new URL(ref).origin, env);
+      if (c) return { cors: c };
+    } catch {}
+  }
+  const sfs = request.headers.get('Sec-Fetch-Site') || '';
+  if (!origin && !ref && (sfs === 'same-site' || sfs === 'same-origin')) {
+    return { cors: { 'Access-Control-Allow-Origin': '*', Vary: 'Origin' } };
+  }
+  return null;
+}
+async function handleTts(request, env, ctx, cors, text, isGet) {
+  if (!text) return json({ error: 'empty_text' }, 400, cors);
+  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'unknown';
+  if (!env.AI_API_KEY) return json({ error: 'not_configured' }, 503, cors);
+  const model = env.TTS_MODEL || 'qwen-audio-3.0-tts-plus';
+  const voice = env.TTS_VOICE || 'longanhuan_v3.6';
+  const cacheKey = 'ttsc:' + (await sha256hex(model + '|' + voice + '|mp3|' + text));
+  const rateP = checkTtsRate(env, ip, ctx);
+  if (env.RATE) {
+    try {
+      const cached = await env.RATE.get(cacheKey, { type: 'arrayBuffer', cacheTtl: 86400 });
+      if (cached && cached.byteLength > 256) {
+        if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(rateP.catch(() => {}));
+        return audioResponse(cached, cors, isGet, 'hit');
+      }
+    } catch {}
+  }
+  const trl = await rateP;
+  if (!trl.ok) return json({ error: trl.daily ? 'daily_limit' : 'rate_limited', retryAfter: trl.retryAfter }, 429, { ...cors, 'Retry-After': String(trl.retryAfter) });
+  const host = (env.TTS_BASE_URL || 'https://token-plan.maas.qianwenaiapi.com').replace(/\/+$/, '');
+  let tr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      tr = await fetch(host + '/api/v1/services/audio/tts/SpeechSynthesizer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.AI_API_KEY}` },
+        body: JSON.stringify({ model, input: { text, voice, format: 'mp3' } }),
+        signal: AbortSignal.timeout(28000),
+      });
+    } catch { tr = null; }
+    if (tr && tr.ok) break;
+    if (tr && (tr.status === 429 || tr.status === 502 || tr.status === 503) && attempt < 2) {
+      await sleep(350 * (attempt + 1));
+      continue;
+    }
+    break;
+  }
+  if (!tr) return json({ error: 'tts_timeout' }, 504, cors);
+  if (!tr.ok) return json({ error: 'tts_upstream_error' }, 502, cors);
+  let td;
+  try { td = await tr.json(); } catch { return json({ error: 'tts_bad_json' }, 502, cors); }
+  const audioUrl = td?.output?.audio?.url;
+  if (!audioUrl) return json({ error: 'tts_no_audio' }, 502, cors);
+  let ar = null;
+  for (const u of [audioUrl.replace(/^http:\/\//i, 'https://'), audioUrl]) {
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(25000) });
+      if (r.ok && r.body) { ar = r; break; }
+    } catch {}
+  }
+  if (!ar) return json({ error: 'tts_fetch_error' }, 502, cors);
+  const cl = Number(ar.headers.get('content-length') || 0);
+  if (cl > 3 * 1024 * 1024) return json({ error: 'tts_too_large' }, 502, cors);
+  if (isGet) {
+    const [stream, copy] = ar.body.tee();
+    if (env.RATE && ctx && typeof ctx.waitUntil === 'function') {
+      ctx.waitUntil(streamToBuffer(copy, 3 * 1024 * 1024).then((buf) => {
+        if (buf && buf.byteLength > 256) return env.RATE.put(cacheKey, buf, { expirationTtl: 2592000 });
+      }).catch(() => {}));
+    } else {
+      try { await copy.cancel(); } catch {}
+    }
+    return new Response(stream, { status: 200, headers: { ...cors, ...secHeaders(), 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=86400', 'X-TTS-Cache': 'miss' } });
+  }
+  const buf = await ar.arrayBuffer();
+  if (!buf || buf.byteLength > 3 * 1024 * 1024) return json({ error: 'tts_too_large' }, 502, cors);
+  if (env.RATE && ctx && typeof ctx.waitUntil === 'function') {
+    ctx.waitUntil(env.RATE.put(cacheKey, buf, { expirationTtl: 2592000 }).catch(() => {}));
+  }
+  return audioResponse(buf, cors, false, 'miss');
+}
+function audioResponse(buf, cors, isGet, cacheState) {
+  return new Response(buf, {
+    status: 200,
+    headers: {
+      ...cors,
+      ...secHeaders(),
+      'Content-Type': 'audio/mpeg',
+      'Content-Length': String(buf.byteLength),
+      'Cache-Control': isGet ? 'public, max-age=86400' : 'no-store',
+      'X-TTS-Cache': cacheState,
+    },
+  });
+}
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+async function streamToBuffer(stream, max) {
+  const reader = stream.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    total += value.byteLength;
+    if (total > max) { try { await reader.cancel(); } catch {} return null; }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) { out.set(c, off); off += c.byteLength; }
+  return out.buffer;
+}
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 const SITE_IDS = new Set(['ymy','yigezi','mingqing','zhuanshu','shijing','jiandu','portal','playground','film','rose','xingqiao','other']);
 function normSite(v) {
   const s = String(v || '').trim().toLowerCase();
@@ -514,8 +618,8 @@ async function checkRate(env, ip) {
   return { ok: true };
 }
 
-async function checkTtsRate(env, ip) {
-  const WINDOW = 600, LIMIT = 30, DAILY_LIMIT = 800, now = Date.now();
+async function checkTtsRate(env, ip, ctx) {
+  const WINDOW = 600, LIMIT = 90, DAILY_LIMIT = 1500, now = Date.now();
   const bucket = Math.floor(now / 1000 / WINDOW);
   if (env.RATE) {
     try {
@@ -524,7 +628,11 @@ async function checkTtsRate(env, ip) {
       const usedN = Number(used || 0);
       if (usedN >= DAILY_LIMIT) return { ok: false, retryAfter: secondsToUtcMidnight(now), daily: true };
       if (Number(cur || 0) >= LIMIT) return { ok: false, retryAfter: WINDOW - (Math.floor(now / 1000) % WINDOW) };
-      await Promise.all([env.RATE.put(key, String(Number(cur || 0) + 1), { expirationTtl: WINDOW + 60 }), env.RATE.put(dkey, String(usedN + 1), { expirationTtl: 172800 })]);
+      const writes = Promise.all([
+        env.RATE.put(key, String(Number(cur || 0) + 1), { expirationTtl: WINDOW + 60 }),
+        env.RATE.put(dkey, String(usedN + 1), { expirationTtl: 172800 }),
+      ]).catch(() => {});
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(writes); else await writes;
       return { ok: true };
     } catch {}
   }
