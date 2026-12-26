@@ -114,11 +114,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .brand > span:last-child span{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.main{display:flex;align-items:center;gap:28px;flex:0 0 auto}
-nav.main a{font-family:var(--serif);font-size:14px;color:var(--ink-soft);letter-spacing:.08em;position:relative;padding:6px 0;white-space:nowrap}
-nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--red);transition:width .24s}
-nav.main a:hover::after,nav.main a[aria-current="page"]::after{width:100%}
-nav.main a[aria-current="page"]{color:var(--ink)}
-.gh{font-family:var(--serif);font-size:12px;letter-spacing:.14em;padding:7px 14px;border-radius:var(--r-pill);
+nav.main a:not(.gh){font-family:var(--serif);font-size:14px;color:var(--ink-soft);letter-spacing:.08em;position:relative;padding:6px 0;white-space:nowrap}
+nav.main a:not(.gh)::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--red);transition:width .24s}
+nav.main a:not(.gh):hover::after,nav.main a:not(.gh)[aria-current="page"]::after{width:100%}
+nav.main a:not(.gh)[aria-current="page"]{color:var(--ink)}
+.gh{font-family:var(--serif);font-size:12px;line-height:1;letter-spacing:.14em;padding:7px 14px;border-radius:var(--r-pill);
   border:1px solid var(--line-strong);background:rgba(var(--card-rgb),.65);color:var(--ink);
   display:inline-flex;align-items:center;justify-content:center;min-height:34px;white-space:nowrap;transition:.22s}
 .gh:hover{border-color:var(--ink);background:var(--paper-card);
