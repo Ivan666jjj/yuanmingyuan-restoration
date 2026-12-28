@@ -1,0 +1,38 @@
+---
+// 常驻「AI 复原示意」角标（P0-2）
+// 用法：放进 position:relative 的图片容器里（首页精选图、图册卡片、单景页写实复原图、三维渲染首图）。
+// 绝对定位在右下角，不依赖 hover，移动端同样可见。
+interface Props {
+  en?: boolean;
+  class?: string;
+}
+const { en = false, class: className = '' } = Astro.props;
+const label = en ? 'AI reconstruction · not evidence' : 'AI 复原示意 · 非考古依据';
+---
+<span class:list={['ai-badge', className]} aria-hidden="true">{label}</span>
+
+<style>
+  .ai-badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 5;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 1.55;
+    letter-spacing: .01em;
+    color: #fff;
+    background: rgba(18, 16, 14, .62);
+    pointer-events: none;
+    white-space: nowrap;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ai-badge.is-left { left: 8px; right: auto; }
+  @media (max-width: 480px) {
+    .ai-badge { font-size: 11px; right: 6px; bottom: 6px; padding: 1px 6px; }
+    .ai-badge.is-left { left: 6px; right: auto; }
+  }
+</style>

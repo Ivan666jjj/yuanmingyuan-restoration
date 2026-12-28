@@ -44,7 +44,7 @@ const T = en
       title: 'Contribute · Yuanmingyuan Restoration',
       heading: 'Contribute',
       lead: complete
-        ? `All ${done.length} restored scenes in the register are complete — nothing is left to claim. Corrections, new evidence, historic photographs and 3D refinements are always welcome.`
+        ? `All ${done.length} scenes in the register are catalogued — nothing is left to claim. Corrections, new evidence, historic photographs and 3D refinements are always welcome.`
         : 'No coding required. Any AI image tool will do: submit one image, one prompt, one source, and a scene returns to the map. Old photographs or on-site shots of the ruins are just as welcome — a photo is evidence in its own right.',
       tocAria: 'Contents',
       toc: [
@@ -70,22 +70,22 @@ const T = en
       photoLeadPost: ' matter just as much: they calibrate form, ornament and scale, moving a restoration one step from “inferred” toward “documented”. A single 1870s photograph can outdo ten paragraphs of description.',
       photoLink: 'Submit photos →',
       photoLinkNote: "Accepted photos are cited in the scene's evidence",
-      listHeading: complete ? `Scenes to restore (0) — all ${done.length} restored` : `Scenes to restore (${available.length})`,
-      doneTitle: `All ${done.length} scenes are restored`,
+      listHeading: complete ? `Scenes to catalogue (0) — all ${done.length} catalogued` : `Scenes to catalogue (${available.length})`,
+      doneTitle: `All ${done.length} scenes are catalogued`,
       doneLead: 'Nothing is left unclaimed. Corrections, new evidence, photos and 3D refinements are always welcome.',
       fixLead: 'Pick the kind of fix you have in hand:',
       fixRevise: 'Source-based correction →',
       fixPhoto: 'Submit a photograph →',
       fix3d: 'Improve a 3D model →',
-      listLead: 'Filter by garden or keyword, locate the site on the map or 3D sandbox, or open nearby restored examples to study how prompts and citations are structured.',
+      listLead: 'Filter by garden or keyword, locate the site on the map or 3D sandbox, or open nearby catalogued examples to study how prompts and citations are structured.',
       filterAria: 'Filter open scenes by garden',
       searchLabel: 'Search open scenes',
       searchPlaceholder: 'Search scene, category, #code, or source…',
-      countFmt: (shown, total) => (total === 0 ? 'All restored' : shown === total ? `${total} scenes open` : `${shown} of ${total} matching`),
+      countFmt: (shown, total) => (total === 0 ? 'All catalogued' : shown === total ? `${total} scenes open` : `${shown} of ${total} matching`),
       locateMap: 'Map & 3D site',
-      refNearby: 'Nearby restored:',
+      refNearby: 'Nearby catalogued:',
       sameSiteTag: 'Same-site note',
-      viewPaired: (name) => `View restored ${name} ↗`,
+      viewPaired: (name) => `View catalogued ${name} ↗`,
       noMatch: 'No open scenes match this filter — try another garden or keyword.',
       claimBtn: 'Claim',
       claimedHeading: `In progress (${claimed.length})`,
@@ -103,7 +103,7 @@ const T = en
       title: '参与共建 · 圆明园数字复原计划',
       heading: '参与共建',
       lead: complete
-        ? `待认领清单已清零——${done.length} 景已全部复原完成。仍欢迎纠错、补充新证据与照片、修订三维模型。`
+        ? `待认领清单已清零——${done.length} 景已建档。仍欢迎纠错、补充新证据与照片、修订三维模型。`
         : '不需要会写代码。会用任意 AI 图像工具即可：交一张图、一段提示词、一个出处，就能让一个景点重新出现在地图上。手上有老照片或遗址实拍也一样欢迎——照片本身就能成为复原的考据依据。',
       tocAria: '本页目录',
       toc: [
@@ -111,7 +111,7 @@ const T = en
         ['spec', '提交清单'],
         ['three-d', '三维复原'],
         ['photo', '照片与影像'],
-        ['list', '待修复'],
+        ['list', '待建档'],
         ['claimed', '认领中'],
         ['wall', '贡献者'],
       ],
@@ -129,22 +129,22 @@ const T = en
       photoLeadPost: '都是同等重要的贡献：它们能校准形制、纹样和尺度，让复原从“推断”多走一步到“有据”。一张 1870 年代的老照片，可能胜过十段文字描述。',
       photoLink: '提交照片与影像 →',
       photoLinkNote: '收录的照片会出现在对应景点的考据来源中',
-      listHeading: complete ? `待修复景点（0）· 已全部复原` : `待修复景点（${available.length}）`,
-      doneTitle: `全部 ${done.length} 景已复原完成`,
+      listHeading: complete ? `待建档景点（0）· 已全部建档` : `待建档景点（${available.length}）`,
+      doneTitle: `全部 ${done.length} 景已建档`,
       doneLead: '没有待认领的景点了。欢迎纠错、补充新证据与照片，或修订三维模型。',
       fixLead: '按你手上的材料选择提交入口：',
       fixRevise: '提出考据修订 →',
       fixPhoto: '提交照片与影像 →',
       fix3d: '提交三维改进 →',
-      listLead: '按园区或关键词快速挑选，可先点击“沙盘/地图定位”查看点位与基座位置，或参考相邻已复原详情页的成图风格、提示词与考据格式后再认领。',
+      listLead: '按园区或关键词快速挑选，可先点击“沙盘/地图定位”查看点位与基座位置，或参考相邻已建档详情页的成图风格、提示词与考据格式后再认领。',
       filterAria: '按园区筛选待认领景点',
       searchLabel: '搜索待认领景点',
       searchPlaceholder: '搜景名、分类、#编号或文献出处…',
-      countFmt: (shown, total) => (total === 0 ? '全部已复原' : shown === total ? `共 ${total} 景待认领` : `当前匹配 ${shown} / ${total} 景`),
+      countFmt: (shown, total) => (total === 0 ? '全部已建档' : shown === total ? `共 ${total} 景待认领` : `当前匹配 ${shown} / ${total} 景`),
       locateMap: '沙盘/地图定位',
-      refNearby: '参考相邻已复原：',
+      refNearby: '参考相邻已建档：',
       sameSiteTag: '同址对照提示',
-      viewPaired: (name) => `查看已复原「${name}」↗`,
+      viewPaired: (name) => `查看已建档「${name}」↗`,
       noMatch: '没有符合条件的待认领景点，试试切换园区或更换关键词。',
       claimBtn: '认领',
       claimedHeading: `认领中（${claimed.length}）`,
@@ -466,12 +466,12 @@ const T = en
       }
       countEl.textContent = en
         ? total === 0
-          ? 'All restored'
+          ? 'All catalogued'
           : shown === total
             ? `${total} scenes open`
             : `${shown} of ${total} matching`
         : total === 0
-          ? '全部已复原'
+          ? '全部已建档'
           : shown === total
             ? `共 ${total} 景待认领`
             : `当前匹配 ${shown} / ${total} 景`;

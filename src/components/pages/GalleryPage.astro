@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AiBadge from '../AiBadge.astro';
 import scenes from '../../data/scenes.json';
 import sceneEvidence from '../../data/sceneEvidence.json';
 import { tGarden, tCategory, tTier } from '../../data/i18n.js';
@@ -31,7 +32,7 @@ const T = en
   ? {
       title: 'Gallery · Yuanmingyuan Restoration',
       heading: 'Restoration Gallery',
-      lead: `${done.length} scenes restored${has3d ? `, ${has3d} with a rotatable 3D model` : ''}. ${open.length} scenes still await restoration. Each image cites its reference and model; open any scene for its full detail page.`,
+      lead: `${done.length} scenes — all catalogued, each with a rotatable 3D model. Every image carries its evidence grade (A/B); see Method for the grading criteria.`,
       gardenAria: 'Filter by garden',
       allGardens: 'All gardens',
       quickAria: 'Quick filters',
@@ -44,14 +45,14 @@ const T = en
       catAria: 'Filter by architecture type',
       allCats: 'All types',
       searchPlaceholder: 'Search scene or source…',
-      searchAria: 'Search restored scenes',
+      searchAria: 'Search catalogued scenes',
       reset: 'Reset',
       colsAria: 'Grid columns',
       cols2Title: '2-column gallery view',
       cols3Title: '3-column compact view',
       scrollLeftAria: 'Scroll types left',
       scrollRightAria: 'Scroll types right',
-      emptyMsg: 'No restored scenes match the current filters.',
+      emptyMsg: 'No catalogued scenes match the current filters.',
       emptyReset: 'Reset all filters',
       modelPrefix: 'Model: ',
       client: {
@@ -61,7 +62,7 @@ const T = en
   : {
       title: '复原图册 · 圆明园数字复原计划',
       heading: '复原图册',
-      lead: `${done.length} 景已复原${has3d ? `，其中 ${has3d} 景可旋转查看三维模型` : ''}；还有 ${open.length} 景待修复。每图均标注参照文献与生成模型；点击进入单景详情页。`,
+      lead: `${done.length} 景全部已建档，每景都可旋转查看三维模型。每张图标注证据等级（A/B），分级标准见「复原方法」。`,
       gardenAria: '按三园筛选',
       allGardens: '三园全部',
       quickAria: '快捷筛选',
@@ -74,14 +75,14 @@ const T = en
       catAria: '按建筑类型筛选',
       allCats: '全部类型',
       searchPlaceholder: '搜索景名或文献…',
-      searchAria: '搜索已复原景点',
+      searchAria: '搜索已建档景点',
       reset: '重置',
       colsAria: '网格列数',
       cols2Title: '两列大图视图',
       cols3Title: '三列紧凑视图',
       scrollLeftAria: '向左滚动建筑类型',
       scrollRightAria: '向右滚动建筑类型',
-      emptyMsg: '当前筛选条件下暂无已复原景点。',
+      emptyMsg: '当前筛选条件下暂无已建档景点。',
       emptyReset: '重置全部筛选',
       modelPrefix: '生成模型：',
       client: {
@@ -168,7 +169,8 @@ const T = en
             >
               <figure class="g">
                 <div class="ph">
-                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} restoration` : `${s.name}复原图`} loading={idx < 6 ? "eager" : "lazy"} fetchpriority={idx < 3 ? "high" : undefined} decoding="async" />
+                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} (AI reconstruction, not archaeological evidence)` : `${s.name}复原图（AI 复原示意，非考古依据）`} loading={idx < 6 ? "eager" : "lazy"} fetchpriority={idx < 3 ? "high" : undefined} decoding="async" />
+                  <AiBadge en={en} />
                   {(s.model3d || hasSrc || isSilk) && (
                     <div class="ph-badges">
                       {s.model3d && <span class="badge-3d">3D</span>}

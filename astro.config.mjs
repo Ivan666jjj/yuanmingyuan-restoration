@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -43,6 +44,21 @@ const localAssets = [
   ...scanLocalAssets('images/3d', 'images/3d'),
 ];
 
+// 2026-12-28 图片缓存加固：Cloudflare Pages 静态资源默认 Cache-Control: max-age=604800（7 天），
+// 图片 url 不带版本号时，改图后旧访客 7 天内仍看到旧图（“图册没更新 / 还是旧绘本”）。
+// 构建时给 public/images、og 下每个文件算内容哈希，cdnUrl() 统一追加 ?v=<hash>，改图即换 URL。
+const assetVer = {};
+for (const dir of ['images/thumbs', 'images/restorations', 'images/hero', 'images/3d', 'images/silk', 'images/sources', 'images/maps', 'og']) {
+  const abs = path.join(process.cwd(), 'public', dir);
+  try {
+    for (const f of fs.readdirSync(abs)) {
+      if (f.startsWith('.')) continue;
+      const h = crypto.createHash('md5').update(fs.readFileSync(path.join(abs, f))).digest('hex').slice(0, 8);
+      assetVer[`/${dir}/${f}`] = h;
+    }
+  } catch {}
+}
+
 export default defineConfig({
   site: isCloudflare ? 'https://ymy-restoration.pages.dev' : 'https://Ivan666jjj.github.io',
   base: isCloudflare ? '/' : '/yuanmingyuan-restoration',
@@ -53,6 +69,7 @@ export default defineConfig({
       __CDN_REF__: JSON.stringify(cdnRef),
       __CDN_VER__: JSON.stringify(cdnVer),
       __LOCAL_ASSETS__: JSON.stringify(isCloudflare ? localAssets : []),
+      __ASSET_VER__: JSON.stringify(assetVer),
     },
     build: {
       chunkSizeWarningLimit: 650,

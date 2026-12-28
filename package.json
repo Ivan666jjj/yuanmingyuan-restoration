@@ -10,7 +10,8 @@
     "thumb": "node scripts/gen-thumbs.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "smoke": "node scripts/smoke-test.mjs"
+    "smoke": "node scripts/smoke-test.mjs",
+    "grades": "node scripts/check-grades.mjs"
   },
   "dependencies": {
     "astro": "^7.4.7",
