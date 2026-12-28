@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28 晚（背景音升级为完整版 v3）
+- 背景音换成 happyshrimp-2.0 生成的 **完整版** 纯器乐（原始输出 3 分 45 秒、225.03 s、无人声，返回无 lyrics）：
+  日间《圆明园福海·晨风松竹（完整版）》与夜间《圆明园福海·月夜静泊（完整版）》，提示词扩成「引子—A—B—A′—桥段—尾段—尾声」七段式（`scripts/audio/gen_bgm_happyshrimp.py`）。
+- 新文件 `public/audio/garden-day-v3.mp3`（3 分 24 秒无缝循环，−21.4 LUFS）、`public/audio/garden-night-v3.mp3`（3 分 34 秒无缝循环，−22.9 LUFS）。
+  循环改用「前卷（pre-roll）等功率交叉淡化」：循环末 8 秒与 x[a−8,a] 混合，回绕正好落在 x[a]，波形连续无爆点（旧 v2 的交叉淡化位置不连续，已由 v3 取代）。
+- `Base.astro` 的 `<audio>` 指向 v3；方法页中英文「音频来源」表格与注记改为 v3 与 3:24 / 3:34；v2（90 秒短循环）与 v1（84 秒程序化）保留在 `public/audio/` 作备用。
+- 并在桌面 `~/Desktop/圆明园背景音_完整版/` 放了一份完整版（−16 LUFS、192 kbps）与网站循环版。
+
 ## 2026-12-28（背景音改用百炼 happyshrimp-2.0 纯器乐）
 - 全站背景音换成生成式音频模型制作的纯器乐：阿里云百炼（Model Studio）`happyshrimp-2.0`，按项目自写的中文提示词生成 90 秒、全程无人声（不传 lyrics）的两段音乐——日间《圆明园福海·晨风松竹》（古琴散板、洞箫、竹笛远声、松风竹叶、远水、稀疏鸟鸣）、夜间《圆明园福海·月夜静泊》（低音洞箫与低音古琴、夜风、远水、夏夜虫鸣）。
 - 新文件 `public/audio/garden-day-v2.mp3`（70 s 无缝循环，−21 LUFS）、`public/audio/garden-night-v2.mp3`（76 s 无缝循环，−22.5 LUFS）：原始输出裁到稳态乐段，首尾 5 秒等功率交叉淡化闭环，ffmpeg loudnorm 两遍归一，MP3 128 kbps；改为 `-v2` 新文件名以绕过 Cloudflare Pages 7 天静态缓存。
