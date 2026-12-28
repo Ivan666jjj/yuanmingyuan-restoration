@@ -1324,8 +1324,11 @@ export function mountThreeViewer(container, options = {}) {
 
   function growthKindOf(name) {
     const n = String(name || '').toLowerCase();
-    if (/terrain|water|ground|land|hill|mound|env|pond|lake|field|bank|plinth/.test(n)) return 0;
+    // 显式建筑/构件前缀归殿宇（避免 Bldg_WestHillHall 等误命中 hill）
+    if (/^(bldg|arch|plaque|detail)_/.test(n)) return 1;
+    // 花木山石先于地形判定（避免 Landscape_* 被地形正则中的 land 误吞）
     if (/landscape|tree|trees|rock|garden|foliage|pine|willow|blossom|plant|woods/.test(n)) return 2;
+    if (/terrain|water|ground|(^|[^a-z])land([^a-z]|$)|island|hill|mound|env|pond|lake|field|bank|plinth/.test(n)) return 0;
     return 1;
   }
 
