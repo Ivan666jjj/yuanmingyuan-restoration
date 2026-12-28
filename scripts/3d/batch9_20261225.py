@@ -134,15 +134,26 @@ def build(sid, mats):
         water(env, 0, 0, 160, 130)
         land(env, 0, -6, 48, 42, 0.40); bank(env, 0, -26.5, 48.6, 1.0); bank(env, 0, 14.5, 48.6, 1.0); bank(env, -24, -6, 1.0, 42); bank(env, 24, -6, 1.0, 42)
         land(env, 0, 42, 120, 28, 0.40)
+        # 2026-12-28 修：补「南倚土山」「隔池北望生冬室院落（殿宇＋围墙）」、岸边柳行；
+        # 原两株柳 (-8,26)/(8,26) 种在水里，移到岛北岸；桥 span 10→13，接到北岸。
+        env.add_sphere((0, -23.0, 0.2), 7.5, (1.9, 0.75, 0.40), 'grass', seg=14, ring=8)
+        hall(arch, 0, 46, 0.40, bays=5, bay_w=3.6, depth=8.0, col_h=3.5, rot=0)
+        hall(arch, -27, 45, 0.40, bays=3, bay_w=3.2, depth=6.0, col_h=3.2, rot=0)
+        hall(arch, 27, 45, 0.40, bays=3, bay_w=3.2, depth=6.0, col_h=3.2, rot=0)
+        for wx in (-30, 30):
+            arch.add_box((wx, 32.0, 1.75), (30, 0.6, 2.7), 'wall_palace_red')
+            arch.add_box((wx, 32.0, 3.2), (30.6, 0.95, 0.25), 'roof_gray')
         open_hall(arch, 0, -8, 0.40, bays=3, bay_w=3.4, depth=5.6, col_h=3.25, rot=math.pi)
         plaque(arch, 0, -11.6, 1.0+2.65, 2.2, 0.62, rot=math.pi)
         pav_hex(arch, -18, -10, 0.40, radius=2.4)
-        arch.add_marble_bridge(0, 20, z_water=-0.05, span=10.0, width=3.0, arch_rise=1.2, rot_z=0)
+        arch.add_marble_bridge(0, 21.5, z_water=-0.05, span=13.0, width=3.0, arch_rise=1.2, rot_z=0)
         for rx, ry, rs in [(-8, 6, 4.5), (8, 4, 4), (-14, 2, 3), (14, 6, 3.2)]:
             nat.add_sphere((rx, ry, 0.40+0.55*rs), rs*1.25, (1.3,1,0.9), 'rock_taihu', seg=8, ring=6)
-        tree_line(nat, [(-18, -20, .4), (18, -20, .4), (-20, 8, .4), (20, 8, .4), (-8, 26, .4), (8, 26, .4)], 'willow', 1817)
+        tree_line(nat, [(-18, -20, .4), (18, -20, .4), (-20, 8, .4), (20, 8, .4), (-16, 14, .4), (16, 14, .4)], 'willow', 1817)
         tree_line(nat, [(-12, 10, .4), (12, 10, .4), (-20, -2, .4)], 'pine', 1818)
-        hero=((-52, -62, 36), (0, 0, 2.5)); size=140
+        tree_line(nat, [(-30, 31.0, .4), (30, 31.0, .4), (-8, 31.0, .4), (8, 31.0, .4), (-44, 31.0, .4), (44, 31.0, .4)], 'willow', 1819)
+        tree_line(nat, [(-40, 34, .4), (40, 34, .4)], 'pine', 1820)
+        hero=((-52, -62, 36), (0, 0, 2.5)); size=150
     elif sid == 'handeyuan':
         water(env, -34, 0, 34, 130)
         land(env, 28, 0, 88, 130, 0.40)
