@@ -3366,35 +3366,99 @@
   "fanghu": [
     {
       "pos": [
-        2.0,
-        9.92,
-        -6.0
+        0.0,
+        7.6,
+        26.2
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "方壶胜境主体建筑",
-      "labelEn": "Fanghu Shengjing main structure",
-      "note": "方壶胜境主殿（精修三维参数化模型，非测绘）：面阔三间，重檐黄琉璃瓦、绿琉璃剪边，起脊屋面，前檐悬右起金字「方壺勝境」匾，檐下施彩画枋与斗栱。",
-      "noteEn": "Main hall of Fanghu Shengjing (refined parametric 3D model, not a survey): three bays wide, double-eave yellow glazed-tile roof, green glazed trim, with a gilded right-to-left plaque reading “方壺勝境” under the front eaves."
+      "label": "福海石台三亭与「方壺勝境」匾",
+      "labelEn": "Three Lake Terraces & Plaque",
+      "note": "福海中三座汉白玉石台伸入湖面，中为黄琉璃重檐方亭悬「方壺勝境」匾，左右蓝琉璃黄剪边重檐方亭，以石桥接岸。",
+      "noteEn": "Three white marble terraces extending into Fuhai Lake: central yellow-glazed double-eave square pavilion bearing the Fanghu Shengjing plaque, flanked by blue-glazed pavilions linked by stone bridges."
     },
     {
       "pos": [
-        2.0,
-        1.11,
-        1.3
+        0.0,
+        8.8,
+        9.3
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "台基与地面",
-      "labelEn": "Terrace and ground",
-      "note": "主殿须弥座台基与南向踏跺，前设丹陛石与汉白玉石灯；四周庭院铺地、围廊、石桥与植栽按清宫园林规制布置。",
-      "noteEn": "Sumeru plinth and south steps of the main hall with a carved ramp and white-marble stone lanterns; courtyard paving, corridors, bridges and planting follow Qing imperial garden practice."
+      "label": "绿琉璃五间正殿",
+      "labelEn": "Green-Glazed Main Hall",
+      "note": "前院五间绿琉璃瓦黄剪边正殿，两侧配殿与游廊合围。",
+      "noteEn": "Five-bay main hall with green-glazed tiles and yellow trim, flanked by side halls and connecting corridors."
+    },
+    {
+      "pos": [
+        0.0,
+        9.5,
+        -5.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "白台玉兰院与后殿",
+      "labelEn": "Magnolia Court & Rear Hall",
+      "note": "中院白石台基上设玉兰庭院与鼎炉，北接五间后殿与东西配殿。",
+      "noteEn": "Elevated white marble courtyard planted with magnolias and bronze incense burners, leading to the rear hall and side wings."
+    },
+    {
+      "pos": [
+        0.0,
+        16.5,
+        -19.3
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "蓝琉璃三层重檐高楼",
+      "labelEn": "Three-Storey Blue-Glazed Tower",
+      "note": "高台之上耸立蓝琉璃三层重檐主楼，两侧辅以紫灰瓦配殿，北倚土山。",
+      "noteEn": "Monumental three-storey blue-glazed tower crowning the rear high terrace, flanked by purple-grey tiled side halls against the northern hill."
+    },
+    {
+      "pos": [
+        38.5,
+        7.5,
+        -2.3
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "东侧黄瓦红墙院落",
+      "labelEn": "East Yellow-Tile Courtyard",
+      "note": "主轴以东为黄琉璃瓦红墙独立院落，经宫门与前排房舍呼应。",
+      "noteEn": "Independent red-walled courtyard with yellow-glazed roofs east of the central axis."
+    },
+    {
+      "pos": [
+        -38.0,
+        3.2,
+        9.5
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "西侧石拱桥与曲廊",
+      "labelEn": "West Arch Bridge & Veranda",
+      "note": "西侧山涧上跨白石拱桥，衔接临水亭榭与西山曲廊。",
+      "noteEn": "White marble arch bridge over the western stream linking lakeside pavilions and winding hilltop verandas."
     }
   ],
   "pengdao": [
@@ -4158,83 +4222,99 @@
   "zibishanfang": [
     {
       "pos": [
-        2.6,
+        0.0,
+        6.2,
+        31.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "南河池宫门与码头",
+      "labelEn": "South Canal Gate & Pier",
+      "note": "南临河池设宫门与登岸石码头，北经山石磴道通往内宫门。",
+      "noteEn": "South waterside palace gate and landing pier opening onto stone steps toward the inner gate."
+    },
+    {
+      "pos": [
+        0.0,
+        6.0,
+        16.4
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "内宫门与「紫碧山房」御匾",
+      "labelEn": "Inner Gate & Zibi Shanfang Plaque",
+      "note": "中轴内宫门南檐悬「紫碧山房」匾，自此沿叠落游廊拾级而上。",
+      "noteEn": "Inner palace gate bearing the Zibi Shanfang plaque, leading up terraced corridors."
+    },
+    {
+      "pos": [
+        0.0,
+        8.2,
+        0.3
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "横云堂",
+      "labelEn": "Hengyun Hall",
+      "note": "中轴台地主堂，灰瓦卷棚、朱柱粉墙，前后由游廊串联。",
+      "noteEn": "Central terrace hall with grey rolled-ridge tiles, crimson columns, and whitewashed walls."
+    },
+    {
+      "pos": [
+        0.0,
+        11.8,
+        -12.9
+      ],
+      "norm": [
+        0,
+        1,
+        0
+      ],
+      "label": "乐在人和（二层主楼）",
+      "labelEn": "Lezai Renhe Pavilion",
+      "note": "居于全园中轴最高台地上的二层主楼，俯瞰南池与西山。",
+      "noteEn": "Two-storey main pavilion standing on the highest central terrace overlooking the ponds."
+    },
+    {
+      "pos": [
+        -32.0,
         7.6,
-        -5.0
+        6.5
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "台基主殿（紫碧山房）",
-      "labelEn": "Zibi Shanfang Main Hall",
-      "note": "倚山层台而建的五间主殿，体现“山起西北”格局。",
-      "noteEn": "Five-bay terraced main hall anchored against the artificial mountain."
+      "label": "西池澄素楼与石桥",
+      "labelEn": "Chengsu Tower & West Bridge",
+      "note": "西池中临水楼阁，经单孔白石桥与牌楼连回主院。",
+      "noteEn": "Waterside tower in the western pond connected to the main court via a marble bridge and memorial archway."
     },
     {
       "pos": [
-        2.6,
-        6.4,
-        -1.82
+        18.0,
+        11.5,
+        -27.8
       ],
       "norm": [
         0,
         1,
         0
       ],
-      "label": "「紫碧山房」匾额",
-      "labelEn": "Zibi Shanfang Plaque",
-      "note": "南檐下悬深蓝底金字右起「房山碧紫」匾。",
-      "noteEn": "Deep-indigo gold-lettered plaque under the south eave reading Zibi Shanfang."
-    },
-    {
-      "pos": [
-        15.5,
-        13.8,
-        -13.8
-      ],
-      "norm": [
-        0,
-        1,
-        0
-      ],
-      "label": "寒山顶峰殿宇",
-      "labelEn": "Hanshan Summit Hall",
-      "note": "叠石高阜之上的山巅三间屋宇，松林环映。",
-      "noteEn": "Three-bay hilltop hall perched atop the Hanshan rockery ridge."
-    },
-    {
-      "pos": [
-        -23.5,
-        7.6,
-        -4.2
-      ],
-      "norm": [
-        0,
-        1,
-        0
-      ],
-      "label": "西湖二层临水楼",
-      "labelEn": "West Lakeside Two-Story Hall",
-      "note": "西侧清溪孤岛上的双层观景楼阁，经石桥与主院相连。",
-      "noteEn": "Two-story viewing hall on the western islet linked by a marble footbridge."
-    },
-    {
-      "pos": [
-        3.2,
-        4.8,
-        8.8
-      ],
-      "norm": [
-        0,
-        1,
-        0
-      ],
-      "label": "中庭方亭（顺不天意象）",
-      "labelEn": "Courtyard Square Pavilion",
-      "note": "前院与山麓之间的攒尖方亭，串联东侧爬山游廊。",
-      "noteEn": "Square pyramid-roof pavilion linking the forecourt and eastern corridor."
+      "label": "东北霁华楼与坐霄汉",
+      "labelEn": "Jihua Tower & Zuoxiaohan",
+      "note": "东北高阜叠石之上错落布置霁华楼、坐霄汉与六方亭。",
+      "noteEn": "Upper northeast rocky hillside crowned by Jihua Tower, Zuoxiaohan, and a hexagonal pavilion."
     }
   ],
   "ruofanzhige": [
