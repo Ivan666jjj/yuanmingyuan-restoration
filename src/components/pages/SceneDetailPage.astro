@@ -454,7 +454,6 @@ const ldItems = [
       </div>
 
       <div class="sd-actions">
-        <a class="sd-act-btn" href={`${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((en ? '[Revision] ' : '[修订] ') + sName)}`} target="_blank" rel="noopener">{en ? 'Report an issue / revision ↗' : '本页需复核 / 提出修订 ↗'}</a>
         <a class="sd-act-btn" href={asset(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
         <a class="sd-act-btn" href={asset(scene.image)} download={`${dlPrefix}-AI复原示意.webp`} data-jpg={`${dlPrefix}-AI复原示意.jpg`}>{T.dlImg}</a>
         {silkImg && <a class="sd-act-btn" href={asset(silkImg)} target="_blank" rel="noopener">{en ? '1744 silk-album redraw ↗' : '绢本界画重绘 ↗'}</a>}
