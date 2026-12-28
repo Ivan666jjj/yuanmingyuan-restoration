@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28（背景音改用百炼 happyshrimp-2.0 纯器乐）
+- 全站背景音换成生成式音频模型制作的纯器乐：阿里云百炼（Model Studio）`happyshrimp-2.0`，按项目自写的中文提示词生成 90 秒、全程无人声（不传 lyrics）的两段音乐——日间《圆明园福海·晨风松竹》（古琴散板、洞箫、竹笛远声、松风竹叶、远水、稀疏鸟鸣）、夜间《圆明园福海·月夜静泊》（低音洞箫与低音古琴、夜风、远水、夏夜虫鸣）。
+- 新文件 `public/audio/garden-day-v2.mp3`（70 s 无缝循环，−21 LUFS）、`public/audio/garden-night-v2.mp3`（76 s 无缝循环，−22.5 LUFS）：原始输出裁到稳态乐段，首尾 5 秒等功率交叉淡化闭环，ffmpeg loudnorm 两遍归一，MP3 128 kbps；改为 `-v2` 新文件名以绕过 Cloudflare Pages 7 天静态缓存。
+- 新增 `scripts/audio/gen_bgm_happyshrimp.py`（提交→轮询→下载→裁剪/循环/归一/编码，全程可复现；key 只从 macOS 钥匙串读）；`scripts/audio/make_ambient.py` 与旧的 84 秒 `garden-day.mp3` / `garden-night.mp3` 保留为非 AI 备用。
+- 方法页（中英文）「音频来源与署名」同步改写：如实标注 AI 生成、模型名、处理流程与许可；`<audio>` 指向新文件。
+
 ## 2026-12-24（高精度模型加速）
 - 新增 Web 专用压缩模型 `public/models-web/<id>.glb`（116 景，WebP 贴图 + Meshopt 几何压缩）：模型总量 146.8 MB → 33.7 MB（-77%），最大景正大光明 8.24 → 2.49 MB；原始 `public/models/` 保留用于 GLB 下载、手机 AR 与数字沙盘。
 - `threeViewer` 接入 `MeshoptDecoder`（three 自带模块，内嵌 wasm）；场景详情页与 `/3d/` 优先加载 `models-web`，失败自动回退原模型；`_headers` 为 `/models-web/*` 设置一年 immutable 缓存，CSP 增加 `'wasm-unsafe-eval'`。
