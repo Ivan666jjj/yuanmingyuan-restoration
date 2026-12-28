@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 夜（8 景 3D + 2D 重制：茹古涵今 / 鉴碧亭 / 映清斋 / 如园 / 松风萝月 / 湛清轩 / 春泽斋 / 生冬室）
+- 按《圆明园百景图志》本景条目与平面图（茹古涵今据《四十景图咏》绢本 + 乾隆中期平面图）整景重写 3D 脚本：
+  `scripts/3d/{ruguhanjin,jianbiting,yingqingzhai,ruyuan,songfenglouyue,zhanqingxuan,chunzezhai,shengdongshi}.py`，
+  新增共享环境构件库 `scripts/3d/ymy_env.py`；改为「水面 + 岛屿/堤岸 + 建筑群 + 花木山石 + 远景」全环境底稿（各 13–19 个顶层节点，GLB 1.6–2.4 MB）。
+- 重渲 3D 主图（2940×1912）与三视图（1920×1200）；`models-web` meshopt 压缩（0.47–0.66 MB）、`models-lod` 3.2k 面 LOD。
+- 用百炼 qwen-image-3.0-pro（按量计费，edit）以新 3D 主图为严格同视角底稿重绘 8 景 2D 复原图（2940×1912 webp）+ 缩略图 720×468 + OG 1200×630。
+- `scenes.json` 8 景的 model / prompt / basis / camera 与 `modelHotspots.json` 热点（按新模型坐标与形制重写，如湛清轩改回「湖心小岛敞厅三间四围廊」）。
+- 主要纠偏：湛清轩去掉黄琉璃大殿与红墙大院，改回湖心小岛三间敞厅 + 过河厅 + 正觉寺；茹古涵今补回方形重檐韶景轩与四面环水格局；映清斋改为池周九间斜向书斋 + 昭旷亭 + 晴望楼；如园改为江南式池沼亭榭园林；其余各景按平面图补齐桥、船坞、亭榭与水面。
+
 ## 2026-12-28 晚（背景音升级为完整版 v3）
 - 背景音换成 happyshrimp-2.0 生成的 **完整版** 纯器乐（原始输出 3 分 45 秒、225.03 s、无人声，返回无 lyrics）：
   日间《圆明园福海·晨风松竹（完整版）》与夜间《圆明园福海·月夜静泊（完整版）》，提示词扩成「引子—A—B—A′—桥段—尾段—尾声」七段式（`scripts/audio/gen_bgm_happyshrimp.py`）。

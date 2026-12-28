@@ -1,189 +1,179 @@
 #!/usr/bin/env python3
 """
-映清斋（yingqingzhai）Blender 5.3.1 参数化精修重建脚本（替换 Auto-15 低模）。
+映清斋（yingqingzhai）—— 2026-12-28 重制（依《圆明园百景图志》「映清斋平面图（乾隆中期格局）」）
 
-依据 `sceneEvidence.json` / 《圆明园百景图志》条目摘要：
-- 位于长春园玉玲珑馆之南，乾隆三十一年（1766）新添建，三面临池；
-- 主建筑为面阔九间书斋（悬繁体右起「齋清映」匾），左右弓形游廊面水，
-  配临池重檐四方亭（昭旷亭）、二层晴望楼、益思堂与跨池单孔石拱桥。
-
-Usage:
-  /snap/bin/blender --background --python scripts/3d/yingqingzhai.py
+格局（据图二、条目文字）：
+  - 长春园玉玲珑馆之南，乾隆三十一年（1766）新建，占地 5000 m²、建筑面积 1100 m²。
+  - 映清斋为东北斜向钟式书斋九间，三面临池，左右为弓形游廊亦面水，外檐悬「映清斋」匾（右起「齋清映」）。
+  - 临池重檐四方亭昭旷亭（池北）；池南晴望楼（南向楼上下各五间）；池东敞厅月香水影（朝东三间）。
+  - 西院益思堂（三间）、豁如室（五间）、陶嘉书屋；东南六方亭，西侧云容水态；西北石桥跨水。
 """
-
+import argparse
 import math
 import random
 import sys
 from pathlib import Path
 
-import bmesh
 import bpy
-from mathutils import Vector
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parents[1]
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from ymy_kit import (
-    MeshGroup,
-    add_camera,
-    build_standard_palette,
-    clear_scene,
-    export_glb,
-    generate_plaque_texture,
-    render_standard_views,
+    MeshGroup, add_camera, build_standard_palette, clear_scene, export_glb,
+    generate_plaque_texture, render_standard_views,
+)
+from ymy_env import (
+    WATER_TOP, add_double_eave_hall, add_extra_mats, add_pavilion, add_plaque_board,
+    add_wall_line, blossom_tree, land, lotus_patch, pine_tree, taihu_rock, water, willow_tree,
 )
 
-
-def add_plaque_board(name, center, width, height, mats, mat_key="plaque_main"):
-    cx, cy, cz = center
-    hw, hh = width * 0.5, height * 0.5
-    thick = 0.08
-    frame = MeshGroup(f"{name}_Frame", mats)
-    frame.add_box((cx, cy, cz), (width + 0.16, thick, height + 0.14), "bronze_gold")
-    frame.finalize()
-
-    bm = bmesh.new()
-    uv_layer = bm.loops.layers.uv.new("UVMap")
-    y_front = -thick * 0.5 - 0.014
-    v0 = bm.verts.new(Vector((cx - hw, cy + y_front, cz - hh)))
-    v1 = bm.verts.new(Vector((cx + hw, cy + y_front, cz - hh)))
-    v2 = bm.verts.new(Vector((cx + hw, cy + y_front, cz + hh)))
-    v3 = bm.verts.new(Vector((cx - hw, cy + y_front, cz + hh)))
-    f = bm.faces.new([v0, v1, v2, v3])
-    for loop, uv in zip(f.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
-        loop[uv_layer].uv = uv
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-    obj.data.materials.append(mats[mat_key])
-    return obj
+REPO_ROOT = SCRIPT_DIR.parents[1]
+PUBLIC_DIR = REPO_ROOT / "public"
 
 
-def add_soft_willow(grp, x, y, z0, h=6.2, r=1.9):
-    grp.add_cylinder((x, y, z0 + h * 0.28), 0.16, h * 0.56, "bark_brown", segments=7)
-    grp.add_sphere((x, y, z0 + h * 0.72), r * 0.90, (1.12, 1.04, 0.72), "willow_leaf", seg=10, ring=7)
-    for k in range(5):
-        ang = k * (math.pi * 2.0 / 5.0) + 0.35
-        grp.add_sphere(
-            (x + math.cos(ang) * r * 0.56, y + math.sin(ang) * r * 0.56, z0 + h * 0.62),
-            r * 0.50, (0.95, 0.95, 0.86), "willow_leaf", seg=8, ring=6,
-        )
+def parse_args():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser(description="映清斋 三维复原底稿")
+    ap.add_argument("--glb-only", action="store_true")
+    ap.add_argument("--out", default=str(PUBLIC_DIR / "models" / "yingqingzhai.glb"))
+    ap.add_argument("--renders", default=str(PUBLIC_DIR / "images" / "3d"))
+    ap.add_argument("--samples", type=int, default=24)
+    return ap.parse_args(argv)
 
 
-def build_scene(mats):
-    # 1. Three-sided water-surrounded peninsula overlooking southern lotus lake
-    env = MeshGroup("YQZ_Peninsula_Lake", mats)
-    env.add_box((0.0, 0.0, -0.36), (76.0, 72.0, 0.52), "water_lake")
-    env.add_box((0.0, 4.0, 0.06), (48.0, 36.0, 0.72), "grass")
-    for cx, cy, sx, sy in [
-        (0.0, -14.2, 48.8, 1.0), (0.0, 22.2, 48.8, 1.0),
-        (-24.2, 4.0, 1.0, 36.8), (24.2, 4.0, 1.0, 36.8),
-    ]:
-        env.add_box((cx, cy, 0.10), (sx, sy, 0.76), "stone_bank")
-    env.add_box((0.0, 1.0, 0.42), (32.0, 22.0, 0.09), "paving_court")
-    # Small foreground south shore landing for the stone arch bridge
-    env.add_box((0.0, -25.8, 0.04), (24.0, 8.5, 0.66), "grass")
-    env.add_box((0.0, -21.4, 0.08), (24.4, 0.8, 0.72), "stone_bank")
-    env.finalize()
+def build(mats):
+    env = MeshGroup("Terrain_Water", mats)
+    pine_nat = MeshGroup("Landscape_Pines", mats)
+    willow_nat = MeshGroup("Landscape_Willows", mats)
+    rock_nat = MeshGroup("Landscape_Rocks", mats)
+    blossom_nat = MeshGroup("Landscape_Blossoms", mats)
 
-    # 2. Nine-bay study hall, bow corridors, Zhaokuang double-eave square pavilion & Qingwang Lou
-    arch = MeshGroup("YQZ_Architecture", mats)
+    # ---------- 1. 池水与环池陆地 ----------
+    water(env, 0, 0, 110, 90)
+    land(env, 0, -26, 100, 26, 0.5)                               # 南岸：y -39..-13
+    land(env, -34, 2, 22, 52, 0.5)                                # 西岸：x -45..-23
+    land(env, 30, 4, 32, 56, 0.5)                                 # 东岸半岛：x 14..46
+    land(env, 0, 26, 70, 18, 0.5)                                 # 北岸：y 17..35
+    # 池岸石驳
+    for cx, cy, sx, sy in [(0, -12.6, 56, 1.0), (-23.4, 2, 1.0, 30), (14.4, 4, 1.0, 30), (0, 17.4, 44, 1.0)]:
+        env.add_box((cx, cy, 0.15), (sx, sy, 0.7), "stone_bank")
 
-    # Main 9-bay scholar study hall: 映清斋
-    zm = arch.add_xumizuo_platform(0.0, 3.8, 0.42, 27.6, 10.6, h=0.92, balustrades=True)
-    arch.add_column_grid(0.0, 3.8, zm, 24.2, 6.6, bays=9, col_h=3.65, col_r=0.17)
-    arch.add_eave_bracket_band(0.0, 3.8, zm + 3.65, 24.2, 6.6, bays=9)
-    arch.add_qing_roof(0.0, 3.8, zm + 3.65, 25.0, 7.2, ridge_h=2.85, tile_mk="roof_gray", trim_mk="glaze_green", rolled=True)
-    add_plaque_board("YQZ_Plaque_Main", (0.0, 0.25, zm + 2.86), 3.1, 0.82, mats, mat_key="plaque_main")
+    HILLS = [(-36, 30, 0.4, 14, 1.2, 0.8, 0.40), (36, 32, 0.4, 16, 1.2, 0.8, 0.40), (-44, -20, 0.4, 14, 1.2, 0.8, 0.36)]
+    for (mx, my, mz, mr, sx, sy, sz) in HILLS:
+        env.add_sphere((mx, my, mz), mr, (sx, sy, sz), "hill_grass", seg=20, ring=12)
 
-    # Bow-shaped waterside galleries sweeping south along west & east edges of the pond
-    arch.add_corridor((-12.2, 3.8), (-15.5, -5.2), z0=0.42, width=2.2, height=3.0)
-    arch.add_corridor((-15.5, -5.2), (-9.8, -10.8), z0=0.42, width=2.2, height=3.0)
-    arch.add_corridor((12.2, 3.8), (15.5, -5.2), z0=0.42, width=2.2, height=3.0)
-    arch.add_corridor((15.5, -5.2), (9.8, -10.8), z0=0.42, width=2.2, height=3.0)
+    # ---------- 2. 映清斋：九间斜向书斋 + 左右弓形游廊 ----------
+    g = MeshGroup("Bldg_Yingqingzhai", mats)
+    rz = math.radians(-42.0)
+    g.add_courtyard_hall(21, 9, z0=0.5, bays=9, bay_w=2.4, depth=5.4, col_h=3.3,
+                         tile_mk="roof_gray", trim_mk="roof_gray_rib", rolled=True, rot_z=rz)
+    g.finalize()
+    # 匾额（斜向，悬于朝向池心的正立面）
+    add_plaque_board("Plaque_Yingqingzhai",
+                     (21 + math.sin(rz) * (2.7 + 1.0), 9 - math.cos(rz) * (2.7 + 1.0), 4.25),
+                     2.2, 0.6, mats, rot_z=rz)
 
-    # Double-eave lakeside square pavilion: 昭旷亭 (west foreground projecting toward water)
-    px, py = -8.6, -11.4
-    pz = arch.add_xumizuo_platform(px, py, 0.42, 6.0, 6.0, h=0.65, balustrades=False)
-    for sx in (-1.95, 1.95):
-        for sy in (-1.95, 1.95):
-            arch.add_cylinder((px + sx, py + sy, pz + 1.60), 0.14, 3.2, "timber_red", segments=10)
-            arch.add_cylinder((px + sx, py + sy, pz + 0.08), 0.22, 0.16, "marble_white", segments=10)
-    arch.add_box((px, py, pz + 3.05), (4.3, 4.3, 0.26), "eave_painted")
-    arch.add_pyramid_roof(px, py, pz + 3.18, 4.6, ridge_h=1.30, tile_mk="roof_gray", trim_mk="glaze_green")
-    arch.add_pyramid_roof(px, py, pz + 4.35, 2.8, ridge_h=1.78, tile_mk="roof_gray", trim_mk="glaze_green")
+    g = MeshGroup("Arch_BowCorridors", mats)
+    # 左右弓形游廊：用折线（三段）近似弧形，均面水
+    def bow(px, py, ang, sgn):
+        segs = [(-8.0, 0.0, -46.0), (-3.0, 3.2, -12.0), (3.0, 3.2, 12.0), (8.0, 0.0, 46.0)]
+        pts = []
+        for (lx, ly, da) in segs:
+            a = ang + math.radians(da)
+            pts.append((px - lx, py - ly - 5.0 * sgn, a))
+        for i in range(3):
+            g.add_corridor((pts[i][0], pts[i][1]), (pts[i + 1][0], pts[i + 1][1]), z0=0.5, width=2.0, height=2.7)
+    bow(21, 9, rz, 1)
+    bow(21, 9, rz, -1)
+    g.finalize()
 
-    # 2-story rear tower: 晴望楼 (northeast backing the study hall)
-    zq = arch.add_xumizuo_platform(12.2, 14.5, 0.42, 11.4, 8.6, h=0.84, balustrades=True)
-    arch.add_column_grid(12.2, 14.5, zq, 9.0, 5.8, bays=3, col_h=3.20, col_r=0.16)
-    arch.add_eave_bracket_band(12.2, 14.5, zq + 3.20, 9.0, 5.8, bays=3)
-    arch.add_qing_roof(12.2, 14.5, zq + 3.20, 9.8, 6.4, ridge_h=1.90, tile_mk="roof_gray", trim_mk="glaze_green", skip_ridge=True)
-    zq2 = zq + 4.25
-    arch.add_box((12.2, 14.5, zq2 + 0.30), (8.2, 5.2, 0.60), "marble_white")
-    arch.add_column_grid(12.2, 14.5, zq2 + 0.58, 7.6, 4.8, bays=3, col_h=2.90, col_r=0.14)
-    arch.add_eave_bracket_band(12.2, 14.5, zq2 + 3.48, 7.6, 4.8, bays=3)
-    arch.add_qing_roof(12.2, 14.5, zq2 + 3.48, 8.4, 5.6, ridge_h=2.45, tile_mk="roof_gray", trim_mk="glaze_green")
+    # ---------- 3. 昭旷亭（临池重檐四方亭） ----------
+    g = MeshGroup("Bldg_Zhaokuangting", mats)
+    zp = g.add_xumizuo_platform(0, 13.0, 0.5, 9.4, 9.4, h=0.7, balustrades=True)
+    add_pavilion(g, 0, 13.0, z0=zp, size=6.6, col_h=3.6, tile_mk="roof_gray", trim_mk="roof_gray_rib",
+                 double_eave=True, ridge_ratio=0.52)
+    g.finalize()
 
-    # Rear west side hall: 益思堂
-    arch.add_courtyard_hall(
-        -10.2, 14.8, z0=0.42, bays=5, bay_w=2.8, depth=5.4, col_h=3.20,
-        tile_mk="roof_gray", trim_mk="glaze_green", rolled=True,
-    )
-    # Single-arch white-marble bridge spanning the southern channel
-    arch.add_marble_bridge(0.0, -17.8, z_water=-0.02, span=7.8, width=3.0, arch_rise=1.18, rot_z=math.pi * 0.5)
-    arch.finalize()
+    # ---------- 4. 晴望楼（池南，南向楼上下各五间） ----------
+    g = MeshGroup("Bldg_Qingwanglou", mats)
+    add_double_eave_hall(g, 2, -19.0, z0=0.5, bays=5, bay_w=3.2, depth=5.2, col_h=3.5,
+                         tile_mk="roof_gray", trim_mk="roof_gray_rib", rolled=True, upper_scale=0.82)
+    g.finalize()
 
-    # 3. Rockeries, lotus pads, weeping willows & pines
-    nat = MeshGroup("YQZ_Landscape", mats)
+    # ---------- 5. 月香水影（池上朝东敞厅三间）＋ 陶嘉书屋 ＋ 六方亭 ----------
+    g = MeshGroup("Bldg_YuexiangShuiying", mats)
+    g.add_courtyard_hall(8.5, -5.0, z0=0.5, bays=3, bay_w=2.9, depth=4.2, col_h=2.9,
+                         tile_mk="roof_gray", trim_mk="roof_gray_rib", rolled=True, rot_z=math.pi / 2)
+    g.add_courtyard_hall(7.0, -18.5, z0=0.5, bays=3, bay_w=2.9, depth=4.2, col_h=2.9,
+                         tile_mk="roof_gray", trim_mk="roof_gray_rib", rolled=True)   # 陶嘉书屋
+    g.finalize()
+    g = MeshGroup("Bldg_Liufangting", mats)
+    zp = g.add_xumizuo_platform(27.0, -15.0, 0.5, 6.4, 6.4, h=0.5, balustrades=False)
+    add_pavilion(g, 27.0, -15.0, z0=zp, size=4.6, col_h=2.9, tile_mk="roof_gray", trim_mk="roof_gray_rib")
+    g.finalize()
+
+    # ---------- 6. 西院：益思堂（三间）、豁如室（五间）、云容水态 ----------
+    g = MeshGroup("Bldg_Xiyuan", mats)
+    g.add_courtyard_hall(-28, -4.0, z0=0.5, bays=3, bay_w=3.2, depth=5.4, col_h=3.3,
+                         tile_mk="roof_gray", trim_mk="roof_gray_rib", rolled=True)    # 益思堂
+    g.add_courtyard_hall(-30, 9.0, z0=0.5, bays=5, bay_w=3.0, depth=5.4, col_h=3.3,
+                         tile_mk="roof_gray", trim_mk="roof_gray_rib", rolled=True)    # 豁如室
+    g.add_courtyard_hall(-37, 0.0, z0=0.5, bays=3, bay_w=2.8, depth=4.0, col_h=2.8,
+                         tile_mk="roof_gray", trim_mk="roof_gray_rib", rolled=True, rot_z=math.pi / 2)  # 云容水态
+    g.finalize()
+
+    # ---------- 7. 西北石桥 ----------
+    g = MeshGroup("Bldg_Bridge", mats)
+    g.add_marble_bridge(-12.0, 21.0, z_water=WATER_TOP, span=12.0, width=3.0, arch_rise=1.1, rot_z=math.radians(42.0))
+    g.finalize()
+
+    # ---------- 8. 花木山石 ----------
+    for i, (px, py) in enumerate([(6, 4), (12, 6), (2, -1), (15, 1), (-6, 8), (-14, 4)]):
+        taihu_rock(rock_nat, px, py, 0.55, 2.4, 3.0 + (i % 2) * 0.8, seed=760 + i)
+    for i, (px, py) in enumerate([(-30, 22), (16, 24), (-40, 12), (34, 22), (-42, -12)]):
+        pine_tree(pine_nat, px, py, 0.5, h=6.0 + (i % 2) * 0.8, r=1.9, seed=780 + i)
+    for i, (px, py) in enumerate([(-22, -12), (16, -12), (14, 18), (-22, 14), (26, 8), (-18, 20)]):
+        willow_tree(willow_nat, px, py, 0.5, h=5.4, r=1.8, seed=800 + i)
+    for i, (px, py) in enumerate([(-26, -14), (-12, 12), (4, -14), (24, -20), (-34, 4)]):
+        blossom_tree(blossom_nat, px, py, 0.5, h=4.0, r=1.5, mk="blossom_pink", seed=820 + i)
     rng = random.Random(1766)
-    for rx, ry, rs in [(-20.2, 14.0, 2.2), (20.2, 12.2, 2.0), (19.5, -10.5, 1.7)]:
-        nat.add_sphere((rx, ry, 0.4 + 0.80 * rs), 1.15 * rs, (1.38, 1.12, 0.86), "rock_taihu", seg=8, ring=6)
-    for _ in range(44):
-        lx = rng.uniform(-32.0, 32.0)
-        ly = rng.uniform(-20.5, -15.5) if rng.random() < 0.7 else rng.uniform(-12.0, 12.0)
-        if abs(lx) < 2.8 and -21.0 < ly < -14.0:
-            continue
-        if abs(lx) < 24.5 and ly > -14.5:
-            continue
-        nat.add_cylinder((lx, ly, -0.07), rng.uniform(0.36, 0.66), 0.04, "willow_leaf", segments=10)
-    for wx, wy, wh in [
-        (-20.5, -4.5, 6.2), (20.5, -4.5, 6.2), (-17.5, -12.8, 5.8),
-        (17.5, -12.8, 5.8), (-20.8, 6.5, 6.4), (20.8, 6.5, 6.4),
-    ]:
-        add_soft_willow(nat, wx, wy, 0.36, h=wh, r=1.9)
-    nat.add_tree_cluster([(-16.0, 20.0, 0.36), (-1.5, 20.2, 0.36), (17.5, 19.5, 0.36)], style="pine", seed=1766)
-    nat.add_tree_cluster([(8.5, -12.2, 0.38), (-19.0, 18.5, 0.36)], style="ginkgo", seed=1860)
-    nat.finalize()
+    lotus_patch(pine_nat, rng, 2, 2, 16, 8, n=30)
+
+    env.finalize()
+    for grp in (pine_nat, willow_nat, rock_nat, blossom_nat):
+        grp.finalize()
+
+    far = MeshGroup("Scene_Far_Env", mats)
+    far.add_box((0, 0, -0.75), (900, 900, 0.5), "grass")
+    for (fx, fy, fr, fsx, fsy, fsz) in [(-40, 140, 70, 1.8, 0.5, 0.5), (120, 130, 70, 1.8, 0.5, 0.45), (-130, 40, 60, 1.6, 0.5, 0.45)]:
+        far.add_sphere((fx, fy, 0), fr, (fsx, fsy, fsz), "hill_grass", seg=18, ring=8)
+    far_obj = far.finalize()
+    return far_obj
 
 
 def main():
+    args = parse_args()
     clear_scene()
-    tmp_dir = SCRIPT_DIR / "_tmp_plaques"
+    tmp_dir = Path("/tmp/ymy_plaque_yingqingzhai")
     tmp_dir.mkdir(parents=True, exist_ok=True)
-    plaque_png = generate_plaque_texture(
-        tmp_dir / "plaque_yingqingzhai.png",
-        ["齋", "清", "映"],
-        size=(840, 270),
-    )
+    plaque_png = generate_plaque_texture(tmp_dir / "plaque_yingqingzhai.png", ["齋", "清", "映"], size=(1040, 280))
     mats = build_standard_palette(plaque_path=plaque_png)
-    build_scene(mats)
-    export_glb(REPO_ROOT / "public" / "models" / "yingqingzhai.glb")
-
-    if plaque_png.exists():
-        plaque_png.unlink()
-    if tmp_dir.exists() and not any(tmp_dir.iterdir()):
-        tmp_dir.rmdir()
-
-    hero = add_camera("Cam_Hero", (-34.0, -48.0, 21.0), (0.0, 1.5, 3.0), lens=32.0)
-    front = add_camera("Cam_Front", (0.0, -100.0, 9.0), (0.0, 1.5, 3.8), ortho_scale=88.0)
-    side = add_camera("Cam_Side", (-100.0, 1.5, 9.0), (0.0, 1.5, 3.8), ortho_scale=88.0)
-    oblique = add_camera("Cam_Oblique", (-56.0, -62.0, 48.0), (0.0, 1.5, 2.8), ortho_scale=96.0)
-    render_standard_views(REPO_ROOT / "public" / "images" / "3d", "yingqingzhai", hero, front, side, oblique)
+    add_extra_mats(mats)
+    far_obj = build(mats)
+    far_obj.hide_render = True
+    export_glb(args.out)
+    if args.glb_only:
+        return
+    far_obj.hide_render = False
+    hero = add_camera("Cam_Hero", (-46.0, -50.0, 30.0), (4.0, 0.0, 2.0), lens=30.0)
+    front = add_camera("Cam_Front", (0.0, -108.0, 10.0), (0.0, 0.0, 4.0), ortho_scale=110.0)
+    side = add_camera("Cam_Side", (-112.0, 0.0, 10.0), (0.0, 0.0, 4.0), ortho_scale=110.0)
+    oblique = add_camera("Cam_Oblique", (-44.0, -58.0, 56.0), (2.0, 0.0, 2.0), ortho_scale=120.0)
+    render_standard_views(args.renders, "yingqingzhai", hero, front, side, oblique,
+                          hero_samples=args.samples, studio_samples=max(10, args.samples // 2),
+                          studio_hide=[far_obj])
 
 
 if __name__ == "__main__":
