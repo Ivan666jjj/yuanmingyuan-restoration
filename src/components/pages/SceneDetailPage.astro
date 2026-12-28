@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
+import AiBadge from '../AiBadge.astro';
 import modelHotspots from '../../data/modelHotspots.json';
 import sceneEvidence from '../../data/sceneEvidence.json';
 import scenesData from '../../data/scenes.json';
@@ -134,7 +135,7 @@ const T = en
       lbOrig: 'Original archive ↗',
       sameSiteTag: 'Same-site note',
       sameSiteOpenLink: (name) => `Locate open entry “${name}” on map →`,
-      sameSiteDoneLink: (name) => `View restored “${name}” →`,
+      sameSiteDoneLink: (name) => `View catalogued “${name}” →`,
       tierCriteria: 'Criteria ↗',
       basisFallback: 'Reconstructed from the historical references and prompt constraints listed on this page; ornament and secondary proportions are inferred where drawings are lacking.',
       viewsHeading: '3D Orthographic & Reference Views',
@@ -156,10 +157,10 @@ const T = en
       all3dLink: 'Browse all 3D models',
       prevLabel: 'Previous scene',
       nextLabel: 'Next scene',
-      allScenes: 'All scenes',
+      allScenes: 'All catalogued scenes',
       kbdHint: `Shortcuts: ← / → previous or next scene · ${kbdRange} switch view`,
       zoomMain: 'Enlarge',
-      relatedHeading: `More in ${gardenLabel}`,
+      relatedHeading: `More catalogued scenes in ${gardenLabel}`,
       commentsHeading: 'Comments',
       commentsHint: 'Comments are powered by GitHub Discussions — sign in with GitHub to join the discussion or corrections for this scene.',
       client: {
@@ -227,7 +228,7 @@ const T = en
       lbOrig: '查看原始档案 ↗',
       sameSiteTag: '同址对照备注',
       sameSiteOpenLink: (name) => `在地图查看同址待认领「${name}」→`,
-      sameSiteDoneLink: (name) => `查看同址已复原「${name}」→`,
+      sameSiteDoneLink: (name) => `查看同址已建档「${name}」→`,
       tierCriteria: '分级标准 ↗',
       basisFallback: '依据本页所列历史文献与形制提示词约束复原；图纸未及之处按清代官式建筑规制推演。',
       viewsHeading: '三维多视角底稿',
@@ -249,10 +250,10 @@ const T = en
       all3dLink: '查看全部三维模型',
       prevLabel: '上一景',
       nextLabel: '下一景',
-      allScenes: '全部复原景观',
+      allScenes: '全部已建档景观',
       kbdHint: `快捷键：Alt + ← / → 或分页处 ← / → 切换上下景 · ${kbdRange} 切换视图`,
       zoomMain: '放大看图',
-      relatedHeading: `同属${gardenLabel}的其他已复原景观`,
+      relatedHeading: `同属${gardenLabel}的其他已建档景观`,
       commentsHeading: '讨论与纠错',
       commentsHint: '评论基于 GitHub Discussions，使用 GitHub 账号登录后即可参与本景的讨论与纠错。',
       client: {
@@ -279,8 +280,8 @@ const cmpAriaLabel = isSilkRedraw
   ? (en ? 'Drag to compare 3D massing and the silk-painting redraw' : '拖动对比三维几何底稿与绢本界画重绘')
   : T.cmpAria;
 const imgAltLabel = isSilkRedraw
-  ? (en ? `${scene.en} silk-painting redraw` : `${scene.name}绢本界画复原图`)
-  : (en ? `${scene.en} restoration` : `${scene.name}复原图`);
+  ? (en ? `${scene.en} silk-painting redraw (AI reconstruction, not archaeological evidence)` : `${scene.name}绢本界画复原图（AI 复原示意，非考古依据）`)
+  : (en ? `${scene.en} restoration (AI reconstruction, not archaeological evidence)` : `${scene.name}复原图（AI 复原示意，非考古依据）`);
 const imgLbTitle = isSilkRedraw
   ? `${sName} · ${en ? 'Silk-painting redraw' : '绢本界画复原图'}`
   : `${sName} · ${en ? 'Photorealistic restoration' : '写实复原图'}`;
@@ -374,6 +375,7 @@ const ldItems = [
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="20" y1="20" x2="16.2" y2="16.2" /><line x1="11" y1="8" x2="11" y2="14" /><line x1="8" y1="11" x2="14" y2="11" /></svg>
               <span>{T.zoomMain}</span>
             </button>
+            <AiBadge en={en} />
           </div>
 
           {hasCompare && (
@@ -397,7 +399,7 @@ const ldItems = [
                 id="sd-cmp-base"
                 data-src={cdn(scene.image)}
                 data-local={asset(scene.image)}
-                alt={`${sName} (${cmpRightLabel})`}
+                alt={`${sName} (${cmpRightLabel})${en ? ' (AI reconstruction, not archaeological evidence)' : '（AI 复原示意，非考古依据）'}`}
                 draggable="false"
               />
               <img
@@ -405,7 +407,7 @@ const ldItems = [
                 id="sd-cmp-top"
                 data-src={cdn(m3d.hero)}
                 data-local={asset(m3d.hero)}
-                alt={`${sName} (${T.cmpLeft})`}
+                alt={`${sName} (${T.cmpLeft})${en ? ' (AI reconstruction)' : '（AI 复原示意）'}`}
                 draggable="false"
               />
               <span class="sd-cmp-tag left" id="sd-cmp-tag-left">{T.cmpLeft}</span>
@@ -445,6 +447,7 @@ const ldItems = [
                 data-ground-y={scene.id === 'zhengdaguangming' ? '-0.05' : ''}
               ></div>
               <p class="sd-3d-status" id="sd-3d-status" role="status" aria-live="polite" hidden></p>
+              <AiBadge en={en} />
             </div>
           )}
         </div>
@@ -453,7 +456,7 @@ const ldItems = [
       <div class="sd-actions">
         <a class="sd-act-btn" href={`${repo}/issues/new?template=revise-scene.yml&title=${encodeURIComponent((en ? '[Revision] ' : '[修订] ') + sName)}`} target="_blank" rel="noopener">{en ? 'Report an issue / revision ↗' : '本页需复核 / 提出修订 ↗'}</a>
         <a class="sd-act-btn" href={asset(scene.image)} target="_blank" rel="noopener">{T.fullImg}</a>
-        <a class="sd-act-btn" href={asset(scene.image)} download={`${dlPrefix}.webp`} data-jpg={`${dlPrefix}.jpg`}>{T.dlImg}</a>
+        <a class="sd-act-btn" href={asset(scene.image)} download={`${dlPrefix}-AI复原示意.webp`} data-jpg={`${dlPrefix}-AI复原示意.jpg`}>{T.dlImg}</a>
         {silkImg && <a class="sd-act-btn" href={asset(silkImg)} target="_blank" rel="noopener">{en ? '1744 silk-album redraw ↗' : '绢本界画重绘 ↗'}</a>}
         {has3d && (
           <button
@@ -638,7 +641,7 @@ const ldItems = [
                     data-lb-url={asset(v)}
                     data-lb-url-label={T.fullImg}
                   >
-                    <img src={cdn(v)} onerror={fb(v)} alt={`${sName} · ${lbl}`} loading="lazy" decoding="async" />
+                    <img src={cdn(v)} onerror={fb(v)} alt={`${sName} · ${lbl}${en ? ' (AI reconstruction, not archaeological evidence)' : '（AI 复原示意，非考古依据）'}`} loading="lazy" decoding="async" />
                     <span>{lbl} ↗</span>
                   </a>
                 );
@@ -733,8 +736,9 @@ const ldItems = [
               <a class="g-card" href={sceneHref(r.id)}>
                 <figure class="g">
                   <div class="ph">
-                    <img src={cdn(r.thumb)} onerror={fb(r.thumb)} alt={rName} loading="lazy" decoding="async" />
+                    <img src={cdn(r.thumb)} onerror={fb(r.thumb)} alt={en ? `${rName} (AI reconstruction, not archaeological evidence)` : `${rName}（AI 复原示意，非考古依据）`} loading="lazy" decoding="async" />
                     {r.model3d && <span class="badge-3d">3D</span>}
+                    <AiBadge en={en} />
                   </div>
                   <figcaption>
                     <h3>{rName}</h3>
@@ -1224,11 +1228,27 @@ const ldItems = [
         ctx.fillStyle = '#6d6253';
         ctx.font = '400 22px "PingFang SC", sans-serif';
         ctx.fillText('CC BY-SA 4.0 · ' + (SD.en ? 'Unofficial open project' : '个人非官方开源项目'), pad, 1376);
+        // P0-2：角标烧进海报（右下角，深底白字）
+        {
+          const badgeTxt = SD.en ? 'AI reconstruction · not archaeological evidence' : 'AI 复原示意 · 非考古依据';
+          const bfs = 26;
+          ctx.font = `600 ${bfs}px "PingFang SC", "Noto Sans SC", sans-serif`;
+          const btw = ctx.measureText(badgeTxt).width;
+          const bpad = 12;
+          const bbx = pad + iw - btw - bpad * 2 - 14;
+          const bby = 64 + ih - bfs - bpad * 2 - 14;
+          ctx.fillStyle = 'rgba(18,16,14,.62)';
+          ctx.fillRect(bbx, bby, btw + bpad * 2, bfs + bpad * 2);
+          ctx.fillStyle = '#fff';
+          ctx.textBaseline = 'top';
+          ctx.fillText(badgeTxt, bbx + bpad, bby + bpad);
+          ctx.textBaseline = 'alphabetic';
+        }
         const png = await new Promise((r) => canvas.toBlob(r, 'image/png'));
         if (!png) throw new Error('encode');
         const a = document.createElement('a');
         a.href = URL.createObjectURL(png);
-        a.download = `poster-${posterBtn.dataset.posterId || 'scene'}.png`;
+        a.download = `poster-${posterBtn.dataset.posterId || 'scene'}-AI复原示意.png`;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       } catch {

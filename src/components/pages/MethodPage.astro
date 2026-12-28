@@ -7,6 +7,8 @@ const doneReg = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement
 const openCount = scenes.scenes.filter((s) => s.status === 'open').length;
 const totalReg = doneReg + openCount;
 const supplements = scenes.scenes.filter((s) => s.status === 'done' && s.supplement).length;
+const gradeA = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement && s.tier === 'A').length;
+const gradeB = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement && s.tier === 'B').length;
 const en = lang === 'en';
 
 const toc = en
@@ -51,12 +53,12 @@ const T = en
     <div class="complete-banner" role="status">
       {en ? (
         <>
-          <b>108-scene register — {doneReg} / {totalReg} restored, {openCount} awaiting restoration{supplements > 0 ? ` (plus ${supplements} supplementary restored scenes)` : ''}.</b>
+          <b>108-scene register — {doneReg} / {totalReg} catalogued (Grade A {gradeA} · Grade B {gradeB}); {supplements} supplementary scenes catalogued; {openCount} awaiting catalogue.</b>
           <span>This page is kept as the method &amp; submission standard; corrections and new restorations are reviewed under the same rules.</span>
         </>
       ) : (
         <>
-          <b>圆明三园 108 景体系——已复原 {doneReg} / {totalReg}，还有 {openCount} 景待修复{supplements > 0 ? `（另 ${supplements} 处补充景已复原）` : ''}。</b>
+          <b>圆明三园 108 景体系——已建档 {doneReg} / {totalReg}（A 级 {gradeA} · B 级 {gradeB}）；另 {supplements} 处补充景已建档；{openCount} 景待建档。</b>
           <span>本页作为方法与提交标准留档；后续修订与新复原仍按同一标准评审。</span>
         </>
       )}
