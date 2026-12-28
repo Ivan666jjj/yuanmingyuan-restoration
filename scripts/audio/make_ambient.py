@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Procedural ambient soundscape generator (no external samples, no generative AI).
 
+NOTE (2026-12-28): superseded on the site by the happyshrimp-2.0 instrumental tracks in
+scripts/audio/gen_bgm_happyshrimp.py (garden-day-v2.mp3 / garden-night-v2.mp3).
+This script is kept as a non-AI fallback and still writes the v1 files below.
+
 Outputs two seamless loops for the site:
   public/audio/garden-day.mp3   — wind, distant water, sparse birds, faint guqin / xiao
   public/audio/garden-night.mp3 — quieter wind & water, crickets, low xiao, a few guqin notes
