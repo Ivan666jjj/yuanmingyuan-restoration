@@ -7,9 +7,9 @@ interface Props {
   class?: string;
 }
 const { en = false, class: className = '' } = Astro.props;
-const label = en ? 'AI reconstruction · not archaeological evidence' : 'AI 复原示意 · 非考古依据';
+const label = en ? 'AI reconstruction · not evidence' : 'AI 复原示意 · 非考古依据';
 ---
-<span class:list={['ai-badge', className]} role="note">{label}</span>
+<span class:list={['ai-badge', className]} aria-hidden="true">{label}</span>
 
 <style>
   .ai-badge {
@@ -26,6 +26,9 @@ const label = en ? 'AI reconstruction · not archaeological evidence' : 'AI 复�
     background: rgba(18, 16, 14, .62);
     pointer-events: none;
     white-space: nowrap;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .ai-badge.is-left { left: 8px; right: auto; }
   @media (max-width: 480px) {

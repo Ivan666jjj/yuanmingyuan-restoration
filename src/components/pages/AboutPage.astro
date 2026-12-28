@@ -44,6 +44,11 @@ const ld = {
 ---
 <Base lang={lang} title={T.title} desc={T.desc} jsonLd={ld}>
   <article class="info-page">
+    <header>
+      <p class="kicker">{T.kicker}</p>
+      <h1>{T.h1}</h1>
+      <p class="lead">{T.lead}</p>
+    </header>
     <section class="about-meta" id="contact" aria-label={en ? 'Maintenance and contact' : '维护与联系'}>
       {en ? (
         <>
@@ -61,11 +66,6 @@ const ld = {
         </>
       )}
     </section>
-    <header>
-      <p class="kicker">{T.kicker}</p>
-      <h1>{T.h1}</h1>
-      <p class="lead">{T.lead}</p>
-    </header>
     {T.sections.map(([h, p]) => (
       <section><h2>{h}</h2><p>{p}</p></section>
     ))}

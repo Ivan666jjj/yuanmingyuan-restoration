@@ -154,7 +154,7 @@ const T = en
       methodMoreLink: '复原方法',
       methodMorePost: '页。',
       browseHeading: '如何浏览',
-      stats: `登记在册 ${total} 景，已建档 ${done} 景（其中 ${models3d} 景有可旋转的三维模型），另有 ${open} 景待建档。`,
+      stats: `登记在册 ${total} 景，已建档 ${done} 景（其中 ${models3d} 景有可旋转的三维模型）${open ? `，另有 ${open} 景待建档` : ''}。`,
       doors: [
         { href: lp('gallery/'), label: '复原图册', desc: '按园林、类型与 A / B 证据等级浏览每一景的复原图、考据依据与出处。' },
         { href: lp('3d/'), label: '三维模型', desc: '在浏览器里旋转、缩放查看三维复原模型。' },

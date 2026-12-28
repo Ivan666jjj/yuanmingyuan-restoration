@@ -1500,3 +1500,11 @@ footer.site .foot-meta a { color: var(--ink) !important; }
 .sd-act-btn, .sd-mode-btn { border-radius: 980px !important; font-family: var(--sans); }
 .hero .sub, .hero .sub * { font-family: var(--sans) !important; }
 .hero .foot .stats, .hero .foot .stats b, .hero .foot .stats span { font-family: var(--sans); }
+
+/* 2026-12-28 视觉复查 P1/P2 */
+.legend i.supp { background: transparent; border: 1px solid var(--red); }
+.hero .stats .hero-ai-tag { padding: 1px 10px; border-radius: 999px; background: rgba(18,16,14,.62); color: #fff; font-size: 12px; letter-spacing: .06em; }
+@media (max-width: 640px) { .hero .stats .hero-ai-tag { font-size: 11px; padding: 1px 8px; } }
+.tier-pill { font-size: 12px; }
+.tier-a { color: var(--red-deep); border: 1px solid rgba(0,113,227,.35); }
+.tier-b { color: var(--brass); border: 1px solid rgba(0,113,227,.28); }

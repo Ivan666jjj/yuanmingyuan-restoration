@@ -70,7 +70,7 @@ const L = en ? {
   maximize: '全屏最大化', exitMax: '退出全屏 (Esc)',
   sandboxControls: '左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · 点击竖排地标或建筑查看景点',
   sandboxAttrib: `三维全景沙盘：基于 Three.js 实时构建圆明三园水系格局、京西西山、动态水波、四季林木与昼夜宫灯光影（由 scenes.json 实时驱动）；${doneAll.length} 处已建档景为 Blender 底稿轻量化三维模型与竖排地标（流畅档回退为微缩建筑）${complete ? '（全园已建档）' : `，${open.length} 处待建档景为素白拼图基座`}；鸟瞰海报据同构三维底模精绘，非实测航拍。`,
-  pick: '从地图上选一景', pickBody: complete ? `全部 ${total} 景已建档——点选任意圆点，查看参照文献、三维模型与复原说明。` : '实心圆为已建档，半透明为认领中，空心为待建档（可认领）。选中后可查看参照文献与复原说明。',
+  pick: '从地图上选一景', pickBody: complete ? `全部 ${doneAll.length} 景已建档——点选任意圆点，查看参照文献、三维模型与复原说明。` : '实心圆为已建档，半透明为认领中，空心为待建档（可认领）。选中后可查看参照文献与复原说明。',
   progress: '建档进度', basis: '依据', model: '模型', view: '查看详情', download: '下载原图', revise: '提出修订',
   claimBody: '这一景尚未建档。可依据上述文献，用任意 AI 图像工具完成，再提交到本站。',
   claim: '认领这个景点', claimIssue: '认领 Issue', claimedNote: '这一景已有认领，进度见 Issue。',
@@ -87,7 +87,7 @@ const L = en ? {
       <span><i></i>{L.restored} {done.length}</span>
       {openUnclaimed.length > 0 && <span><i class="open"></i>{L.open} {openUnclaimed.length}</span>}
       {claimedOpen.length > 0 && <span><i class="claimed"></i>{L.claimed} {claimedOpen.length}</span>}
-      {supplements.length > 0 && <span><i></i>{L.supp} {supplements.length}</span>}
+      {supplements.length > 0 && <span><i class="supp"></i>{L.supp} {supplements.length}</span>}
       <span>{L.hint}</span>
       <span class="viewtoggle" role="group" aria-label={en ? 'Map view' : '地图视图'}>
         <button class="vt" data-view="overview" aria-pressed="true">{L.overview}</button>
