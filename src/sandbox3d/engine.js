@@ -1897,7 +1897,7 @@ export function createYuanmingyuanSandbox({
     const code = sceneIndexMap[s.id] || '';
     const sceneTitle = en ? s.en : s.name;
     const statusText = isDone
-      ? en ? 'Restored' : '已复原'
+      ? en ? 'Catalogued' : '已建档'
       : isClaimed
         ? en ? 'Claimed' : '认领中'
         : en ? 'Open to claim' : '待认领';

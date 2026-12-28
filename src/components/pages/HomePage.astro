@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SceneMap from '../SceneMap.astro';
+import AiBadge from '../AiBadge.astro';
 import scenes from '../../data/scenes.json';
 import claimsData from '../../data/claims.json';
 import contributorsData from '../../data/contributors.json';
@@ -30,8 +31,8 @@ const heroSlides = heroSpecs.map(([id, zh, enName]) => {
   const base = `images/hero/${id}-hero`;
   return {
     id,
-    altZh: `${zh}复原图`,
-    altEn: `${enName} restoration`,
+    altZh: `${zh}复原图（AI 复原示意，非考古依据）`,
+    altEn: `${enName} restoration (AI reconstruction, not archaeological evidence)`,
     cdn: { src: cdn(`${base}-1800.webp`), srcset: `${cdn(`${base}-960.webp`)} 960w, ${cdn(`${base}-1800.webp`)} 1800w` },
     local: { src: u(`${base}-1800.webp`), srcset: `${u(`${base}-960.webp`)} 960w, ${u(`${base}-1800.webp`)} 1800w` },
   };
@@ -47,6 +48,9 @@ const claimedScenes = open.filter((s) => claims[s.id]);
 const openLeft = open.length - claimedScenes.length;
 const totalReg = doneReg.length + open.length;
 const pct = Math.round((doneReg.length / totalReg) * 100);
+const regGradeA = doneReg.filter((s) => s.tier === 'A').length;
+const regGradeB = doneReg.filter((s) => s.tier === 'B').length;
+const regPending = doneReg.length - regGradeA - regGradeB;
 const done3d = done.filter((s) => s.model3d).length;
 const complete = open.length === 0;
 const contributorCount = (Array.isArray(contributorsData) ? contributorsData : contributorsData.contributors || []).length;
@@ -74,34 +78,34 @@ const T = en
   ? {
       title: 'Yuanmingyuan Digital Restoration',
       heroAlt: 'Restored Great Fountain (Dashuifa)',
-      sub: `The 108-scene register of the three gardens — rebuilt from the 1744 album, the 1786 Xiyang Lou copperplates, Yangshi Lei drawings and historic photographs. Restored ${doneReg.length} of ${totalReg}${supplements.length ? ` (plus ${supplements.length} supplementary restored scenes)` : ''}; every piece stays checkable and revisable.`,
-      statDone: 'restored',
-      statSupp: 'supplementary restored',
+      sub: `The 108-scene register of the three gardens — catalogued scene by scene from the 1744 album, the 1786 Xiyang Lou copperplates, Yangshi Lei drawings and historic photographs. ${doneReg.length} / ${totalReg} catalogued (Grade A ${regGradeA} · Grade B ${regGradeB} · pending review ${regPending}); ${supplements.length} supplementary scenes catalogued; ${open.length} awaiting catalogue. “Catalogued” means a restoration image, 3D model, evidence grade and sources are on record — not a confirmed likeness.`,
+      statDone: 'catalogued',
+      statSupp: 'supplementary catalogued',
       statClaimed: 'in progress',
-      statOpen: 'to claim',
+      statOpen: 'to catalogue',
       stat3d: 'with 3D',
-      completeTag: 'All restored',
+      completeTag: 'A/B grade on each scene page',
       statSrc: 'public-domain sources',
       scroll: 'Scroll',
       mileKicker: 'MILESTONE · 2026-12',
-      mileTitle: `All ${totalReg} scenes, completed`,
-      mileDesc: 'Every scene now carries its sources, prompt, model note and a rotatable 3D massing model. The map is whole — and corrections stay open.',
-      mileScenes: 'scenes restored',
+      mileTitle: `All ${totalReg} scenes catalogued`,
+      mileDesc: 'Every scene now carries its sources, prompt, model note and a rotatable 3D massing model. Catalogue is not confirmation of the original; corrections stay open.',
+      mileScenes: 'scenes catalogued',
       mile3d: 'with 3D models',
       milePeople: 'contributors',
       mileNote: 'Yuanming · Changchun · Qichun: the 1744 album, the Xiyang Lou copperplates, Yangshi Lei drawings and the ruins. Sources are cited; inferences are labelled.',
       premiseLead:
-        `The Yuanmingyuan left no photographs from before its destruction — only images: the 1744 silk album, the 1786 Xiyang Lou copperplates, the Yangshi Lei drawings and scale models. Scattered, yet exact. This project is assembling them into the ${totalReg}-scene register: ${doneReg.length} restored and ${open.length} awaiting restoration.`,
+        `The Yuanmingyuan left no photographs from before its destruction — only images: the 1744 silk album, the 1786 Xiyang Lou copperplates, the Yangshi Lei drawings and scale models. Scattered, yet exact. This project is assembling them into the ${totalReg}-scene register: ${doneReg.length} catalogued, with evidence grades and inference boundaries marked.`,
       premiseSub:
         'Not imagining a garden: fix bays, materials, colours and orientation first, then keep the generation inside them. Every scene cites its sources; what is inference is labelled as inference.',
       quote:
         "“In the sea three isles were made, after the manner of Li Sixun's immortal mountains — towering, like five halls of gold and twelve towers of jade.”",
       quoteBy: '— Qianlong, preface to “Penglai Islet”, Forty Views of the Yuanmingyuan',
-      progressLabel: complete ? 'Restoration complete' : 'Restoration progress',
-      progressTail: complete ? `${pct}% · all ${totalReg} scenes restored` : `${pct}% · ${open.length} scenes still awaiting restoration`,
-      puzzleTitle: complete ? 'The completed map of the Three Gardens' : 'A 108-scene map still being pieced together',
+      progressLabel: complete ? 'Catalogue progress' : 'Restoration progress',
+      progressTail: complete ? `Grade A ${regGradeA} · Grade B ${regGradeB} · pending review ${regPending}` : `${doneReg.length} / ${totalReg} catalogued · ${open.length} awaiting catalogue`,
+      puzzleTitle: complete ? 'The Three Gardens map, catalogued' : 'A 108-scene map still being pieced together',
       puzzleDesc: complete
-        ? `Three gardens: Yuanming, Changchun, Qichun. All ${done.length} scenes are restored — solid marks a restored scene; select any for its sources and 3D model.`
+        ? `Three gardens: Yuanming, Changchun, Qichun. All ${done.length} scenes are catalogued — solid marks a catalogued scene; select any for its sources and 3D model.`
         : `Three gardens: Yuanming, Changchun, Qichun. ${doneReg.length} restored, ${open.length} awaiting restoration. Solid = restored, hollow = open to claim; select any scene for its sources.`,
       ruinBig: 'After three days of fire, only the stone outlines remained.',
       ruinNote:
@@ -111,9 +115,9 @@ const T = en
         'But we refuse to fake certainty. Every image is labeled an AI reconstruction — not a photograph, survey, or “confirmed original”.',
         'That is why prompts, references and inference boundaries are published too: checkable matters more than pretty.',
       ],
-      selectedTitle: 'Restored',
+      selectedTitle: 'Catalogued',
       selectedDesc: 'From Baroque waterworks to the three isles in the Fu Hai.',
-      allScenes: `All ${done.length} restored scenes`,
+      allScenes: `All ${done.length} catalogued scenes`,
       methodTitle: 'Evidence first, then generation',
       methodDesc: 'Three core stages, none optional — see the full four-step workflow in Method.',
       steps: [
@@ -138,42 +142,42 @@ const T = en
       heroCtaMap: 'Map & 3D Sandbox',
       featuredBadge: 'FEATURED PLATE',
       swipeHint: 'Swipe to browse →',
-      ctaTitle: complete ? `All ${totalReg} scenes restored — corrections stay open` : 'The next piece might be yours',
+      ctaTitle: complete ? `All ${totalReg} scenes catalogued — corrections stay open` : 'The next piece might be yours',
       ctaStyle: complete ? 'max-width:30ch' : 'max-width:22ch',
       ctaBtn: complete ? 'Corrections & contribution →' : 'Contribute →',
     }
   : {
       title: undefined,
-      heroAlt: '大水法复原图',
-      sub: `依据《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档和历史照片，对圆明三园 108 景逐景复原。已复原 ${doneReg.length} / ${totalReg}，还有 ${open.length} 景待修复${supplements.length ? `（另 ${supplements.length} 处补充景已复原）` : ''}。`,
-      statDone: '景已复原',
-      statSupp: '补充景已复原',
+      heroAlt: '大水法复原图（AI 复原示意，非考古依据）',
+      sub: `依据《圆明园四十景图咏》、《西洋楼二十景》铜版画、样式雷图档和历史照片，对圆明三园 108 景逐景建档：${doneReg.length} / ${totalReg} 已建档（A 级 ${regGradeA} · B 级 ${regGradeB} · 待复核 ${regPending}）；另 ${supplements.length} 处补充景已建档；${open.length} 景待建档。「已建档」＝已有复原图、三维模型、证据等级与来源记录，不等于原貌确证。`,
+      statDone: '景已建档',
+      statSupp: '补充景已建档',
       statClaimed: '景认领中',
-      statOpen: '景待修复',
-      stat3d: '景带三维',
-      completeTag: '已全部复原',
+      statOpen: '景待建档',
+      stat3d: '景含三维',
+      completeTag: 'A/B 分级见各景页',
       statSrc: '依据公有领域图像',
       scroll: '向下浏览',
-      mileKicker: '竣工 · 2026-12',
-      mileTitle: `${totalReg} 景，全部复原完成`,
-      mileDesc: '每一景都列出来源、提示词、生成模型和推断说明，并配有可旋转的三维模型。地图已拼合，纠错入口继续开放。',
-      mileScenes: '景已复原',
-      mile3d: '景带三维模型',
+      mileKicker: '里程碑 · 2026-12',
+      mileTitle: `${totalReg} 景，已建档（分级见单景页）`,
+      mileDesc: '每一景都列出来源、提示词、生成模型和推断说明，并配有可旋转的三维模型。已建档不等于原貌确证；纠错入口继续开放。',
+      mileScenes: '景已建档',
+      mile3d: '景含三维模型',
       milePeople: '位贡献者',
       mileNote: '圆明园、长春园、绮春园三园合并展示。资料来自四十景图咏、西洋楼铜版画、样式雷图档与遗址实测；依据和推断分开标注。',
       premiseLead:
-        `1860 年焚毁前，圆明园没有留下照片。今天能依据的图像主要有：1744 年四十景绢本彩绘、1786 年二十幅西洋楼铜版画，以及样式雷图纸与烫样。项目用这些材料复原出 ${totalReg} 景中的 ${doneReg.length} 景，还有 ${open.length} 景待修复。`,
+        `1860 年焚毁前，圆明园没有留下照片。今天能依据的图像主要有：1744 年四十景绢本彩绘、1786 年二十幅西洋楼铜版画，以及样式雷图纸与烫样。项目用这些材料为 ${totalReg} 景建立复原档案，并标注证据等级与推断边界。`,
       premiseSub:
         '先确定开间、材料、色彩与朝向，再用图像生成模型补全画面。每一景标注参考来源；有直接依据的注明出处，缺少依据的标为推断。',
       quote:
         '“海中作大小三岛，仿李思训画意，为仙山楼阁之状。岧岧亭亭，望之若金堂五所、玉楼十二也。”',
       quoteBy: '—— 乾隆《圆明园四十景·蓬岛瑶台》诗序',
-      progressLabel: complete ? '复原完成' : '复原进度',
-      progressTail: complete ? `${pct}% · ${totalReg} 景全部复原` : `${pct}% · 还有 ${open.length} 景待修复`,
+      progressLabel: complete ? '建档进度' : '复原进度',
+      progressTail: complete ? `A 级 ${regGradeA} · B 级 ${regGradeB} · 待复核 ${regPending}` : `${doneReg.length} / ${totalReg} 已建档 · ${open.length} 景待建档`,
       puzzleTitle: complete ? '圆明三园 108 景地图' : '一张还在拼的 108 景地图',
       puzzleDesc: complete
-        ? `按圆明园、长春园、绮春园分区。${done.length} 景已全部复原——实心为已完成，点选任意景点，查看依据、三维模型与复原说明。`
-        : `按圆明园、长春园、绮春园分区：${doneReg.length} 景已复原、${open.length} 景待修复。实心为已复原，空心为待修复（可认领）；点选任意景点，查看依据与复原说明。`,
+        ? `按圆明园、长春园、绮春园分区。${done.length} 景已建档——实心为已建档，点选任意景点，查看依据、三维模型与复原说明。`
+        : `按圆明园、长春园、绮春园分区：${doneReg.length} 景已建档、${open.length} 景待建档。实心为已建档，空心为待建档（可认领）；点选任意景点，查看依据与复原说明。`,
       ruinNote:
         '1860 年 10 月，英法联军焚烧圆明园，木构建筑全部损毁，石雕部分留存。今天常见的大水法，只是当年一座喷泉的背景墙。',
       ruinCols: [
@@ -181,7 +185,7 @@ const T = en
         '每一张图都标明是 AI 复原，而不是照片、测绘或“原貌确证”；提示词、参考图与推断边界一并公开。',
         '可核对、可讨论、可替换，比好看重要。',
       ],
-      selectedTitle: '已复原',
+      selectedTitle: '已建档',
       selectedDesc: '从西洋楼的巴洛克水法，到福海中央的一池三山。',
       allScenes: `查看全部 ${done.length} 景`,
       methodTitle: '先考据，再生成',
@@ -208,7 +212,7 @@ const T = en
       heroCtaMap: '三园地图与沙盘',
       featuredBadge: '精选展品',
       swipeHint: '左右滑动浏览 →',
-      ctaTitle: complete ? `${totalReg} 景已全部复原 · 欢迎纠错与补充考据` : '下一块拼图，可能是你补的',
+      ctaTitle: complete ? `${totalReg} 景已建档 · 欢迎纠错与补充考据` : '下一块拼图，可能是你补的',
       ctaStyle: complete ? 'max-width:22em' : 'max-width:18em',
       ctaBtn: complete ? '纠错与参与 →' : '参与共建 →',
     };
@@ -360,7 +364,8 @@ const T = en
         <figure class="main">
           <div class="main-ph">
             <span class="main-badge">{T.featuredBadge}</span>
-            <a href={lp(`gallery/${featured.id}/`)}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? featured.en : `${featured.name}复原图`} loading="lazy" decoding="async" /></a>
+            <a href={lp(`gallery/${featured.id}/`)}><img src={cdn(featured.image)} onerror={fb(featured.image)} alt={en ? `${featured.en} (AI reconstruction, not archaeological evidence)` : `${featured.name}复原图（AI 复原示意，非考古依据）`} loading="lazy" decoding="async" /></a>
+            <AiBadge en={en} />
           </div>
           <figcaption><span>{sName(featured)} · {tGarden(featured.garden, lang)}</span><span>{en ? (featured.refEn || featured.ref) : featured.ref}</span></figcaption>
         </figure>
@@ -370,8 +375,9 @@ const T = en
             {side.map((s) => (
               <a class="feat-card" href={lp(`gallery/${s.id}/`)}>
                 <div class="feat-card-ph">
-                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? s.en : `${s.name}缩略图`} loading="lazy" decoding="async" />
+                  <img src={cdn(s.thumb)} onerror={fb(s.thumb)} alt={en ? `${s.en} (AI reconstruction, not archaeological evidence)` : `${s.name}缩略图（AI 复原示意，非考古依据）`} loading="lazy" decoding="async" />
                   {s.model3d && <span class="badge-3d">3D</span>}
+                  <AiBadge en={en} />
                 </div>
                 <div class="feat-card-body">
                   <b>{sName(s)}</b>

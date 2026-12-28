@@ -4,6 +4,7 @@ import scenesData from '../data/scenes.json';
 import { tGarden, tCategory } from '../data/i18n.js';
 import { safeJson } from '../utils/cdn.js';
 import SceneGuide from '../components/SceneGuide.astro';
+import { site } from '../data/site.ts';
 
 const base = import.meta.env.BASE_URL;
 const u = (p = '') => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
@@ -36,8 +37,8 @@ const T = en ? {
   searchPlaceholder: 'Search 116 scenes by name, garden, type, tier…',
   searchEmpty: 'No matching scenes found.',
   searchCount: (n, total) => `${n} / ${total} scenes`,
-  statusDone: 'Restored',
-  statusOpen: 'Open',
+  statusDone: 'Catalogued',
+  statusOpen: 'To catalogue',
   cmdkHint: '↑↓ navigate · Enter open · Esc close',
   cmdkClose: 'Close search',
 } : {
@@ -67,8 +68,8 @@ const T = en ? {
   searchPlaceholder: '搜索 116 景景名、拼音、园林、类型、A/B 级…',
   searchEmpty: '未找到匹配的景观。',
   searchCount: (n, total) => `匹配 ${n} / ${total} 景`,
-  statusDone: '已复原',
-  statusOpen: '待修复',
+  statusDone: '已建档',
+  statusOpen: '待建档',
   cmdkHint: '↑↓ 选择 · Enter 打开 · Esc 关闭',
   cmdkClose: '关闭速查',
 };
@@ -403,6 +404,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
           </div>
         </div>
         <div class="bottom"><span>{T.copy}</span><span>{T.disclaimer}</span></div>
+        <p class="foot-meta"><span>{en ? 'Unofficial personal project' : '非官方个人项目'}</span> · <a href={u((en ? 'en/' : '') + 'about') + '#contact'}>{en ? 'Contact' : '联系'}</a> · <span>{en ? 'Last updated ' : '最后更新 '}{site.lastUpdated}</span></p>
       </div>
     </footer>
 
@@ -645,6 +647,12 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
       });
 
       // 站点图均为 WebP；下载时在本地转成 JPG，避免仓库存双份
+      // P0-2：文件名统一追加「-AI复原示意」
+      const markName = (n) => {
+        const s = n || 'image.jpg';
+        if (s.includes('AI复原示意')) return s;
+        return s.replace(/\.(jpe?g|webp|png)$/i, (m) => '-AI复原示意' + m);
+      };
       const downloadJpg = async (url, name) => {
         try {
           const res = await fetch(url, { cache: 'force-cache' });
@@ -665,11 +673,28 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
           ctx.fillStyle = '#fff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(src, 0, 0);
+          // P0-2：下载图把「AI 复原示意 · 非考古依据」烧进图片（右下角，深底白字）
+          {
+            const label = 'AI 复原示意 · 非考古依据';
+            const fs = Math.max(16, Math.round(canvas.width * 0.018));
+            ctx.font = `600 ${fs}px "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif`;
+            const tw = ctx.measureText(label).width;
+            const px = Math.round(fs * 0.55), py = Math.round(fs * 0.4);
+            const mg = Math.round(canvas.width * 0.015);
+            const bx = canvas.width - tw - px * 2 - mg;
+            const by = canvas.height - fs - py * 2 - mg;
+            ctx.fillStyle = 'rgba(18,16,14,.62)';
+            ctx.fillRect(bx, by, tw + px * 2, fs + py * 2);
+            ctx.fillStyle = '#fff';
+            ctx.textBaseline = 'top';
+            ctx.fillText(label, bx + px, by + py);
+            ctx.textBaseline = 'alphabetic';
+          }
           const jpg = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.92));
           if (!jpg) throw new Error('encode');
           const a = document.createElement('a');
           a.href = URL.createObjectURL(jpg);
-          a.download = name || 'image.jpg';
+          a.download = markName(name || 'image.jpg');
           document.body.appendChild(a);
           a.click();
           a.remove();
@@ -677,7 +702,7 @@ const ZQ_EXT_RANGE = 'U+2713,U+5CA7,U+8740,U+959F,U+96D8,U+FF0B';
         } catch {
           const a = document.createElement('a');
           a.href = url;
-          a.download = name || 'image.webp';
+          a.download = markName(name || 'image.webp');
           document.body.appendChild(a);
           a.click();
           a.remove();

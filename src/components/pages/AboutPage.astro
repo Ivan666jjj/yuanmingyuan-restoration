@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.ts';
 const { lang = 'zh' } = Astro.props;
 const en = lang === 'en';
 const base = import.meta.env.BASE_URL;
@@ -43,6 +44,23 @@ const ld = {
 ---
 <Base lang={lang} title={T.title} desc={T.desc} jsonLd={ld}>
   <article class="info-page">
+    <section class="about-meta" id="contact" aria-label={en ? 'Maintenance and contact' : '维护与联系'}>
+      {en ? (
+        <>
+          <p><b>Maintained by:</b> Yan Yuhuan (School of Liberal Arts, Renmin University of China)</p>
+          <p><b>Contact:</b> <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+          <p><b>Last updated:</b> {site.lastUpdated} · Version {site.version}</p>
+          <p><b>Statement:</b> This is a personal, unofficial project and is not affiliated with the Yuanmingyuan Administration. If the Administration considers any content inappropriate, please email us and we will revise or take it down.</p>
+        </>
+      ) : (
+        <>
+          <p><b>维护：</b>严毓焕（中国人民大学文学院）</p>
+          <p><b>联系：</b><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+          <p><b>最后更新：</b>{site.lastUpdated} · 版本 {site.version}</p>
+          <p><b>声明：</b>本项目为个人非官方项目，与圆明园管理处无隶属关系；如园方认为某些内容不妥，请邮件联系，我将按意见修订或下架。</p>
+        </>
+      )}
+    </section>
     <header>
       <p class="kicker">{T.kicker}</p>
       <h1>{T.h1}</h1>
@@ -64,5 +82,8 @@ const ld = {
     .info-links{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0;list-style:none}
     .info-links a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
     .note{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
+    .about-meta{margin:0 0 26px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.9;color:var(--ink-soft)}
+    .about-meta p{margin:0}
+    .about-meta a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
   </style>
 </Base>
