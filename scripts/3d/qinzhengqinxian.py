@@ -526,7 +526,7 @@ def add_plaque_mesh(name, center, width, height, facing_y, mat_plaque, mat_frame
 # 3. Ground, East Pond, Courtyard & Palace Architecture
 # ---------------------------------------------------------------------------
 def build_ground_and_pond(mats):
-    g = MeshGroup("Qinzheng_Ground_And_Pond", mats)
+    g = MeshGroup("Terrain_Ground_And_Pond", mats)
 
     # Bounded plinth: 88m (X in [-44, +44]) x 78m (Y in [-39, +39])
     g.add_box((0.0, 0.0, -1.42), (88.0, 78.0, 0.76), "soil_base")     # top -1.04
@@ -564,7 +564,10 @@ def build_ground_and_pond(mats):
     # East path across marble bridge
     g.add_box((12.8, -10.5, 0.08), (13.4, 2.8, 0.06), "path_stone")
 
+    g.finalize()
+
     # Single-Arch White Marble Bridge over East Pond (cx=29.25, cy=-10.5, X in [19.5, 39.0])
+    br = MeshGroup("Bldg_Marble_Bridge", mats)
     segs = 14
     bx0, bx1 = 19.6, 38.9
     for i in range(segs):
@@ -573,15 +576,18 @@ def build_ground_and_pond(mats):
         xm = bx0 + (bx1 - bx0) * tm
         dx = (bx1 - bx0) / segs + 0.08
         arch_z = 0.25 + 1.45 * math.sin(tm * math.pi)
-        g.add_box((xm, -10.5, arch_z), (dx, 3.4, 0.34), "marble_white")
+        br.add_box((xm, -10.5, arch_z), (dx, 3.4, 0.34), "marble_white")
         for sy in (-1.55, 1.55):
-            g.add_box((xm, -10.5 + sy, arch_z + 0.48), (dx * 0.92, 0.16, 0.62), "marble_white")
+            br.add_box((xm, -10.5 + sy, arch_z + 0.48), (dx * 0.92, 0.16, 0.62), "marble_white")
     # Bridge end posts
     for bx in (bx0 + 0.3, bx1 - 0.3):
         for sy in (-1.55, 1.55):
-            g.add_box((bx, -10.5 + sy, 0.72), (0.28, 0.28, 1.02), "marble_white")
+            br.add_box((bx, -10.5 + sy, 0.72), (0.28, 0.28, 1.02), "marble_white")
+    br.finalize()
 
     # Vermilion Palace Courtyard Enclosure Walls (X in [-30, +6], Y in [-25, +28])
+    cw = MeshGroup("Bldg_Courtyard_Walls", mats)
+
     def add_court_wall(p0, p1):
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         length = math.hypot(dx, dy)
@@ -589,10 +595,10 @@ def build_ground_and_pond(mats):
             return
         ang = math.atan2(dy, dx)
         mx, my = (p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5
-        g.add_box((mx, my, 0.25), (length, 0.62, 0.50), "stone_gray", rot_z=ang)
-        g.add_box((mx, my, 1.65), (length, 0.52, 2.30), "wall_red", rot_z=ang)
-        g.add_box((mx, my, 2.92), (length, 0.72, 0.22), "roof_gray", rot_z=ang)
-        g.add_box((mx, my, 3.08), (length, 0.24, 0.12), "roof_ridge", rot_z=ang)
+        cw.add_box((mx, my, 0.25), (length, 0.62, 0.50), "stone_gray", rot_z=ang)
+        cw.add_box((mx, my, 1.65), (length, 0.52, 2.30), "wall_red", rot_z=ang)
+        cw.add_box((mx, my, 2.92), (length, 0.72, 0.22), "roof_gray", rot_z=ang)
+        cw.add_box((mx, my, 3.08), (length, 0.24, 0.12), "roof_ridge", rot_z=ang)
 
     # West, North, East (with veranda pass-through), South (split around Qinzheng Gate)
     add_court_wall((-30.0, -24.5), (-30.0, 28.0))
@@ -602,17 +608,17 @@ def build_ground_and_pond(mats):
     add_court_wall((-30.0, -24.5), (-18.2, -24.5))
     add_court_wall((-5.8, -24.5), (6.0, -24.5))
 
-    return g.finalize()
+    return cw.finalize()
 
 
 def build_palace_complex(mats):
-    g = MeshGroup("Qinzheng_Palace_Complex", mats)
-
     # 1. Main Hall: 5-bay 勤政亲贤殿 (cx=-12.0, cy=+4.5, rolled-ridge grey-tile hip-and-gable)
-    eave_z = g.add_qing_hall(
+    main_h = MeshGroup("Bldg_Main_Hall_QinzhengQinxian", mats)
+    eave_z = main_h.add_qing_hall(
         -12.0, 4.5, z0=0.05, bays=5, bay_w=4.1, depth=11.4, col_h=4.4,
         plinth_h=1.22, veranda=True, juanpeng=True, danbi=True
     )
+    main_obj = main_h.finalize()
     # Plaque: 自右向左横书「勤政亲贤」
     add_plaque_mesh(
         "Plaque_QinzhengQinxian", (-12.0, 4.5 - 5.7 - 0.14, eave_z - 0.55),
@@ -620,41 +626,52 @@ def build_palace_complex(mats):
     )
 
     # 2. South Palace Gate: 3-bay 勤政门 (cx=-12.0, cy=-24.5)
-    g.add_qing_hall(
+    gate = MeshGroup("Bldg_South_Gate_Qinzhengmen", mats)
+    gate.add_qing_hall(
         -12.0, -24.5, z0=0.05, bays=3, bay_w=3.9, depth=7.0, col_h=3.6,
         plinth_h=0.68, veranda=False, juanpeng=True, danbi=False
     )
+    gate.finalize()
 
     # 3. Symmetrical East & West 3-bay Side Halls (配殿, cy=-10.0)
-    g.add_qing_hall(
+    west = MeshGroup("Bldg_West_Side_Hall", mats)
+    west.add_qing_hall(
         -25.2, -10.0, z0=0.05, bays=3, bay_w=3.6, depth=6.6, col_h=3.4,
         plinth_h=0.62, veranda=False, juanpeng=True, danbi=False, rot_z=math.pi * 0.5
     )
-    g.add_qing_hall(
+    west.finalize()
+
+    east = MeshGroup("Bldg_East_Side_Hall", mats)
+    east.add_qing_hall(
         1.2, -10.0, z0=0.05, bays=3, bay_w=3.6, depth=6.6, col_h=3.4,
         plinth_h=0.62, veranda=False, juanpeng=True, danbi=False, rot_z=-math.pi * 0.5
     )
+    east.finalize()
 
     # 4. Rear Study Hall (北殿, cx=-12.0, cy=+21.5)
-    g.add_qing_hall(
+    rear = MeshGroup("Bldg_Rear_Study_Hall", mats)
+    rear.add_qing_hall(
         -12.0, 21.5, z0=0.05, bays=5, bay_w=3.6, depth=8.2, col_h=3.8,
         plinth_h=0.78, veranda=True, juanpeng=True, danbi=False
     )
+    rear.finalize()
 
     # 5. East Wing Connecting Veranda & Lakeside Pavilion「飞云轩」(cx=+14.8, cy=+6.5)
-    g.add_corridor((-1.2, 6.5), (10.5, 6.5), z0=0.05, width=2.3, col_h=3.0)
-    g.add_qing_hall(
+    feiyun = MeshGroup("Bldg_East_Veranda_And_Feiyunxuan", mats)
+    feiyun.add_corridor((-1.2, 6.5), (10.5, 6.5), z0=0.05, width=2.3, col_h=3.0)
+    feiyun.add_qing_hall(
         14.8, 6.5, z0=0.05, bays=3, bay_w=3.4, depth=6.8, col_h=3.5,
         plinth_h=0.70, veranda=True, juanpeng=True, danbi=False, rot_z=-math.pi * 0.5
     )
     # Lakeside marble balustrade in front of Feiyun Xuan
-    g.add_balustrade_line((19.0, -3.5), (19.0, 16.5), 0.20, h=0.84, post_step=2.5)
+    feiyun.add_balustrade_line((19.0, -3.5), (19.0, 16.5), 0.20, h=0.84, post_step=2.5)
+    feiyun.finalize()
 
-    return g.finalize()
+    return main_obj
 
 
 def build_landscape(mats):
-    g = MeshGroup("Qinzheng_Landscape_EarlyAutumn", mats)
+    g = MeshGroup("Foliage_EarlyAutumn", mats)
     rng = random.Random(1744)
     bark_mi = g._mi("bark")
     pine_mi = g._mi("pine_leaf")

@@ -128,7 +128,7 @@ def build_scene(mats):
     z_top = 1.35
 
     # 1. Bounded lake water & natural landscaped surrounding shoreline embankments
-    env = MeshGroup("Wanfang_Lake_Shores", mats)
+    env = MeshGroup("Terrain_Lake_Shores", mats)
     # Lake sheet (118 x 118 m, top at z=0.0)
     env.add_box((0.0, 0.0, -0.35), (118.0, 118.0, 0.70), "water_lake")
 
@@ -180,7 +180,7 @@ def build_scene(mats):
     # 2. Exact 卍-shaped white marble Sumeru water terrace (true swastika footprint!)
     ARM = 19.2
     HW = 4.95  # Terrace half-width (9.9 m wide)
-    ter = MeshGroup("Wanfang_Wan_Terrace", mats)
+    ter = MeshGroup("Terrain_Wan_Plinth", mats)
     # Central cross arms (N-S & E-W)
     add_wan_terrace_bar(ter, -HW, HW, -ARM, ARM, z_water, z_top)
     add_wan_terrace_bar(ter, -ARM, ARM, -HW, HW, z_water, z_top)
@@ -220,23 +220,41 @@ def build_scene(mats):
     add_rail_segment(ter, (-ARM + 2 * HW - pad, -ARM + pad), (-ARM + 2 * HW - pad, -HW + pad), z_top)
     ter.finalize()
 
-    # 3. Interconnected 33-bay 卍-shaped water palace halls (rolled-ridge gray barrel tiles + emerald glazed trim)
-    pal = MeshGroup("Wanfang_Wan_Palace", mats)
+    # 3. Interconnected 33-bay 卍-shaped water palace halls (split per wing for staged assembly!)
     h_w = 5.6
     # Elevated central intersection hall
-    add_wan_wing(pal, 0.0, 0.0, z_top, 7.6, 7.6, 3, col_h=4.05, rot_z=0.0, tile_mk="roof_gray", trim_mk="glaze_green", raised_roof=0.55)
+    pal_c = MeshGroup("Bldg_Wan_Center_Hall", mats)
+    add_wan_wing(pal_c, 0.0, 0.0, z_top, 7.6, 7.6, 3, col_h=4.05, rot_z=0.0, tile_mk="roof_gray", trim_mk="glaze_green", raised_roof=0.55)
+    pal_c.finalize()
+
     # Vertical (N-S) & Horizontal (E-W) main cross wings
-    add_wan_wing(pal, 0.0, 9.6, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=math.pi * 0.5)
-    add_wan_wing(pal, 0.0, -9.6, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=math.pi * 0.5)
-    add_wan_wing(pal, 9.6, 0.0, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=0.0)
-    add_wan_wing(pal, -9.6, 0.0, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=0.0)
+    pal_ns = MeshGroup("Bldg_Wan_Cross_NS", mats)
+    add_wan_wing(pal_ns, 0.0, 9.6, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=math.pi * 0.5)
+    add_wan_wing(pal_ns, 0.0, -9.6, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=math.pi * 0.5)
+    pal_ns.finalize()
+
+    pal_ew = MeshGroup("Bldg_Wan_Cross_EW", mats)
+    add_wan_wing(pal_ew, 9.6, 0.0, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=0.0)
+    add_wan_wing(pal_ew, -9.6, 0.0, z_top, 14.0, h_w, 5, col_h=3.55, rot_z=0.0)
+    pal_ew.finalize()
+
     # 4 Counterclockwise 卍 hook wings (Top->West, Right->North, Bottom->East, Left->South)
     hook_c = ARM - HW  # 14.25 m
-    add_wan_wing(pal, -hook_c * 0.55, hook_c, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=0.0)         # Top -> West
-    add_wan_wing(pal, hook_c, hook_c * 0.55, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=math.pi * 0.5) # Right -> North
-    add_wan_wing(pal, hook_c * 0.55, -hook_c, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=0.0)        # Bottom -> East
-    add_wan_wing(pal, -hook_c, -hook_c * 0.55, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=math.pi * 0.5) # Left -> South
-    pal.finalize()
+    pal_nw = MeshGroup("Bldg_Wan_Hook_NW", mats)
+    add_wan_wing(pal_nw, -hook_c * 0.55, hook_c, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=0.0)         # Top -> West
+    pal_nw.finalize()
+
+    pal_ne = MeshGroup("Bldg_Wan_Hook_NE", mats)
+    add_wan_wing(pal_ne, hook_c, hook_c * 0.55, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=math.pi * 0.5) # Right -> North
+    pal_ne.finalize()
+
+    pal_se = MeshGroup("Bldg_Wan_Hook_SE", mats)
+    add_wan_wing(pal_se, hook_c * 0.55, -hook_c, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=0.0)        # Bottom -> East
+    pal_se.finalize()
+
+    pal_sw = MeshGroup("Bldg_Wan_Hook_SW", mats)
+    add_wan_wing(pal_sw, -hook_c, -hook_c * 0.55, z_top, 18.0, h_w, 6, col_h=3.45, rot_z=math.pi * 0.5) # Left -> South
+    pal_sw.finalize()
 
     # Traditional right-to-left golden calligraphy plaque 「和安方萬」 on south-facing main hall
     add_plaque_board(
@@ -252,7 +270,7 @@ def build_scene(mats):
     )
 
     # 4. South-East arched white-marble bridge connecting the 卍 terrace to the southern shore
-    br = MeshGroup("Wanfang_Marble_Bridge", mats)
+    br = MeshGroup("Bldg_Marble_Bridge", mats)
     br.add_marble_bridge(bridge_x, -29.8, z_water=0.15, span=21.2, width=3.6, arch_rise=1.75, rot_z=math.pi * 0.5)
     # Stone bridge abutments at both ends
     br.add_box((bridge_x, -19.2, 0.68), (4.4, 2.2, 1.40), "marble_aged")
@@ -262,7 +280,7 @@ def build_scene(mats):
     br.finalize()
 
     # 5. Lakeside weeping willows, ancient oil-pines & early-autumn ginkgoes (RGBA feathered foliage cards)
-    trees = MeshGroup("Wanfang_Trees_Feathered", mats)
+    trees = MeshGroup("Foliage_Trees_Feathered", mats)
     trees.add_tree_cluster([
         (-42.5, 42.0, 0.85), (-22.0, 42.5, 0.95), (-2.0, 43.2, 1.00), (18.0, 42.5, 0.95), (39.0, 42.5, 0.90),
         (42.8, 20.0, 0.95), (43.0, -4.0, 0.90), (42.5, -24.0, 0.90),

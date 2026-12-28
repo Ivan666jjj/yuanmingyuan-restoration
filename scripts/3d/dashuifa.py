@@ -276,7 +276,7 @@ class MeshGroup:
 # 3. Baroque Waterfall Grotto Niche & Stepped S-Scroll Cascade Wings (Plate 15)
 # ---------------------------------------------------------------------------
 def build_grotto_backdrop(mats):
-    mg = MeshGroup("Grotto_Arch_And_Cascades", mats)
+    mg = MeshGroup("Bldg_Grotto_Arch_And_Cascades", mats)
     yg = 7.4  # North backdrop wall plane (South face at Y ~ 6.4..7.2)
 
     # Central monumental Baroque arched grotto structure (X = -3.4..3.4, Z = 0..8.8 m)
@@ -364,7 +364,7 @@ def lobed_main_point(th, rx=9.4, ry=4.7):
 
 
 def build_main_fountain_basin(mats):
-    mg = MeshGroup("Chrysanthemum_Main_Basin", mats)
+    mg = MeshGroup("Bldg_Chrysanthemum_Basin", mats)
     cy = 0.6
 
     # Outer molded marble basin wall (multi-lobed Baroque curve!) + water strictly below rim (coping 0.92, water 0.58)
@@ -441,9 +441,8 @@ def build_main_fountain_basin(mats):
 # 5. Twin Slender 13-Tier Square Fountain Obelisks in Lobed Side Basins
 # ---------------------------------------------------------------------------
 def build_side_obelisk_towers(mats):
-    mg = MeshGroup("Twin_13Tier_Fountain_Obelisks", mats)
-
-    for sx in (-1, 1):
+    for sx, side_name in ((-1, "Bldg_Side_Obelisk_West"), (1, "Bldg_Side_Obelisk_East")):
+        mg = MeshGroup(side_name, mats)
         ox, oy = sx * 17.6, -5.2
 
         # Each obelisk stands inside its OWN 4-lobed Baroque side basin (R ~ 4.4 m, Plate 15!)
@@ -510,7 +509,7 @@ def build_side_obelisk_towers(mats):
             mg.add_cyl(jx, jy, 0.62, 0.11, 0.08, 0.24, 6, "marble_carved")
             mg.add_cyl(jx, jy, 0.72 + h_jet * 0.5, 0.065, 0.035, h_jet, 6, "water_jet")
 
-    mg.finalize()
+        mg.finalize()
 
 
 # ---------------------------------------------------------------------------
@@ -534,37 +533,26 @@ def add_xianfa_pine(mg, cx, cy):
 
 
 def build_landscape(mats):
-    env = MeshGroup("Plaza_Parterres_And_Trees", mats)
+    terrain = MeshGroup("Terrain_Plaza_And_Parterres", mats)
 
     # 1. Paved amphitheater limestone plaza & outer lawn
-    env.add_box(0.0, -3.5, -0.25, 68.0, 44.0, 0.50, "paving_light")
-    env.add_box(0.0, 32.0, -0.40, 120.0, 34.0, 0.40, "grass")
-    env.add_box(0.0, -38.0, -0.40, 120.0, 28.0, 0.40, "grass")
-    env.add_box(-52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
-    env.add_box(52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
+    terrain.add_box(0.0, -3.5, -0.25, 68.0, 44.0, 0.50, "paving_light")
+    terrain.add_box(0.0, 32.0, -0.40, 120.0, 34.0, 0.40, "grass")
+    terrain.add_box(0.0, -38.0, -0.40, 120.0, 28.0, 0.40, "grass")
+    terrain.add_box(-52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
+    terrain.add_box(52.0, -3.5, -0.40, 36.0, 96.0, 0.40, "grass")
 
     # Clipped limestone plaza paving grid (subtle seams complementing imperial_road PBR)
-    env.add_box(0.0, -10.5, 0.03, 3.4, 10.5, 0.04, "paving_light")
+    terrain.add_box(0.0, -10.5, 0.03, 3.4, 10.5, 0.04, "paving_light")
     for sx in (-1, 1):
         px_c, py_c = sx * 7.0, -10.6
         # Molded marble parterre border frame
-        env.add_box(px_c, py_c, 0.08, 9.6, 6.8, 0.16, "marble_white")
-        env.add_box(px_c, py_c, 0.12, 8.8, 6.0, 0.14, "grass")
+        terrain.add_box(px_c, py_c, 0.08, 9.6, 6.8, 0.16, "marble_white")
+        terrain.add_box(px_c, py_c, 0.12, 8.8, 6.0, 0.14, "grass")
+    terrain.finalize()
 
-    # Twin signature multi-tiered umbrella Xianfa pines (Plate 15!) using feathered RGBA sprays
-    rng = random.Random(1765)
-    bark_mi = env._idx("bark")
-    pine_mi = env._idx("pine")
-    willow_mi = env._idx("willow")
-    autumn_mi = env._idx("autumn")
-    for sx in (-1, 1):
-        px_c, py_c = sx * 7.0, -10.6
-        for dx, dy in [(-2.4, -1.4), (0.0, -1.4), (2.4, -1.4), (-2.4, 1.4), (2.4, 1.4)]:
-            add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, px_c + dx, py_c + dy, 0.14, style="cypress", scale=0.38, height=2.2, rng=rng)
-    add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, -8.2, -11.4, 0.14, style="xianfa_pine", scale=1.0, height=11.6, rng=rng)
-    add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, 8.2, -11.4, 0.14, style="xianfa_pine", scale=1.0, height=11.6, rng=rng)
-
-    # 3. Curved Brick-and-Marble Backdrop Perimeter Wall sweeping around rear & outer flanks (Plate 15!)
+    # 2. Curved Brick-and-Marble Backdrop Perimeter Wall sweeping around rear & outer flanks (Plate 15!)
+    wall = MeshGroup("Bldg_Perimeter_Wall", mats)
     n_wall = 16
     for i in range(n_wall):
         t0 = i / n_wall
@@ -576,8 +564,23 @@ def build_landscape(mats):
         mid = (p0 + p1) * 0.5
         d = p1 - p0
         ang = math.atan2(d.y, d.x)
-        env.add_box(mid.x, mid.y, 1.35, d.length + 0.20, 0.55, 2.70, "brick_gray", rot_z=ang)
-        env.add_box(mid.x, mid.y, 2.80, d.length + 0.24, 0.80, 0.24, "marble_white", rot_z=ang)
+        wall.add_box(mid.x, mid.y, 1.35, d.length + 0.20, 0.55, 2.70, "brick_gray", rot_z=ang)
+        wall.add_box(mid.x, mid.y, 2.80, d.length + 0.24, 0.80, 0.24, "marble_white", rot_z=ang)
+    wall.finalize()
+
+    # 3. Parterre cypresses, twin Xianfa umbrella pines, Taihu rockeries & rear trees (Stage 2)
+    foliage = MeshGroup("Foliage_Parterres_Trees_And_Rocks", mats)
+    rng = random.Random(1765)
+    bark_mi = foliage._idx("bark")
+    pine_mi = foliage._idx("pine")
+    willow_mi = foliage._idx("willow")
+    autumn_mi = foliage._idx("autumn")
+    for sx in (-1, 1):
+        px_c, py_c = sx * 7.0, -10.6
+        for dx, dy in [(-2.4, -1.4), (0.0, -1.4), (2.4, -1.4), (-2.4, 1.4), (2.4, 1.4)]:
+            add_feathered_tree(foliage.bm, foliage.uv_layer, bark_mi, pine_mi, px_c + dx, py_c + dy, 0.14, style="cypress", scale=0.38, height=2.2, rng=rng)
+    add_feathered_tree(foliage.bm, foliage.uv_layer, bark_mi, pine_mi, -8.2, -11.4, 0.14, style="xianfa_pine", scale=1.0, height=11.6, rng=rng)
+    add_feathered_tree(foliage.bm, foliage.uv_layer, bark_mi, pine_mi, 8.2, -11.4, 0.14, style="xianfa_pine", scale=1.0, height=11.6, rng=rng)
 
     # Rugged Taihu rockeries framing outer cascade wings & side basins (Plate 15!)
     for sx in (-1, 1):
@@ -585,21 +588,21 @@ def build_landscape(mats):
             (sx * 12.8, 1.8, 1.5), (sx * 14.5, 0.2, 1.3),
             (sx * 11.2, -1.2, 1.1), (sx * 24.0, -9.8, 1.3),
         ]:
-            env.add_ico(rx, ry, 0.62 * rs, 1.35 * rs, 1.05 * rs, 0.88 * rs, "rock_taihu", subdiv=1)
+            foliage.add_ico(rx, ry, 0.62 * rs, 1.35 * rs, 1.05 * rs, 0.88 * rs, "rock_taihu", subdiv=1)
 
     # Flanking conical cypresses & framing deciduous trees behind curved wall (RGBA feathered cards)
     for sx in (-1, 1):
         for cx, cy, h in [(sx * 15.2, 4.5, 4.8), (sx * 19.8, 3.2, 5.2), (sx * 23.5, -0.5, 4.6)]:
-            add_feathered_tree(env.bm, env.uv_layer, bark_mi, pine_mi, cx, cy, 0.0, style="cypress", scale=1.0, height=h, rng=rng)
+            add_feathered_tree(foliage.bm, foliage.uv_layer, bark_mi, pine_mi, cx, cy, 0.0, style="cypress", scale=1.0, height=h, rng=rng)
 
     for tx, ty, sc, st, lmi in [
         (-25.0, 9.5, 1.18, "ginkgo", autumn_mi), (-17.5, 13.5, 1.22, "pine", pine_mi), (-7.5, 15.5, 1.22, "willow", willow_mi),
         (7.5, 15.5, 1.20, "ginkgo", autumn_mi), (17.5, 13.5, 1.22, "pine", pine_mi), (25.0, 9.5, 1.18, "willow", willow_mi),
         (-26.5, -14.0, 1.12, "pine", pine_mi), (26.5, -14.0, 1.12, "ginkgo", autumn_mi),
     ]:
-        add_feathered_tree(env.bm, env.uv_layer, bark_mi, lmi, tx, ty, 0.0, style=st, scale=sc, rng=rng)
+        add_feathered_tree(foliage.bm, foliage.uv_layer, bark_mi, lmi, tx, ty, 0.0, style=st, scale=sc, rng=rng)
 
-    env.finalize()
+    foliage.finalize()
 
 
 def build_hero_backdrop(mats):
