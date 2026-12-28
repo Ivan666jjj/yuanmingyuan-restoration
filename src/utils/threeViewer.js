@@ -816,6 +816,7 @@ export function mountThreeViewer(container, options = {}) {
     center: new THREE.Vector3(),
     radius: 10,
     meshes: [],
+    pieces: [],
     saved: new Map(),
     clippingOn: false,
     lastTick: 0,
@@ -830,16 +831,16 @@ export function mountThreeViewer(container, options = {}) {
   const GROWTH_MS = 7600;
   const growthText = en
     ? {
-        start: 'Growth', play: 'Play growth restoration', pause: 'Pause growth restoration', exit: 'Complete',
-        range: 'Growth progress (reveals the model bottom-up)',
-        stages: ['Base', 'Walls', 'Beams', 'Roof', 'Complete'],
-        cuts: [0.15, 0.4, 0.65, 0.9, 1.01],
+        start: 'Build-up', play: 'Play build-up restoration', pause: 'Pause build-up restoration', exit: 'Complete',
+        range: 'Build-up progress (site, halls, then garden)',
+        stages: ['Base', 'Columns', 'Beams', 'Roofs', 'Landscape'],
+        cuts: [0.14, 0.4, 0.64, 0.86, 1.01],
       }
     : {
-        start: '生长复原', play: '播放生长复原', pause: '暂停生长复原', exit: '完整',
-        range: '生长复原进度（由下而上逐层揭示）',
-        stages: ['台基', '墙柱', '梁架', '屋顶', '落成'],
-        cuts: [0.15, 0.4, 0.65, 0.9, 1.01],
+        start: '搭建复原', play: '播放搭建复原', pause: '暂停搭建复原', exit: '完整',
+        range: '搭建复原进度（台基 → 殿宇 → 花木逐件落位）',
+        stages: ['台基', '立柱', '梁架', '覆瓦', '成景'],
+        cuts: [0.14, 0.4, 0.64, 0.86, 1.01],
       };
 
   let pageVisible = typeof document === 'undefined' ? true : !document.hidden;
@@ -1318,45 +1319,56 @@ export function mountThreeViewer(container, options = {}) {
     }
   }
 
-  function ensureGrowthSweep() {
-    if (growth.sweep) return;
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xf0c069, transparent: true, opacity: 0.58, depthWrite: false,
-      blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide,
+  // —— 搭建式复原：把模型拆成若干“构件”（GLB 顶层节点），按 台基 → 殿宇 → 花木 的顺序逐件落位 ——
+  const growthEase = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+
+  function growthKindOf(name) {
+    const n = String(name || '').toLowerCase();
+    if (/terrain|water|ground|land|hill|mound|env|pond|lake|field|bank|plinth/.test(n)) return 0;
+    if (/landscape|tree|trees|rock|garden|foliage|pine|willow|blossom|plant|woods/.test(n)) return 2;
+    return 1;
+  }
+
+  function buildGrowthSchedule() {
+    const pieces = growth.pieces;
+    const n = pieces.length;
+    if (!n) return;
+    // 排序：先台基（kind 0），再殿宇墙廊（kind 1，按底标高自下而上、再按近中心优先），最后花木山石（kind 2）
+    pieces.sort((a, b) => (a.kind - b.kind) || (a.kind === 1 ? (a.minY - b.minY) || (a.dist - b.dist) : (a.dist - b.dist)));
+    const span = 0.86;                       // 最后 14% 留给落定后的沉静
+    const per = n > 1 ? span / n : span;
+    pieces.forEach((pc, i) => {
+      pc.t0 = i * per;
+      pc.dur = Math.min(0.24, Math.max(0.055, per * (pc.kind === 0 ? 2.2 : 1.9)));
     });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.0026, 8, 160), ringMat);
-    ring.rotation.x = Math.PI / 2;
-    const discMat = new THREE.MeshBasicMaterial({
-      color: 0xf0c069, transparent: true, opacity: 0.03, depthWrite: false,
-      blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide,
-    });
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 96), discMat);
-    disc.rotation.x = -Math.PI / 2;
-    const g = new THREE.Group();
-    g.add(disc, ring);
-    g.visible = false;
-    g.renderOrder = 6;
-    scene.add(g);
-    growth.sweep = g;
-    growth.ringMat = ringMat;
-    growth.discMat = discMat;
+  }
+
+  function resetGrowthPieces() {
+    for (const pc of growth.pieces) {
+      pc.obj.position.y = pc.baseY;
+      pc.obj.scale.y = pc.scaleY;
+      pc.obj.visible = true;
+    }
   }
 
   function updateGrowthVisual() {
     if (!growth.available) return;
-    const p = growth.progress;
-    const h = growth.maxY - growth.minY;
-    const pad = h * 0.004;
-    growth.cutY = growth.minY - pad + (h + pad * 2) * p;
+    growth.cutY = growth.maxY;               // 不再做高度裁切：所有标注随构件落位直接可见
     if (!growth.active) return;
-    growthPlane.constant = growth.cutY;
-    if (growth.sweep) {
-      const show = p > 0.001 && p < 0.999;
-      growth.sweep.visible = show;
-      if (show) {
-        growth.sweep.position.set(growth.center.x, growth.cutY, growth.center.z);
-        growth.sweep.scale.setScalar(growth.radius);
-        if (growth.discMat) growth.discMat.opacity = 0.025 + 0.015 * Math.sin(p * Math.PI);
+    const p = growth.progress;
+    for (const pc of growth.pieces) {
+      const t = Math.max(0, Math.min(1, (p - pc.t0) / pc.dur));
+      if (pc.kind === 0) {
+        // 台基、水面：自下而上升起
+        const e = growthEase(t);
+        pc.obj.visible = t > 0;
+        pc.obj.scale.y = Math.max(0.002, pc.scaleY * e);
+        pc.obj.position.y = pc.baseY;
+      } else {
+        // 殿宇、花木：从上方落位（缓出）
+        const e = growthEase(t);
+        pc.obj.visible = t > 0;
+        pc.obj.position.y = pc.baseY + (1 - e) * pc.localDrop;
       }
     }
     renderer.shadowMap.needsUpdate = true;
@@ -1378,26 +1390,6 @@ export function mountThreeViewer(container, options = {}) {
     growth.progress = 0;
     growth.playing = Boolean(autoPlay) && !growth.reduced;
     growth.lastTick = performance.now();
-    if (!growth.clippingOn) {
-      for (const mesh of growth.meshes) {
-        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        mats.forEach((m) => {
-          if (!m) return;
-          if (!growth.saved.has(m)) {
-            growth.saved.set(m, {
-              planes: m.clippingPlanes,
-              clipShadows: m.clipShadows,
-              clipIntersection: m.clipIntersection,
-            });
-          }
-          m.clippingPlanes = [growthPlane];
-          m.clipShadows = true;
-          m.needsUpdate = true;
-        });
-      }
-      growth.clippingOn = true;
-    }
-    ensureGrowthSweep();
     container.classList.add('growth-mode');
     clearActiveHotspot();
     updateGrowthVisual();
@@ -1411,23 +1403,7 @@ export function mountThreeViewer(container, options = {}) {
     growth.playing = false;
     growth.progress = 1;
     growth.cutY = 1e6;
-    growthPlane.constant = 1e6;
-    if (growth.clippingOn) {
-      for (const mesh of growth.meshes) {
-        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        mats.forEach((m) => {
-          const saved = m && growth.saved.get(m);
-          if (!saved) return;
-          m.clippingPlanes = saved.planes === undefined ? null : saved.planes;
-          m.clipShadows = Boolean(saved.clipShadows);
-          if (saved.clipIntersection !== undefined) m.clipIntersection = saved.clipIntersection;
-          m.needsUpdate = true;
-        });
-      }
-      growth.saved.clear();
-      growth.clippingOn = false;
-    }
-    if (growth.sweep) growth.sweep.visible = false;
+    resetGrowthPieces();
     container.classList.remove('growth-mode');
     renderer.shadowMap.needsUpdate = true;
     updateGrowthUI();
@@ -1439,6 +1415,7 @@ export function mountThreeViewer(container, options = {}) {
     growth.playing = false;
     growth.progress = 1;
     growth.meshes = [];
+    growth.pieces = [];
     growth.saved.clear();
     growth.clippingOn = false;
     container.classList.remove('growth-mode');
@@ -1450,35 +1427,67 @@ export function mountThreeViewer(container, options = {}) {
     }
     const box = new THREE.Box3();
     const meshes = [];
+    const pieces = [];
+    const seen = new Set();
     modelRoot.updateMatrixWorld(true);
+    const scaleY = Math.abs(modelRoot.scale.y) || 1;
     modelRoot.traverse((o) => {
       if (!o.isMesh || !o.geometry) return;
       let n = o;
       let far = false;
-      while (n) {
+      let top = o;
+      while (n && n !== modelRoot) {
         if (/far[_\- ]?env/i.test(n.name || '')) { far = true; break; }
+        top = n;
         n = n.parent;
       }
       if (far) return;
       const b = new THREE.Box3().setFromObject(o);
-      if (!b.isEmpty()) { box.union(b); meshes.push(o); }
+      if (b.isEmpty()) return;
+      box.union(b);
+      meshes.push(o);
+      if (!seen.has(top)) {
+        seen.add(top);
+        pieces.push({ obj: top, box: new THREE.Box3().setFromObject(top) });
+      }
     });
     const h = box.max.y - box.min.y;
-    if (!meshes.length || box.isEmpty() || !(h > 0.05)) {
+    if (!meshes.length || !pieces.length || box.isEmpty() || !(h > 0.05)) {
       growth.available = false;
       growthUI.hidden = true;
       return;
     }
-    growth.available = true;
-    growth.meshes = meshes;
-    growth.minY = box.min.y;
-    growth.maxY = box.max.y;
-    growth.box = box;
-    box.getCenter(growth.center);
+    const c = new THREE.Vector3();
+    box.getCenter(c);
     const size = new THREE.Vector3();
     box.getSize(size);
-    growth.radius = Math.max(4, Math.hypot(size.x, size.z) * 0.46);
-    growthPlane.constant = 1e6;
+    const g = growth;
+    g.available = true;
+    g.meshes = meshes;
+    g.minY = box.min.y;
+    g.maxY = box.max.y;
+    g.box = box;
+    g.center.copy(c);
+    g.radius = Math.max(4, Math.hypot(size.x, size.z) * 0.46);
+    g.pieces = pieces.map(({ obj, box: pb }) => {
+      const kind = growthKindOf(obj.name);
+      const sph = new THREE.Vector3();
+      pb.getCenter(sph);
+      return {
+        obj,
+        kind,
+        baseY: obj.position.y,
+        scaleY: obj.scale.y,
+        minY: pb.min.y,
+        dist: Math.hypot(sph.x - c.x, sph.z - c.z),
+        // 落位高度（换算到父级局部坐标）：体量越大落得越高，最低 3 个场景单位
+        localDrop: (Math.max(2.6, pb.max.y - pb.min.y) * 0.9 + 3.2) / scaleY,
+        t0: 0,
+        dur: 0.1,
+      };
+    });
+    buildGrowthSchedule();
+    resetGrowthPieces();
     updateGrowthUI();
   }
 

@@ -988,8 +988,8 @@
       "image": "/images/restorations/fanghu.webp",
       "thumb": "/images/thumbs/fanghu.webp",
       "ref": "《圆明园四十景图咏》绢本彩绘·方壶胜境",
-      "model": "Blender 5.3.1 全环境三维底稿 + qwen-image-3.0-pro 写实精绘",
-      "prompt": "以 Blender 5.3.1 圆明园方壶胜境全环境三维渲染为严格同视角底稿精绘：南偏东南高位鸟瞰清乾隆九年（1744）盛期的福海东北湾方壶胜境——三座重檐大亭呈「山」字形伸入湖中，檐角飞翘，黄、绿、紫三色琉璃瓦屋面富丽相映，朱柱彩画，檐下悬御书右起「境胜壶方」匾；亭后九座楼阁依山就势、高低错落，以飞阁复道相连，重檐层叠，屋脊走兽与琉璃宝顶泛光；汉白玉台基与临水石栏探入福海，湖面开阔如镜，倒映层楼彩瓦，岸畔古松垂柳与太湖石点缀，远接福海烟波与淡黛京西西山，北京秋日午后 16.0° 暖金斜阳写实古建纪实摄影质感。",
+      "model": "Blender 5.3.1 全环境三维底稿（据绘本重制）+ qwen-image-3.0-pro 依底稿写实精绘",
+      "prompt": "以 Blender 圆明园方壶胜境全环境三维渲染为严格同视角底稿精绘：清乾隆九年（1744）盛期福海东北岸方壶胜境，格局据《四十景图咏》绢本——前景福海三座汉白玉须弥座石台伸入湖中，正中黄琉璃瓦绿剪边重檐攒尖方亭悬御笔「方壶胜境」匾，左右各一座蓝琉璃瓦黄剪边重檐方亭，各有石桥接岸；岸上汉白玉台基上绿琉璃瓦黄剪边五间正殿与东西三间配殿，朱柱彩画、朱栏回廊；其后中层院落白台、铜鼎、白玉兰，再后五间绿瓦黄剪边后殿与配殿；最高处高台矗立蓝琉璃瓦黄剪边三层重檐高楼，左右紫灰瓦配殿；正北巨大绿色土山遍植苍松，山后一湾湖水与东北岸灰瓦院落；东侧黄琉璃瓦红墙院落，西侧山坡山涧、单孔白石拱桥、临水曲廊与灰瓦亭榭；岸边垂柳山桃，湖面如镜倒映楼阁。北京秋日午后暖金斜阳，古建纪实航拍质感，琉璃瓦釉光与瓦垄、朱漆彩画、汉白玉栏杆细节真实。",
       "refEn": "Forty Views of the Yuanmingyuan · Fanghu Shengjing plate",
       "model3d": {
         "glb": "/models/fanghu.glb",
@@ -999,14 +999,14 @@
           "/images/3d/fanghu-side.webp",
           "/images/3d/fanghu-oblique.webp"
         ],
-        "tool": "Blender 4.5 LTS · ymy_kit 参数化精修建模",
-        "toolEn": "Blender 4.5 LTS · ymy_kit refined parametric model",
-        "basis": "圆明园四十景中最宏丽的一景，位于福海东北湾，以海上仙山「方壶」为意象，三座重檐大亭呈「山」字形伸入湖中。各楼阁具体开间尺寸、檐下彩画纹样与水上石基驳岸细节据《四十景图咏》仰视鸟瞰构图推演。",
-        "basisEn": "Most sumptuous of the Forty Views on Fu Hai's northeast bay, evoking the Isle of Fanghu with three double-eave pavilions arranged in a \"Shan\"-character plan jutting into the lake. Individual tower bay widths, eave polychrome motifs, and lakeside stone terrace details inferred from the elevated Forty Views of the Yuanmingyuan composition.",
+        "tool": "Blender 4.5 LTS · ymy_kit 参数化精修建模（2026-12 依《四十景图咏》绘本重制）",
+        "toolEn": "Blender 4.5 LTS · ymy_kit rebuilt from the Forty Views silk album (Dec 2026)",
+        "basis": "格局据《圆明园四十景图咏》绢本《方壶胜境》绘本重制：福海三石台伸入湖中（中黄琉璃重檐方亭、左右蓝琉璃重檐方亭）→ 岸上绿琉璃瓦黄剪边五间正殿与配殿 → 白台玉兰院落与后殿 → 高台蓝琉璃三重檐高楼及紫灰瓦配殿 → 北倚绿色土山（松林）；东侧黄瓦红墙院落，西侧山涧石拱桥与临水曲廊。各楼阁开间尺寸、彩画纹样为据绘本推演。",
+        "basisEn": "Rebuilt to match the silk album Forty Views of the Yuanmingyuan: three marble terraces stepping into Fu Hai (central yellow-glaze double-eave pavilion, flanked by blue-glaze twin pavilions); a five-bay green-glaze main hall with side halls on the shore; a white terrace courtyard with magnolias and a rear hall; a three-eave blue-glaze tower with aubergine-glaze side halls on the high terrace; a large green hill behind (pines); a yellow-glaze red-wall compound to the east and a rocky stream with marble arch bridge and waterside corridors to the west. Bay widths and painted details are scholarly inference from the album.",
         "license": "CC BY-SA 4.0",
-        "camera": "319deg 64deg 88m"
+        "camera": "334deg 66deg 110m"
       },
-      "modelEn": "Blender 5.3.1 full-environment 3D massing + qwen-image-3.0-pro photoreal repaint",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing (rebuilt from the silk album) + qwen-image-3.0-pro photoreal repaint",
       "silkImage": "/images/silk/fanghu.webp"
     },
     {
@@ -2704,9 +2704,9 @@
       "tier": "B",
       "image": "/images/restorations/zibishanfang.webp",
       "thumb": "/images/thumbs/zibishanfang.webp",
-      "model": "Qwen-Image-3.0-Pro 依《圆明园百景图志》复原图与平面图精绘",
-      "modelEn": "Qwen-Image-3.0-Pro refined from the restoration painting and plan in Yuanmingyuan Baijing Tuzhi",
-      "prompt": "依据《圆明园百景图志》所载复原图与平面图，绘制清代圆明园「紫碧山房」写实复原图。位于圆明园最西北隅，是一处人工山地风景园林，俗称寒山；建筑景观散布于土冈石峰之间，地势较高，为全园“山起西北”之首，溪水自西北墙外三孔闸引萧家河水入园。主体南北长125米、东西宽110米，占地约1.37万平方米，建筑面积约2150平方米。画面以层叠假山土冈、石峰、松林为骨架，山间错落灰瓦卷棚顶殿宇、亭阁、爬山廊与粉墙，山涧溪流、小池、石桥，高处有乐在人和等殿座，墙外田畴果木；山石嶙峋、植被葱郁。古建筑纪实摄影质感，北京秋日午后斜阳，自然光与柔和阴影，高细节，真实木构、砖瓦、石作，18世纪清代皇家园林盛期写实复原图。所有匾额留白或素面木匾，画面内不出现任何文字、印章、落款、水印；无现代建筑、游客、电线、汽车、欧式教堂或玻璃幕墙。",
+      "model": "Blender 5.3.1 全环境三维底稿（据《百景图志》平面图重制）+ qwen-image-3.0-pro 依底稿写实精绘",
+      "modelEn": "Blender 5.3.1 full-environment 3D massing (rebuilt from the Baijing Tuzhi plan) + qwen-image-3.0-pro photoreal repaint",
+      "prompt": "以 Blender 圆明园紫碧山房全环境三维渲染为严格同视角底稿精绘：清乾隆中期（1760 年代）圆明园最西北隅人工山地园林「紫碧山房」，俗称寒山，由南向北层层升高。南面河池，宫门三间南向、前临河池设石阶码头；入门过太湖石磴道为内宫门「紫碧山房」三间，悬御笔匾额；中庭东西叠落游廊；横云堂（前殿三间，灰瓦歇山顶）；最高处后大殿「乐在人和」五间两层灰瓦卷棚顶大殿。西面一方池水，池中石台上立澄素楼（南向三间两层灰瓦楼，四围出廊），东有石桥通岸，岸边牌楼；西南角临水敞厅含余清。东北土山与叠石峰峦之间错落翼翠亭（八角）、纳翠轩、三面峭壁的石帆室、山脊北坡的霁华楼、坐霄汉、六方亭、东侧高台两层景晖楼、学圃菜畦与东南隅丰乐轩。建筑一律青灰瓦、朱红柱、白粉墙、青砖台基，园墙倚西北两面，松树满山，池边垂柳，太湖石峰嶙峋。北京秋日午后斜阳，古建纪实航拍质感，材质与植被细节真实。",
       "model3d": {
         "glb": "/models/zibishanfang.glb",
         "hero": "/images/3d/zibishanfang-hero.webp",
@@ -2715,13 +2715,13 @@
           "/images/3d/zibishanfang-side.webp",
           "/images/3d/zibishanfang-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · ymy_kit 参数化精修重建（替换原低模示意）",
-        "toolEn": "Blender 5.3.1 · ymy_kit parametric rebuild (replaces low-poly blockout)",
-        "basis": "依据《圆明园百景图志》本景条目（第 118–123 页）与复原图精修重建：位于圆明园最西北隅，呈“山起西北”层台人工山地园林格局，含前院、台基主殿（悬「房山碧紫」匾）、寒山顶殿宇、东侧配殿与爬山廊、中庭方亭及西侧临水二层楼阁与石桥。细部尺度仍为考据推演。",
-        "basisEn": "Parametric ymy_kit rebuild based on Yuanmingyuan Baijing Tuzhi (pp. 118–123) and the restoration view: north-west corner terraced artificial-mountain garden (Hanshan), featuring lower entrance court, terraced main hall (with Zibi Shanfang plaque), summit hall, eastern corridor wing, courtyard pavilion, western lakeside two-story pavilion and footbridge. Fine details remain scholarly inference.",
+        "tool": "Blender 4.5 LTS · ymy_kit 参数化精修建模（2026-12 据《百景图志》平面图重制）",
+        "toolEn": "Blender 4.5 LTS · ymy_kit rebuilt from the Baijing Tuzhi plan (Dec 2026)",
+        "basis": "格局据《圆明园百景图志》本景条目（第 118–123 页）乾隆中期平面图（图二）重制：南面河池宫门三间、码头 → 山石磴道 → 内宫门「紫碧山房」→ 东西叠落游廊 → 横云堂（歇山）→ 乐在人和（五间两层后殿，居最高处）；西池中澄素楼（两层楼，东有石桥、岸边牌楼）、西南含余清；西北角引溪亭，东北山脊霁华楼、坐霄汉、六方亭，东侧翼翠亭（八角）、纳翠轩、石帆室、景晖楼（两层）、学圃、丰乐轩；西北两面倚园墙，太湖石峰、松、垂柳。细部尺度为据平面图推演。",
+        "basisEn": "Rebuilt from the Qianlong-era plan (fig. 2) in Yuanmingyuan Baijing Tuzhi pp. 118–123: south river-gate with landing → rockery steps → inner gate Zibi Shanfang → stepped side corridors → Hengyun Tang (hip-and-gable) → Lezai Renhe (two-storey five-bay rear hall on the summit); Chengsu Lou two-storey pavilion on an islet in the west pond (bridge and pailou); Hanyu Qing at the south-west corner; Yinxi pavilion at the north-west; Jihua Lou, Zuoxiaohan and the hexagonal pavilion on the north-east ridge; Yicui pavilion (octagonal), Nacui Xuan, Shifan Shi, Jinghui Lou (two-storey), Xuepu garden plots and Fengle Xuan to the east; park walls on the north-west, taihu crags, pines and willows. Fine dimensions are inferred from the plan.",
         "license": "CC BY-SA 4.0",
-        "camera": "220deg 62deg 118m",
-        "target": "2m 4.2m -3m",
+        "camera": "327deg 71deg 80m",
+        "target": "1m 4m -1m",
         "viewLabels": [
           "正立面",
           "侧立面",
