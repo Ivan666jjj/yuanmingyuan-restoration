@@ -16,7 +16,7 @@ const openLeft = open.length - claimed;
   <div class="page-head">
     <div class="wrap row">
       <div><p class="kicker">404</p><h1 id="e404-h1">这一页还没有</h1></div>
-      <p id="e404-lead">地址可能写错了。已复原的 {done} 景在图册里{openLeft > 0 ? `，还有 ${openLeft} 景待修复（另有 ${claimed} 景认领中）` : '，全部已复原'}。</p>
+      <p id="e404-lead">地址可能写错了。已建档的 {done} 景在图册里{openLeft > 0 ? `，还有 ${openLeft} 景待建档（另有 ${claimed} 景认领中）` : '，已全部建档'}。</p>
     </div>
   </div>
 
@@ -32,7 +32,7 @@ const openLeft = open.length - claimed;
         <li><a id="e404-l-home" href={u('')}>首页</a></li>
         <li><a id="e404-l-3d" href={u('3d/')}>三维模型</a>：<span id="e404-d-3d">可旋转三维模型与构件标注</span></li>
         <li><a id="e404-l-method" href={u('method/')}>复原方法</a>：<span id="e404-d-method">证据分级、四步流程、交付规格</span></li>
-        <li><a id="e404-l-contrib" href={u('contribute/')}>参与共建</a>：<span id="e404-d-contrib">{openLeft > 0 ? `${openLeft} 景待修复清单` : '全部已复原 · 欢迎纠错'}</span></li>
+        <li><a id="e404-l-contrib" href={u('contribute/')}>参与共建</a>：<span id="e404-d-contrib">{openLeft > 0 ? `${openLeft} 景待建档清单` : '已全部建档 · 欢迎纠错'}</span></li>
         <li><a id="e404-l-issues" href="https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues" target="_blank" rel="noopener">认领与讨论</a></li>
       </ul>
     </div>
@@ -63,8 +63,8 @@ const openLeft = open.length - claimed;
         set(
           'e404-lead',
           openLeft > 0
-            ? `The address may be mistyped, or this scene has not been restored yet. ${done} restored scenes are in the gallery, with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`
-            : `The address may be mistyped. All ${done} scenes are restored and available in the gallery.`,
+            ? `The address may be mistyped, or this scene has not been catalogued yet. ${done} catalogued scenes are in the gallery, with ${openLeft} open to claim${claimed ? ` (${claimed} in progress)` : ''}.`
+            : `The address may be mistyped. All ${done} scenes are catalogued and available in the gallery.`,
         );
         set('e404-btn-gallery', 'Browse Gallery', enGallery);
         set('e404-btn-contrib', openLeft > 0 ? 'Claim a scene' : 'Contribute', enContrib);
@@ -76,7 +76,7 @@ const openLeft = open.length - claimed;
         set('e404-l-method', 'Method', enMethod);
         set('e404-d-method', 'Evidence tiers, four steps, delivery spec');
         set('e404-l-contrib', 'Contribute', enContrib);
-        set('e404-d-contrib', openLeft > 0 ? `${openLeft} scenes open to claim` : 'All restored · corrections welcome');
+        set('e404-d-contrib', openLeft > 0 ? `${openLeft} scenes open to claim` : 'All catalogued · corrections welcome');
         set('e404-l-issues', 'Claims & discussion ↗');
       } catch {}
     })();

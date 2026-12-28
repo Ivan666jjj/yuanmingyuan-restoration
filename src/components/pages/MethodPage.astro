@@ -7,6 +7,10 @@ const doneReg = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement
 const openCount = scenes.scenes.filter((s) => s.status === 'open').length;
 const totalReg = doneReg + openCount;
 const supplements = scenes.scenes.filter((s) => s.status === 'done' && s.supplement).length;
+const gradeA = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement && s.tier === 'A').length;
+const gradeB = scenes.scenes.filter((s) => s.status === 'done' && !s.supplement && s.tier === 'B').length;
+const gradeAAll = scenes.scenes.filter((s) => s.status === 'done' && s.tier === 'A').length;
+const gradeBAll = scenes.scenes.filter((s) => s.status === 'done' && s.tier === 'B').length;
 const en = lang === 'en';
 
 const toc = en
@@ -51,12 +55,12 @@ const T = en
     <div class="complete-banner" role="status">
       {en ? (
         <>
-          <b>108-scene register — {doneReg} / {totalReg} restored, {openCount} awaiting restoration{supplements > 0 ? ` (plus ${supplements} supplementary restored scenes)` : ''}.</b>
+          <b>108-scene register (Grade A {gradeA} · Grade B {gradeB}) plus {supplements} supplementary scenes = {doneReg + supplements} scenes catalogued (Grade A {gradeAAll} · Grade B {gradeBAll}).</b>
           <span>This page is kept as the method &amp; submission standard; corrections and new restorations are reviewed under the same rules.</span>
         </>
       ) : (
         <>
-          <b>圆明三园 108 景体系——已复原 {doneReg} / {totalReg}，还有 {openCount} 景待修复{supplements > 0 ? `（另 ${supplements} 处补充景已复原）` : ''}。</b>
+          <b>圆明三园 108 景（A 级 {gradeA} · B 级 {gradeB}）＋ {supplements} 处补充景 = {doneReg + supplements} 景已建档（A 级 {gradeAAll} · B 级 {gradeBAll}）。</b>
           <span>本页作为方法与提交标准留档；后续修订与新复原仍按同一标准评审。</span>
         </>
       )}
@@ -108,19 +112,19 @@ const T = en
         <p>Code MIT; images <b>CC BY-SA 4.0</b> — share and adapt with attribution and share-alike. Historical references are public domain, cited per scene.</p>
         <div class="note">Limit: these are AI-assisted scholarly reconstructions, not an archaeological survey and not primary evidence for conservation or excavation. With attribution, clear AI-restoration labelling and share-alike, they may be used for teaching, commentary and research. Form and color are sourced; ornament and proportion are not guaranteed inch-by-inch. The text and plates of <em>Yuanmingyuan Baijing Tuzhi</em> remain under copyright: cite book and page, and do not upload scans or plates to this site without permission. Public-domain album leaves and historic photographs sourced via Wikimedia Commons follow their own licence and attribution.</div>
         <h3 id="audio">Audio credits</h3>
-        <p>All background audio on this site is original procedural synthesis written for the project — no recorded samples, no generative-audio model. It is generated with Python (numpy/scipy) by <code>scripts/audio/make_ambient.py</code> and released with the site under <b>CC BY-SA 4.0</b>. Sound is off by default, with no popup prompt; there are no UI sound effects.</p>
+        <p>Both background tracks are instrumental pieces generated with a generative-audio model — Alibaba Cloud Bailian (Model Studio) <b>happyshrimp-2.0</b> — from Chinese prompts written for the project that describe the instruments, ambience and structure and ask for no vocals of any kind (no lyrics are passed). The model's raw 3&#8242;45&#8243; output is trimmed, closed into a seamless loop with an 8-second equal-power crossfade into the pre-roll, loudness-normalised with ffmpeg and encoded to MP3; the prompts and the full recipe are in <code>scripts/audio/gen_bgm_happyshrimp.py</code>. No recorded samples are used. The tracks are released with the site under <b>CC BY-SA 4.0</b>. Sound is off by default, with no popup prompt; there are no UI sound effects.</p>
         <div class="prose-table-wrap">
           <table class="prose-table">
             <thead>
               <tr><th>File</th><th>Where used</th><th>Content</th><th>Source / author</th><th>Licence</th><th>AI-generated?</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>public/audio/garden-day.mp3</code></td><td>Site default (home, gallery, 108 scenes, method, etc.)</td><td>Wind through pines, distant lapping water, sparse birds, very faint guqin and xiao</td><td>Original procedural synthesis by this project (<code>scripts/audio/make_ambient.py</code>)</td><td>CC BY-SA 4.0</td><td>No</td></tr>
-              <tr><td><code>public/audio/garden-night.mp3</code></td><td>3D sandbox at sunset / blue hour / night (before dawn)</td><td>Quieter wind and water, crickets, low xiao and a few low guqin notes</td><td>Same as above</td><td>CC BY-SA 4.0</td><td>No</td></tr>
+              <tr><td><code>public/audio/garden-day-v3.mp3</code></td><td>Site default (home, gallery, 108 scenes, method, etc.)</td><td>Instrumental, 3:24 loop — free-rhythm guqin and xiao melody, distant bamboo flute, wind through pines and bamboo, distant lapping water, sparse birds</td><td>AI-generated with Bailian <code>happyshrimp-2.0</code>; prompt and processing by this project (<code>scripts/audio/gen_bgm_happyshrimp.py</code>)</td><td>CC BY-SA 4.0</td><td>Yes</td></tr>
+              <tr><td><code>public/audio/garden-night-v3.mp3</code></td><td>3D sandbox at sunset / blue hour / night (before dawn)</td><td>Instrumental, 3:34 loop — low xiao and low guqin, night wind, distant water, summer insects</td><td>Same as above</td><td>CC BY-SA 4.0</td><td>Yes</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">Both tracks are 84-second seamless loops; the 3D sandbox crossfades between them (about 1.2 s) as the hour passes 17:00 / 06:06. If any external recording is added later, its author, licence and source link will be listed in this table.</p>
+        <p class="note">Both tracks are seamless loops (3:24 day, 3:34 night); the 3D sandbox crossfades between them (about 1.2 s) as the hour passes 17:00 / 06:06. Earlier versions are kept in the repository as fallbacks: the 90-second short loops (<code>garden-day-v2.mp3</code> / <code>garden-night-v2.mp3</code>) and the 84-second procedural tracks (<code>scripts/audio/make_ambient.py</code>; <code>garden-day.mp3</code> / <code>garden-night.mp3</code>). If any external recording is added later, its author, licence and source link will be listed in this table.</p>
       </div>
     ) : (
       <div class="prose">
@@ -166,19 +170,19 @@ const T = en
         <p>代码以 MIT 发布；复原图以 <b>CC BY-SA 4.0</b> 发布，欢迎转载与二次创作，须署名并以相同方式共享。历史参考图均为公有领域，来源在每景详情标注。</p>
         <div class="note">边界声明：本站图像为 AI 考据级复原示意，不是考古测绘，不作为考古或修复施工的直接依据；在署名、明确标注 AI 复原属性并以相同方式共享的前提下，可用于教学、评论与研究。形制与配色力求有据，纹样、比例与细节不保证逐寸对应。《圆明园百景图志》正文与图版仍受版权保护：本站只引用文字与页码出处，不擅自上传书内图版；经 Wikimedia Commons 获取的公有领域绘本与历史影像，按其许可与署名要求使用。</div>
         <h3 id="audio">音频来源与署名</h3>
-        <p>本站背景音为项目自制的程序化合成环境声：不采样任何录音，也未使用生成式 AI 音频模型。音频由 Python（numpy/scipy）脚本生成，脚本见 <code>scripts/audio/make_ambient.py</code>，随站点以 <b>CC BY-SA 4.0</b> 发布。背景音默认关闭、不弹窗提示；未设置界面事件音效。</p>
+        <p>本站背景音为生成式音频模型制作的纯器乐：由阿里云百炼（Model Studio）<b>happyshrimp-2.0</b> 依项目自写的中文提示词（乐器、环境声与段落结构，明确要求全程无人声、不传歌词）生成。模型原始 3 分 45 秒输出经裁剪、尾段 8 秒等功率交叉淡化进前卷做成无缝循环，再用 ffmpeg 做响度归一与 MP3 编码；提示词与完整处理流程见 <code>scripts/audio/gen_bgm_happyshrimp.py</code>。未采样任何录音。音频随站点以 <b>CC BY-SA 4.0</b> 发布。背景音默认关闭、不弹窗提示；未设置界面事件音效。</p>
         <div class="prose-table-wrap">
           <table class="prose-table">
             <thead>
               <tr><th>文件</th><th>使用位置</th><th>声音内容</th><th>来源 / 作者</th><th>许可</th><th>是否 AI 生成</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>public/audio/garden-day.mp3</code></td><td>全站默认（首页、图册、108 景、方法等）</td><td>风过松竹、远水轻拍、稀疏鸟鸣，极淡的古琴散板与洞箫</td><td>本项目自制程序化合成（<code>scripts/audio/make_ambient.py</code>）</td><td>CC BY-SA 4.0</td><td>否</td></tr>
-              <tr><td><code>public/audio/garden-night.mp3</code></td><td>三维沙盘「落日 / 蓝调 / 入夜」及清晨前时段</td><td>更轻的风声水声、虫鸣、低音洞箫与少量低音古琴</td><td>同上</td><td>CC BY-SA 4.0</td><td>否</td></tr>
+              <tr><td><code>public/audio/garden-day-v3.mp3</code></td><td>全站默认（首页、图册、108 景、方法等）</td><td>纯器乐，3 分 24 秒循环——古琴散板与洞箫旋律、竹笛远声，松风竹叶、远水轻拍、稀疏鸟鸣</td><td>百炼 <code>happyshrimp-2.0</code> 生成；提示词与处理由本项目完成（<code>scripts/audio/gen_bgm_happyshrimp.py</code>）</td><td>CC BY-SA 4.0</td><td>是</td></tr>
+              <tr><td><code>public/audio/garden-night-v3.mp3</code></td><td>三维沙盘「落日 / 蓝调 / 入夜」及清晨前时段</td><td>纯器乐，3 分 34 秒循环——低音洞箫与低音古琴，夜风、远水、夏夜虫鸣</td><td>同上</td><td>CC BY-SA 4.0</td><td>是</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">两段均为 84 秒无缝循环；三维沙盘按时辰（17:00 后或 06:06 前切至暮夜轨）以约 1.2 秒淡入淡出切换。如后续替换或新增外部录音，将在本表逐一注明作者、许可与原链接。</p>
+        <p class="note">两段均为无缝循环（日间 3 分 24 秒、夜间 3 分 34 秒）；三维沙盘按时辰（17:00 后或 06:06 前切至暮夜轨）以约 1.2 秒淡入淡出切换。旧版本保留在仓库中作为备用：90 秒短循环（<code>garden-day-v2.mp3</code> / <code>garden-night-v2.mp3</code>）与 84 秒程序化合成轨（<code>scripts/audio/make_ambient.py</code>；<code>garden-day.mp3</code> / <code>garden-night.mp3</code>）。如后续替换或新增外部录音，将在本表逐一注明作者、许可与原链接。</p>
       </div>
     )}
   </div>
