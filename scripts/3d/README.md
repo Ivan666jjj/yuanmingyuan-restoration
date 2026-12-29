@@ -52,4 +52,4 @@ blender --background --python scripts/3d/make_lod.py -- <37 个 id>
 blender --background --python scripts/3d/batch37_refine_20261224.py -- --id baoxiangsi
 ```
 
-三视图渲染时远景山峦会被隐藏（`render_standard_views(..., studio_hide=[env_obj])`），保持 #F2EFE9 纸色底；旧单景脚本保留作为 `SCENE_SPEC` 来源与最初版本记录。
+三视图渲染时远景山峦会被隐藏（`render_standard_views(..., studio_hide=[env_obj])`），保持 #F2EFE9 纸色底；旧单景脚本保留作为 `SCENE_SPEC` 来源与最初版本记录。其中 `wanfang` 已升级为独立拟真脚本 `scripts/3d/wanfang.py`，批量脚本遇到 `wanfang` 时会自动转调该脚本，不再读取旧 `SCENE_SPEC`。

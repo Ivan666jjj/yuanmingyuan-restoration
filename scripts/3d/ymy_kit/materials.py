@@ -1,12 +1,14 @@
 """
-Standard scene reset, procedural PBR materials, and traditional calligraphy plaques
-for Qing-dynasty Yuanmingyuan architectural restorations (Blender 4.x / 5.x).
+Standard scene reset, glTF-native PBR materials (backed by ymy_kit/textures/),
+and traditional calligraphy plaques for Qing-dynasty Yuanmingyuan restorations.
 """
 
 import subprocess
 from pathlib import Path
 
 import bpy
+
+from .photoreal import make_solid_pbr_mat, make_textured_pbr_mat
 
 
 def clear_scene():
@@ -24,36 +26,15 @@ def make_pbr_mat(
     noise_scale=0.0,
     noise_strength=0.0,
 ):
-    """Create a Principled BSDF material with optional procedural noise variation."""
-    mat = bpy.data.materials.new(name=name)
-    mat.use_nodes = True
-    nt = mat.node_tree
-    bsdf = nt.nodes.get("Principled BSDF")
-    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
-    bsdf.inputs["Roughness"].default_value = roughness
-    bsdf.inputs["Metallic"].default_value = metallic
-    if "Coat Weight" in bsdf.inputs and coat_weight > 0.0:
-        bsdf.inputs["Coat Weight"].default_value = coat_weight
-        bsdf.inputs["Coat Roughness"].default_value = coat_roughness
-
-    if noise_scale > 0.0 and noise_strength > 0.0:
-        tc = nt.nodes.new("ShaderNodeTexCoord")
-        noise = nt.nodes.new("ShaderNodeTexNoise")
-        noise.inputs["Scale"].default_value = noise_scale
-        noise.inputs["Detail"].default_value = 5.0
-        mul = nt.nodes.new("ShaderNodeMath")
-        mul.operation = "MULTIPLY"
-        mul.inputs[1].default_value = noise_strength
-        mix = nt.nodes.new("ShaderNodeMix")
-        mix.data_type = "RGBA"
-        mix.inputs[6].default_value = (*color, 1.0)
-        darker = tuple(max(0.0, c * 0.78) for c in color)
-        mix.inputs[7].default_value = (*darker, 1.0)
-        nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
-        nt.links.new(noise.outputs["Fac"], mul.inputs[0])
-        nt.links.new(mul.outputs["Value"], mix.inputs["Factor"])
-        nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
-    return mat
+    """Create a glTF-native Principled BSDF material (drops unexportable procedural noise)."""
+    return make_solid_pbr_mat(
+        name,
+        color,
+        roughness=roughness,
+        metallic=metallic,
+        coat_weight=coat_weight,
+        coat_roughness=coat_roughness,
+    )
 
 
 def make_image_mat(name, image_path, roughness=0.28):
@@ -129,71 +110,93 @@ im.save({str(out_p)!r})
 
 
 def build_standard_palette(plaque_path=None):
-    """Return the standard Yuanmingyuan Qing-dynasty architectural PBR material dict."""
+    """Return the standard glTF-native PBR Yuanmingyuan Qing-dynasty material dict."""
     mats = {
-        "marble_white": make_pbr_mat(
-            "Marble_White", (0.80, 0.78, 0.73), roughness=0.40, noise_scale=2.4, noise_strength=0.14
+        "marble_white": make_textured_pbr_mat(
+            "Marble_White", "marble_white", rough=0.44, normal_strength=0.90
         ),
-        "marble_aged": make_pbr_mat(
-            "Marble_Aged", (0.68, 0.66, 0.61), roughness=0.48, noise_scale=3.2, noise_strength=0.18
+        "marble_aged": make_textured_pbr_mat(
+            "Marble_Aged", "marble_aged", rough=0.52, normal_strength=1.05
         ),
-        "stone_bank": make_pbr_mat(
-            "Stone_Revetment", (0.44, 0.43, 0.40), roughness=0.76, noise_scale=4.0, noise_strength=0.20
+        "stone_bank": make_textured_pbr_mat(
+            "Stone_Revetment", "stone_revetment", rough=0.76, normal_strength=1.25
         ),
-        "paving_court": make_pbr_mat(
-            "Paving_Courtyard_Brick", (0.50, 0.49, 0.46), roughness=0.74, noise_scale=3.8, noise_strength=0.18
+        "brick_gray": make_textured_pbr_mat(
+            "Brick_Gray", "gray_brick_wall", rough=0.80, normal_strength=1.05
         ),
-        "paving_path": make_pbr_mat(
-            "Paving_Imperial_Path", (0.64, 0.62, 0.58), roughness=0.66, noise_scale=3.0, noise_strength=0.14
+        "paving_court": make_textured_pbr_mat(
+            "Paving_Courtyard_Brick", "courtyard_brick", rough=0.78, normal_strength=1.15
         ),
-        "wall_palace_red": make_pbr_mat(
-            "Wall_Palace_Red", (0.54, 0.14, 0.11), roughness=0.66, noise_scale=2.8, noise_strength=0.16
+        "paving_path": make_textured_pbr_mat(
+            "Paving_Imperial_Path", "imperial_road", rough=0.66, normal_strength=1.05
         ),
-        "wall_white": make_pbr_mat(
-            "Wall_Plaster_Warm", (0.78, 0.75, 0.69), roughness=0.72, noise_scale=3.0, noise_strength=0.12
+        "wall_palace_red": make_textured_pbr_mat(
+            "Wall_Palace_Red", "palace_wall_red", rough=0.82, normal_strength=0.95
         ),
-        "timber_red": make_pbr_mat("Timber_Imperial_Red", (0.48, 0.10, 0.08), roughness=0.42),
-        "timber_lattice": make_pbr_mat("Timber_Lattice_Dark", (0.26, 0.10, 0.07), roughness=0.52),
-        "eave_painted": make_pbr_mat("Eave_Qing_Polychrome", (0.11, 0.27, 0.29), roughness=0.44),
-        "glaze_yellow": make_pbr_mat(
-            "Glaze_Imperial_Yellow", (0.78, 0.55, 0.09), roughness=0.20, coat_weight=0.72, coat_roughness=0.08
+        "wall_white": make_textured_pbr_mat(
+            "Wall_Plaster_Warm", "wall_plaster_warm", rough=0.80, normal_strength=0.85
         ),
-        "glaze_green": make_pbr_mat(
-            "Glaze_Emerald_Green", (0.10, 0.37, 0.22), roughness=0.22, coat_weight=0.68, coat_roughness=0.09
+        "timber_red": make_textured_pbr_mat(
+            "Timber_Imperial_Red", "crimson_lacquer", rough=0.34, normal_strength=0.60, coat_weight=0.22
         ),
-        "glaze_blue": make_pbr_mat(
-            "Glaze_Peacock_Blue", (0.10, 0.30, 0.46), roughness=0.22, coat_weight=0.68, coat_roughness=0.09
+        "timber_lattice": make_textured_pbr_mat(
+            "Timber_Lattice_Dark", "dark_timber", rough=0.44, normal_strength=0.65, coat_weight=0.12
         ),
-        "roof_gray": make_pbr_mat(
-            "Roof_Gray_Tile", (0.17, 0.19, 0.21), roughness=0.48, noise_scale=6.0, noise_strength=0.16
+        "eave_painted": make_solid_pbr_mat("Eave_Qing_Polychrome", (0.09, 0.23, 0.24), roughness=0.48),
+        "hexi_beam": make_textured_pbr_mat(
+            "Eave_Hexi_Band", "hexi_beam_band", rough=0.44, metallic=0.10,
+            has_rough=False, has_normal=False, single_albedo_file="hexi_beam_band_alb.jpg"
         ),
-        "glaze_yellow_rib": make_pbr_mat(
-            "Glaze_Imperial_Yellow_Rib", (0.50, 0.34, 0.05), roughness=0.34
+        "glaze_yellow": make_textured_pbr_mat(
+            "Glaze_Imperial_Yellow", "glaze_yellow_tile", rough=0.24, normal_strength=1.25, coat_weight=0.65, coat_roughness=0.09
         ),
-        "glaze_green_rib": make_pbr_mat(
-            "Glaze_Emerald_Green_Rib", (0.05, 0.22, 0.12), roughness=0.36
+        "glaze_green": make_textured_pbr_mat(
+            "Glaze_Emerald_Green", "glaze_green_tile", rough=0.25, normal_strength=1.25, coat_weight=0.62, coat_roughness=0.10
         ),
-        "glaze_blue_rib": make_pbr_mat(
-            "Glaze_Peacock_Blue_Rib", (0.05, 0.18, 0.28), roughness=0.36
+        "glaze_blue": make_textured_pbr_mat(
+            "Glaze_Peacock_Blue", "glaze_blue_tile", rough=0.25, normal_strength=1.25, coat_weight=0.62, coat_roughness=0.10
         ),
-        "roof_gray_rib": make_pbr_mat(
-            "Roof_Gray_Tile_Rib", (0.09, 0.10, 0.12), roughness=0.54
+        "roof_gray": make_textured_pbr_mat(
+            "Roof_Gray_Tile", "roof_gray_tile", rough=0.50, normal_strength=1.30
         ),
-        "bronze_gold": make_pbr_mat("Gilded_Bronze", (0.76, 0.57, 0.20), roughness=0.28, metallic=0.86),
-        "water_lake": make_pbr_mat(
-            "Water_Lake", (0.10, 0.28, 0.27), roughness=0.06, coat_weight=0.92, coat_roughness=0.03
+        "glaze_yellow_rib": make_textured_pbr_mat(
+            "Glaze_Imperial_Yellow_Rib", "glaze_yellow_tile", rough=0.30, normal_strength=1.20, tint=(0.76, 0.72, 0.65)
         ),
-        "grass": make_pbr_mat("Grass_Ground", (0.20, 0.38, 0.14), roughness=0.86, noise_scale=1.8, noise_strength=0.24),
-        "pine_leaf": make_pbr_mat("Pine_Canopy", (0.09, 0.23, 0.10), roughness=0.84, noise_scale=3.0, noise_strength=0.18),
-        "willow_leaf": make_pbr_mat(
-            "Willow_Foliage", (0.26, 0.45, 0.16), roughness=0.78, noise_scale=2.8, noise_strength=0.22
+        "glaze_green_rib": make_textured_pbr_mat(
+            "Glaze_Emerald_Green_Rib", "glaze_green_tile", rough=0.32, normal_strength=1.20, tint=(0.72, 0.76, 0.74)
         ),
-        "ginkgo_autumn": make_pbr_mat(
-            "Ginkgo_Autumn", (0.85, 0.62, 0.12), roughness=0.72, noise_scale=3.5, noise_strength=0.18
+        "glaze_blue_rib": make_textured_pbr_mat(
+            "Glaze_Peacock_Blue_Rib", "glaze_blue_tile", rough=0.32, normal_strength=1.20, tint=(0.72, 0.74, 0.78)
         ),
-        "bark_brown": make_pbr_mat("Tree_Bark", (0.26, 0.19, 0.13), roughness=0.90),
-        "rock_taihu": make_pbr_mat(
-            "Rock_Taihu", (0.46, 0.44, 0.41), roughness=0.78, noise_scale=3.2, noise_strength=0.22
+        "roof_gray_rib": make_textured_pbr_mat(
+            "Roof_Gray_Tile_Rib", "roof_gray_tile", rough=0.56, normal_strength=1.25, tint=(0.72, 0.73, 0.76)
+        ),
+        "bronze_gold": make_solid_pbr_mat("Gilded_Bronze", (0.76, 0.56, 0.16), roughness=0.25, metallic=0.88),
+        "bronze_patina": make_textured_pbr_mat(
+            "Sculpture_Bronze", "bronze_patina", rough=0.36, metallic=0.82, normal_strength=1.0
+        ),
+        "window_paper": make_solid_pbr_mat("WindowPaper", (0.74, 0.70, 0.60), roughness=0.82),
+        "dark_in": make_solid_pbr_mat("Interior_Shadow", (0.04, 0.035, 0.032), roughness=0.94),
+        "water_lake": make_solid_pbr_mat(
+            "Water_Lake", (0.06, 0.21, 0.21), roughness=0.06, coat_weight=0.92, coat_roughness=0.03, specular=0.78
+        ),
+        "grass": make_textured_pbr_mat(
+            "Grass_Ground", "grass_ground", rough=0.90, normal_strength=1.05
+        ),
+        "pine_leaf": make_textured_pbr_mat(
+            "Pine_Canopy", "pine_bough", rough=0.84, normal_strength=1.0, alpha_clip=True, double_sided=True
+        ),
+        "willow_leaf": make_textured_pbr_mat(
+            "Willow_Foliage", "willow_bough", rough=0.82, normal_strength=0.90, alpha_clip=True, double_sided=True
+        ),
+        "ginkgo_autumn": make_textured_pbr_mat(
+            "Ginkgo_Autumn", "ginkgo_bough", rough=0.78, normal_strength=0.90, alpha_clip=True, double_sided=True
+        ),
+        "bark_brown": make_textured_pbr_mat(
+            "Tree_Bark", "tree_bark", rough=0.92, normal_strength=1.35, has_rough=False
+        ),
+        "rock_taihu": make_textured_pbr_mat(
+            "Rock_Taihu", "rock_taihu", rough=0.82, normal_strength=1.40
         ),
     }
     if plaque_path is not None:
