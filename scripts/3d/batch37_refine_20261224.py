@@ -13,7 +13,7 @@
   blender --background --python scripts/3d/batch37_refine_20261224.py -- --id baoxiangsi --glb-only --out /tmp/x.glb
 
 输出：public/models/<id>.glb、public/images/3d/<id>-{hero,front,side,oblique}.webp
-（与旧脚本默认路径一致；LOD 由 scripts/3d/make_lod.py 另行生成。）
+（与旧脚本默认路径一致；已升级为独立拟真生成器的场景如 wanfang 会自动转调对应脚本，不再读取旧 SCENE_SPEC；LOD 由 scripts/3d/make_lod.py 另行生成。）
 """
 
 import argparse
@@ -57,6 +57,11 @@ IDS = [
     "zelantang",
 ]
 
+# Scenes upgraded from legacy SCENE_SPEC templates to standalone photoreal generators.
+STANDALONE_SCRIPTS = {
+    "wanfang": SCRIPT_DIR / "wanfang.py",
+}
+
 TRAD = {
     "宝": "寶", "园": "園", "阁": "閣", "斋": "齋", "馆": "館", "书": "書", "处": "處",
     "云": "雲", "护": "護", "壶": "壺", "胜": "勝", "凤": "鳳", "虚": "虛", "鉴": "鑒",
@@ -83,9 +88,13 @@ def parse_args():
 
 def load_spec(sid):
     text = (SCRIPT_DIR / f"{sid}.py").read_text(encoding="utf-8")
-    line = re.search(r"^SCENE_SPEC = (.+)$", text, re.M).group(1)
-    literal = re.search(r"json\.loads\((.+)\)\s*$", line).group(1)
-    return json.loads(ast.literal_eval(literal))
+    m_line = re.search(r"^SCENE_SPEC = (.+)$", text, re.M)
+    if not m_line:
+        raise ValueError(f"{sid}.py 不含 SCENE_SPEC（可能已升级为独立生成器，请直接运行该脚本）")
+    m_lit = re.search(r"json\.loads\((.+)\)\s*$", m_line.group(1))
+    if not m_lit:
+        raise ValueError(f"{sid}.py 的 SCENE_SPEC 格式无法解析")
+    return json.loads(ast.literal_eval(m_lit.group(1)))
 
 
 def traditional_name(name):
@@ -719,6 +728,32 @@ def build_scene(spec, mats):
 
 
 def run_one(sid, args):
+    if sid in STANDALONE_SCRIPTS:
+        standalone = STANDALONE_SCRIPTS[sid]
+        out_p = Path(args.out)
+        if out_p.suffix.lower() == ".glb":
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            glb_path = out_p
+        else:
+            out_p.mkdir(parents=True, exist_ok=True)
+            glb_path = out_p / f"{sid}.glb"
+        cmd = [
+            bpy.app.binary_path,
+            "--background",
+            "--python",
+            str(standalone),
+            "--",
+            "--out",
+            str(glb_path),
+            "--renders",
+            str(args.renders),
+        ]
+        if args.glb_only:
+            cmd.append("--glb-only")
+        print(f"[REFINE37] delegate {sid} -> {standalone.name}", flush=True)
+        subprocess.run(cmd, check=True)
+        return
+
     spec = load_spec(sid)
     clear_scene()
     tmpdir = tempfile.mkdtemp(prefix=f"ymy37_{sid}_")

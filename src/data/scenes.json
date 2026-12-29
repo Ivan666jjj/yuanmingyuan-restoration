@@ -68,10 +68,10 @@
           "/images/3d/qinzhengqinxian-side.webp",
           "/images/3d/qinzhengqinxian-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 全环境参数化建模",
-        "toolEn": "Blender 5.3.1 · Full-environment parametric modeling",
-        "basis": "文献与画档确证：圆明园四十景第二景，位于正大光明殿以东，为雍正、乾隆两朝帝王园居听政理政的核心前殿（《钦定日下旧闻考》卷八十及样式雷图档/同治重修烫样转述）。据 1744 年《圆明园四十景图咏·勤政亲贤》绢本彩绘：中轴依次为南向三间「勤政门」、东西对称三间配殿、五间单檐青灰筒瓦卷棚歇山顶「勤政亲贤殿」（悬雍正御书自右向左横书「勤政亲贤」匾额）及北殿；东翼经游廊接临水「飞云轩」，东临规整水池与石桥。建筑与周边环境推断（非逐寸实测，均写入 0.91 MB 无压缩 GLB 与脚本）：因 1860 年焚毁后地上木构无存，主殿面阔（20.5 m）与进深（11.4 m）、二层须弥座与丹陛踏跺比例、东翼游廊与飞云轩尺幅、东池净水面（24 m × 52 m）与单孔白石拱桥券弧，以及 88 m × 78 m 有界基底与初秋古松/垂柳/银杏配植均据四十景彩绘与清代官式权衡推演。采用纯自绘匾额贴图与程序化 PBR，脚本 scripts/3d/qinzhengqinxian.py 可完全复现。",
-        "basisEn": "Documented & depicted: Second of the Forty Views immediately east of Zhengda Guangming, the primary imperial governance court (Qinding Rixia Jiuwen Kao, juan 80; Yangshi Lei references). Per the 1744 Forty Views album: south 3-bay Qinzheng Gate, symmetrical 3-bay side halls, 5-bay plain grey-tile rolled-ridge Qinzheng Qinxian Hall bearing Yongzheng's \"Qinzheng Qinxian\" plaque (inscribed right-to-left), rear hall, and eastern gallery linking to waterside Feiyun Xuan and garden pond. Inferred in this 0.91 MB uncompressed GLB: 20.5 m x 11.4 m hall footprint, 2-tier Sumeru terrace, 24 m x 52 m eastern pond with single-arch marble bridge, and 88 m x 78 m early-autumn courtyard; reproducible via scripts/3d/qinzhengqinxian.py.",
+        "tool": "Blender 5.3.1 · 拟真 PBR 全环境精模（ymy_kit 共享管线）",
+        "toolEn": "Blender 5.3.1 · Photoreal PBR full-environment model (ymy_kit)",
+        "basis": "在原文献复原骨架与四处考据热点基础上接入 ymy_kit 共享拟真管线（3.50 MB 无压缩 glTF 2.0，22,758 三角面）：补齐 42 张 glTF-native PBR 贴图（含 16 张青灰筒瓦、汉白玉、青砖墁地、干摆磨砖灰墙、朱红宫墙与漆柱木构法线图）、世界空间盒状 UV、12,320 顶点 BVH 半球 AO（COLOR_0），并将庭院树池升级为八角汉白玉树池、全园松柳银杏替换为分层 RGBA 羽状剪裁树冠（原生 alphaMode=MASK）。五间卷棚灰瓦主殿、右起「贤亲政勤」匾额、勤政门、东西配殿及东池飞云轩与单孔石拱桥均完整保留；脚本 scripts/3d/qinzhengqinxian.py 可完全复现。",
+        "basisEn": "Upgrades the documented Qinzheng Qinxian compound with the shared ymy_kit photoreal pipeline (3.50 MB uncompressed glTF 2.0, 22,758 triangles): 42 embedded glTF-native PBR textures (16 normal maps for gray barrel tiles, Fangshan marble, courtyard brick, ground-joint brick walls, cinnabar plaster, and crimson lacquer), world-space box UVs, 12,320-vertex BVH ambient occlusion (COLOR_0), octagonal white-marble courtyard planters, and layered RGBA alpha-masked pine/willow/ginkgo canopies. Preserves the 5-bay main hall, right-to-left imperial plaque, Qinzheng Gate, side halls, eastern pond, Feiyun Xuan, and arched bridge; reproducible via scripts/3d/qinzhengqinxian.py.",
         "license": "CC BY-SA 4.0",
         "camera": "313deg 73deg 86m",
         "target": "2.0m 4.2m 2.0m"
@@ -440,12 +440,13 @@
           "/images/3d/wanfang-side.webp",
           "/images/3d/wanfang-oblique.webp"
         ],
-        "tool": "Blender 4.5 LTS · ymy_kit 参数化精修建模",
-        "toolEn": "Blender 4.5 LTS · ymy_kit refined parametric model",
-        "basis": "圆明园四十景中独具一格的水中「卍」字形殿宇，全殿建于水池中央的汉白玉石基之上。水基石栏雕饰、外廊门窗棂花与远景岸线植栽据彩绘本及清代皇家水景亭榭形制推演。",
-        "basisEn": "Unique swastika-shaped (\"Wan\"-character) pavilion of the Forty Views standing entirely on a white marble terrace at the center of a pond. Terrace balustrade carvings, veranda latticework, and distant shoreline plantings inferred from the silk album and Qing imperial waterside pavilion forms.",
+        "tool": "Blender 5.3.1 · 拟真 PBR 全环境精模（ymy_kit 共享管线）",
+        "toolEn": "Blender 5.3.1 · Photoreal PBR full-environment model (ymy_kit)",
+        "basis": "依 1744 年《圆明园四十景图咏·万方安和》与遗址实地河湖格局重构（5.15 MB 无压缩 glTF 2.0，41,862 三角面）：彻底替换旧版方块白台与误导出远景灰盒，还原真实连续「卍」字形三十三间水上殿宇（青灰筒瓦卷棚顶、翠绿琉璃剪边、和玺彩画额枋、隔扇棂花与糊窗素纸）、同形汉白玉须弥座入水台基与望柱华板栏杆、南向传统右起金字「和安方萬」匾额、东南单孔白石拱桥及环湖缓坡土岗与太湖石岸线。接入 ymy_kit 共享 glTF-native PBR 贴图（46 张内嵌贴图、17 张法线图）、世界空间盒状 UV、29,624 顶点 BVH 半球 AO（COLOR_0）及 RGBA 羽状垂柳/古松/银杏剪裁树冠（原生 alphaMode=MASK）。脚本 scripts/3d/wanfang.py 可完全复现。",
+        "basisEn": "Rebuilt from the 1744 Forty Views album and site hydrology (5.15 MB uncompressed glTF 2.0, 41,862 triangles): replaces the earlier flat square blockout and misplaced far-env box with a true continuous 33-bay swastika-plan (Wan) water palace (gray barrel-tile rolled-ridge roofs, emerald glazed trim, Hexi painted architraves, articulated lattice doors with warm paper backing), matching white-marble Sumeru terrace with balustrades, traditional right-to-left golden plaque, southeast arched marble bridge, and landscaped lakeshore embankments. Uses the shared ymy_kit glTF-native PBR pipeline (46 embedded maps, 17 normal maps), world-space box UVs, 29,624-vertex BVH ambient occlusion (COLOR_0), and RGBA alpha-masked feathery willow/pine/ginkgo foliage. Reproducible via scripts/3d/wanfang.py.",
         "license": "CC BY-SA 4.0",
-        "camera": "312deg 64deg 100m"
+        "camera": "30deg 64deg 78m",
+        "target": "0m 3.0m 2m"
       },
       "modelEn": "Amap geolocation + real base/hills/bridge + Bailian qwen-image-3 (MCP) modern photoreal repaint",
       "silkImage": "/images/silk/wanfang.webp"
@@ -1792,10 +1793,10 @@
           "/images/3d/dashuifa-side.webp",
           "/images/3d/dashuifa-oblique.webp"
         ],
-        "tool": "Blender 5.3.1 · 开源可复现参数化建模（scripts/3d/dashuifa.py）",
-        "toolEn": "Blender 5.3.1 · Reproducible parametric modeling (scripts/3d/dashuifa.py)",
-        "basis": "以 1786 年《西洋楼二十景》铜版画第十五图《大水法正面》与民国《亚东印画辑》大水法遗址老照片为一级实证，全面重写 scripts/3d/dashuifa.py 全环境参数化模型（纯程序化 PBR 材质，728 KB）：彻底替换旧版 105 KB 简陋白盒体块与直角方水池误构，严格还原中央半圆拱形七级跌水石龛与扇形贝壳山花、双侧花瓶方柱墩及阶梯卷草跌水翼墙、菊花式多瓣主喷水池与「猎狗逐鹿」十犬一鹿喷泉、各自坐落于独立四瓣石水池内的东西两座纤细十三级喷水方塔及环塔十六道垂直水柱、双前庭花坛与六层伞形线法松及弧形园墙。铜鹿与十犬已于战火中失散，其造像姿态、水柱弧线密度及线法松冠层形态为依据铜版画透视与现存石构遗址的可溯源推定。",
-        "basisEn": "Completely rebuilt via scripts/3d/dashuifa.py using pure procedural PBR materials and primary evidence (1786 Plate 15 Front of the Great Fountain and c. 1920s Yadong Yinhuaji ruins photo). Replaces the earlier 105 KB untextured blockout and inaccurate rectangular pool: restores the central Baroque scalloped seashell grotto with 7-tier water cascade, flanking urn piers with floral festoons and sweeping stepped S-scroll cascade wings, the multi-lobed chrysanthemum main basin with the bronze stag and 10 hounds fountain, twin slender 13-tier stepped marble obelisks standing inside their own 4-lobed side basins ringed by vertical water jets, foreground symmetrical parterres, twin 6-tier umbrella Xianfa pines, and the curved perimeter wall. Bronze animal poses, water-jet density, and manicured pine tiers are documented inferences from the 1786 copperplate and standing masonry remains.",
+        "tool": "Blender 5.3.1 · 拟真 PBR 全环境精模（ymy_kit 共享管线）",
+        "toolEn": "Blender 5.3.1 · Photoreal PBR full-environment model (ymy_kit)",
+        "basis": "在 1786 年《西洋楼二十景》铜版画第十五图与民国《亚东印画辑》老照片实证骨架基础上接入 ymy_kit 共享拟真管线（2.46 MB 无压缩 glTF 2.0，13,060 三角面）：补齐 32 张 glTF-native PBR 贴图（含 12 张房山汉白玉、陈年巴洛克雕石、青石广场铺地、干摆砖墙、太湖石与铜锈青铜法线图）、世界空间盒状 UV、BVH 半球 AO（COLOR_0），并将双前庭「线法松」重构为七层羽状伞形剪裁松针冠、两侧柏树与外围秋林替换为分层 RGBA 羽状树冠（原生 alphaMode=MASK）；完整保留菊花式主池「猎狗逐鹿」铜像、七级跌水贝壳石龛与双十三级喷水方塔。脚本 scripts/3d/dashuifa.py 可完全复现。",
+        "basisEn": "Upgrades the Plate-15 Great Fountain restoration with the shared ymy_kit photoreal pipeline (2.46 MB uncompressed glTF 2.0, 13,060 triangles): 32 embedded glTF-native PBR textures (12 normal maps for white & weathered Baroque marble, dressed limestone plaza, brick walls, Taihu rockery, and patinated bronze), world-space box UVs, BVH ambient occlusion (COLOR_0), and RGBA alpha-masked foliage including twin 7-tier umbrella Xianfa pines, flanking conical cypresses, and framing autumn trees. Preserves the chrysanthemum stag-and-hounds basin, 7-tier scalloped grotto, and twin 13-tier obelisk towers; reproducible via scripts/3d/dashuifa.py.",
         "license": "CC BY-SA 4.0",
         "camera": "346deg 65deg 52m",
         "target": "0m 4.5m 1.5m"
