@@ -681,8 +681,8 @@ a.tier-pill:hover{border-color:currentColor}
 .tv-compact .tv-hint{left:8px;bottom:8px;font-size:10.5px;padding:3px 8px}
 .tv-hotspots{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 .tv-hotspots[hidden]{display:none}
-.tv-mhs{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .15s ease,transform .16s ease,background .16s ease}
-.tv-mhs:hover,.tv-mhs:focus-visible,.tv-mhs.active{transform:translate(-50%,-50%) scale(1.16)}
+.tv-hotspots .tv-mhs{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;transition:opacity .15s ease,transform .16s ease,background .16s ease}
+.tv-hotspots .tv-mhs:hover,.tv-hotspots .tv-mhs:focus-visible,.tv-hotspots .tv-mhs.active{transform:translate(-50%,-50%) scale(1.16)}
 .tv-root.hide-hotspots .tv-mhs{display:none}
 .tv-hs-card{position:absolute;left:14px;bottom:42px;z-index:14}
 .tv-loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--ink);background:rgba(var(--paper-rgb),.78);z-index:20}
