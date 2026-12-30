@@ -7,9 +7,11 @@
 
 把 1860 年前的圆明园，一块一块拼回来。
 
-> **进度（2026-12-22）：116 景开放 —— 107 景已复原 / 9 景待修复；107 景带可旋转 3D 模型**（数据见 `src/data/scenes.json`）。按圆明三园 108 景体系持续扩充；每一景公开参考图出处、提示词、生成模型与考据依据；图片标注「AI 考据级复原，非考古测绘」。
+> **进度（2026-12-31）：116 景已建档 —— 圆明三园 108 景体系（A 级 47 · B 级 61）＋ 8 处补充景；116 景含可旋转三维模型**（数据见 `src/data/scenes.json`）。每一景公开参考图出处、提示词、生成模型与考据依据；图片标注「AI 复原示意，非考古依据」。
+>
+> **「已建档」＝已有复原图、三维模型、证据等级与来源记录，不等于原貌确证**；A 级有原始图像互证，B 级为合理推演。
 
-> **Piecing the Yuanmingyuan back together, before 1860.** An open, checkable restoration atlas: 116 scenes listed, 107 restored and 9 open (107 with rotatable 3D models), continually expanding from the 108-scene register and rebuilt from the 1744 silk album, the 1786 copperplates and Lei-family drawings. Every image publishes its source, prompt and model. [English site](https://ymy-restoration.pages.dev/en/) · [Corrections](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=revise-scene.yml)
+> **Piecing the Yuanmingyuan back together, before 1860.** An open, checkable restoration atlas: **116 scenes catalogued — 108-scene register (Grade A 47 · B 61) plus 8 supplementary scenes, all 116 with rotatable 3D models** — rebuilt from the 1744 silk album, the 1786 copperplates and Lei-family drawings. Every image publishes its source, prompt and model. [English site](https://ymy-restoration.pages.dev/en/) · [Corrections](https://github.com/Ivan666jjj/yuanmingyuan-restoration/issues/new?template=revise-scene.yml)
 
 <p align="center">
   <img src="public/images/restorations/dashuifa.webp" width="49%" />
@@ -20,9 +22,9 @@
   <img src="public/images/restorations/wanhuazhen.webp" width="32%" />
   <img src="public/images/restorations/pengdao.webp" width="32%" />
 </p>
-<p align="center"><sub>大水法 · 方壶胜境 · 海晏堂 · 万花阵 · 蓬岛瑶台（AI 考据级复原，非考古测绘）</sub></p>
+<p align="center"><sub>大水法 · 方壶胜境 · 海晏堂 · 万花阵 · 蓬岛瑶台（AI 复原示意，非考古依据）</sub></p>
 
-一个开放的、可核验的圆明园数字复原图册：以《圆明园四十景图咏》绢本彩绘（1744）、《西洋楼二十景》铜版画（1786）、样式雷图档与考古照片为依据，逐景复原已毁的园林与建筑。每一景都附带参考图出处、提示词与生成模型，并标注“AI 考据级复原，非考古测绘”。
+一个开放的、可核验的圆明园数字复原图册：以《圆明园四十景图咏》绢本彩绘（1744）、《西洋楼二十景》铜版画（1786）、样式雷图档与考古照片为依据，逐景建档已毁的园林与建筑。每一景都附带参考图出处、提示词与生成模型，并标注“AI 复原示意，非考古依据”。
 
 - 站点：https://ymy-restoration.pages.dev/
 - 图册：`/gallery`
