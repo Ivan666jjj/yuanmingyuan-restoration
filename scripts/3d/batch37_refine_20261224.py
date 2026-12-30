@@ -13,7 +13,7 @@
   blender --background --python scripts/3d/batch37_refine_20261224.py -- --id baoxiangsi --glb-only --out /tmp/x.glb
 
 输出：public/models/<id>.glb、public/images/3d/<id>-{hero,front,side,oblique}.webp
-（与旧脚本默认路径一致；已升级为独立拟真生成器的场景如 wanfang 会自动转调对应脚本，不再读取旧 SCENE_SPEC；LOD 由 scripts/3d/make_lod.py 另行生成。）
+（与旧脚本默认路径一致；已升级为独立拟真生成器的场景如 wanfang 会自动转调对应脚本，不再读取旧 SCENE_SPEC；fanghu / ruguhanjin 已移出 IDS 以避免覆盖独立脚本；LOD 由 scripts/3d/make_lod.py 另行生成。）
 """
 
 import argparse
@@ -48,10 +48,10 @@ from ymy_kit import (
 
 IDS = [
     "baoxiangsi", "bieyoudongtian", "bitongshuyuan", "chengxintang", "ciyunpuhu",
-    "dongtianshenchu", "duojiaruyun", "fanghu", "fenglinzhou", "fuchuntang",
+    "dongtianshenchu", "duojiaruyun", "fenglinzhou", "fuchuntang",
     "haiyuekaijin", "hanqiuguan", "hanxulangjian", "hongciyonghu", "jiexiushanfang",
     "lingxuge", "pengdao", "pinghuqiuyue", "qianyuan", "qingxiazhai", "ritianlinyu",
-    "ruguhanjin", "shangxiatiantian", "siyishuwu", "tantandangdang", "tianrantuhua",
+    "shangxiatiantian", "siyishuwu", "tantandangdang", "tianrantuhua",
     "tongleyuan", "wanfang", "wulingchunse", "xifengxiuse", "xinghuachunguan",
     "yinghuidian", "yingshuilanxiang", "yuediyunju", "yulinglongguan", "zaoshenyude",
     "zelantang",
@@ -405,7 +405,7 @@ def add_bamboo_grove(g, spots, z0=0.0, seed=7, height=6.5):
             for k in range(4):
                 zz = z0 + h * (0.58 + 0.12 * k)
                 g.add_sphere((x + ox + rng.uniform(-0.35, 0.35), y + oy + rng.uniform(-0.35, 0.35), zz),
-                             rng.uniform(0.48, 0.66), (1.0, 1.0, 0.68), "willow_leaf", seg=7, ring=5)
+                             rng.uniform(0.48, 0.66), (1.0, 1.0, 0.68), "bamboo_leaf", seg=7, ring=5)
 
 
 def add_tree_cluster_rich(g, spots, style="pine", seed=42):
@@ -467,9 +467,9 @@ def add_field_patch_rich(g, x, y, w, d, z0=0.0):
     rows = max(4, int(round(d / 1.5)))
     for i in range(rows):
         yy = y - d / 2 + (i + 0.5) * d / rows
-        g.add_box((x, yy, z0 + 0.10), (w * 0.94, d / rows * 0.42, 0.10), "willow_leaf")
+        g.add_box((x, yy, z0 + 0.10), (w * 0.94, d / rows * 0.42, 0.10), "crop_green")
         if i % 2 == 0:
-            g.add_box((x, yy, z0 + 0.13), (w * 0.90, d / rows * 0.16, 0.05), "ginkgo_autumn")
+            g.add_box((x, yy, z0 + 0.13), (w * 0.90, d / rows * 0.16, 0.05), "crop_gold")
 
 
 def rect_hit(px, py, r, pad=0.0):
@@ -515,11 +515,11 @@ def dress_water(g, spec):
             for _ in range(3):
                 ox, oy = rng.uniform(-1.7, 1.7), rng.uniform(-1.7, 1.7)
                 rr = rng.uniform(0.30, 0.62)
-                g.add_cylinder((px + ox, py + oy, wt + 0.03), rr, 0.05, "willow_leaf", segments=7)
+                g.add_cylinder((px + ox, py + oy, wt + 0.03), rr, 0.05, "lotus_leaf", segments=7)
             if placed % 3 == 0:
                 for k in range(4):
                     ox, oy = rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5)
-                    g.add_cylinder((px + ox, py + oy, wt + 0.55), 0.04, 1.1 + rng.uniform(0, 0.4), "willow_leaf", segments=5)
+                    g.add_cylinder((px + ox, py + oy, wt + 0.55), 0.04, 1.1 + rng.uniform(0, 0.4), "lotus_leaf", segments=5)
             placed += 1
 
 
@@ -578,8 +578,32 @@ def add_plaque_plane(name, center, width, height, rot_z, mat):
 # scene assembly
 # ---------------------------------------------------------------------------
 
+def finalize_nonempty(grp):
+    """Finalize MeshGroup only if it contains geometry; otherwise free bmesh cleanly."""
+    if len(grp.bm.verts) > 0:
+        return grp.finalize()
+    grp.bm.free()
+    return None
+
+
 def build_scene(spec, mats):
-    g = MeshGroup("Scene_Main", mats)
+    # Opaque solid PBR foliage/crop mats avoid alpha-clip artifacts on primitive spheres/cylinders/boxes
+    mats["bamboo_leaf"] = make_pbr_mat("Bamboo_Foliage", (0.14, 0.28, 0.11), roughness=0.78)
+    mats["lotus_leaf"] = make_pbr_mat("Lotus_Pad", (0.11, 0.25, 0.10), roughness=0.68)
+    mats["crop_green"] = make_pbr_mat("Field_Crop_Green", (0.18, 0.30, 0.10), roughness=0.86)
+    mats["crop_gold"] = make_pbr_mat("Field_Crop_Gold", (0.48, 0.38, 0.12), roughness=0.84)
+
+    # Semantic top-level MeshGroups aligned with src/utils/threeViewer.js growthKindOf()
+    g_water = MeshGroup("Terrain_Water", mats)
+    g_ground = MeshGroup("Terrain_Ground", mats)
+    g_corridors = MeshGroup("Bldg_Corridors", mats)
+    g_walls = MeshGroup("Bldg_Walls", mats)
+    g_bridges = MeshGroup("Bldg_Bridges", mats)
+    g_decor = MeshGroup("Bldg_Decor", mats)
+    g_rockery = MeshGroup("Landscape_Rockery", mats)
+    g_trees = MeshGroup("Landscape_Trees", mats)
+    g_flora = MeshGroup("Landscape_WaterFlora", mats)
+
     plane_specs = []
     halls = spec.get("halls", [])
 
@@ -595,25 +619,35 @@ def build_scene(spec, mats):
         if score > best:
             best, main_idx = score, idx
 
-    # terrain & water
+    # Stage 0: terrain & water
     for w in spec.get("water", []):
-        g.add_box((w["x"], w["y"], w["z"]), (w["w"], w["d"], w["h"]), w.get("mat", "water_lake"))
+        g_water.add_box((w["x"], w["y"], w["z"]), (w["w"], w["d"], w["h"]), w.get("mat", "water_lake"))
     for b in spec.get("land", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "grass"))
+        g_ground.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "grass"))
     for b in spec.get("bank", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "stone_bank"))
+        g_ground.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "stone_bank"))
     for b in spec.get("paving", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "paving_court"))
+        g_ground.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b.get("mat", "paving_court"))
 
-    # halls
+    # Stage 1: halls (each structure in its own top-level node for staged assembly)
+    hall_groups = []
     for idx, h in enumerate(halls):
         is_main = (idx == main_idx) and h.get("kind") != "pavilion"
         kind = h.get("kind", "hall")
         z0 = h.get("z0", 0.0)
         cx, cy = h["x"], h["y"]
         name = spec.get("name", "") if is_main else ""
+        if is_main:
+            g_name = "Bldg_Main_Hall"
+        elif kind == "pavilion":
+            g_name = f"Bldg_Pavilion_{idx + 1}"
+        else:
+            g_name = f"Bldg_Hall_{idx + 1}"
+        g_hall = MeshGroup(g_name, mats)
+        hall_groups.append(g_hall)
+
         if kind == "pavilion":
-            add_pavilion(g, cx, cy, z0=z0, size=h.get("size", 5.0), col_h=h.get("col_h", 3.2),
+            add_pavilion(g_hall, cx, cy, z0=z0, size=h.get("size", 5.0), col_h=h.get("col_h", 3.2),
                          tile_mk=h.get("tile", "roof_gray"), trim_mk=h.get("trim"),
                          rot_z=h.get("rot", 0.0), raised=h.get("raised", 0.55),
                          double_eave=h.get("double_eave", False))
@@ -629,30 +663,30 @@ def build_scene(spec, mats):
         rolled = h.get("rolled", False)
         if kind == "double":
             top_z, up_z, up_w, up_d, up_h = add_double_eave_hall(
-                g, cx, cy, z0=z0, bays=bays, bay_w=bay_w, depth=depth, col_h=col_h,
+                g_hall, cx, cy, z0=z0, bays=bays, bay_w=bay_w, depth=depth, col_h=col_h,
                 tile_mk=tile, trim_mk=trim, rolled=rolled, rot_z=rot,
                 upper_scale=h.get("upper_scale", 0.62))
-            add_facade_detail(g, cx, cy, top_z, span_w, depth, bays, col_h, rot)
-            add_facade_detail(g, cx, cy, up_z, up_w, up_d, bays, up_h, rot)
-            add_balcony(g, cx, cy, up_z, up_w, up_d, rot)
-            add_plaque(g, plane_specs, cx, cy, top_z, depth, col_h, span_w, rot, is_main, name)
+            add_facade_detail(g_hall, cx, cy, top_z, span_w, depth, bays, col_h, rot)
+            add_facade_detail(g_hall, cx, cy, up_z, up_w, up_d, bays, up_h, rot)
+            add_balcony(g_hall, cx, cy, up_z, up_w, up_d, rot)
+            add_plaque(g_hall, plane_specs, cx, cy, top_z, depth, col_h, span_w, rot, is_main, name)
         elif kind == "triple":
             top_z, z2, w2, d2, h2, z3, w3, d3, h3, b3 = add_three_eave_hall(
-                g, cx, cy, z0=z0, bays=bays, bay_w=bay_w, depth=depth, col_h=col_h,
+                g_hall, cx, cy, z0=z0, bays=bays, bay_w=bay_w, depth=depth, col_h=col_h,
                 tile_mk=tile, trim_mk=trim, rolled=rolled, rot_z=rot)
-            add_facade_detail(g, cx, cy, top_z, span_w, depth, bays, col_h, rot)
-            add_facade_detail(g, cx, cy, z2, w2, d2, bays, h2, rot)
-            add_facade_detail(g, cx, cy, z3, w3, d3, b3, h3, rot)
-            add_balcony(g, cx, cy, z2, w2, d2, rot)
-            add_balcony(g, cx, cy, z3, w3, d3, rot)
-            add_plaque(g, plane_specs, cx, cy, top_z, depth, col_h, span_w, rot, is_main, name)
+            add_facade_detail(g_hall, cx, cy, top_z, span_w, depth, bays, col_h, rot)
+            add_facade_detail(g_hall, cx, cy, z2, w2, d2, bays, h2, rot)
+            add_facade_detail(g_hall, cx, cy, z3, w3, d3, b3, h3, rot)
+            add_balcony(g_hall, cx, cy, z2, w2, d2, rot)
+            add_balcony(g_hall, cx, cy, z3, w3, d3, rot)
+            add_plaque(g_hall, plane_specs, cx, cy, top_z, depth, col_h, span_w, rot, is_main, name)
         else:
-            top_z = g.add_courtyard_hall(cx, cy, z0=z0, bays=bays, bay_w=bay_w, depth=depth,
-                                         col_h=col_h, tile_mk=tile, trim_mk=trim, rolled=rolled, rot_z=rot)
-            add_facade_detail(g, cx, cy, top_z, span_w, depth, bays, col_h, rot)
-            add_plaque(g, plane_specs, cx, cy, top_z, depth, col_h, span_w, rot, is_main, name)
+            top_z = g_hall.add_courtyard_hall(cx, cy, z0=z0, bays=bays, bay_w=bay_w, depth=depth,
+                                              col_h=col_h, tile_mk=tile, trim_mk=trim, rolled=rolled, rot_z=rot)
+            add_facade_detail(g_hall, cx, cy, top_z, span_w, depth, bays, col_h, rot)
+            add_plaque(g_hall, plane_specs, cx, cy, top_z, depth, col_h, span_w, rot, is_main, name)
         if is_main:
-            step_w = add_steps_ramp(g, cx, cy, z0, span_w, depth, bay_w)
+            step_w = add_steps_ramp(g_hall, cx, cy, z0, span_w, depth, bay_w)
             d_p = depth + 2.8
             for sx in ((-1.0, 1.0) if abs(rot) < 0.1 else ()):
                 lxp, lyp = cx + sx * (step_w * 0.5 + 1.9), cy - d_p * 0.5 - 1.05
@@ -668,51 +702,60 @@ def build_scene(spec, mats):
                         clash = True
                         break
                 if not clash:
-                    add_stone_lantern(g, lxp, lyp, z0)
+                    add_stone_lantern(g_hall, lxp, lyp, z0)
 
     # corridors
     for c in spec.get("corridors", []):
-        add_corridor_rich(g, (c["p0"][0], c["p0"][1]), (c["p1"][0], c["p1"][1]), z0=c.get("z0", 0.0),
+        add_corridor_rich(g_corridors, (c["p0"][0], c["p0"][1]), (c["p1"][0], c["p1"][1]), z0=c.get("z0", 0.0),
                           width=c.get("width", 2.4), height=c.get("height", 3.1),
                           tile_mk=c.get("tile", "roof_gray"), trim_mk=c.get("trim", "glaze_green"))
 
     # walls
     for wl in spec.get("wall_lines", []):
-        add_wall_line(g, wl[0], wl[1], wl[2], wl[3], z0=wl[4] if len(wl) > 4 else 0.0,
+        add_wall_line(g_walls, wl[0], wl[1], wl[2], wl[3], z0=wl[4] if len(wl) > 4 else 0.0,
                       h=wl[5] if len(wl) > 5 else 2.8)
     for en in spec.get("enclosures", []):
-        add_enclosure_wall(g, en["x"], en["y"], en["w"], en["d"], z0=en.get("z0", 0.0),
+        add_enclosure_wall(g_walls, en["x"], en["y"], en["w"], en["d"], z0=en.get("z0", 0.0),
                            h=en.get("h", 2.8), gap_south=en.get("gap_south", 0.0),
                            gap_north=en.get("gap_north", 0.0), gap_east=en.get("gap_east", 0.0),
                            gap_west=en.get("gap_west", 0.0))
 
     # bridges
     for br in spec.get("bridges", []):
-        add_marble_bridge_rich(g, br)
+        add_marble_bridge_rich(g_bridges, br)
 
-    # planting & rocks
+    # Stage 2: planting & rocks (feathered trees via ymy_kit)
     for t in spec.get("trees", []):
-        add_tree_cluster_rich(g, [tuple(s) for s in t["spots"]], style=t.get("style", "pine"), seed=t.get("seed", 42))
+        g_trees.add_tree_cluster([tuple(s) for s in t["spots"]], style=t.get("style", "pine"), seed=t.get("seed", 42))
     for bm in spec.get("bamboo", []):
-        add_bamboo_grove(g, [tuple(s) for s in bm["spots"]], z0=bm.get("z0", 0.0),
+        add_bamboo_grove(g_trees, [tuple(s) for s in bm["spots"]], z0=bm.get("z0", 0.0),
                          seed=bm.get("seed", 7), height=bm.get("height", 6.5))
     for rk in spec.get("rockery", []):
-        add_rockery_rich(g, rk["x"], rk["y"], z0=rk.get("z0", 0.0), spread=rk.get("spread", 4.0),
+        add_rockery_rich(g_rockery, rk["x"], rk["y"], z0=rk.get("z0", 0.0), spread=rk.get("spread", 4.0),
                          height=rk.get("height", 3.2), seed=rk.get("seed", 11))
+
+    # route extra primitives to terrain vs building decor by material
+    terrain_mats = {"paving_court", "grass", "stone_bank", "water_lake"}
     for b in spec.get("boxes", []):
-        g.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b["mat"], rot_z=b.get("rot", 0.0))
+        tgt = g_ground if b.get("mat") in terrain_mats else g_decor
+        tgt.add_box((b["x"], b["y"], b["z"]), (b["w"], b["d"], b["h"]), b["mat"], rot_z=b.get("rot", 0.0))
     for cy_ in spec.get("cylinders", []):
-        g.add_cylinder((cy_["x"], cy_["y"], cy_["z"]), cy_["r"], cy_["h"], cy_["mat"],
-                       segments=cy_.get("seg", 24), rot_x=cy_.get("rot_x", 0.0))
+        tgt = g_ground if cy_.get("mat") in terrain_mats else g_decor
+        tgt.add_cylinder((cy_["x"], cy_["y"], cy_["z"]), cy_["r"], cy_["h"], cy_["mat"],
+                         segments=cy_.get("seg", 24), rot_x=cy_.get("rot_x", 0.0))
     for sp in spec.get("spheres", []):
-        g.add_sphere((sp["x"], sp["y"], sp["z"]), sp["r"], sp.get("scale", [1.0, 1.0, 1.0]),
-                     sp["mat"], seg=sp.get("seg", 12), ring=sp.get("ring", 8))
+        tgt = g_ground if sp.get("mat") in terrain_mats else g_decor
+        tgt.add_sphere((sp["x"], sp["y"], sp["z"]), sp["r"], sp.get("scale", [1.0, 1.0, 1.0]),
+                       sp["mat"], seg=sp.get("seg", 12), ring=sp.get("ring", 8))
     for cn in spec.get("cones", []):
-        g.add_cone((cn["x"], cn["y"], cn["z"]), cn["r1"], cn["r2"], cn["h"], cn["mat"], segments=cn.get("seg", 12))
+        tgt = g_ground if cn.get("mat") in terrain_mats else g_decor
+        tgt.add_cone((cn["x"], cn["y"], cn["z"]), cn["r1"], cn["r2"], cn["h"], cn["mat"], segments=cn.get("seg", 12))
     for fd in spec.get("fields", []):
-        add_field_patch_rich(g, fd["x"], fd["y"], fd["w"], fd["d"], z0=fd.get("z0", 0.0))
-    dress_water(g, spec)
-    g.finalize()
+        add_field_patch_rich(g_ground, fd["x"], fd["y"], fd["w"], fd["d"], z0=fd.get("z0", 0.0))
+    dress_water(g_flora, spec)
+
+    for grp in (g_water, g_ground, *hall_groups, g_corridors, g_walls, g_bridges, g_decor, g_rockery, g_trees, g_flora):
+        finalize_nonempty(grp)
 
     # textured plaque planes
     if plane_specs and "plaque_main" in mats:
