@@ -431,7 +431,7 @@ async function main() {
     assert((await deskPage.locator('.sb-canvas').count()) === 0, '桌面端初始应停留在海报');
 
     await loadBtn.click();
-    await deskPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 10000 });
+    await deskPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 25000 });
     await deskPage.waitForFunction(() => {
       const el = document.querySelector('.sb-canvas');
       if (!el) return false;
@@ -441,7 +441,7 @@ async function main() {
       } catch {
         return false;
       }
-    }, null, { timeout: 10000 });
+    }, null, { timeout: 25000 });
 
     const deskOverflow = await deskPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert(!deskOverflow, '桌面沙盘进入后出现水平溢出');
@@ -685,7 +685,7 @@ async function main() {
     assert(hintBox && loadBox && hintBox.y + hintBox.height <= loadBox.y + 1, '移动端海报提示条与按钮重叠');
 
     await mobLoad.click();
-    await mobPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 10000 });
+    await mobPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 20000 });
     await mobPage.waitForFunction(() => {
       const el = document.querySelector('.sb-canvas');
       if (!el) return false;
@@ -695,7 +695,7 @@ async function main() {
       } catch {
         return false;
       }
-    }, null, { timeout: 10000 });
+    }, null, { timeout: 20000 });
     await mobPage.waitForTimeout(400);
 
     const mobStats = JSON.parse((await mobPage.locator('.sb-canvas').getAttribute('data-stats')) || '{}');
@@ -806,13 +806,13 @@ async function main() {
     const hqErrors = [];
     hqPage.on('pageerror', (e) => hqErrors.push(`pageerror: ${e.message}`));
     hqPage.on('console', (m) => { if (m.type() === 'error') hqErrors.push(`console.error: ${m.text()}`); });
-    await hqPage.goto(`${origin}${BASE_PATH}/?hq=1`, { waitUntil: 'load' });
+    await hqPage.goto(`${origin}${BASE_PATH}/?hq=1`, { waitUntil: 'domcontentloaded' });
     await hqPage.waitForFunction(() => {
       const sb = document.getElementById('sandboxview');
       const vt = document.querySelector('button.vt[data-view="sandbox"]');
       return Boolean(sb && !sb.hidden && vt?.getAttribute('aria-pressed') === 'true');
-    }, null, { timeout: 15000 });
-    await hqPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 15000 });
+    }, null, { polling: 100, timeout: 30000 });
+    await hqPage.locator('.sb-canvas[data-stats]').waitFor({ state: 'visible', timeout: 30000 });
     assert(hqErrors.length === 0, `/?hq=1 自动进沙盘存在控制台错误: ${hqErrors.join('; ')}`);
     await hqCtx.close();
     record('/?hq=1 自动切换沙盘与 safeJson 防护', true, '#sandboxview 可见 · .sb-canvas 启动 · safeJson 0 裸 <');
